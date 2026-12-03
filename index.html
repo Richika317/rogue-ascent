@@ -1715,7 +1715,7 @@ function dkIdx(deck){return deck.map((k,i)=>i).sort((a,b)=>{const A=deck[a],B=de
 function dkSort(deck){return dkIdx(deck).map(i=>deck[i])}
 /* ゴライナウォ：スペシャルが手札にほんの少し来やすい（手札に無いとき10%で1枚入れ替わる） */
 function dealHand(){const h=shuf(DKB()).slice(0,5);if(G&&G.ch=='gori'&&G.spe&&h.length&&!h.includes(G.spe)&&Math.random()<.10)h[Math.floor(Math.random()*h.length)]=G.spe;return h}
-const GVER='v849';function showTitle(){G=null;setMode('title');ui(`<div class=ttl data-bg=title><h1><img class=tlogo src="images/ui/title_logo.png?v=830" alt="ローグ・アセント：メニー・フェイツ"></h1><div class=panel style="display:inline-flex;flex-direction:column;gap:8px;align-items:stretch;min-width:min(300px,calc(86*var(--vw)));padding:12px 16px;margin:4px 0">${hasRun()?'<button class=pri onclick=resume()>続きから</button>':''}<button class=pri onclick=sel()>冒険に出る</button></div><br>${SV.tutDone?'':'<button onclick=tutStart()>📖 チュートリアル <small style="color:var(--am)">（はじめての方はこちら）</small></button><br>'}<div class=ttlw><button class=stonebtn onclick=stoneShop() aria-label="奇跡の石ショップ"><span class=sbr style="max-width:84%;white-space:nowrap"><img class=gem src=images/ui/gem.png alt="" style="width:calc(var(--sz)*${String(SV.stones).length>4?.24:.34})!important;height:calc(var(--sz)*${String(SV.stones).length>4?.24:.34})!important"><b class=sbn style="font-size:calc(var(--sz)*${({1:.19,2:.19,3:.19,4:.16,5:.135})[String(SV.stones).length]||.115})!important">${SV.stones}</b></span><small>奇跡の石<br>ショップ</small></button><button onclick=simScr()>⚔ 模擬戦闘</button> <button onclick=statView()>📈 プレイ記録</button> <button onclick=lib()>📚 資料一覧</button><br><button onclick=onlScr()>🌐 みんなの履歴</button><br><small style="opacity:.8;text-shadow:0 1px 3px #000;color:#c8d4ea">${GVER}</small></div>${(matchMedia('(display-mode: standalone)').matches||navigator.standalone)?'':'<button class=svbtn id=pwab onclick=pwaInst()>📲 アプリをインストール</button>'}<button class=svbtn onclick=saveIO()>🔗 引継ぎ・連携</button><button class=svbtn onclick=settings()>⚙ 設定</button><button class="svbtn dbgb" onclick=dbg()>🛠 デバッグ</button></div>`)}
+const GVER='v850';function showTitle(){G=null;setMode('title');ui(`<div class=ttl data-bg=title><h1><img class=tlogo src="images/ui/title_logo.png?v=830" alt="ローグ・アセント：メニー・フェイツ"></h1><div class=panel style="display:inline-flex;flex-direction:column;gap:8px;align-items:stretch;min-width:min(300px,calc(86*var(--vw)));padding:12px 16px;margin:4px 0">${hasRun()?'<button class=pri onclick=resume()>続きから</button>':''}<button class=pri onclick=sel()>冒険に出る</button></div><br>${SV.tutDone?'':'<button onclick=tutStart()>📖 チュートリアル <small style="color:var(--am)">（はじめての方はこちら）</small></button><br>'}<div class=ttlw><button class=stonebtn onclick=stoneShop() aria-label="奇跡の石ショップ"><span class=sbr style="max-width:84%;white-space:nowrap"><img class=gem src=images/ui/gem.png alt="" style="width:calc(var(--sz)*${String(SV.stones).length>4?.24:.34})!important;height:calc(var(--sz)*${String(SV.stones).length>4?.24:.34})!important"><b class=sbn style="font-size:calc(var(--sz)*${({1:.19,2:.19,3:.19,4:.16,5:.135})[String(SV.stones).length]||.115})!important">${SV.stones}</b></span><small>奇跡の石<br>ショップ</small></button><button onclick=simScr()>⚔ 模擬戦闘</button> <button onclick=statView()>📈 プレイ記録</button> <button onclick=lib()>📚 資料一覧</button><br><button onclick=onlScr()>🌐 みんなの履歴</button><br><small style="opacity:.8;text-shadow:0 1px 3px #000;color:#c8d4ea">${GVER}</small></div>${(matchMedia('(display-mode: standalone)').matches||navigator.standalone)?'':'<button class=svbtn id=pwab onclick=pwaInst()>📲 アプリをインストール</button>'}<button class=svbtn onclick=saveIO()>🔗 引継ぎ・連携</button><button class=svbtn onclick=settings()>⚙ 設定</button><button class="svbtn dbgb" onclick=dbg()>🛠 デバッグ</button></div>`)}
 const chS=k=>({hp:CH[k].hp,mp:MPB[k]||20,cr:5,ev:k=='rogue'?30:5});
 const chSt=k=>{const v=chS(k),g=(l,x,c)=>`<div style="display:flex;align-items:center;gap:8px;margin-top:5px"><b style="width:2.3em;font-size:clamp(13px,calc(3.4*var(--vh)),17px);color:${c}">${l}</b><span style="flex:1;height:clamp(10px,calc(2.6*var(--vh)),14px);background:#0a0f17;border-radius:7px;overflow:hidden"><i style="display:block;height:100%;width:${Math.min(100,x/(x>100?2:1))}%;background:${c}"></i></span><b style="min-width:4.4em;text-align:right;font-size:clamp(13px,calc(3.4*var(--vh)),17px)">${x}<small style="display:inline;font-size:.7em;color:#9fb0c6"> /${x>100?200:100}</small></b></div>`,b=(l,x,c)=>`<span style="flex:1 1 0;background:#0a0f17;border:1px solid var(--ln);border-radius:8px;padding:3px 4px;text-align:center;white-space:nowrap"><small>${l}</small> <b style="font-size:clamp(14px,calc(3.6*var(--vh)),18px);color:${c}">${x}</b></span>`;return`<div style="margin-top:6px">${g('HP',v.hp,'#4fcf6a')}${g('MP',v.mp,'#4f8bf0')}<div style="display:flex;gap:6px;margin-top:8px">${b('クリティカル',v.cr+'%','#ffb15a')}${b('回避',v.ev+'%','#9fe8ff')}</div></div>`};
 function charInfo(k){const c=CH[k],a=c.acc,ar=a&&ACC[a].k=='r'?a:null,an=a&&ACC[a].k=='n'?a:null,e=(t,x)=>`<div>${t}：${x?ACC[x].e+ACC[x].n+'（'+ACC[x].d+'）':'なし'}</div>`;
@@ -3380,12 +3380,12 @@ function rpRec(pre){try{if(window.RPV||!B||!G||window.TUT||G.sim||!B.e||!B.e.bos
 {const _st=start;start=function(){rpReset();return _st.apply(this,arguments)}}
 async function rpZ(o){const s=JSON.stringify(o);if(!window.CompressionStream)return{j:s};const ab=await new Response(new Blob([s]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer(),u=new Uint8Array(ab);let b='';for(let i=0;i<u.length;i+=8192)b+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return{z:btoa(b)}}
 async function rpU(d){if(d.j)return JSON.parse(d.j);const bin=atob(d.z),u=new Uint8Array(bin.length);for(let i=0;i<u.length;i++)u[i]=bin.charCodeAt(i);return JSON.parse(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).text())}
-async function rpPost(id,t){rpLoad();const db=await onInit();for(let k=0;k<RPM.length;k++){const F=RPM[k];let o={g:F.g,ss:F.ss},z=await rpZ(o);while((z.z||z.j).length>250000&&o.ss.length>20){o={g:F.g,ss:o.ss.filter((x,i,a)=>i%2==0||i==a.length-1)};z=await rpZ(o)}if((z.z||z.j).length>250000)continue;await db.doc('replays/'+id+'_'+k).set({t,ch:F.ch,f:F.f,...z})}}
+async function rpPost(id,t){rpLoad();const db=await onInit();for(let k=0;k<RPM.length;k++){const F=RPM[k];let o={g:F.g,ss:F.ss},z=await rpZ(o);while((z.z||z.j).length>250000&&o.ss.length>20){o={g:F.g,ss:o.ss.filter((x,i,a)=>i%2==0||i==a.length-1)};z=await rpZ(o)}if((z.z||z.j).length>250000)continue;const S=z.z||z.j,kz=z.z?'z':'j',CS=40000;if(S.length<=CS){await db.doc('replays/'+id+'_'+k).set({t,ch:F.ch,f:F.f,...z})}else{const n=Math.ceil(S.length/CS);for(let i=0;i<n;i++)await db.doc('replays/'+id+'_'+k+'_'+i).set({s:S.slice(i*CS,(i+1)*CS)});await db.doc('replays/'+id+'_'+k).set({t,ch:F.ch,f:F.f,cn:n,kz})}}}
 function rpMeta(){rpLoad();return RPM.map(F=>({f:F.f,n:F.n}))}
 {const _f=fight;fight=function(){const r=_f.apply(this,arguments);try{if(!window.RPV&&B&&!B.over&&!(G&&G.sim)){const o=document.createElement('div');o.id='fbn';o.innerHTML='<b>'+'ー 戦闘開始 ー'+'</b>';document.body.appendChild(o);setTimeout(()=>o.remove(),1550)}}catch(e){}return r}}
 const RP={};
 function rpPick(id){const m=$('#rpm');if(!m)return;const rp=((ON.runs||[]).find(r=>r.id==id)||{}).rp||[];if(m.dataset.open=='1'){m.dataset.open='';m.innerHTML='';return}m.dataset.open='1';m.innerHTML='<div style="margin:6px 0 2px;color:var(--mu)">見たいボス戦を選んでください</div><div style="display:flex;flex-direction:column;gap:5px">'+rp.map((x,i)=>`<button onclick="rpOpen('${id}',${i})" style="text-align:left">▶ <b>${x.f}階</b>　${x.n}</button>`).join('')+'</div>'}
-async function rpOpen(id,k){const m=$('#rpm');if(m)m.textContent='読み込み中…';try{const db=await onInit();if(!db)throw new Error('オンラインに接続できません');const g=await db.doc('replays/'+id+'_'+(k||0)).get();const dd=g&&(typeof g.data=='function'?g.data():(g.data&&typeof g.data=='object'?g.data:g));if(!dd||(!dd.z&&!dd.j)){if(m)m.textContent='リプレイが見つかりません';return}const o=await rpU(dd);if(!RP.on){RP.g0=G;RP.b0=B;RP.m0=mode}RP.on=1;window.RPV=1;RP.id=id;RP.k=k||0;RP.o=o;RP.metas=(ON.runs.find(r=>r.id==id)||{}).rp||[];rpStart()}catch(e){window.RPV=0;try{console.error('rpOpen',e)}catch(_){}if(m)m.textContent='読み込めませんでした（'+String((e&&e.message)||e).slice(0,60)+'）'}}
+async function rpOpen(id,k){const m=$('#rpm');if(m)m.textContent='読み込み中…';try{const db=await onInit();if(!db)throw new Error('オンラインに接続できません');const g=await db.doc('replays/'+id+'_'+(k||0)).get();const dd=g&&(typeof g.data=='function'?g.data():(g.data&&typeof g.data=='object'?g.data:g));if(dd&&dd.cn){let S='';for(let i=0;i<dd.cn;i++){if(m)m.textContent='読み込み中…（'+(i+1)+'/'+dd.cn+'）';const q=await db.doc('replays/'+id+'_'+(k||0)+'_'+i).get(),x=q&&q.data&&q.data();if(!x||!x.s)throw{code:'part_missing'};S+=x.s}dd[dd.kz||'z']=S}if(!dd||(!dd.z&&!dd.j)){if(m)m.textContent='リプレイが見つかりません';return}const o=await rpU(dd);if(!RP.on){RP.g0=G;RP.b0=B;RP.m0=mode}RP.on=1;window.RPV=1;RP.id=id;RP.k=k||0;RP.o=o;RP.metas=(ON.runs.find(r=>r.id==id)||{}).rp||[];rpStart()}catch(e){window.RPV=0;try{console.error('rpOpen',e)}catch(_){}if(m)m.textContent='読み込めませんでした（'+String((e&&(e.message||e.code))||e).slice(0,60)+'）'}}
 function rpStart(){clearInterval(RP.iv);RP.sp=RP.sp||1;RP.play=1;RP.t=0;RP.last=-1;const ss=RP.o.ss;RP.dur=ss[ss.length-1].t;
  if(!$('#rpb')){const bl=document.createElement('div');bl.id='rpb';bl.style.cssText='position:fixed;inset:0;z-index:60;background:transparent';document.body.appendChild(bl);const c=document.createElement('div');c.id='rpc';c.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:61;display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:6px 10px;background:rgba(5,8,14,.88)';document.body.appendChild(c)}
  $('#rpc').innerHTML=`<button id=rpX>✕ 戻る</button>${RP.metas.map((m,j)=>`<button class="${j==RP.k?'on pri':''}" data-k=${j}>${m.f}F</button>`).join('')}<button id=rpPl>⏸</button><input id=rpSl type=range min=0 max=${Math.max(1,Math.ceil(RP.dur*10))} value=0 style="flex:1;min-width:80px"><small id=rpT></small><button id=rpSp>×${RP.sp}</button>`;
@@ -3519,7 +3519,7 @@ const _sT=showTitle;showTitle=function(){const r=_sT.apply(this,arguments);try{i
 
 /* ===== AIオートプレイ（観戦モード：報酬・記録は残らない） ===== */
 (function(){
-const AI=window.AI={on:0,guard:0,t:null,busy:0,nextAt:0,done:0,shopF:-1,shopAct:0,stuckAt:0,lastSig:''};
+const AI=window.AI={P:{kD:1,kH:1.3,inc:.35,rate:.5,strip:.75},on:0,guard:0,t:null,busy:0,nextAt:0,done:0,shopF:-1,shopAct:0,stuckAt:0,lastSig:''};
 const LSOK=/^hs_(vol|mute|ar|ai)$/;
 const _si=Storage.prototype.setItem,_ri=Storage.prototype.removeItem;
 const G_ON=()=>AI.on||Date.now()<AI.guard;
@@ -3577,49 +3577,69 @@ function incoming(T,shield,full){/* 次に自分が動けるまで（T秒）に�
  let skip=(s.para||0)+(s.slp?(full?1:2):0);let t=R;let sh=shield||0;
  while(t<=T+1e-6&&d<9999){let h=first?intentDmg(full):av.hit*(full?1.2:.85);first=0;if(skip>0){skip--;h=0}const ab=Math.min(sh,h);sh-=ab;d+=h-ab;t+=Math.max(.6,av.ct)}
  if(B.S.p&&B.S.p.poison>0)d+=B.S.p.poison;return d}
-function scoreCard(c,ctx){const T=Math.max(.3,c.ct||0),hp=G.hp,mx=maxHP(),eh=B.e.hp,eB=B.eB||0;let dealt=0,heal=0,shield=0,extra=0;const t=c.t;
+/* キャラの特徴を踏まえた実際のクールタイム */
+function effCT(c){let t=Math.max(0,c.ct||0);const ch=G.ch;if(ch=='gra')t*=1.2;if(ch=='rogue'){if(c.mg)t*=1.2;if(ISATK(c))t=Math.max(0,t-.1);if(t<=.9)t*=.8}if(ch=='mage'&&B.mgn)t*=.7;return Math.max(.3,t)}
+/* 敵の盾を踏まえたダメージ：雑魚の盾は攻撃が当たればはがれる／ボス・ユニークの盾は削った分だけ減って残る／魔法は盾を半分無視 */
+function dmgVs(c){const e=B.e,boss=!!(e.boss||e.mini),pierce=c.t=='pierce'||c.pierce;let per;try{per=aV(c,1)}catch(x){per=c.v||0}
+ let n=c.t=='multi'?mhN(c):(c.hits||1);const ex=hitsE(c)/Math.max(1,n);const half=c.mg&&!(G.ch=='val');
+ if(G.ch=='gra'&&(B.pB||0)>0)per+=Math.floor(B.pB/4);
+ let sh=pierce?0:(B.eB||0),thr=0,eat=0;for(let k=0;k<n;k++){const ab=Math.min(sh,half?per-Math.floor(per/2):per);sh-=ab;eat+=ab;thr+=per-ab}
+ thr*=ex;eat*=ex;let mult=1;if(G.ch=='val'&&!c.mg&&!c.sp&&ATK.includes(c.t))mult=1.3;
+ return{thr:thr*mult,eat,strip:!boss&&!pierce&&(B.eB||0)>0,per,n}}
+function scoreCard(c,ctx){const T=effCT(c),hp=G.hp,mx=maxHP(),eh=B.e.hp,eB=B.eB||0,boss=!!(B.e.boss||B.e.mini),ch=G.ch;let dealt=0,heal=0,shield=0,extra=0;const t=c.t;
  const se=B.S.e||{},sp=B.S.p||{};
- if(ISATK(c)){let d=dmgOf(c,1);if(t=='drain'||c.drain)heal=Math.min(mx-hp,d/2);if(!(t=='pierce'||c.pierce))d=Math.max(0,d-eB);if(t=='sbk')d+=(B.pB||0)*.5;dealt=Math.min(d,eh)}
- else if(t=='heal'){heal=Math.min(mx*(G.ch=='priest'?2:1)-hp,c.id=='h5'?mx:mod(c));if(G.ch=='ast')heal=Math.min(heal,1)}
- else if(t=='def'||t=='wall'){shield=mod(c)}
- else if(t=='para'||t=='freeze'||t=='sleep'){if(!enemyStopped()&&!ctx.resist){const p=Math.min(1,((c.p||50)+((typeof STB!='undefined'&&STB[t])||0))/100);const sav=t=='para'?Math.min(3,1)*Math.max(intentDmg(),ctx.av.hit)+ctx.av.hit*1.5:t=='freeze'?ctx.av.dps*10:Math.max(intentDmg(),ctx.av.hit)*2;extra=p*sav*ctx.wH*(ctx.long?1:.5)}}
- else if(t=='poison'){if(!(se.poison>0)){const p=Math.min(1,(c.p||60)/100);extra=p*((c.pw||1)*3+eh*.05)*ctx.wD*(ctx.long?1.2:.4)}else extra=.5}
+ if(ISATK(c)){const v=dmgVs(c);let d=v.thr;if(t=='sbk')d+=(B.pB||0)*.5;dealt=Math.min(d,eh);
+  if(boss)extra+=v.eat*ctx.wD*.8;/* ボスの盾を削るのも先の得 */
+  if(v.strip&&dealt<eh){/* 雑魚の盾：短いCTの技ではがして、次の大技を通す */const big=Math.max(0,...(B.hand||[]).map(id=>mk(id)).filter(x=>x!==c&&ISATK(x)).map(x=>{try{return aV(x,1)*hitsE(x)}catch(e){return 0}}));extra+=Math.min(eB,big)*ctx.wD*AI.P.strip}
+  if(t=='drain'||c.drain)heal=Math.min(mx-hp,dealt/2);
+  if(ch=='war'&&!c.mg)shield+=Math.round(v.per*.2)*Math.max(1,Math.round(v.n*.8));
+  if(ch=='mage'&&c.mg)extra+=.3*ctx.av.ct*ctx.rate;
+  if(ch=='ast'&&!c.mg&&(c.ct||0)>=2)extra+=2*ctx.wH;}
+ else if(t=='heal'){heal=Math.min(mx*(ch=='priest'?2:1)-hp,c.id=='h5'?mx:mod(c));if(ch=='ast')heal=Math.min(heal,1);if(ch=='gra')heal*=.5;
+  if(ch=='priest'&&hp+heal>mx&&(B.hand||[]).some(id=>{const x=mk(id);return x.mg&&ISATK(x)}))extra+=ctx.myRate*1.5*ctx.wD;/* 余剰回復→次の魔法×1.5 */}
+ else if(t=='def'||t=='wall'){shield=mod(c);if(ch=='gra')extra+=shield/4*2*ctx.wD+mx*.02*2*ctx.wH;/* 盾の1/4が攻撃に乗る・毎ターン回復 */}
+ else if(t=='para'||t=='freeze'||t=='sleep'){if(!enemyStopped()&&!ctx.resist){const p=Math.min(1,((c.p||50)+((typeof STB!='undefined'&&STB[t])||0)+(ch=='mage'?5:0))/100);const sav=t=='para'?Math.max(intentDmg(),ctx.av.hit)+ctx.av.hit*1.5:t=='freeze'?ctx.av.dps*10:Math.max(intentDmg(),ctx.av.hit)*2;extra=p*sav*ctx.wH*(ctx.long?1:.5);if(ch=='rogue'&&se.poison>0)extra+=se.poison*3*ctx.wD}}
+ else if(t=='poison'){const p=ch=='rogue'?1:Math.min(1,(c.p||60)/100),k=(ch=='rogue'?2:1)*(enemyStopped()&&ch=='rogue'?2:1);if(!(se.poison>0)||ch=='rogue')extra=p*((c.pw||1)*3*k+eh*.05)*ctx.wD*(ctx.long?1.2:.4);else extra=.5}
  else if(t=='atkdown'){if(!(se.atkdown&&se.atkdown.n>0))extra=ctx.av.hit*.35*3*ctx.wH*(ctx.long?1:.4)}
  else if(t=='defup'){if(!(sp.defup&&sp.defup.n>0))extra=(c.v||2)*3*ctx.wH*(ctx.long?1:.4)}
- else if(t=='evade'){if(!(sp.evade&&sp.evade.n>0))extra=(c.id=='iga'?2:3*(c.p||30)/100)*Math.max(intentDmg(),ctx.av.hit)*ctx.wH*(ctx.long?1:.6)}
+ else if(t=='evade'){if(!(sp.evade&&sp.evade.n>0))extra=(c.id=='iga'?2:3*(c.p||30)/100)*Math.max(intentDmg(),ctx.av.hit)*ctx.wH*(ctx.long?1:.6)*(ch=='rogue'?1.2:1)}
  else if(t=='atkup'||t=='mgup'){const k=t=='mgup'?'mgup':'atkup';if(!(sp[k]&&(sp[k].n>0||sp[k].v)))extra=ctx.myRate*2.2*ctx.wD*(ctx.long?1:.3)}
- else if(t=='ctr'){extra=(ISATK(B.intent||{})&&!enemyStopped()?intentDmg()*1.2:0)*ctx.wD}
+ else if(t=='ctr'){extra=(ISATK(B.intent||{})&&!B.intent.mg&&!enemyStopped()?intentDmg()*1.2:0)*ctx.wD}
  else if(t=='sptf'){extra=(B.e.boss||B.e.mini||hp<mx*.55||eh>ctx.myRate*8)?999:-5}
  else if(t=='spah'){extra=hp<mx*.85&&!B.ah?mx*.35*ctx.wH:2}
  else if(t=='spph'){extra=(!B.phx&&(hp<mx*.5||B.e.boss))?mx*.5*ctx.wH:1}
  else if(t=='spgr'){heal=Math.min(mx-hp,c.v||mx*.3)}
  else if(t=='spvhl'){heal=Math.min(mx-hp,mx*(c.v||30)/100)}
  else if(t=='spvsh'){shield=c.v||10}
- else if(/^sp/.test(t)||c.bsp){/* その他スペシャル：威力が読めるものは計算、読めないものは強い前提で序盤〜中盤に使う */let d0=0;try{d0=(c.v>0?aV(c,1):0)*(c.hits||1)}catch(e){}if(d0>0){dealt=Math.min(d0,eh);extra=(B.e.boss||B.e.mini)?6:0}else extra=(eh>B.e.max*.25||B.e.boss||B.e.mini)?Math.max(12,ctx.myRate*6)*ctx.wD:3}
- const inc=incoming(T,(B.pB||0)+shield),incM=incoming(T,(B.pB||0)+shield,1);
+ else if(/^sp/.test(t)||c.bsp){/* その他スペシャル：威力が読めるものは計算、読めないものは強い前提で序盤〜中盤に使う */let d0=0;try{d0=(c.v>0?aV(c,1):0)*(c.hits||1)}catch(e){}if(d0>0){dealt=Math.min(d0,eh);extra=boss?6:0}else extra=(eh>B.e.max*.25||boss)?Math.max(12,ctx.myRate*6)*ctx.wD:3}
+ const curSh=ch=='val'?0:(B.pB||0);/* 戦乙女の盾は自分のターンで消える */
+ const evM=ch=='rogue'?.7:1;
+ let inc=incoming(T,curSh+shield)*evM,incM=incoming(T,curSh+shield,1);
+ if(ch=='ast'){/* 受けるダメージの9割はMPで受ける */const mpAfter=G.mp-(c.mp||0);const f=x=>x*.1+Math.max(0,x*.9-mpAfter);inc=f(inc);incM=f(incM)}
  const kills=dealt>=eh&&eh>0;
  const after=hp+heal-inc,afterM=hp+heal-incM,pHit=B.intent&&B.intent.acc?B.intent.acc/100:1;
- /* 得（ダメージ・回復・防御）から、クールタイム中に失う分と受けるダメージを引いた差し引きで比べる */
- const shEff=shield?Math.max(0,Math.min(shield,incoming(T,0))-Math.max(0,(B.pB||0)-incoming(T,0)*0)):0;
+ /* 得（ダメージ・回復・防御）から、クールタイム中に失う時間と受けるダメージを引いた差し引きで比べる */
+ const shEff=shield?Math.max(0,Math.min(shield,incoming(T,0))):0;
  const gain=dealt*ctx.wD+heal*ctx.wH+shEff*ctx.wH+extra-(c.mp||0)*ctx.mpw;
- let sc=gain-inc*ctx.wH*.35-T*ctx.rate;
+ let sc=gain-inc*ctx.wH*AI.P.inc-T*ctx.rate;
  if(kills)sc+=1000-T*5;
- else if(after<=0)sc-=5000;
- else if(afterM<=0)sc-=3000*pHit;
- else if(after<mx*.2)sc-=(mx*.2-after)*ctx.wH*2;
+ else if(after<=0)sc-=(ch=='val'&&!B.vsv?2500:5000);
+ else if(afterM<=0)sc-=3000*pHit*(ch=='val'&&!B.vsv?.5:1);
+ else if(after<mx*.2&&ch!='war')sc-=(mx*.2-after)*ctx.wH*2;
+ else if(after<mx*.12)sc-=(mx*.12-after)*ctx.wH*2;
  return sc}
-function battleCtx(){const mx=maxHP(),hr=G.hp/mx,av=enemyAvg();
+function battleCtx(){const mx=maxHP(),hr=G.ch=='ast'?(G.hp+G.mp)/(mx+maxMP()):G.ch=='war'?Math.min(1,G.hp/mx+.15):G.hp/mx,av=enemyAvg();
  const hand=(B.hand||[]).map(id=>mk(id));const rs=G.deck.map(cardRate);const myRate=rs.length?rs.reduce((a,b)=>a+b,0)/rs.length:3;
  const ttkMe=B.e.hp/Math.max(.5,myRate),ttkE=G.hp/Math.max(.5,av.dps);
  const cz=caution(B.e.n);const wD=Math.max(.4,Math.min(3,av.dps/Math.max(.5,myRate)*1.2+.3));const wH=(1+2.2*Math.pow(1-hr,2)+(ttkE<ttkMe?.6:0))*(1+cz*.35);
- return{av,myRate,wD,wH,long:ttkMe>4||cz>.5,rate:myRate*wD*.5,mpw:G.mp<maxMP()*.3?.8:.25,resist:0}}
+ return{av,myRate,wD:wD*AI.P.kD,wH:wH*AI.P.kH,long:ttkMe>4||cz>.5,rate:myRate*wD*AI.P.kD*AI.P.rate,mpw:(G.ch=='ast'?wH*.9:G.ch=='mage'||G.ch=='priest'?.12:G.mp<maxMP()*.3?.8:.25)*(G.ch=='val'?.8:G.ch=='gra'?1.2:1),resist:0}}
 function battleAct(){if(!B||B.over||!B.hand||B.lock||B.anim)return false;if(B.S&&B.S.p&&B.S.p.frz>0)return false;
  const ctx=battleCtx(),hand=B.hand.map(id=>mk(id));let best=-1,bs=-1e9;
  const SC=[];hand.forEach((c,i)=>{if(c.mp>G.mp){SC.push(c.n+':MP');return}const s=scoreCard(c,ctx);SC.push(c.n+':'+Math.round(s));if(s>bs){bs=s;best=i}});if(AI.dbg)(AI.L=AI.L||[]).push(`F${G.floor} HP${G.hp}/${maxHP()} sh${B.pB||0} MP${G.mp} | E ${B.e.n} ${B.e.hp}/${B.e.max} sh${B.eB||0} next:${B.intent&&B.intent.n}(${Math.round(intentDmg())}) in ${((B.ed||0)-(B.et||0)).toFixed(1)}s | wD${ctx.wD.toFixed(2)} wH${ctx.wH.toFixed(2)} rate${ctx.rate.toFixed(1)} | ${SC.join(' ')} => ${best>=0?hand[best].n:'-'}`);
  const cards=[...document.querySelectorAll('.arena .hand [onclick^="tap("]')];
  if(best<0||(bs<-ctx.rate*1.5&&!B.noShuf&&!(B.S.p&&B.S.p.para>0)&&G.hp>maxHP()*.35)){const sh=find(/^doShuf\(/);if(sh){mark(sh,()=>{if(B&&B.hand&&!B.noShuf)doShuf()});return true}}
  if(best<0)return false;const el=cards.find(e=>oc(e).startsWith('tap('+best+')'));
- mark(el,()=>{if(B&&B.hand&&!B.over&&!B.lock)tap(best)});return true}
+ mark(el,()=>{if(B&&B.hand&&!B.over&&!B.lock){const cc=hand[best];tap(best);try{B.mgn=!!cc.mg}catch(e){}}});return true}
 
 /* ---------- 道選び ---------- */
 function fieldAct(){if(!G||!G.opts||G.lock)return false;const hr=G.hp/maxHP(),mr=G.mp/Math.max(1,maxMP());const O=G.opts.map((o,i)=>({o,i})).filter(x=>x.o&&!x.o.used);
