@@ -49,9 +49,18 @@ function makeDOM(win) {
   const regId = (el, oldId, newId) => { if (oldId) { const S = idIndex.get(oldId); if (S) { S.delete(el); if (!S.size) idIndex.delete(oldId); } } if (newId) { let S = idIndex.get(newId); if (!S) idIndex.set(newId, S = new Set()); S.add(el); } };
   const styleEls = new Set();
   const clsIndex = new Map();
+  const ocSet = new Set();
+  let sweepN = 0;
+  /* 外れた要素を索引から外す（つなぎ直されたら regTree で入れ直す）＝メモリが増え続けないように */
+  function sweep() {
+    for (const [k, S] of clsIndex) { for (const e of S) if (!e.isConnected) S.delete(e); if (!S.size) clsIndex.delete(k); }
+    for (const [k, S] of idIndex) { for (const e of S) if (!e.isConnected) S.delete(e); if (!S.size) idIndex.delete(k); }
+    for (const e of ocSet) if (!e.isConnected) ocSet.delete(e);
+    for (const e of styleEls) if (!e.isConnected) styleEls.delete(e);
+  }
   const clsOf = v => v ? v.trim().split(/[ \t\n\r\f]+/).filter(Boolean) : [];
   const regCls = (el, oldV, newV) => { if (oldV) for (const c of clsOf(oldV)) { const S = clsIndex.get(c); if (S) S.delete(el); } if (newV) for (const c of clsOf(newV)) { let S = clsIndex.get(c); if (!S) clsIndex.set(c, S = new Set()); S.add(el); } };
-  const regTree = el => { const c = el._attrs.get('class'); if (c) regCls(el, null, c); for (const k of el.childNodes) if (k.nodeType === 1) regTree(k); };
+  const regTree = el => { const c = el._attrs.get('class'); if (c) regCls(el, null, c); if (el._attrs.has('onclick')) ocSet.add(el); const id = el._attrs.get('id'); if (id) regId(el, null, id); if (el.localName === 'style' || el.localName === 'link') styleEls.add(el); for (const k of el.childNodes) if (k.nodeType === 1) regTree(k); };
 
   class EventTarget {
     addEventListener(t, f, o) { if (!f) return; const cap = typeof o === 'boolean' ? o : !!(o && o.capture); const L = (this._ls || (this._ls = {}))[t] || (this._ls[t] = []); if (L.some(x => x.f === f && x.cap === cap)) return; L.push({ f, cap, once: !!(o && o.once) }); }
@@ -164,7 +173,7 @@ function makeDOM(win) {
     get nextElementSibling() { const p = this.parentNode; if (!p) return null; const a = p.childNodes; for (let i = a.indexOf(this) + 1; i < a.length; i++) if (a[i].nodeType === 1) return a[i]; return null; }
     get previousElementSibling() { const p = this.parentNode; if (!p) return null; const a = p.childNodes; for (let i = a.indexOf(this) - 1; i >= 0; i--) if (a[i].nodeType === 1) return a[i]; return null; }
     querySelector(s) { if (QS) { QS[s] = (QS[s] || 0) + 1; } const m = compile(s); if (m.id !== undefined && this === doc) return doc.getElementById(m.id); const C = qcGet(this, s, m); if (C && C.one !== undefined) { if (QS) QS['#hit1'] = (QS['#hit1'] || 0) + 1; return C.one; } if (m.ck && this === doc) { const cand = clsCands(m.ck, m); if (cand.length <= 1) { const r1 = cand[0] || null; if (C) C.one = r1; return r1; } } let r = null; walkEl(this, e => { if (m(e, this)) { r = e; return true; } }); if (C) C.one = r; return r; }
-    querySelectorAll(s) { if (QS) { QS['ALL ' + s] = (QS['ALL ' + s] || 0) + 1; } const m = compile(s); const C = qcGet(this, s, m); if (C && C.all) { if (QS) QS['#hitA'] = (QS['#hitA'] || 0) + 1; return nodeList(C.all.slice()); } if (m.ck && this === doc) { const cand = clsCands(m.ck, m); if (cand.length <= 1) { if (C) C.all = cand.slice(); return nodeList(cand); } } const r = []; walkEl(this, e => { if (m(e, this)) r.push(e); }); if (C) C.all = r.slice(); return nodeList(r); }
+    querySelectorAll(s) { if (QS) { QS['ALL ' + s] = (QS['ALL ' + s] || 0) + 1; } const m = compile(s); const C = qcGet(this, s, m); if (C && C.all) { if (QS) QS['#hitA'] = (QS['#hitA'] || 0) + 1; return nodeList(C.all.slice()); } if (m.ck && this === doc) { const cand = clsCands(m.ck, m); if (cand.length <= 1) { if (C) C.all = cand.slice(); return nodeList(cand); } } if (m.oc && this === doc) { const r0 = ocAll(); if (C) C.all = r0.slice(); return nodeList(r0); } const r = []; walkEl(this, e => { if (m(e, this)) r.push(e); }); if (C) C.all = r.slice(); return nodeList(r); }
     getElementsByTagName(t) { t = t.toLowerCase(); const r = []; walkEl(this, e => { if (t === '*' || e.localName === t) r.push(e); }); return nodeList(r); }
     getElementsByClassName(c) { const cs = c.trim().split(/\s+/); const r = []; walkEl(this, e => { if (cs.every(x => e._cls().includes(x))) r.push(e); }); return nodeList(r); }
     cloneNode(deep) { const n = this._clone(); if (deep) for (const c of this.childNodes) n.appendChild(c.cloneNode(true)); return n; }
@@ -182,6 +191,12 @@ function makeDOM(win) {
     return e;
   }
   function clsCands(k, m) { const S = clsIndex.get(k); const out = []; if (!S) return out; for (const e of S) { if (!e.isConnected) { S.delete(e); continue; } if (m(e, doc)) out.push(e); } return out; }
+  let ordVer = -1, ord = null;
+  function ocAll() {
+    const L = []; for (const e of ocSet) { if (!e._attrs.has('onclick')) { ocSet.delete(e); continue; } if (!e.isConnected) { ocSet.delete(e); continue; } L.push(e); }
+    if (L.length > 1) { if (ordVer !== doc._ver) { ord = new Map(); let k = 0; walkEl(doc, e => { if (e._attrs.has('onclick')) ord.set(e, k++); }); ordVer = doc._ver; } L.sort((a, b) => ord.get(a) - ord.get(b)); }
+    return L;
+  }
   function nodeList(a) { a.item = i => a[i] || null; return a; }
   function walkEl(root, f) { if (QS) { QS['#walk'] = (QS['#walk'] || 0) + 1; } const st = []; for (let i = root.childNodes.length - 1; i >= 0; i--) st.push(root.childNodes[i]); while (st.length) { const n = st.pop(); if (QS) QS['#visit'] = (QS['#visit'] || 0) + 1; if (n.nodeType !== 1) continue; if (f(n)) return true; const c = n.childNodes; for (let i = c.length - 1; i >= 0; i--) st.push(c[i]); } return false; }
 
@@ -257,7 +272,7 @@ function makeDOM(win) {
       const old = this._attrs.get(n);
       this._attrs.set(n, v);
       if (n === 'style' && !fromStyle && this._style) this._style._m = null;
-      if (n === 'id') regId(this, old, v); else if (n === 'class') regCls(this, old, v);
+      if (n === 'id') regId(this, old, v); else if (n === 'class') regCls(this, old, v); else if (n === 'onclick') ocSet.add(this);
       if (n === 'style') doc._sver++; else doc._dirty();
       if (hasObs()) queueMut({ type: 'attributes', target: this, attributeName: n, oldValue: old === undefined ? null : old });
     }
@@ -322,11 +337,18 @@ function makeDOM(win) {
     insertAdjacentElement(pos, e) { this._insAdj(pos, e); return e; }
     insertAdjacentText(pos, t) { this._insAdj(pos, doc.createTextNode(t)); }
     _insAdj(pos, n) { pos = pos.toLowerCase(); if (pos === 'beforebegin') this.parentNode && this.parentNode.insertBefore(n, this); else if (pos === 'afterbegin') this.insertBefore(n, this.firstChild); else if (pos === 'beforeend') this.appendChild(n); else if (pos === 'afterend') this.parentNode && this.parentNode.insertBefore(n, this.nextSibling); }
-    matches(s) { return compile(s)(this, null); }
+    matches(s) {
+      const m = compile(s);
+      if (s.length < 120 || m.dyn) return m(this, null);
+      const v = m.sty ? doc._ver * 1e6 + doc._sver : doc._ver;
+      let C = this._mc; if (!C || C.v !== v) { C = this._mc = { v, m: new Map() }; }
+      let r = C.m.get(s); if (r === undefined) { r = m(this, null); C.m.set(s, r); }
+      return r;
+    }
     webkitMatchesSelector(s) { return this.matches(s); }
     closest(s) { const m = compile(s); for (let n = this; n && n.nodeType === 1; n = n.parentNode) if (m(n, null)) return n; return null; }
     getElementById(id) { let r = null; walkEl(this, e => { if (e._attrs.get('id') === id) { r = e; return true; } }); return r; }
-    _clone() { const e = doc.createElementNS(this._ns === 'svg' ? 'http://www.w3.org/2000/svg' : null, this.localName); for (const [k, v] of this._attrs) e._attrs.set(k, v); if (e._attrs.has('id')) regId(e, null, e._attrs.get('id')); if (e._attrs.has('class')) regCls(e, null, e._attrs.get('class')); return e; }
+    _clone() { const e = doc.createElementNS(this._ns === 'svg' ? 'http://www.w3.org/2000/svg' : null, this.localName); for (const [k, v] of this._attrs) e._attrs.set(k, v); if (e._attrs.has('id')) regId(e, null, e._attrs.get('id')); if (e._attrs.has('class')) regCls(e, null, e._attrs.get('class')); if (e._attrs.has('onclick')) ocSet.add(e); return e; }
     click() { if (this.disabled) return; const ev = new MouseEvent('click', { bubbles: true, cancelable: true }); dispatch(this, ev); }
     focus() { doc._active = this; }
     blur() { if (doc._active === this) doc._active = null; }
@@ -361,7 +383,7 @@ function makeDOM(win) {
   class Document extends Node {
     constructor() { super(); this._active = null; this._ver = 0; this._sver = 0; }
     get nodeType() { return 9; } get nodeName() { return '#document'; }
-    _dirty() { this._ver++; }
+    _dirty() { this._ver++; if (++sweepN > 20000) { sweepN = 0; sweep(); } }
     get documentElement() { return this.childNodes.find(c => c.nodeType === 1) || null; }
     get head() { const h = this.documentElement; return h && h.childNodes.find(c => c.localName === 'head') || null; }
     get body() { const h = this.documentElement; return h && h.childNodes.find(c => c.localName === 'body') || null; }
@@ -414,6 +436,8 @@ function makeDOM(win) {
     parseInto(frag, html, ctxNs, ctx ? ctx.localName : 'div');
     return frag;
   }
+  const isWs = c => c === 32 || c === 10 || c === 9 || c === 13 || c === 12;
+  const RE_END = /<\/([a-zA-Z][^\s/>]*)\s*>?/y, RE_START = /<([a-zA-Z][^\s/>]*)/y;
   function parseInto(root, html, ns0, ctxName) {
     const stack = [root]; const nsStack = [ns0];
     const top = () => stack[stack.length - 1];
@@ -431,7 +455,7 @@ function makeDOM(win) {
       if (html.startsWith('<!--', i)) { const e = html.indexOf('-->', i + 4); const t = e < 0 ? html.slice(i + 4) : html.slice(i + 4, e); addNode(new Comment(t)); i = e < 0 ? n : e + 3; continue; }
       if (html[i + 1] === '!' || html[i + 1] === '?') { const e = html.indexOf('>', i); i = e < 0 ? n : e + 1; continue; }
       if (html[i + 1] === '/') {
-        const m = /^<\/([a-zA-Z][^\s/>]*)\s*>?/.exec(html.slice(i, i + 200));
+        RE_END.lastIndex = i; const m = RE_END.exec(html);
         if (!m) { addNode(new Text('<')); i++; continue; }
         i += m[0].length; if (!m[0].endsWith('>')) { const e = html.indexOf('>', i); i = e < 0 ? n : e + 1; }
         let name = m[1]; const lname = name.toLowerCase();
@@ -440,21 +464,21 @@ function makeDOM(win) {
         for (let k = stack.length - 1; k > 0; k--) { const ln = stack[k]._ns === 'svg' ? stack[k].localName.toLowerCase() : stack[k].localName; if (ln === lname) { closeTo(k); break; } }
         continue;
       }
-      const m = /^<([a-zA-Z][^\s/>]*)/.exec(html.slice(i, i + 100));
+      RE_START.lastIndex = i; const m = RE_START.exec(html);
       if (!m) { addNode(new Text('<')); i++; continue; }
       let rawName = m[1]; i += m[0].length;
       /* 属性 */
       const attrs = []; let selfClose = false;
       while (i < n) {
-        while (i < n && /[\s]/.test(html[i])) i++;
+        while (i < n && isWs(html.charCodeAt(i))) i++;
         if (html[i] === '>') { i++; break; }
         if (html[i] === '/' && html[i + 1] === '>') { selfClose = true; i += 2; break; }
         if (html[i] === '/') { i++; continue; }
-        let s = i; while (i < n && !/[\s/>=]/.test(html[i])) i++; if (i === s) { i++; continue; }
+        let s = i; while (i < n) { const cc = html.charCodeAt(i); if (isWs(cc) || cc === 47 || cc === 62 || cc === 61) break; i++; } if (i === s) { i++; continue; }
         const an = html.slice(s, i);
-        while (i < n && /\s/.test(html[i])) i++;
+        while (i < n && isWs(html.charCodeAt(i))) i++;
         let av = '';
-        if (html[i] === '=') { i++; while (i < n && /\s/.test(html[i])) i++; const q = html[i]; if (q === '"' || q === "'") { const e = html.indexOf(q, i + 1); av = html.slice(i + 1, e < 0 ? n : e); i = e < 0 ? n : e + 1; } else { s = i; while (i < n && !/[\s>]/.test(html[i])) i++; av = html.slice(s, i); } av = decodeEnt(av); }
+        if (html[i] === '=') { i++; while (i < n && isWs(html.charCodeAt(i))) i++; const q = html[i]; if (q === '"' || q === "'") { const e = html.indexOf(q, i + 1); av = html.slice(i + 1, e < 0 ? n : e); i = e < 0 ? n : e + 1; } else { s = i; while (i < n) { const cc = html.charCodeAt(i); if (isWs(cc) || cc === 62) break; i++; } av = html.slice(s, i); } av = decodeEnt(av); }
         attrs.push([an, av]);
       }
       let ns = curNs(); let name = rawName.toLowerCase();
@@ -474,7 +498,7 @@ function makeDOM(win) {
         if (name === 'a') { const k = inScope('a'); if (k > 0) closeTo(k); }
       }
       const el = createEl(name, ns === 'html' ? 'html' : 'svg');
-      for (const [an, av] of attrs) { const k = ns === 'html' ? an.toLowerCase() : (SVG_ATTR[an.toLowerCase()] || an); if (!el._attrs.has(k)) el._attrs.set(k, av); } if (el._attrs.has('id')) regId(el, null, el._attrs.get('id')); if (el._attrs.has('class')) regCls(el, null, el._attrs.get('class'));
+      for (const [an, av] of attrs) { const k = ns === 'html' ? an.toLowerCase() : (SVG_ATTR[an.toLowerCase()] || an); if (!el._attrs.has(k)) el._attrs.set(k, av); } if (el._attrs.has('id')) regId(el, null, el._attrs.get('id')); if (el._attrs.has('class')) regCls(el, null, el._attrs.get('class')); if (el._attrs.has('onclick')) ocSet.add(el);
       if (ns === 'html' && (RAW.has(name) || RCDATA.has(name))) {
         const re = new RegExp('</' + name + '\\s*>', 'i'); re.lastIndex = 0; const rest = html.slice(i); const mm = re.exec(rest);
         const txt = mm ? rest.slice(0, mm.index) : rest; i = mm ? i + mm.index + mm[0].length : n;
@@ -512,7 +536,7 @@ function makeDOM(win) {
     let fm;
     if ((fm = /^#([\w-]+)$/.exec(sel))) { const id = fm[1]; f = el => el._attrs.get('id') === id; f.id = id; selCache.set(sel, f); return f; }
     if ((fm = /^\.([\w-]+)$/.exec(sel))) { const c = fm[1]; f = el => { const a = el._attrs.get('class'); return a !== undefined && el._cls().includes(c); }; f.ck = c; selCache.set(sel, f); return f; }
-    if ((fm = /^\[([\w-]+)\]$/.exec(sel))) { const a = fm[1].toLowerCase(); f = el => el._attrs.has(a); selCache.set(sel, f); return f; }
+    if ((fm = /^\[([\w-]+)\]$/.exec(sel))) { const a = fm[1].toLowerCase(); f = el => el._attrs.has(a); if (a === 'onclick') f.oc = true; if (a === 'style') f.sty = true; selCache.set(sel, f); return f; }
     if ((fm = /^([a-z][a-z0-9]*)$/.exec(sel))) { const t = fm[1]; f = el => el.localName === t && el._ns === 'html'; selCache.set(sel, f); return f; }
     const list = parseSelList(sel);
     if (!list) { const e = new win.DOMException("Failed to execute 'querySelector' on 'Document': '" + sel + "' is not a valid selector.", 'SyntaxError'); throw e; }

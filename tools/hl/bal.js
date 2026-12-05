@@ -47,6 +47,6 @@ if (process.env.HL_CHILD) {
       console.log(w, Math.round((perf.now() - T0) / 1000), 's done', out.res.length, 'left', Q.length);
       cur = null; next();
     });
-    ch.on('exit', code => { if (cur) { Q.unshift(...cur); console.log(w, 'exit', code); } if (--alive === 0) { save(); console.log('ALLDONE', out.res.length); } });
+    ch.on('exit', code => { if (cur) { Q.unshift(...cur); console.log(w, 'exit', code); } if (--alive === 0) { save(); console.log('ALLDONE', out.res.length); process.exit(0); } });
   }
 }

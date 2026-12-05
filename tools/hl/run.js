@@ -180,6 +180,7 @@ async function main() {
   console.log('boot', Math.round(R.bootMs), 'ms sim', Math.round(R.simMs), 'ms  x', Math.round(R.vt / R.simMs), ' floors', R.res.map(x => x.ch + ':' + x.f).join(' '), ' fsimErrs', R.errs.length, ' hlErrs', B.errs.length);
   if (B.errs.length) console.log(B.errs.slice(0, 5).join('\n---\n'));
   if (R.errs.length) console.log(R.errs.slice(0, 5).join('\n---\n'));
+  console.log('heapMB', Math.round(process.memoryUsage().heapUsed / 1e6));
   if (global.__QS) console.log(Object.entries(global.__QS).sort((a,b)=>b[1]-a[1]).slice(0,30));
   process.exit(0);
 }
