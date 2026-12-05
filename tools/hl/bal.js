@@ -14,7 +14,7 @@ if (process.env.HL_CHILD) {
   let B = null, nb = 0, store = null;
   const ready = () => new Promise((res, rej) => { const t = setInterval(() => { try { if (B.run("[...document.querySelectorAll('button')].some(x=>x.textContent.includes('冒険に出る'))")) { clearInterval(t); res(); } } catch (e) {} }, 10); setTimeout(() => { clearInterval(t); rej(new Error('title timeout')); }, 120000); });
   async function doBatch(batch) {
-    if (true) { if (B) { store = Object.fromEntries(B.W.localStorage._m); try { B.run('try{FSIM.on=0}catch(e){}'); } catch (e) {} B.dispose(); B = null; } B = boot(HTML, { storage: store, norp: !process.env.HL_RP }); await ready(); B.run("document.querySelectorAll('#nmd').forEach(x=>x.remove());SV.ch=Object.keys(CH);"); }
+    if (true) { if (B) { store = Object.fromEntries(B.W.localStorage._m); try { B.run('try{FSIM.on=0}catch(e){}'); } catch (e) {} B.dispose(); B = null; } B = boot(HTML, { storage: store, norp: !process.env.HL_RP }); await ready(); B.run("document.querySelectorAll('#nmd').forEach(x=>x.remove());SV.ch=Object.keys(CH);"); if (process.env.HL_INIT) B.run(process.env.HL_INIT); }
     nb++;
     B.run(`simStart(${JSON.stringify(batch)},1)`);
     await new Promise(res => { const t = setInterval(() => { if (!B.run('FSIM.on')) { clearInterval(t); res(); } }, 5); });
