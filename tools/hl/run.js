@@ -68,7 +68,9 @@ function boot(htmlFile, opt) {
   W.Storage = Storage; W.localStorage = new Storage(); W.sessionStorage = new Storage();
   if (opt.storage) for (const [k, v] of Object.entries(opt.storage)) W.localStorage._m.set(k, v);
   W.performance = { now: () => perf.now(), timeOrigin: perf.timeOrigin, mark() {}, measure() {}, getEntriesByType: () => [], getEntriesByName: () => [], clearMarks() {}, clearMeasures() {}, memory: { usedJSHeapSize: 0, totalJSHeapSize: 0, jsHeapSizeLimit: 0 } };
-  for (const k of ['URL', 'URLSearchParams', 'AbortController', 'AbortSignal', 'Blob', 'File', 'Response', 'Request', 'Headers', 'FormData', 'TextEncoder', 'TextDecoder', 'CompressionStream', 'DecompressionStream', 'ReadableStream', 'WritableStream', 'TransformStream', 'MessageChannel', 'MessagePort', 'BroadcastChannel', 'DOMException', 'atob', 'btoa', 'crypto', 'structuredClone', 'WebAssembly']) if (globalThis[k] !== undefined) W[k] = globalThis[k];
+  const ports = [];
+  W.MessageChannel = class { constructor() { const m = new MessageChannel(); ports.push(m.port1, m.port2); this.port1 = m.port1; this.port2 = m.port2; } };
+  for (const k of ['URL', 'URLSearchParams', 'AbortController', 'AbortSignal', 'Blob', 'File', 'Response', 'Request', 'Headers', 'FormData', 'TextEncoder', 'TextDecoder', 'CompressionStream', 'DecompressionStream', 'ReadableStream', 'WritableStream', 'TransformStream', 'MessagePort', 'BroadcastChannel', 'DOMException', 'atob', 'btoa', 'crypto', 'structuredClone', 'WebAssembly']) if (globalThis[k] !== undefined) W[k] = globalThis[k];
   W.FileReader = class { readAsText() {} readAsDataURL() {} readAsArrayBuffer() {} };
   W.Notification = undefined;
   /* DOM のクラス */
@@ -154,7 +156,8 @@ function boot(htmlFile, opt) {
   D.dispatch(doc, new D.Event('DOMContentLoaded', { bubbles: true }));
   W.__readyState = 'complete';
   setTimeout(() => { W.dispatchEvent(new D.Event('load')); W.dispatchEvent(new D.Event('pageshow')); }, 0);
-  return { W, D, doc, ctx, errs, run: code => vm.runInContext(code, ctx) };
+  const dispose = () => { for (const h of T.values()) { clearTimeout(h); clearInterval(h); } T.clear(); for (const p of ports) { try { p.onmessage = null; p.close(); } catch (e) {} } ports.length = 0; W.__disposed = 1; };
+  return { W, D, doc, ctx, errs, dispose, run: code => vm.runInContext(code, ctx) };
 }
 
 async function main() {

@@ -6,3 +6,7 @@
 - `node run.js <html> --chars war,mage --n 1 --seed 11 --out res.json` … 1回分を回す
 - `node bal.js OUT.json 50 2 [キャラ|スペシャル,…]` … 周回テスト（途中から再開できる）
 - `cmp.sh SEED 組…` … ブラウザ版と結果が同じか比べる
+- `python3 balrep.py OUT.json` … キャラごとの到達・突破率・負けた相手
+- `python3 sprep.py OUT.json` … スペシャル指定で回したときの、スペシャルごとの突破率
+
+速さ：同じ11回分の冒険で、ブラウザ版 64秒 → この仕組み 18秒（約3.5倍）。2つ同時に回せる。
