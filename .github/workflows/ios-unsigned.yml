@@ -1,0 +1,45 @@
+# iPhone用アプリ（署名なしの .ipa）を、GitHubのクラウドのMacで作る
+# できた .ipa は、PCの Sideloadly で自分のApple IDで署名してiPhoneに入れる（7日ごとに入れ直し）
+name: iPhone用アプリを作る（署名なし）
+on:
+  workflow_dispatch:
+  push:
+    branches: [ios-build]
+jobs:
+  ios:
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Capacitor を入れる
+        working-directory: app
+        run: npm install --no-save --no-package-lock @capacitor/core@7 @capacitor/cli@7 @capacitor/ios@7
+      - name: ゲームのファイルを集める（iPhone・製品版）
+        working-directory: app
+        run: node scripts/build-web.mjs --platform=ios --edition=full --no-obf
+      - name: iOSのプロジェクトを作る
+        working-directory: app
+        run: |
+          npx cap add ios
+          npx cap sync ios
+      - name: ビルド（署名なし）
+        working-directory: app/ios/App
+        run: |
+          if [ -d App.xcworkspace ]; then SRC="-workspace App.xcworkspace"; else SRC="-project App.xcodeproj"; fi
+          xcodebuild $SRC -scheme App -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' \
+            -archivePath "$RUNNER_TEMP/App.xcarchive" archive \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" | tail -40
+      - name: .ipa にまとめる
+        run: |
+          mkdir -p Payload
+          cp -R "$RUNNER_TEMP/App.xcarchive/Products/Applications/App.app" Payload/
+          zip -qry rogue-ascent-iphone.ipa Payload
+          ls -la rogue-ascent-iphone.ipa
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rogue-ascent-iphone-ipa
+          path: rogue-ascent-iphone.ipa
+          retention-days: 30
