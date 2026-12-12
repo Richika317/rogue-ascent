@@ -4106,7 +4106,7 @@ function incoming(T,shield,full){/* 次に自分が動けるまで（T秒）に�
  while(t<=T+1e-6&&d<9999){let h,ab;if(first){h=intentDmg(full);if(skip>0){skip--;h=0}ab=absorb(h,inH,ip,im)}else{h=av.hit*(full?1.2:.85);if(skip>0){skip--;h=0}const s0=sh,a1=absorb(h,1,0,0);sh=s0;const a2=absorb(h,1,0,1);sh=s0;ab=(1-pf)*((1-mf)*a1+mf*a2);sh=Math.max(0,s0-ab)}first=0;d+=h-ab;t+=Math.max(.6,av.ct)}
  if(B.S.p&&B.S.p.poison>0)d+=B.S.p.poison;return d}
 /* キャラの特徴を踏まえた実際のクールタイム */
-function effCT(c){let t=Math.max(0,c.ct||0);const ch=G.ch;if(ch=='gra')t*=1.2;if(ch=='rogue'){if(c.mg)t*=1.2;if(ISATK(c))t=Math.max(0,t-.1);if(t<=.9)t*=.8}if(ch=='mage'&&B.mgn&&c.mg)t*=.7;return Math.max(.3,t)}
+function effCT(c){let t=Math.max(0,c.ct||0);const ch=G.ch;if(ch=='gra')t*=1.2;if(ch=='rogue'){if(c.mg)t*=1.2;if(ISATK(c))t=Math.max(0,t-.1);if(t<=.9)t*=.8}if(ch=='mage'&&B.mgn&&c.mg)t*=.7;t=Math.max(.3,t);if(ch=='wulf'&&typeof wfCT=='function')t=Math.max(.1,wfCT(c,t));return t}
 /* 敵の盾を踏まえたダメージ：雑魚の盾は攻撃が当たればはがれる／ボス・ユニークの盾は削った分だけ減って残る／魔法は盾を半分無視 */
 function dmgVs(c){const e=B.e,boss=!!(e.boss||e.mini),pierce=c.t=='pierce'||c.pierce;let per;try{per=aV(c,1)}catch(x){per=c.v||0}
  let n=c.t=='multi'?mhN(c):(c.hits||1);const ex=hitsE(c)/Math.max(1,n);const half=c.mg&&!(G.ch=='val');
@@ -4275,6 +4275,10 @@ function plNow(){return(AI.on&&AI.plan)||null}
 function plCore(){try{let b=null,bv=0;G.deck.forEach(k=>{const c=mk(k);if(!ISATK(c))return;const v=cardRate(k);if(v>bv){bv=v;b=nm0(k)}});return b}catch(e){return null}}
 {const _cwp=cardWorth;cardWorth=function(id,deck){let w=_cwp(id,deck);try{const p=plNow();if(p=='focus'){if(!AI.core)AI.core=plCore();if(AI.core&&nm0(id)==AI.core)w*=1.6}
  /* 同じ種類のカードがそろうほど、作戦の軸として価値を上げる（シナジー） */if(p&&G){const k=kindOf(mk(id)),wk=plW(p,G.ch)[k]||1;if(wk>1.2){const n=G.deck.filter(x=>{try{return kindOf(mk(x))==k}catch(e){return false}}).length;w*=1+Math.min(.3,n*.03)}}}catch(e){}return w}}
+/* ウルフィア：月狂覚醒は通常の姿ならすぐ使う／デス・ペナルティは変身したらすぐ使う（攻めと守りの偏り・デッキの偏りは、試すと到達階が下がったので入れない） */
+{const _scw=scoreCard;scoreCard=function(c,ctx){let v=_scw(c,ctx);try{if(G&&G.ch=='wulf'&&B&&B.e){
+ if(c.t=='spwmo')return B.wf?-999:99999;
+ if(c.t=='spwdp')return(!B.wf||B.wdp)?-999:((B.wc||0)<=3?99999:(B.e.hp>B.e.max*.3||B.e.boss||B.e.mini)?v*3+500:v)}}catch(e){}return v}}
 /* アステラ：報酬やショップで、防御・防御アップ・攻撃ダウンのカードも取る */{const _cwa=cardWorth;cardWorth=function(id,deck){let w=_cwa(id,deck);try{const P=Object.assign({cw:1.3,on:0},window.ASTP||{});if(P.on&&G&&G.ch=='ast'){const c=mk(id);if(['def','wall','defup','atkdown'].includes(c.t))w*=P.cw}}catch(e){}return w}}
 {const _etp=enhTarget;enhTarget=function(){try{if(plNow()=='focus'){if(!AI.core)AI.core=plCore();if(AI.core){let b=null,bl=99;G.deck.forEach((k,i)=>{if(nm0(k)!=AI.core)return;if(enhN(k)>=ENH_MAX||NOENH.has(enhB(k)))return;if(enhCost(k)>G.gold)return;const l=enhN(k);if(l<bl){bl=l;b=i}});if(b!=null)return b}}}catch(e){}return _etp.apply(this,arguments)}}
 /* 戦闘：耐久型は守り・回復・行動阻害を重く、速攻型は攻撃を重く見る */
