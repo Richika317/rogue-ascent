@@ -398,56 +398,112 @@ const sheets=new Map()
 function fetchFilm(key){
  if(!sheets.has(key)){
   const img=new Image()
-  img.src='stage/vfx/'+key+'.webp?v=931'
+  img.src='stage/vfx/'+key+'.webp?v=935'
   sheets.set(key,img.decode().then(()=>img).catch(()=>{sheets.delete(key);return null}))
   if(sheets.size>(Stage.lite?1:2))sheets.delete(sheets.keys().next().value)
  }
  return sheets.get(key)
 }
-function movie(cv,id,p,reverse,audible,scene,chain){
+function skillTitle(id,host,enemy){
+ const boss=/^(?:bsp|tfb)(\d+)$/.exec(id)
+ const special=id==='wend'||id==='grv'||id==='bsp9'
+ if(!boss&&!special)return null
+ const banner=document.createElement('div')
+ banner.className='catTitle'
+ const active=enemy?.e?.startsWith('img:')?enemy.e.slice(4):null
+ const asset=active||(special?'boss_lord3.webp':BI[id])
+ const file=asset.includes('.')?asset:asset+'.png'
+ banner.style.backgroundImage='linear-gradient(90deg,#09021500,#110420e8 54%,#09021500),url("images/enemies/'+file+'")'
+ const labels={grv:['重力','Gravity','重力','중력'],bsp9:['大地崩壊','Earthshatter','大地崩坏','대지 붕괴'],wend:['ワールドエンド','World End','世界终焉','월드 엔드']}
+ const lang=Math.max(0,['ja','en','zh','ko'].indexOf(document.documentElement.lang.slice(0,2)))
+ banner.textContent=special?labels[id][lang]:Stage.t(BSPC[Number(boss[1])].n)
+ host.querySelector(':scope > .catTitle')?.remove()
+ host.appendChild(banner)
+ return banner
+}
+function movie(cv,id,p,reverse,audible,scene,chain,onContact){
  const key=films[id],w=640,h=400
  cv.width=w;cv.height=h
  cv.style.mixBlendMode='screen'
  cv.style.aspectRatio='8/5'
  cv.style.width=(scene?Math.min(scene.clientWidth*1.3,scene.clientHeight*2.05):Math.min(innerWidth*1.25,innerHeight*1.38,940))+'px'
- if(reverse)cv.style.scale='-1 1'
+ const boss=/^(bsp|tfb)\d+$/.test(id)
+ const incoming=scene?id.startsWith('bsp'):reverse
+ const motion=!matchMedia('(prefers-reduced-motion: reduce)').matches
+ const depth=motion&&!buffs[id]&&!['heal','drop','up'].includes(p.motif)
+ const height=scene?.clientHeight||innerHeight
+ const origin=cv.style.transform
+ // Keep the target's horizontal coordinate fixed. A near hit fills the lens.
+ function project(j,contact){
+  const approach=Math.min(1,j/contact)
+  const after=Math.max(0,j-contact)
+  const z=incoming?Math.pow(approach,2):1-Math.pow(1-approach,2)
+  const dy=(incoming?-.28:.32)*height*(1-z)
+  const peak=boss?1.22:1
+  const scale=peak*(incoming?.16+.84*z:1.68-.68*z)
+  const shock=after*Math.exp(-after*.38)*(boss?.23:.08)
+  cv.style.transform=origin+' translateY('+dy+'px) scale('+(scale+shock)+')'
+ }
  const c=cv.getContext('2d')
- const done=()=>{cv.remove();live.delete(cv)}
+ let banner,shadow
+ function strike(){
+  const apply=onContact
+  onContact=null
+  return apply?.()
+ }
+ const done=()=>{shadow?.remove();banner?.remove();cv.remove();live.delete(cv);strike()}
  const timer=setTimeout(done,4500)
  const ready=audible?preloadSound(id):null
  Promise.all([fetchFilm(key),Promise.race([ready,new Promise(resolve=>setTimeout(resolve,450))])]).then(([img])=>{
   clearTimeout(timer)
   if(!cv.isConnected)return done()
   if(!img){
+   if(strike()===false)return done()
    if(audible)hitSound(cues[id][0][1],1)
    cv.width=cv.height=360;c.translate(180,180);frame(c,id,.42,true);setTimeout(done,380);return
   }
   const sw=img.naturalWidth/5,sh=img.naturalHeight/6
   const slow=scene?.closest('dialog')?.querySelector('input')?.checked
-  const duration=(id==='a1'?740:scene?1510:1060)*(slow?2:1)
+  const duration=(boss?(scene?2100:1550):id==='a1'?740:scene?1510:1060)*(slow?2:1)
   let start
   const events=cues[id]
+  const contactFrame=events[0][0]
+  const impactAt=boss?.34:contactFrame/30
+  if(boss){
+   banner=skillTitle(id,cv.parentElement,!scene&&reverse?B?.e:null)
+   banner.animate([{opacity:0,scale:motion?.86:1},{opacity:1,scale:1,offset:.12},{opacity:1,offset:.78},{opacity:0}],{duration:duration*.87,fill:'both'})
+   shadow=document.createElement('div')
+   shadow.className='bossShade'
+   shadow.style.position=scene?'absolute':'fixed'
+   cv.before(shadow)
+   cv.style.zIndex=900
+   shadow.animate([{opacity:0},{opacity:.74,offset:.26},{opacity:.22,offset:.35},{opacity:.58,offset:.52},{opacity:0}],{duration,fill:'both'})
+  }
   let cursor=0
   const target=scene?.querySelector('img')
   if(target&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
    target.getAnimations().forEach(a=>a.cancel())
    target.animate([{filter:'brightness(1)'},{filter:'brightness(.36)',scale:1.05,offset:.16},{filter:'brightness(1.12)',scale:1.16,offset:.26},{filter:'brightness(.5)',scale:1.1,offset:.46},{filter:'brightness(1)',scale:1}],duration)
-   if(!['heal','shield','wall','wing','tea','up','stage','morph','drop'].includes(p.motif)&&key!=='void')target.animate([{translate:'0'},{translate:'-8px 3px'},{translate:'6px -2px'},{translate:'0'}],{duration:95,delay:duration*events[0][0]/30,iterations:3})
+   if(!['heal','shield','wall','wing','tea','up','stage','morph','drop'].includes(p.motif)&&key!=='void')target.animate([{translate:'0'},{translate:'-8px 3px'},{translate:'6px -2px'},{translate:'0'}],{duration:95,delay:duration*impactAt,iterations:3})
   }
   let last=-1
   function tick(now){
    start??=now
-   let j=Math.max(last,Math.floor(Math.max(0,now-start)*30/duration))
+   const elapsed=Math.max(0,now-start)/duration
+   const frame=elapsed<impactAt?elapsed*contactFrame/impactAt:contactFrame+(elapsed-impactAt)*(30-contactFrame)/(1-impactAt)
+   let j=Math.max(last,Math.floor(frame))
    // Preserve contact frames even if the device skipped a render cycle.
    const contact=events[cursor]?.[0]
    if(j>contact&&j<45){
     j=contact
-    start=now-j*duration/30
+    start=now-duration*(impactAt+(j-contactFrame)*(1-impactAt)/(30-contactFrame))
    }
    if(j>=30||!cv.isConnected)return done()
    if(last!==j){
+    if(depth)project(j,contactFrame)
     last=j;c.drawImage(img,(j%5)*sw,Math.floor(j/5)*sh,sw,sh,0,0,w,h)
     if(j===contact){
+     if(strike()===false)return done()
      const [,name]=events[cursor++]
      if(audible)hitSound(name,events.length)
     }
@@ -455,7 +511,7 @@ function movie(cv,id,p,reverse,audible,scene,chain){
      c.globalCompositeOperation='lighter'
      for(let i=1;i<=Math.min(chain,2);i++){
       const q=j-4*i
-      if(q>=0)c.drawImage(img,q%5*sw,Math.floor(q/5)*sh,sw,sh,180+(i%2?90:-90),80,w*.5,h*.5)
+      if(q>=0)c.drawImage(img,q%5*sw,Math.floor(q/5)*sh,sw,sh,w*.25,h*(incoming?.17:.33),w*.5,h*.5)
      }
      c.globalCompositeOperation='source-over'
     }
@@ -597,16 +653,7 @@ function calamity(id,parent,T,audible,impact){
  layer.style.position=scene?'absolute':'fixed'
  host.appendChild(layer)
  layer.appendChild(cv)
- const banner=document.createElement('div')
- const lord=scene||session?.e?.bn==='迷宮の主'
- if(lord){
-  const phase=scene?3:1+(session.e.fi||0)
-  banner.className='catTitle'
-  banner.style.backgroundImage='linear-gradient(90deg,#09021500,#110420e8 54%,#09021500),url(images/enemies/boss_lord'+phase+'.webp)'
-  const labels={grv:['重力','Gravity','重力','중력'],bsp9:['大地崩壊','Earthshatter','大地崩坏','대지 붕괴'],wend:['ワールドエンド','World End','世界终焉','월드 엔드']}
-  banner.textContent=labels[id][Math.max(0,['ja','en','zh','ko'].indexOf(document.documentElement.lang.slice(0,2)))]
-  layer.appendChild(banner)
- }
+ const banner=skillTitle(id,layer,battle?session.e:null)
  const c=cv.getContext('2d')
  const events=cues[id],motion=!matchMedia('(prefers-reduced-motion: reduce)').matches
  let applied=false,finished=false
@@ -640,15 +687,15 @@ function calamity(id,parent,T,audible,impact){
    if(j!==last){
     last=j
     const W=layer.clientWidth,H=layer.clientHeight
-    if(lord){
+    if(banner){
      const progress=j/hit
      banner.style.opacity=Math.max(0,Math.min(1,j/2,(.76-progress)*6))
-     banner.style.translate=motion?((progress-.32)*14)+'% 0':'0'
+     banner.style.scale=motion?String(.9+.24*progress):'1'
     }
     const fade=Math.min(1,j/4,(frames-1-j)/(world?10:6))
     const size=Math.min(W*1.43,H*2.12)*(world?1.05:1)
     const punch=motion&&j>=hit?Math.exp(-(j-hit)/4):0
-    const x=world||scene?W/2:Math.max(.28*W,Math.min(.72*W,T.left+T.width/2))
+    const x=world||scene?W/2:T.left+T.width/2
     const y=world||scene?H/2:Math.max(.25*H,Math.min(.75*H,T.top+T.height/2))
     layer.style.backgroundColor='rgba(3,0,13,'+fade*(world?.97:.60)+')'
     cv.style.width=size+'px'
@@ -712,7 +759,7 @@ function changes(id,prior,state,T,player){
  }
 }
 
-function show(id,T,audible=true,parent=document.body,reverse=false,chain=0){
+function show(id,T,audible=true,parent=document.body,reverse=false,chain=0,onContact=null){
  const p=profiles[id]
  if(!p||!T)return false
  const modern=!parent.classList.contains('legacyFx')&&!location.search.includes('oldfx')
@@ -765,7 +812,7 @@ function show(id,T,audible=true,parent=document.body,reverse=false,chain=0){
  }else parent.appendChild(cv)
  live.add(cv)
  if(films[id]&&!parent.classList.contains('legacyFx')&&!location.search.includes('oldfx')){
-  movie(cv,id,p,reverse,audible,parent.querySelector('.gScene'),chain);return true
+  movie(cv,id,p,reverse,audible,parent.querySelector('.gScene'),chain,onContact);return true
  }
  c.translate(cv.width/2,cv.height/2);c.scale((reverse?-1:1)*cv.width/360,cv.height/360)
  if(audible)try{sound(p,id)}catch(err){console.warn(err)}
@@ -810,13 +857,13 @@ function gallery(){
  replay.before(opts);opts.querySelectorAll('input')[1].onchange=e=>{dlg.classList.toggle('legacyFx',e.target.checked);play()}
  function play(){
   for(const b of shortcuts.children)b.classList.toggle('selected',b.dataset.card===select.value)
-  dlg.querySelectorAll('canvas,.guardFx,.supportFx').forEach(x=>x.remove())
+  dlg.querySelectorAll('canvas,.guardFx,.supportFx,.catTitle,.bossShade').forEach(x=>x.remove())
   const i=select.selectedIndex,id=select.value
   scene.querySelector('b').textContent=(i+1)+' / '+items.length+'　'+select.selectedOptions[0].textContent
   const friendly=buffs[id]||guards.has(id)||['heal','shield','wall','wing','tea','up','stage','morph'].includes(profiles[id]?.motif)
   const actor=scene.querySelector(':scope > img')
   actor.getAnimations().forEach(a=>a.cancel())
-  actor.src=morph(id)?(id==='sp_u1'?'images/chars/wulfia_st.png':'images/chars/slime_st.png'):friendly?'images/chars/astral_st.png':'images/enemies/boss_dragon.webp'
+  actor.src=id.startsWith('bsp')||id==='wend'||id==='grv'?'images/chars/astral_st.png':morph(id)?(id==='sp_u1'?'images/chars/wulfia_st.png':'images/chars/slime_st.png'):friendly?'images/chars/astral_st.png':'images/enemies/boss_dragon.webp'
   show(id,scene.getBoundingClientRect(),true,dlg)
  }
  close.onclick=()=>dlg.close();dlg.onclose=()=>dlg.remove()

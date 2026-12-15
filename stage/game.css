@@ -104,3 +104,9 @@ body:has(.reel) #gban{display:none!important}
 .affliction i{position:absolute;top:5%;left:50%;margin-left:50%;width:7px;height:8px;border:solid var(--tint);border-width:0 2px 2px 0;rotate:45deg;opacity:0;z-index:-1}
 .catTitle{position:absolute;inset:7% 0 auto;height:20%;display:grid;place-items:center;background-size:cover,auto 310%;background-position:center,18% 20%;background-repeat:no-repeat;color:#fff4d5;font:900 clamp(18px,4.4vmin,46px)/1.2 serif;letter-spacing:.13em;text-shadow:0 0 5px #130510,0 0 15px #ff6e28;mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent);opacity:0}
 .gScene .catTitle{font-size:clamp(14px,2.6vmin,24px)}
+
+.catTitle{pointer-events:none;z-index:904;white-space:nowrap}
+body>.catTitle{position:fixed}
+.gScene>.catTitle,body>.catTitle{background-color:#10092398;background-size:cover,auto 215%;background-position:center,12% 19%;font-size:min(4.5vw,4.5vh,42px)}
+.gScene>.catTitle{font-size:min(4.4vw,4vh,23px)}
+.bossShade{inset:0;pointer-events:none;z-index:899;background:radial-gradient(ellipse,#170c30a8,#030211 82%)}

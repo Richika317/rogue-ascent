@@ -199,3 +199,50 @@ test('Opening hands its final logo to the title before the name prompt',async({p
  await expect(page.locator('#mfFilm')).toHaveCount(0)
  await expect(page.locator('.ttl .tlogo')).toBeVisible()
 })
+
+test('Boss and copied skills show their names and portraits, then clear on replay',async({page})=>{
+ test.setTimeout(100000)
+ await page.route('**/*',r=>r.request().url().startsWith('http://127.0.0.1:8077/')?r.continue():r.abort())
+ await page.goto('http://127.0.0.1:8077/?effects&card=bsp0',{waitUntil:'domcontentloaded'})
+ await page.waitForSelector('.fxPicks')
+ const cases=await page.evaluate(()=>Object.keys(CardFX.profiles).filter(id=>/^(bsp|tfb)\d+$/.test(id)).map(id=>[id,Stage.t(BSPC[+id.slice(3)].n),BI[id]]))
+ expect(cases).toHaveLength(37)
+ for(const [id,name,file] of cases){
+  await page.selectOption('dialog select',id)
+  const title=page.locator('.gScene .catTitle')
+  await expect(title).toHaveText(name)
+  if(id!=='bsp9')expect(await title.evaluate(t=>t.style.backgroundImage)).toContain(file)
+ }
+ await page.selectOption('dialog select','a1')
+ await expect(page.locator('.catTitle')).toHaveCount(0)
+})
+
+test('Front and back casts stay on axis and resolve once at contact',async({page})=>{
+ test.setTimeout(55000)
+ await page.route('**/*',r=>r.request().url().startsWith('http://127.0.0.1:8077/')?r.continue():r.abort())
+ await page.goto('http://127.0.0.1:8077/?effects',{waitUntil:'domcontentloaded'})
+ await page.locator('dialog button').first().click()
+ for(const incoming of [true,false]){
+  const result=await page.evaluate(async incoming=>{
+   const id=incoming?'bsp2':'tfb2'
+   await CardFX.prepare(id)
+   const T={left:150,top:185,width:80,height:90}
+   let hits=0,at=0
+   const width=()=>canvas.getBoundingClientRect().width
+   CardFX.show(id,T,false,document.body,incoming,0,()=>{hits++;at=width()})
+   const canvas=document.querySelector('body>canvas.card-particles')
+   let first,drift=0
+   while(canvas.isConnected){
+    await new Promise(requestAnimationFrame)
+    if(!canvas.isConnected||!canvas.style.transform.includes('scale('))continue
+    const rect=canvas.getBoundingClientRect()
+    first??=rect.width
+    drift=Math.max(drift,Math.abs(rect.x+rect.width/2-190))
+   }
+   return {hits,first,at,drift}
+  },incoming)
+  expect(result.hits).toBe(1)
+  expect(result.drift).toBeLessThan(1)
+  expect(result.first<result.at).toBe(incoming)
+ }
+})
