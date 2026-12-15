@@ -812,7 +812,7 @@ function show(id,T,audible=true,parent=document.body,reverse=false,chain=0,onCon
  }else parent.appendChild(cv)
  live.add(cv)
  if(films[id]&&!parent.classList.contains('legacyFx')&&!location.search.includes('oldfx')){
-  movie(cv,id,p,reverse,audible,parent.querySelector('.gScene'),chain,onContact);return true
+  movie(cv,id,p,reverse,audible,parent.classList.contains('gallery')?parent.querySelector('.gScene'):null,chain,onContact);return true
  }
  c.translate(cv.width/2,cv.height/2);c.scale((reverse?-1:1)*cv.width/360,cv.height/360)
  if(audible)try{sound(p,id)}catch(err){console.warn(err)}

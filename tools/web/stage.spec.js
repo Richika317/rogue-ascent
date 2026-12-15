@@ -232,6 +232,8 @@ test('Front and back casts stay on axis and resolve once at contact',async({page
    CardFX.show(id,T,false,document.body,incoming,0,()=>{hits++;at=width()})
    const canvas=document.querySelector('body>canvas.card-particles')
    let first,drift=0
+   const observer=new MutationObserver(()=>{if(canvas.style.transform.includes("scale("))first??=width()})
+   observer.observe(canvas,{attributes:true,attributeFilter:["style"]})
    while(canvas.isConnected){
     await new Promise(requestAnimationFrame)
     if(!canvas.isConnected||!canvas.style.transform.includes('scale('))continue
@@ -239,10 +241,61 @@ test('Front and back casts stay on axis and resolve once at contact',async({page
     first??=rect.width
     drift=Math.max(drift,Math.abs(rect.x+rect.width/2-190))
    }
+   observer.disconnect()
    return {hits,first,at,drift}
   },incoming)
   expect(result.hits).toBe(1)
   expect(result.drift).toBeLessThan(1)
-  expect(result.first<result.at).toBe(incoming)
+  expect(result.first).toBeGreaterThan(0)
+  if(incoming)expect(result.first).toBeLessThan(result.at)
+  else expect(result.first).toBeGreaterThan(result.at)
  }
+})
+
+test('Battle hand, enemy exit and damage fragments in both orientations',async({page})=>{
+ test.setTimeout(90000)
+ const errors=[]
+ page.on('pageerror',err=>errors.push(err.message))
+ await page.route('https://**',r=>r.abort())
+ for(const [width,height] of [[844,390],[390,844]]){
+  await page.setViewportSize({width,height})
+  await page.goto('http://127.0.0.1:8077/?lite&nointro',{waitUntil:'domcontentloaded'})
+  await page.waitForSelector('.ttl')
+  await page.waitForTimeout(700)
+  if(await page.locator('#nmi').count()){await page.fill('#nmi','Test');await page.press('#nmi','Enter')}
+  await page.evaluate(()=>{S.ch='war';S.d=0;start()})
+  await page.waitForTimeout(500)
+  await page.evaluate(()=>{G.floor=10;fight(true)})
+  await page.waitForSelector('.arena .apanel')
+  await page.waitForTimeout(1400)
+  const result=await page.evaluate(()=>{
+   clearInterval(IV)
+   B.anim=0;B.intent=bspCard(0,1);B.hand=['a1','h1','a3','d1','a2'];SV.cutin=0
+   B.pB=20;B.eB=15;bt()
+   const count=s=>document.querySelectorAll(s).length
+   const backs=count('.portraitBack')
+   const delays=[...document.querySelectorAll('.hand .card2')].map(c=>c.getAnimations().find(a=>a.id==='handFront').effect.getTiming().delay)
+   B.pB=10;bt()
+   const guard=count('.gaugeBreak.guard[data-side=p]')
+   const noHP=count('.gaugeBreak.hp')
+   B.eB=0;B.e.hp-=8;G.hp-=5;bt();bt()
+   return {backs,delays,guard,noHP,hp:count('.gaugeBreak.hp'),enemy:count('.gaugeBreak.guard[data-side=e]')}
+  })
+  expect(result).toEqual({backs:5,delays:[328,385,442,499,556],guard:1,noHP:0,hp:2,enemy:1})
+  await expect(page.locator('.portraitBack,.gaugeBreak')).toHaveCount(0)
+  expect(await page.evaluate(()=>{
+   tap(2)
+   return [...document.querySelectorAll('.handFlight [data-exit]')].map(c=>c.dataset.exit)
+  })).toEqual(['down','down','up','down','down'])
+  await page.waitForFunction(()=>!B.anim)
+  await expect(page.locator('.handFlight')).toHaveCount(0)
+  expect(await page.evaluate(()=>{
+   enemyAct()
+   const card=document.querySelector('.handFlight [data-exit=up]')
+   return card.getAnimations().some(a=>a.effect.getKeyframes().at(-1).translate?.includes('-110%'))
+  })).toBe(true)
+  await page.waitForFunction(()=>!B.anim)
+  await expect(page.locator('.handFlight')).toHaveCount(0)
+ }
+ expect(errors).toEqual([])
 })
