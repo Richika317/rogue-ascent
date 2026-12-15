@@ -50,10 +50,80 @@ window.GaugeFX=(()=>{
   }).onfinish=()=>bar.remove()
   return old
  }
+ // hit() resolves a whole combo before bt() paints the arena. Retain the
+ // effective losses (after absorption and overkill), alongside popN's clock.
+ function record(toEnemy,loss,delay,rose){
+  const state=snapshots.get(B)
+  if(!state||loss<=0||!Stage.enabled())return
+  const side=toEnemy?'e':'p'
+  state.hits[side].push({loss,at:performance.now()+delay,rose})
+ }
+ function playHits(side,track,queue){
+  const {battle,steps,max}=queue
+  const fills=track.querySelectorAll('.ggf,.ggg')
+  function paint(){
+   clearTimeout(queue.timer)
+   if(B!==battle||B.abort||!track.isConnected)return
+   const time=performance.now()
+   // A slow frame must not merge several impacts into one burst.
+   if(steps.length&&steps[0].at<=time){
+    const {loss}=steps.shift()
+    if(steps.length)steps[0].at=Math.max(steps[0].at,time+Math.min(70,2700/queue.count))
+    const from=queue.hp
+    queue.hp=Math.max(queue.final,from-loss)
+    if(queue.hp<from)scatter(track,side,'hp',queue.hp/max,from/max)
+   }
+   for(const fill of fills){
+    fill.style.transition='none'
+    fill.style.setProperty('--p',queue.hp/max*100+'%')
+   }
+   track.querySelector('.hpTrail')?.remove()
+   if(steps.length){
+    const bar=document.createElement('div')
+    bar.className='hpTrail'
+    bar.style.left=queue.hp/max*100+'%'
+    bar.style.width=(queue.edge-queue.hp/max)*100+'%'
+    track.append(bar)
+    queue.timer=setTimeout(paint,Math.max(1,steps[0].at-performance.now()))
+   }else{
+    const state=snapshots.get(battle)
+    delete state.queues[side]
+    state.trails[side]=trail(track,{edge:queue.edge,time},queue.final/max,queue.final/max,time)
+   }
+  }
+  paint()
+ }
+ function combo(prev,next,side,track,now){
+  const [hp,,max]=prev[side],current=next[side][0]
+  const hits=prev.hits[side]
+  let queue=prev.queues[side]
+  if(queue)clearTimeout(queue.timer)
+  if(current>hp||hp>max||max!==next[side][2])return false
+  if(!queue&&hits.length<2)return false
+  if(current<hp){
+   const sum=hits.reduce((n,h)=>n+h.loss,0)
+   if(sum!==hp-current)return false
+   if(!queue){
+    const old=prev.trails[side]
+    const t=old?Math.min(1,Math.max(0,(now-old.time-hold)/slide)):1
+    const edge=old?hp/max+(old.edge-hp/max)*(1-t)**2:hp/max
+    queue={battle:B,steps:[],hp,edge,max,count:hits.length}
+   }
+   const roses=hits.filter(h=>h.rose!=null)
+   for(const h of roses)h.at=now+210+h.rose*Math.min(90,2700/(B.rq||roses.length))
+   queue.steps.push(...hits)
+   queue.steps.sort((a,b)=>a.at-b.at)
+   queue.final=current
+  }
+  if(!queue)return false
+  next.queues[side]=queue
+  playHits(side,track,queue)
+  return true
+ }
  function update(){
   if(!window.Stage?.enabled()||!B||!G)return
   const prev=snapshots.get(B)
-  const next={p:[G.hp,B.pB||0,maxHP()],e:[B.e.hp,B.eB||0,B.e.max],form:B.e.fi,trails:{}}
+  const next={p:[G.hp,B.pB||0,maxHP()],e:[B.e.hp,B.eB||0,B.e.max],form:B.e.fi,trails:{},queues:{},hits:{p:[],e:[]}}
   snapshots.set(B,next)
   if(!prev)return
   const now=performance.now()
@@ -62,15 +132,17 @@ window.GaugeFX=(()=>{
    const [hp,shield,max]=prev[side]
    if(!(max>0))continue
    const total=hp>max?hp+shield:max
-   if(!prev.trails[side]&&hp===next[side][0]&&shield===next[side][1])continue
+   if(!prev.queues[side]&&!prev.trails[side]&&hp===next[side][0]&&shield===next[side][1])continue
    const track=document.querySelector((side==='p'?'.apanel':'.atop')+' .gg-hp .ggb')
    if(!track)continue
    const [current,guard,limit]=next[side]
-   if(max===limit&&current<=hp&&(current<hp||prev.trails[side])){
+   const playing=combo(prev,next,side,track,now)
+   if(!playing&&max===limit&&current<=hp&&(current<hp||prev.trails[side])){
     const to=Math.max(0,current)/(current>limit?current+guard:limit)
     next.trails[side]=trail(track,prev.trails[side],Math.max(0,hp)/total,to,now)
    }
    for(const [i,kind] of ['hp','guard'].entries()){
+    if(playing&&kind==='hp')continue
     const value=Math.max(0,next[side][i])
     if(value>=prev[side][i])continue
     const end=Math.min(1,prev[side][i]/total)
@@ -78,5 +150,5 @@ window.GaugeFX=(()=>{
    }
   }
  }
- return {update}
+ return {update,record}
 })()

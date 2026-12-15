@@ -369,3 +369,40 @@ test('HP trail keeps its clock across redraws and restarts on consecutive hits',
  expect(result).toEqual([null,[20,1000,450],[20,300,450],[40,1000,450],
   [40,-80,450],null,[30,1000,450],null])
 })
+
+test('Each combo hit breaks its own HP range, then one trail slides',async({page})=>{
+ await page.setContent('<div class="atop"><div class="gg-hp"></div></div>')
+ await page.addScriptTag({path:'../../stage/gauges.js'})
+ const result=await page.evaluate(()=>{
+  window.Stage={enabled:()=>true,lite:true}
+  window.G={hp:100}
+  window.B={pB:0,e:{hp:100,max:100}}
+  window.maxHP=()=>100
+  let time=0,tick
+  performance.now=()=>time
+  window.setTimeout=fn=>{tick=fn;return 1}
+  const host=document.querySelector('.gg-hp')
+  function redraw(){
+   host.innerHTML='<div class="ggb" style="width:200px;height:12px"><div class="ggf"></div></div>'
+   GaugeFX.update()
+  }
+  redraw()
+  for(const [loss,delay] of [[10,60],[25,200],[5,340]]){
+   B.e.hp-=loss
+   GaugeFX.record(true,loss,delay)
+  }
+  redraw()
+  const frames=[]
+  for(const ms of [60,120,200,340]){
+   time=ms
+   if(ms===120)redraw()
+   else tick()
+   const bar=host.querySelector('.hpTrail')
+   frames.push([parseFloat(host.querySelector('.ggf').style.getPropertyValue('--p')),
+    Math.round(parseFloat(bar.style.width)),bar.getAnimations()[0]?.effect.getTiming().delay||0])
+  }
+  return {frames,widths:[...document.querySelectorAll('.gaugeBreak.hp')].map(n=>Math.round(parseFloat(n.style.width)))}
+ })
+ expect(result.frames).toEqual([[90,10,0],[90,10,0],[65,35,0],[60,40,1000]])
+ expect(result.widths).toEqual([20,50,10])
+})
