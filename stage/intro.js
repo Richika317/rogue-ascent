@@ -36,7 +36,7 @@ window.stageIntro=function(){
  e.append(display)
  const imgFor=key=>key.startsWith('tf')?'images/enemies/'+BI['bsp'+key.slice(2)]:'images/cards/spw4_'+key.slice(3)+'.png'
  for(const key of pool){const pre=new Image();pre.src=imgFor(key)}
- const clearFX=()=>e.querySelectorAll('.card-particles').forEach(cv=>cv.remove())
+ const clearFX=()=>e.querySelectorAll('.card-particles,.supportFx').forEach(cv=>cv.remove())
  function special(i){
   const group=k==='slime'?pool.slice(3*i,3*i+3):[pool[i]]
   clearFX()

@@ -62,15 +62,15 @@ test('All composited film strips decode and the previous effect remains selectab
  const frames=await page.evaluate(async()=>{
   const sizes=[]
   for(const id of Array.from(document.querySelectorAll("dialog select option"),o=>o.value)){
-   if(CardFX.guards.has(id))continue
+   if(!CardFX.films[id])continue
    const img=await CardFX.prepare(id)
    sizes.push([img.src,img.naturalWidth,img.naturalHeight])
   }
   return sizes
  })
- expect(new Set(frames.map(([url])=>url)).size).toBe(126)
+ expect(new Set(frames.map(([url])=>url)).size).toBe(104)
  expect(frames.filter(([,w,h])=>w===3200&&h===2400)).toHaveLength(7)
- expect(frames.filter(([,w,h])=>w===2400&&h===1800)).toHaveLength(119)
+ expect(frames.filter(([,w,h])=>w===2400&&h===1800)).toHaveLength(97)
  await expect(page.locator('.fxPicks button')).toHaveCount(7)
  const guards=await page.evaluate(()=>[...CardFX.guards])
  expect(guards).toHaveLength(11)
@@ -115,8 +115,8 @@ test('Impact audio starts on the painted contact frames at both speeds',async({p
    return start.apply(this,args)
   }
  })
- for(const id of ['sp_w2','sp_p2','a14']){
-  await page.locator('dialog input').first().setChecked(id==='sp_p2')
+ for(const id of ['sp_w2','sp_m1','a14']){
+  await page.locator('dialog input').first().setChecked(id==='sp_m1')
   await page.evaluate(()=>{window.contacts=[]})
   await page.selectOption('dialog select',id)
   await page.waitForFunction(()=>window.contacts.length>0)
@@ -124,4 +124,33 @@ test('Impact audio starts on the painted contact frames at both speeds',async({p
   const result=await page.evaluate(k=>({actual:window.contacts,expected:CardFX.cues[k].map(([j,s])=>[j,s==='heal'?'heal2':s])}),id)
   expect(result.actual).toEqual(result.expected)
  }
+})
+
+test('Support effects use the caster and transformation switches at the flash',async({page})=>{
+ test.setTimeout(90000)
+ await page.route('**/*',r=>r.request().url().startsWith('http://127.0.0.1:8077/')?r.continue():r.abort())
+ await page.goto('http://127.0.0.1:8077/?effects&card=tf2',{waitUntil:'domcontentloaded'})
+ await page.waitForSelector('.fxPicks')
+ const data=await page.evaluate(async()=>{
+  const ids=Object.keys(CardFX.profiles).filter(CardFX.morph)
+  for(const id of ids)if(!(await CardFX.prepare(id))?.naturalWidth)throw Error(id)
+  return [ids,Object.keys(CardFX.buffs)]
+ })
+ expect(data[0]).toHaveLength(10)
+ for(const id of data[1]){
+  await page.selectOption('dialog select',id)
+  await expect(page.locator('.blessing>span')).not.toBeEmpty()
+  if(id!=='sp_p1')await expect(page.locator('.gScene canvas')).toHaveCount(0)
+ }
+ for(const [id,before,after] of [['tf2','slime_st','boss_dragon'],['sp_u1','wulfia_st','wulfiaw_st']]){
+  await page.selectOption('dialog select',id)
+  const actor=page.locator('.gScene>img').first()
+  await expect(actor).toHaveAttribute('src',new RegExp(before))
+  await expect(actor).toHaveAttribute('src',new RegExp(after))
+  await expect(page.locator('.awakening .ffo')).toBeHidden()
+ }
+ await page.selectOption('dialog select','tf0')
+ await page.selectOption('dialog select','ap1')
+ await page.waitForTimeout(1500)
+ await expect(page.locator('.gScene>img').first()).toHaveAttribute('src',/astral_st/)
 })

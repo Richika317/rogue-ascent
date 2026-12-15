@@ -391,7 +391,7 @@ function hitSound(name,count){
  gain.gain.value=VOL.se*(SEG[name]||1)/Math.sqrt(Math.min(count,6))
  src.connect(gain);gain.connect(seBus(ctx));src.start(0,onsets.get(buf))
 }
-const films=Object.fromEntries(Object.keys(profiles).filter(id=>!guards.has(id)).map(id=>[id,featured[id]||id]))
+
 const sheets=new Map()
 function fetchFilm(key){
  if(!sheets.has(key)){
@@ -464,10 +464,139 @@ function movie(cv,id,p,reverse,audible,scene,chain){
  })
 }
 
+// Support magic follows the caster, including after bt() replaces the battle DOM.
+const buffs={
+ ap1:['atkup','#ff965c','物理攻撃 ↑','Physical ATK ↑','物攻 ↑','물리 공격 ↑'],
+ mu1:['mgup','#d99cff','魔法攻撃 ↑','Magic ATK ↑','魔攻 ↑','마법 공격 ↑'],
+ du1:['defup','#72dbff','被ダメージ ↓','Damage taken ↓','受到伤害 ↓','받는 피해 ↓'],
+ du2:['defup','#72baff','被ダメージ ↓↓','Damage taken ↓↓','受到伤害 ↓↓','받는 피해 ↓↓'],
+ mb1:['mgup shield','#b8a5ff','魔法ダメージ → 盾','Magic DMG → Shield','魔法伤害 → 护盾','마법 피해 → 보호막'],
+ c1:['shield atkup','#87faff','反撃待機','Counter ready','反击准备','반격 준비'],
+ iga:['evade','#fff0ad','回避率 ↑','Evasion ↑','闪避率 ↑','회피율 ↑'],
+ w1:['shield defup','#8cdbff','盾 ＋ 防御 ↑','Shield + DEF ↑','护盾 + 防御 ↑','보호막 + 방어 ↑'],
+ sp_p1:['regen','#73ffbc','毎秒 HP 回復','HP per second','每秒恢复 HP','매초 HP 회복'],
+ sp_p2:['regen','#ffc279','戦闘不能時に復活','Revive on KO','倒下时复活','쓰러지면 부활'],
+ sp_p3:['regen','#ffe9a5','HP 回復','Restore HP','恢复 HP','HP 회복'],
+ sp_g1:['shield regen','#ffc787','反撃 ＋ 被弾時回復','Counter + heal on hit','反击 + 受击回血','반격 + 피격 시 회복'],
+ sp_g2:['atkup','#ff90cb','物理 ×5・物理CT ↓','ATK ×5 · Physical CT ↓','物攻 ×5 · 物理CT ↓','물리 ×5 · 물리 CT ↓'],
+ sp_v1:['atkup','#ff90ba','次の物理に追撃チャンス','Next ATK can repeat','下次物攻可追击','다음 물리 연타 확률'],
+ sp_v2:['shield','#94eaff','盾を張り直す','Renew shield','重置护盾','보호막 갱신'],
+ sp_v3:['regen','#8bffc2','攻撃命中時に回復','Heal on dealing DMG','造成伤害时回血','피해를 주면 회복'],
+ sp_a2:['mgup','#f6a6ff','MP 消費 0','MP cost 0','MP 消耗 0','MP 소모 0'],
+ sp_a3:['atkup','#ffdc88','次の物理 ↑・CT 1秒','Next ATK ↑ · CT 1s','下次物攻 ↑ · CT 1秒','다음 물리 ↑ · CT 1초'],
+ sp_d3:['atkup mgup regen','#92ffc8','物理・魔法・回復 ↑','ATK · Magic · Heal ↑','物攻 · 魔攻 · 治疗 ↑','물리 · 마법 · 회복 ↑'],
+ sp_u3:['regen','#eab0ff','回復 ↑・長いCT → 1秒','Heal ↑ · CT ≥5s → 1s','治疗 ↑ · CT ≥5秒 → 1秒','회복 ↑ · CT ≥5초 → 1초']
+}
+const morph=id=>/^tf[0-8]$/.test(id)||id==='sp_u1'
+const formSrc=id=>id==='sp_u1'?'images/chars/wulfiaw_st.png':'images/enemies/'+BI[id]
+function anchor(parent,T,reverse,scene){
+ if(scene)return [scene.clientWidth/2,scene.clientHeight/2,Math.min(scene.clientWidth,scene.clientHeight)]
+ const actor=parent===document.body&&document.querySelector(reverse?'.arena .aenemy':'.arena .aface>img.cst')
+ const r=actor?.getBoundingClientRect()||T
+ return [r.left+r.width/2,r.top+r.height/2,Math.min(r.height||innerHeight*.5,innerHeight*.72,innerWidth*.75)]
+}
+function blessing(id,parent,T,reverse,audible,scene,rate){
+ const info=buffs[id],el=document.createElement('div')
+ const [icons,color]=info
+ const [x,y,h]=anchor(parent,T,reverse,scene)
+ const W=scene?.clientWidth||innerWidth
+ el.className='blessing supportFx'
+ el.style.cssText='--tint:'+color+';--span:'+Math.min(274,Math.max(112,h*.76))+'px;position:'+(scene?'absolute':'fixed')+';left:'+x+'px;top:'+y+'px'
+ el.innerHTML='<div class="aura"></div><div class="boons">'+icons.split(' ').map(n=>'<img alt="" src="images/icons/'+n+'.png">').join('')+'</div><span></span>'
+ const label=el.querySelector('span')
+ label.textContent=info[2+Math.max(0,['ja','en','zh','ko'].indexOf(document.documentElement.lang.slice(0,2)))]
+ ;(scene||parent).appendChild(el)
+ const margin=label.offsetWidth/2+6
+ label.style.left=Math.max(margin-x,Math.min(0,W-margin-x))+'px'
+ const duration=(scene?1920:1520)*rate
+ for(let i=0;i<16;i++){
+  const light=document.createElement('i')
+  el.appendChild(light)
+  light.style.left=Math.sin(i*2.4)*h*.33+'px'
+  light.animate([{opacity:0,translate:'0 30px'},{opacity:1,offset:.25},{opacity:0,translate:'0 '+(-h*.42)+'px'}],{duration:duration*.68,delay:duration*(i%6)*.05})
+ }
+ const anim=el.animate([{opacity:0,translate:'0 10px'},{opacity:1,translate:'0 0',offset:.19},{opacity:1,translate:'0 -5px',offset:.8},{opacity:0,translate:'0 -18px'}],duration)
+ anim.onfinish=()=>el.remove()
+ if(audible&&!guards.has(id)&&id!=='sp_p1'){
+  const sound=icons==='regen'?'heal':'atkup'
+  const follow=()=>{
+   if(!el.isConnected)return
+   if(anim.currentTime>=duration*.17){if(!mute&&VOL.se>0)SE[sound]?.();return}
+   requestAnimationFrame(follow)
+  }
+  requestAnimationFrame(follow)
+ }
+}
+// The enemy's expanding orb, flash, double wave and sparks share one clock here.
+function transform(id,parent,T,audible,commit,automatic=false){
+ const scene=parent.querySelector('.gScene'),battle=parent===document.body&&!scene
+ const host=scene||parent, wolf=id==='sp_u1'
+ const target=scene?.querySelector(':scope > img')||(battle?document.querySelector('.arena .aface>img.cst'):null)
+ const session=battle?B:null
+ const rate=scene?.closest('dialog')?.querySelector('input')?.checked?2:1
+ const duration=(automatic?1240:scene||battle?2300:1240)*rate
+ const img=new Image()
+ img.src=automatic&&!session.wf?'images/chars/wulfia_st.png':formSrc(id)
+ const fx=document.createElement('div')
+ fx.className='supportFx awakening'
+ fx.style.setProperty('--tint',wolf?'#dcbfff':profiles[id].col)
+ fx.style.position=scene?'absolute':'fixed'
+ fx.innerHTML='<div class="ffo"></div><div class="fff"></div><div class="ffr"></div><div class="ffr"></div>'
+ for(let i=0;i<30;i++){
+  const dot=document.createElement('span'),a=i*2.4,d=46+i%8*6
+  dot.className='ffp'
+  dot.style.cssText='--dx:'+Math.cos(a)*d+'em;--dy:'+Math.sin(a)*d+'em;animation-delay:'+(1.15+i%5*.03)+'s'
+  fx.appendChild(dot)
+ }
+ host.appendChild(fx)
+ const effects=fx.getAnimations({subtree:true})
+ for(const a of effects){a.pause();a.currentTime=0}
+ const halo=target?.animate([{filter:'brightness(1)'},{filter:'brightness(5) saturate(.2) drop-shadow(0 0 25px white)'}],{duration:1150,easing:'ease-in',fill:'forwards'})
+ halo?.pause()
+ let switched=false,start
+ function step(now){
+  if(!fx.isConnected||(battle&&(B!==session||session.abort||session.over))){halo?.cancel();fx.remove();return}
+  start??=now
+  let ms=(now-start)*2300/duration
+  if(!switched&&ms>=1150){
+   if(!img.complete&&ms<1550)ms=1149
+   else{
+    switched=true
+    fx.querySelector(".ffo").style.visibility="hidden"
+    start=now-duration/2
+    ms=1150
+    halo?.cancel()
+    if(scene)target.src=img.src
+    if(commit)commit()
+    if(audible&&!mute&&VOL.se>0)SE.appear?.()
+   }
+  }
+  const [x,y,h]=anchor(parent,T,false,scene)
+  fx.style.left=x+'px';fx.style.top=y+'px';fx.style.fontSize=Math.max(1,h*.014)+'px'
+  if(!switched&&halo)halo.currentTime=ms
+  for(const a of effects)a.currentTime=ms
+  if(ms>=2300){fx.remove();return}
+  requestAnimationFrame(step)
+ }
+ if(audible&&!mute&&VOL.se>0)SE.heal?.()
+ requestAnimationFrame(step)
+}
+
+const films=Object.fromEntries(Object.keys(profiles).filter(id=>!guards.has(id)&&!morph(id)&&(!buffs[id]||id==='sp_p1')).map(id=>[id,featured[id]||id]))
 function show(id,T,audible=true,parent=document.body,reverse=false,chain=0){
  const p=profiles[id]
  if(!p||!T)return false
- if(guards.has(id)&&!parent.classList.contains('legacyFx')&&!location.search.includes('oldfx')){
+ const modern=!parent.classList.contains('legacyFx')&&!location.search.includes('oldfx')
+ if(modern&&morph(id)){
+  transform(id,parent,T,audible)
+  return true
+ }
+ if(modern&&buffs[id]){
+  const scene=parent.querySelector('.gScene')
+  blessing(id,parent,T,reverse,audible,scene,scene?.closest('dialog')?.querySelector('input')?.checked?2:1)
+  if(!guards.has(id)&&id!=='sp_p1')return true
+ }
+ if(guards.has(id)&&modern){
   if(audible)preloadSound(id)
   const scene=parent.querySelector('.gScene')
   const slow=scene?.closest('dialog')?.querySelector('input')?.checked
@@ -542,11 +671,13 @@ function gallery(){
  replay.before(opts);opts.querySelectorAll('input')[1].onchange=e=>{dlg.classList.toggle('legacyFx',e.target.checked);play()}
  function play(){
   for(const b of shortcuts.children)b.classList.toggle('selected',b.dataset.card===select.value)
-  dlg.querySelectorAll('canvas,.guardFx').forEach(x=>x.remove())
+  dlg.querySelectorAll('canvas,.guardFx,.supportFx').forEach(x=>x.remove())
   const i=select.selectedIndex,id=select.value
   scene.querySelector('b').textContent=(i+1)+' / '+items.length+'　'+select.selectedOptions[0].textContent
-  const friendly=guards.has(id)||['heal','shield','wall','wing','tea','up','stage','morph'].includes(profiles[id]?.motif)
-  scene.querySelector('img').src=friendly?'images/chars/astral_st.png':'images/enemies/boss_dragon.webp'
+  const friendly=buffs[id]||guards.has(id)||['heal','shield','wall','wing','tea','up','stage','morph'].includes(profiles[id]?.motif)
+  const actor=scene.querySelector(':scope > img')
+  actor.getAnimations().forEach(a=>a.cancel())
+  actor.src=morph(id)?(id==='sp_u1'?'images/chars/wulfia_st.png':'images/chars/slime_st.png'):friendly?'images/chars/astral_st.png':'images/enemies/boss_dragon.webp'
   show(id,scene.getBoundingClientRect(),true,dlg)
  }
  close.onclick=()=>dlg.close();dlg.onclose=()=>dlg.remove()
@@ -560,10 +691,12 @@ function gallery(){
 }
 function handles(card){
  const id=resolve(card)
- return !location.search.includes('oldfx')&&!!(films[id]||guards.has(id))
+ return !location.search.includes('oldfx')&&!!(films[id]||guards.has(id)||buffs[id]||morph(id))
 }
-return {profiles,frame,show,resolve,gallery,films,guards,cues,handles,prepare(id){
+return {profiles,buffs,morph,transform,frame,show,resolve,gallery,films,guards,cues,handles,prepare(id){
  if(location.search.includes('oldfx'))return
+ if(morph(id)){const img=new Image();img.src=formSrc(id);return img.decode().then(()=>img).catch(()=>null)}
+ if(buffs[id]&&id!=='sp_p1'){if(!mute)smp(guards.has(id)?'def2':'bup');return}
  if(films[id]||guards.has(id))preloadSound(id)
  return films[id]&&fetchFilm(films[id])
 }}

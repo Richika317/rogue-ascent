@@ -84,3 +84,15 @@ body:has(.reel) #gban{display:none!important}
  .mfDust::after{content:"";position:absolute;top:9%;left:83%;width:clamp(45px,10vw,140px);height:2px;background:linear-gradient(90deg,#fffbea,#b8eaff8c,transparent);rotate:-24deg;filter:drop-shadow(0 0 5px #b4f3ff);animation:meteorTrail 14s linear infinite}
  @keyframes meteorTrail{0%,19%{opacity:0;transform:translateX(0)}20%{opacity:1}24%,100%{opacity:0;transform:translateX(-34vw)}}
 }
+.supportFx{pointer-events:none;z-index:902;width:0;height:0}
+.awakening :is(.ffo,.fff,.ffp,.ffr){position:absolute;left:0;top:0}
+.awakening .ffo{width:100em;height:100em;background:radial-gradient(circle,#fff 10%,#fff8d8 29%,var(--tint) 46%,transparent 71%)}
+.awakening .fff{inset:auto;width:185em;height:185em;translate:-50% -50%;background:radial-gradient(circle,#fff 16%,transparent 68%)}
+.awakening .ffr{width:42em;height:42em;box-shadow:0 0 22px var(--tint);border-width:3px}
+.awakening .ffr:nth-child(4){animation-delay:1.3s}
+.awakening .ffp{width:3em;height:3em}
+.blessing .aura{position:absolute;width:var(--span);height:var(--span);translate:-50% -50%;background:radial-gradient(ellipse,transparent 20%,var(--tint) 39%,transparent 68%);opacity:.34;mix-blend-mode:screen}
+.blessing .boons{position:absolute;display:flex;gap:6px;translate:-50% -100%;top:-7px;filter:drop-shadow(0 0 10px var(--tint))}
+.blessing .boons img{height:clamp(32px,calc(var(--span)*.29),70px);width:auto;max-width:none}
+.blessing>span{position:absolute;white-space:nowrap;translate:-50% 0;border:1px solid var(--tint);border-radius:16px;color:white;background:#080d20ef;padding:5px 11px;font:700 clamp(12px,2vmin,18px)/1.15 system-ui;box-shadow:0 0 13px #0009}
+.blessing i{position:absolute;width:3px;height:7px;border-radius:100%;background:white;box-shadow:0 0 6px 2px var(--tint);opacity:0}
