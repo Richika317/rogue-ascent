@@ -1,6 +1,14 @@
 # Claude Code 向け引き継ぎ（2026-12-15）
 
-現在は experiment/form-buffs の v932。main は v925（4c2b171）。「更新」と言われるまで公開しない。
+現在は experiment/gravity-nova の v934。main は v925（4c2b171）。「更新」と言われるまで公開しない。
+
+## v934 オープニングとタイトル
+
+30秒の stage/opening.mp4 を更新。ゲーム内の shop_owner と森の戦闘背景 forest_4 を使用。未使用の forest_1〜3 の画像、CSS、先読み一覧を削除。tools/vfx/opening.js の journey を24fpsで描画し、tools/vfx/title_chime.py で27.55秒から専用の低音と鐘を合成。stage/boot.js は最終フレームを保持し、映像のロゴの座標からタイトルのロゴ位置へ移動してメニューを表示。3連打で即スキップ。初回の名前入力は移動後。実験前は ed4e0d8。
+
+## v933 超必殺技とデバフ
+
+stage/cards.js の calamity で重力、迷宮の主の大地崩壊とワールドエンドを別々に再生。敵の技の着弾で行動を一度だけ確定。ワールドエンドは60コマの専用映像で、従来の20秒詠唱・99%固定ダメージはそのまま。/?effects&card=wend で確認。tools/vfx/gravity.py と cataclysm.py が生成元。弱体の前後を比較し、実際に付いたデバフと毒の累積を表示する。実験前は 1fbe52c。
 
 ## v932 変身と強化表示
 

@@ -11,7 +11,7 @@ window.playOpening=function(){
   tip.textContent=({ja:'3回タップでスキップ',zh:'连点3次跳过',ko:'세 번 탭하여 건너뛰기'})[lang]||'Tap 3 times to skip'
   const speaker=document.createElement('button')
   speaker.setAttribute('aria-label','Sound')
-  clip.src='stage/opening.mp4?v=929';clip.playsInline=true;clip.muted=true
+  clip.src='stage/opening.mp4?v=934';clip.playsInline=true;clip.muted=true
   clip.volume=Math.min(1,typeof VOL!=='undefined'?VOL.bgm:.5)
   panel.append(clip,speaker,tip);document.body.append(panel)
   const taps=[]
@@ -22,7 +22,17 @@ window.playOpening=function(){
    panel.remove();resolve()
   }
   const deadline=setTimeout(stop,44000)
-  clip.onended=clip.onerror=stop
+  clip.onerror=stop
+ clip.onended=()=>{
+  if(ended)return
+  ended=true
+  clearTimeout(deadline)
+  speaker.remove();tip.remove()
+  panel.dataset.landed='1'
+  // Keep the actual final frame until the title is laid out behind it.
+  resolve()
+  setTimeout(()=>panel.remove(),6500)
+ }
   const icon=()=>speaker.textContent=clip.muted?'🔇':'🔊'
   icon()
   speaker.onclick=ev=>{ev.stopPropagation();clip.muted=!clip.muted;icon();clip.play().catch(stop)}
@@ -33,8 +43,42 @@ window.playOpening=function(){
   clip.play().catch(()=>{if(!ended){clip.muted=true;icon();clip.play().catch(stop)}})
  })
 }
+function landLogo(title,logo,panel){
+ const hide=logo.style.visibility
+ logo.style.visibility='hidden'
+ const release=()=>{panel.remove();logo.style.visibility=hide}
+ const fallback=setTimeout(release,2400)
+ const clone=logo.cloneNode()
+ clone.className='landingLogo'
+ clone.alt=''
+ clone.style.cssText='position:absolute;visibility:hidden'
+ panel.appendChild(clone)
+ Promise.all([clone.decode(),logo.decode()]).then(()=>requestAnimationFrame(()=>{
+  if(!logo.isConnected||!panel.isConnected)return release()
+  // Match the 960x540 movie's contained frame, including portrait letterboxing.
+  const k=Math.min(panel.clientWidth/960,panel.clientHeight/540)
+  const ratio=clone.naturalWidth/clone.naturalHeight
+  const h=Math.min(345,854/ratio)*k
+  const center=panel.clientHeight/2-11*k
+  Object.assign(clone.style,{visibility:'visible',left:'50%',top:center+'px',width:h*ratio+'px',height:h+'px',maxWidth:'none',translate:'-50% -50%'})
+  const box=logo.getBoundingClientRect()
+  const dx=box.left+box.width/2-panel.clientWidth/2,dy=box.top+box.height/2-center
+  const scale=Math.min(box.width/ratio,box.height)/h
+  panel.style.background='transparent'
+  panel.querySelector('video').animate([{opacity:1},{opacity:0}],{duration:260,fill:'forwards'})
+  const menu=title.querySelector('.panel')
+  menu?.animate([{opacity:0,translate:'0 24px'},{opacity:1,translate:'0 0'}],{duration:560,delay:420,fill:'backwards',easing:'ease-out'})
+  const travel=clone.animate([{transform:'none'},{transform:'translate('+dx+'px,'+dy+'px) scale('+scale+')'}],{delay:200,duration:730,fill:'forwards',easing:'cubic-bezier(.24,.73,.21,1)'})
+  travel.onfinish=()=>{clearTimeout(fallback);release()}
+  const width=innerWidth,height=innerHeight
+  const resized=()=>{if(innerWidth!==width||innerHeight!==height)release()}
+  window.addEventListener('resize',resized)
+  setTimeout(()=>window.removeEventListener('resize',resized),1100)
+ })).catch(release)
+}
 window.titleGlow=function(){
- if(!window.Stage?.enabled())return
+ const panel=document.querySelector('#mfFilm[data-landed]')
+ if(!window.Stage?.enabled()){panel?.remove();return}
  const title=document.querySelector('.ttl[data-bg=title]')
  if(!title||title.querySelector('.mfDust'))return
  const dust=document.createElement('div');dust.className='mfDust';dust.setAttribute('aria-hidden','true')
@@ -46,6 +90,7 @@ window.titleGlow=function(){
  title.prepend(dust)
  const logo=title.querySelector('.tlogo')
  if(logo){
+  if(panel)landLogo(title,logo,panel)
   const shine=document.createElement('span');shine.className='mfShine';logo.after(shine)
   function align(){
    if(!logo.isConnected)return

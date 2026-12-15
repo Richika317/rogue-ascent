@@ -184,3 +184,18 @@ test('Final boss impacts and actual status changes',async({page})=>{
  expect(states[1]).toContain('×7')
  expect(states[2]).toContain('freeze.png')
 })
+
+test('Opening hands its final logo to the title before the name prompt',async({page})=>{
+ test.setTimeout(55000)
+ await page.route('**/*',r=>r.request().url().startsWith('http://127.0.0.1:8077/')?r.continue():r.abort())
+ await page.addInitScript(()=>{
+  HTMLMediaElement.prototype.play=()=>Promise.resolve()
+  Object.defineProperty(HTMLMediaElement.prototype,'src',{set(){}})
+ })
+ await page.goto('http://127.0.0.1:8077/?opening&lite',{waitUntil:'domcontentloaded'})
+ await page.locator('#mfFilm video').dispatchEvent('ended')
+ await expect(page.locator('.landingLogo')).toBeVisible({timeout:30000})
+ await expect(page.locator('#nmd')).toHaveCount(0)
+ await expect(page.locator('#mfFilm')).toHaveCount(0)
+ await expect(page.locator('.ttl .tlogo')).toBeVisible()
+})

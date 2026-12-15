@@ -1,5 +1,5 @@
 // Offline canvas timeline; uses the same illustrations as gameplay.
-const shots={town:'bg/town.jpg',shop:'shop_bg2.jpg',forest:'forest_1.jpg',field:'bg/meadow.jpg',cave:'bg/cave.jpg',pit:'bg/golem.jpg',rock:'enemies/boss_golem.png',wolf:'enemies/f_wolf.png',gob:'enemies/g_goblin.png',coin:'gold.png',fist:'fx/fist.png',laugh:'chars/astral_lg.png',hurt:'chars/astral_dmg.png',heal:'cards/heal.png',sword:'cards/attack.png',magic:'cards/magic.png',title:'bg/title.jpg'}
+const shots={town:'bg/town.jpg',shop:'shop_bg2.jpg',merchant:'chars/shop_owner.png',forest:'forest_4.jpg',field:'bg/meadow.jpg',cave:'bg/cave.jpg',pit:'bg/golem.jpg',rock:'enemies/boss_golem.png',wolf:'enemies/f_wolf.png',gob:'enemies/g_goblin.png',coin:'gold.png',fist:'fx/fist.png',laugh:'chars/astral_lg.png',hurt:'chars/astral_dmg.png',heal:'cards/heal.png',sword:'cards/attack.png',magic:'cards/magic.png',title:'bg/title.jpg'}
 for(let i=1;i<=3;i++)shots['w'+i]='cards/spw4_w'+i+'.png'
 for(const id of ['blade','fire','astral','bolt','heal'])shots[id+'FX']='../stage/vfx/'+id+'.webp'
 window.loaded=Promise.all(Object.entries(shots).map(async([key,url])=>{let i=new Image;i.src='../images/'+url;await i.decode();art[key]=i}))
@@ -32,29 +32,33 @@ function journey(t){
  img('elfin',-290+ease(t*.57)*370,450,730,.87,-.06)
  ember(t);fill(ink,1-t*1.4, -200,-200,1500,960)
  }else if(t<6.8){
- const u=t-3;track(1.14-.1*ease(u),496-15*u,275,.018*Math.cos(u))
- bg('shop');shade();img('laugh',176+23*u,354,534)
+ const u=t-3,deal=ease((u-1.9)*.65)
+ track(1.24-.16*ease(u)+.13*deal,565-93*ease(u*.8)-34*deal,246+28*ease(u),.026*Math.cos(u*1.5))
+ bg('shop',1.13);shade()
+ img('merchant',695-57*ease(u*1.3),437+8*Math.sin(u*3)-15*deal,736+36*deal,1,-.06+.07*ease(u*1.8))
+ img('laugh',154+19*u,370,546,1,.065*Math.sin(u*2.1))
+ ember(t,32)
  for(let i=2;i>=0;i--){
  const q=ease((u-i*.15)*1.8),take=i===1?ease((u-2.4)*1.15):0
- const x=457+i*154-take*285,y=718-431*q+6*Math.sin(3*u+i)-Math.sin(take*Math.PI)*112+take*110
+ const x=435+i*149-take*315,y=744-368*q+6*Math.sin(3*u+i)-Math.sin(take*Math.PI)*112+take*110
  ctx.save();ctx.shadowColor=gold;ctx.shadowBlur=i===1?26:8
- img(['heal','sword','magic'][i],x,y,(218+take*80)*(1-.85*take**4),1-take**6,(i-1)*.13+take*.5)
+ img(['heal','sword','magic'][i],x,y,(190+take*80)*(1-.85*take**4),1-take**6,(i-1)*.13+take*.5)
  ctx.restore()
  }
  for(let i=0;i<6;i++){
  const p=clamp((u-1.4-i*.095)/.82)
- img('coin',255+492*p,391-243*Math.sin(p*Math.PI),48,p===0?0:1-p**6,p*8)
+ img('coin',255+423*p,371-176*Math.sin(p*Math.PI),48,p===0?0:1-p**6,p*8)
  }
- fx('heal',(u-2.37)*1.22,607,282,440)
+ fx('heal',(u-2.37)*1.22,584,367,448)
  }else if(t<10.5){
  const u=t-6.8
- track(1.03+u*.23,480+u*14,258+u*6,.02*Math.sin(3*u));bg('forest')
+ track(1.14+u*.29,472+u*17+29*Math.sin(u*1.8),270+12*Math.sin(u*2.1),.045*Math.sin(2.7*u));bg('forest',1.08)
  fill('#09111c',.12);ember(t,90)
- for(let i=0;i<28;i++){
+ for(let i=0;i<43;i++){
  const a=(u*.5+i*.17)%1
- ctx.save();ctx.translate(480+Math.cos(i*9)*a*630,288+Math.sin(i*9)*a*367);ctx.rotate(a*7+i);ctx.fillStyle=i%3?'#5e922f':'#fbdb5d';ctx.beginPath();ctx.ellipse(0,0,12*a,3*a,0,0,7);ctx.fill();ctx.restore()
+ ctx.save();ctx.translate(480+Math.cos(i*9)*a*690,288+Math.sin(i*9)*a*367);ctx.rotate(a*7+i);ctx.fillStyle=i%3?'#5e922f':'#fbdb5d';ctx.beginPath();ctx.ellipse(0,0,12*a,3*a,0,0,7);ctx.fill();ctx.restore()
  }
- if(u>2.25)img('wolf',607-66*(u-2.25),315,17+ease((u-2.25)*.83)*138,ease(u-2.25))
+ if(u>2.25)img('wolf',586-62*(u-2.25),307-27*Math.sin(u*5),17+ease((u-2.25)*.83)*167,ease(u-2.25))
  }else if(t<14.9){
  const u=t-10.5
  hit(u-1.06);hit(u-2.91);track(1.15+.07*Math.sin(u*3),490+46*Math.cos(u*2.4),270,.041*Math.sin(4*u))
@@ -76,7 +80,7 @@ function journey(t){
  bg('pit',1.15);img('rock',483,610-322*ease(u*1.18),538+22*Math.sin(2*u))
  shade();stones(u-.8);ember(t,97);fill(ink,1-u*2)
  }else if(t<24.3){
- const u=t-21.7;hit(u-.77);track(1.12,480-37*Math.sin(u*3),268,-.044)
+ const u=t-21.7;hit(u-.77);track(1.14+.23*Math.sin(Math.PI*clamp(u*1.24)),480-60*Math.sin(u*3),268,-.056*Math.cos(u*4))
  bg('pit',1.2);img('rock',729,284,447)
  img(u>.78?'hurt':'astral',261-167*ease((u-.78)*1.75),319,359,1,-.27*ease((u-.78)*1.6))
  const p=ease((u-.38)*2.3)
@@ -93,12 +97,12 @@ function journey(t){
  fx('blade',(u-.12)*1.8,598,249,1080,-.47);fx('astral',(u-.32)*.8,623,233,1260)
  stones(u-.55);fill(white,clamp((u-1.37)*2))
  }else{
- const u=t-27.55;bg('title',1.17-.14*ease(u*.46));fill(ink,.55);shade()
+ const u=t-27.55;bg('title',1.32-.32*ease(u*.48));fill(ink,.55);shade()
  img('logo',480,259,Math.min(345,854*art.logo.height/art.logo.width)*(1.56-.56*ease(u*1.53)))
  ember(t,100);fill(white,1-u*1.72)
  }
  ctx.restore();for(const cut of [3,6.8,14.9,24.3])sweep((t-cut+.19)/.38)
- fill(ink,1,0,0,960,22);fill(ink,1,0,518,960,22)
+ const bars=22*(1-ease((t-27.55)*1.2));fill(ink,1,0,0,960,bars);fill(ink,1,0,540-bars,960,bars)
 }
 function showcase(t){
  if(t<1.35){draw('hero',t,0);return}
