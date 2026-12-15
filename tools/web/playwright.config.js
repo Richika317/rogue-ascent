@@ -1,5 +1,5 @@
 export default {
   workers:1,
   use:{serviceWorkers:'block', launchOptions:{executablePath:process.env.CHROME_PATH}},
-  webServer:{command:'python3 -m http.server 8077 --bind 127.0.0.1 --directory ../..',url:'http://127.0.0.1:8077'}
+  webServer:{reuseExistingServer:!process.env.CI,command:'python3 -m http.server 8077 --bind 127.0.0.1 --directory ../..',url:'http://127.0.0.1:8077'}
 }

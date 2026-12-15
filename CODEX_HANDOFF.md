@@ -6,3 +6,11 @@
 - index.html の設定「演出と効果音を試す」から services.js が vendor/libraries.js を遅延読み込み。GSAP、PixiJS の Point、Howler、i18next の動作例。戦闘とBGMは従来どおり。個別ボタンのみ Chromium 390×844 と844×390で光12個を確認。通しプレイと実際の音は未確認。
 - tools/web/libraries.js と diagnostics.js が編集元。npm run build 後に vendor の生成物もコミット。services.js と vendor がアプリ版に同梱されるか要確認。
 - Sentry の公開DSN、PostHogのプロジェクトトークンは未設定。services.js 内の空欄は無効。秘密鍵は入れない。設定後も個別に同意した次回起動まで送信しない。現状はエラー発生と起動の報告のみ。ステージ別離脱計測なし。実運用前に通信内容とプライバシー表記を再確認する。
+
+## v927 実験版（2026-12-15）
+
+作業ブランチ experiment/astral-stage。復元元 setup/many-fates-tools の 842eaa7。実験をやめる場合は作業ツリーを確認し、元のブランチに切り替える。main には未反映。ゲームの公開操作は行わない。
+- stage/intro.js がキャラ確定時の10秒の紹介を制御。旧 ciBgm を使用。3連打でスキップ。末尾は「冒険へ出る」待ち。AI、チュートリアル、高速テストでは省略。
+- stage/cards.js は108カード＋ボス28＋重力。index.html の impactFx で描画。既存の act が数値処理を担当。新カードを追加する時は cards.js のレシピと locale.js を更新し、tools/web で npx playwright test stage.spec.js を実行する。
+- /?lite は軽量起動、/?effects は演出一覧、/stage/ は映像試写、/?classic は従来の演出と全素材先読み。stage/ 内の MP4 は既存のゲーム素材で作成した日本語版。動画中の数値は演出用。UIとカード名の一部に翻訳を適用。物語・スキル説明・バトルログは翻訳未完了。
+- スマホの先読みを削減したため、初回プレイ時に未取得の素材はネット接続が必要。アプリ向けパッケージやオフラインでの全素材配信は別途検証する。

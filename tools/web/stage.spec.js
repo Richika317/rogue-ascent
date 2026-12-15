@@ -1,0 +1,54 @@
+import { test,expect } from '@playwright/test'
+test('Card registry, rendering and character introductions',async({page})=>{
+ test.setTimeout(100000)
+ const errors=[]
+ page.on('pageerror',err=>errors.push(err.message))
+ await page.route('**/*',r=>r.request().url().startsWith('http://127.0.0.1:8077/')?r.continue():r.abort())
+ await page.setViewportSize({width:844,height:390})
+ await page.goto('http://127.0.0.1:8077/?lite',{waitUntil:'domcontentloaded'})
+ await page.waitForSelector('.ttl')
+ await page.waitForTimeout(600)
+ if(await page.locator('#nmi').count()){await page.fill('#nmi','Test');await page.press('#nmi','Enter')}
+ const result=await page.evaluate(()=>{
+  const ids=[...Object.keys(CARDS),...BSPC.map((_,i)=>'bsp'+i),'grv']
+  const missing=ids.filter(id=>!CardFX.profiles[id])
+  const cv=document.createElement('canvas');cv.width=cv.height=360
+  const c=cv.getContext('2d');c.translate(180,180)
+  for(const id of ids)if(!missing.includes(id))for(const t of [.15,.43,.72])CardFX.frame(c,id,t,true)
+  return {missing,heroes:Object.keys(CH)}
+ })
+ expect(result.missing).toEqual([])
+ await page.evaluate(()=>CardFX.gallery())
+ await expect(page.locator('.gallery')).toBeVisible()
+ await page.locator('.gallery button').first().click()
+ await page.evaluate(()=>sel())
+ for(const key of result.heroes){
+  await page.evaluate(k=>{S.ch=k;S.step=2;selR()},key)
+  await expect(page.locator('.reel')).toBeVisible()
+  await page.evaluate(()=>{const e=document.querySelector('.reel');e.click();e.click()})
+  await expect(page.locator('.depart')).toBeHidden()
+  await page.evaluate(()=>document.querySelector('.reel').click())
+  await expect(page.locator('.depart')).toBeEnabled()
+  await page.evaluate(()=>Promise.all([...document.querySelectorAll('.reel img')].map(i=>i.decode())))
+  await page.locator('.rb').click()
+ }
+ await page.setViewportSize({width:390,height:844})
+ await page.waitForTimeout(900)
+ await page.evaluate(()=>{S.ch="war";sel()})
+ await page.waitForTimeout(600)
+ await page.locator('.selnav .pri').evaluate(b=>b.click())
+ await expect(page.locator('.depart')).toBeEnabled({timeout:13000})
+ await page.locator('.depart').click()
+ await expect(page.locator('.fcard').first()).toBeVisible()
+ expect(errors).toEqual([])
+})
+test('Cinema plays without changing the game save',async({page})=>{
+ const errors=[]
+ page.on('pageerror',e=>errors.push(e.message))
+ await page.goto('http://127.0.0.1:8077/stage/')
+ await page.locator('[data-mode=intro]').click()
+ await expect(page.locator('button.active')).toHaveAttribute('data-mode','intro')
+ await page.waitForTimeout(900)
+ expect(await page.evaluate(()=>localStorage.getItem('hyakusou'))).toBeNull()
+ expect(errors).toEqual([])
+})

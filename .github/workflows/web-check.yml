@@ -17,3 +17,5 @@ jobs:
           node-version: 24
       - run: npm ci --ignore-scripts
       - run: npm run check
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test stage.spec.js

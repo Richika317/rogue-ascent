@@ -1,0 +1,53 @@
+.mfMenu{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center;padding:5px;font:14px system-ui}
+.mfMenu a,.mfMenu select{border:1px solid #b49259;color:#ffe3a5;background:#122139;border-radius:6px;padding:8px;text-decoration:none;font:inherit}
+.mfMenu input{accent-color:#e4b760}
+.stageFX .chlist .chbtn.on{background:linear-gradient(110deg,#622e30,#172136);box-shadow:inset 4px 0 #ffda92,inset 0 0 0 1px #eaba72}
+.stageFX .selart img{filter:drop-shadow(0 8px 12px #060b1a99)}
+.stageFX .arena .atop{background:linear-gradient(90deg,transparent,#091226de,transparent);border-bottom:1px solid #e0b56c80}
+.stageFX .arena .card2:focus-visible,.stageFX .arena .card2.spg{outline:2px solid #ffe3a1;outline-offset:1px;box-shadow:0 0 12px #ffad42a3;border-radius:7px}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.stageFX .arena .hand .card2:hover{translate:0 -4px}}
+.stageFX #cutin.mfCut .ci-bg{background:linear-gradient(120deg,#080811f7,#7e112d,#0a0d1c);opacity:.96}
+.stageFX #cutin.mfCut .ci-img{background-position:50% 8%;filter:drop-shadow(6px 0 1px #ffe19d)}
+.stageFX #cutin.mfCut .ci-txt{color:#ffe8a6;text-shadow:0 3px 6px #080712}
+.stageLite .selart img{filter:none}
+#ci.reel{position:fixed;inset:0;z-index:99;overflow:hidden;isolation:isolate;background:#101327 center/cover;touch-action:manipulation;user-select:none;cursor:pointer}
+.reel:before,.reel:after{content:"";position:absolute;inset:0;pointer-events:none}
+.reel:before{background:linear-gradient(90deg,#080a19ec,#13192d9c 48%,#0e122454)}
+.reel:after{box-shadow:inset 0 0 70px #030716a6;border-block:3px double var(--accent)}
+.reel .halo{position:absolute;left:68%;top:47%;translate:-50% -50%;width:78vmin;aspect-ratio:1;border:5px double;border-radius:50%;color:var(--accent);font:58vmin/1.28 serif;text-align:center;opacity:.65;animation:orbit 10s linear forwards}
+.reel .halo:before,.reel .halo:after{content:"";position:absolute;inset:13%;border:1px solid;rotate:45deg}
+.reel .halo:after{rotate:0deg}
+.reel .pose{position:absolute;top:0;left:68%;translate:-50%;height:105%;width:auto;opacity:0;max-width:none;transition:opacity .22s}
+.reel .pose.now{opacity:1;animation:reelPan 3.7s ease-out forwards;transform-origin:50% 15%}
+.reel.strike .pose.now{animation:reelHit 4s ease-out forwards}
+.reel .pose:nth-of-type(3){height:138%;transform-origin:50% 13%}
+.reel.closeup .pose.now{animation:reelZoom 2.35s ease-out forwards}
+.reel.done .pose.now{animation:none;transform:scale(1.12)}
+.reel.done .halo{animation:none;rotate:38deg}
+.reel .line{position:absolute;left:5%;top:41%;width:45%;color:#fff7df;font:bold clamp(21px,3.3vw,52px)/1.45 "Noto Serif CJK JP",serif;text-shadow:0 2px 8px #000;word-break:auto-phrase;text-wrap:balance}
+.reel .line small{display:block;font:600 clamp(12px,1.5vw,25px) serif;letter-spacing:.14em;color:var(--accent);margin-bottom:10px}
+.reel .line strong{display:block;border-block:1px solid var(--accent);padding:.28em 0}
+.reel.done .line,.reel.closeup .line{font-size:clamp(23px,5.1vw,72px)}
+.reel button,.reel .skip{position:absolute;z-index:3}
+.reel .skip{top:5%;right:4%;font-size:13px;color:#fff;text-shadow:1px 1px 3px black}
+.reel .rb{top:max(4%,env(safe-area-inset-top));left:4%}
+.reel .depart{right:max(4%,env(safe-area-inset-right));bottom:max(6%,env(safe-area-inset-bottom));font-size:clamp(18px,3.5vmin,28px);padding:.6em 1.7em}
+.reel button[hidden],.reel.done .skip,.reel.done .progress{display:none!important}
+.reel .progress{position:absolute;bottom:0;height:4px;background:var(--accent);width:100%;transform-origin:left;animation:playbar 10s linear}
+@keyframes playbar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes orbit{from{rotate:-37deg}to{rotate:38deg}}
+@keyframes reelPan{from{transform:scale(1.45) translateX(6%)}to{transform:scale(1)}}
+@keyframes reelHit{from{transform:translateX(20%) scale(.8)}18%{transform:translateX(-7%) scale(1.27)}to{transform:scale(1.15)}}
+@keyframes reelZoom{from{transform:scale(.8)}to{transform:scale(1.12)}}
+@media(orientation:portrait){.reel .halo,.reel .pose{left:50%;top:8%}.reel .pose{height:72%}.reel .pose:nth-of-type(3){height:101%;top:4%}.reel .halo{top:37%}.reel .line{top:62%;left:0;width:100%;padding:4% 6%;background:#080c1bd9;text-align:center}.reel.done .line,.reel.closeup .line{font-size:7.6vw}.reel .depart{bottom:max(4%,env(safe-area-inset-bottom))}}
+@media(prefers-reduced-motion:reduce){#ci.reel *{animation:none!important;transition:none!important}}
+body:has(.reel) #gban{display:none!important}
+.gallery{background:#0a1426;border:1px solid #cdac70;border-radius:12px;color:#fbd98a;padding:10px;width:min(93vw,740px);overflow:hidden}
+.gallery::backdrop{background:#040816e6}
+.gallery>div{display:flex;justify-content:space-between;align-items:center;gap:5px}
+.gallery .gScene{overflow:hidden;height:min(51dvh,410px);background:linear-gradient(#08092355,#08081bcb),url(../images/bg/night.jpg) center/cover;position:relative;justify-content:center;border-block:1px solid #b89561;margin:6px 0;cursor:pointer}
+.gScene img{height:82%;max-width:90%;object-fit:contain}
+.gScene b{position:absolute;z-index:1;bottom:3%;font-size:clamp(13px,2.3vmin,21px);text-shadow:0 1px 5px black}
+.gallery select{font:inherit;min-width:0;background:#1e2845;color:white;padding:9px;flex:1;border:1px solid #b49860}
+.gallery .pri{width:100%;margin-top:5px}
+@media(max-height:460px){.gallery{padding:5px}.gallery button{min-height:30px;padding:4px 8px}.gallery .gScene{height:44dvh}}
