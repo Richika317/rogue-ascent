@@ -52,20 +52,25 @@ test('Cinema plays without changing the game save',async({page})=>{
  expect(await page.evaluate(()=>localStorage.getItem('hyakusou'))).toBeNull()
  expect(errors).toEqual([])
 })
-test('Seven composited film strips decode and the previous effect remains selectable',async({page})=>{
+test('All composited film strips decode and the previous effect remains selectable',async({page})=>{
  await page.setViewportSize({width:390,height:844})
  await page.route('**/*',r=>r.request().url().startsWith('http://127.0.0.1:8077/')?r.continue():r.abort())
- await page.goto('http://127.0.0.1:8077/?effects',{waitUntil:'domcontentloaded'})
+ await page.goto('http://127.0.0.1:8077/?effects&card=sp_v1',{waitUntil:'domcontentloaded'})
  await page.waitForSelector('.fxPicks')
+ await expect(page.locator('dialog select')).toHaveValue('sp_v1')
+ test.setTimeout(150000)
  const frames=await page.evaluate(async()=>{
   const sizes=[]
-  for(const id of Object.keys(CardFX.films)){
+  for(const id of Array.from(document.querySelectorAll("dialog select option"),o=>o.value)){
    const img=await CardFX.prepare(id)
-   sizes.push([img.naturalWidth,img.naturalHeight])
+   sizes.push([img.src,img.naturalWidth,img.naturalHeight])
   }
   return sizes
  })
- expect(frames).toEqual(Array(7).fill([3200,2400]))
+ expect(new Set(frames.map(([url])=>url)).size).toBe(137)
+ expect(frames.filter(([,w,h])=>w===3200&&h===2400)).toHaveLength(7)
+ expect(frames.filter(([,w,h])=>w===2400&&h===1800)).toHaveLength(130)
+ await expect(page.locator('.fxPicks button')).toHaveCount(7)
  await page.locator('dialog input').last().check()
  await expect(page.locator('.legacyFx')).toBeVisible()
 })

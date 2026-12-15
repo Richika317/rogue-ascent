@@ -238,7 +238,8 @@ function sound(p,id){
  if(p.second&&id.startsWith('sp_'))setTimeout(()=>play(p.second),155)
 }
 // Offline-rendered light passes. Keep only the most recent decoded sheet on mobile.
-const films={sp_w1:'astral',sp_m1:'fire',sp_m2:'bolt',sp_m3:'ice',sp_p1:'heal',grv:'void',a1:'blade'}
+const featured={sp_w1:'astral',sp_m1:'fire',sp_m2:'bolt',sp_m3:'ice',sp_p1:'heal',grv:'void',a1:'blade'}
+const films=Object.fromEntries(Object.keys(profiles).map(id=>[id,featured[id]||id]))
 const sheets=new Map()
 function fetchFilm(key){
  if(!sheets.has(key)){
@@ -265,6 +266,7 @@ function movie(cv,id,p,reverse,audible,scene,chain){
   if(!img){
    cv.width=cv.height=360;c.translate(180,180);frame(c,id,.42,true);setTimeout(done,380);return
   }
+  const sw=img.naturalWidth/5,sh=img.naturalHeight/6
   const slow=scene?.closest('dialog')?.querySelector('input')?.checked
   const duration=(id==='a1'?740:scene?1510:1060)*(slow?2:1)
   const start=performance.now()
@@ -273,19 +275,19 @@ function movie(cv,id,p,reverse,audible,scene,chain){
   if(target&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
    target.getAnimations().forEach(a=>a.cancel())
    target.animate([{filter:'brightness(1)'},{filter:'brightness(.36)',scale:1.05,offset:.16},{filter:'brightness(1.12)',scale:1.16,offset:.26},{filter:'brightness(.5)',scale:1.1,offset:.46},{filter:'brightness(1)',scale:1}],duration)
-   if(!['heal','void'].includes(key))target.animate([{translate:'0'},{translate:'-8px 3px'},{translate:'6px -2px'},{translate:'0'}],{duration:95,delay:duration*.25,iterations:3})
+   if(!['heal','shield','wall','wing','tea','up','stage','morph','drop'].includes(p.motif)&&key!=='void')target.animate([{translate:'0'},{translate:'-8px 3px'},{translate:'6px -2px'},{translate:'0'}],{duration:95,delay:duration*.25,iterations:3})
   }
   let last=-1
   function tick(now){
    const t=(now-start)/duration,j=Math.floor(Math.max(0,t)*30)
    if(j>=30||!cv.isConnected)return done()
    if(last!==j){
-    last=j;c.drawImage(img,(j%5)*w,Math.floor(j/5)*h,w,h,0,0,w,h)
+    last=j;c.drawImage(img,(j%5)*sw,Math.floor(j/5)*sh,sw,sh,0,0,w,h)
     if(chain){
      c.globalCompositeOperation='lighter'
      for(let i=1;i<=Math.min(chain,2);i++){
       const q=j-4*i
-      if(q>=0)c.drawImage(img,q%5*w,Math.floor(q/5)*h,w,h,180+(i%2?90:-90),80,w*.5,h*.5)
+      if(q>=0)c.drawImage(img,q%5*sw,Math.floor(q/5)*sh,sw,sh,180+(i%2?90:-90),80,w*.5,h*.5)
      }
      c.globalCompositeOperation='source-over'
     }
@@ -348,7 +350,7 @@ function gallery(){
  const shortcuts=document.createElement('nav')
  shortcuts.className='fxPicks'
  const labels=['斬撃','炎','雷','氷','回復','重力','一閃']
- Object.keys(films).forEach((key,i)=>{
+ Object.keys(featured).forEach((key,i)=>{
   const b=document.createElement('button');b.textContent=labels[i];b.dataset.card=key
   b.onclick=()=>{select.value=key;play()};shortcuts.append(b)
  })
@@ -369,7 +371,10 @@ function gallery(){
  prev.onclick=()=>{select.selectedIndex=(select.selectedIndex+items.length-1)%items.length;play()}
  next.onclick=()=>{select.selectedIndex=(select.selectedIndex+1)%items.length;play()}
  select.onchange=play;replay.onclick=play;scene.onclick=play
- document.body.appendChild(dlg);dlg.showModal();select.value='sp_w1';play()
+ document.body.appendChild(dlg);dlg.showModal()
+ const requested=new URLSearchParams(location.search).get('card')
+ select.value=items.some(([id])=>id===requested)?requested:'sp_w1'
+ play()
 }
-return {profiles,frame,show,resolve,gallery,films,prepare:id=>films[id]&&fetchFilm(films[id])}
+return {profiles,frame,show,resolve,gallery,films,prepare:id=>!location.search.includes("oldfx")&&films[id]&&fetchFilm(films[id])}
 })()

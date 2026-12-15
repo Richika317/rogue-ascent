@@ -1,5 +1,14 @@
 # Claude Code 向け引き継ぎ（2026-12-15）
 
+現在は experiment/all-card-films の v930。main は v925（4c2b171）。「更新」と言われるまで公開しない。
+
+## v930 カード演出の映像化
+
+v929（experiment/cinematic-fx の cb3f687）で好評だった7素材を保ち、残り130種を個別に書き出した。全137種を /?effects で確認できる。例は /?effects&card=sp_v1 。旧演出はギャラリーのチェックか ?oldfx で確認できる。v929 に戻すには experiment/cinematic-fx に切り替える。
+stage/cards.js の profiles と元の7素材、既存のカード絵と敵画像から tools/vfx/expand.py が30コマの WebP を生成する。ルートで Python、NumPy、OpenCV、Node を用意し、python tools/vfx/expand.py sp_v1 で個別に再生成できる。引数なしで追加130種を生成する。追加分は1コマ480×300、元の7種は640×400。軽量モードの画像キャッシュは1枚。戦闘の数値やセーブ形式に変更なし。
+
+## 以前の記録
+
 作業ブランチは `setup/many-fates-tools`。main の v925（4c2b171）を基にした未公開の v926。先に git status と git log を確認し、git diff 4c2b171...HEAD --stat で差分をつかむ。ユーザーから「更新」と言われるまで main への反映と公開はしない。
 
 - tools/web に Node 24 の開発環境。npm ci --ignore-scripts → npm run check。GitHub Actions で静的検査とビルド、テスト一覧取得を実行。初回成功。冒険の自動プレイは停止中。
