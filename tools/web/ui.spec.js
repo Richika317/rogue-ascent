@@ -78,3 +78,60 @@ test('Valkyria plays support effects, skip preference is per hero',async({page})
  await expect(page.locator('.fcard').first()).toBeVisible()
  expect(errors).toEqual([])
 })
+
+test('Ratio changes, rotation, and recovery in the margin',async({page})=>{
+ await page.evaluate(()=>settings())
+ const ratios=await page.locator('#arsel optgroup option').evaluateAll(options=>options.map(o=>o.value))
+ expect(ratios).toHaveLength(13)
+ for(const ratio of ratios){
+  const [x,y]=ratio.split(':').map(Number)
+  const scale=Math.ceil(360/Math.min(x,y))
+  const width=Math.round(x*scale),height=Math.round(y*scale)
+  await page.setViewportSize({width,height})
+  await expect(page.locator('#arinfo')).toContainText(width+'×'+height)
+  await expect(page.locator('#arinfo')).toContainText('ゲーム画面比 '+ratio)
+  await page.selectOption('#arsel',ratio)
+  await expect(page.locator('#arAuto')).toHaveCount(0)
+  await page.setViewportSize({width:height,height:width})
+  const recover=page.locator('#arAuto')
+  await expect(recover).toBeInViewport({ratio:1})
+  const box=await recover.boundingBox()
+  const game=await page.locator('body').boundingBox()
+  expect(box.x+box.width<=game.x+1||box.y+box.height<=game.y+1).toBeTruthy()
+  await recover.tap()
+  await expect(page.locator('#arsel')).toHaveValue('auto')
+  await expect(recover).toHaveCount(0)
+  await expect(page.locator('#arinfo')).toContainText(height+'×'+width)
+  if(ratio==='9:19.5')await page.screenshot({path:test.info().outputPath('rotation.jpg')})
+ }
+})
+
+test('The combat clock stays together and the fatal card fits on narrow screens',async({page})=>{
+ await page.evaluate(()=>{S.ch='war';S.d=0;start()})
+ await page.waitForSelector('.fcard')
+ await page.evaluate(()=>{G.floor=10;fight(true)})
+ await page.waitForSelector('.arena')
+ await page.evaluate(()=>{
+  clearInterval(IV)
+  B.anim=B.lock=B.wt=0
+  B.hand=['a3','h1','a5','a8','d1']
+  B.intent=bspCard(0,1)
+  bt()
+ })
+ for(const [width,height] of [[1000,800],[320,568]]){
+  await page.setViewportSize({width,height})
+  const clock=page.locator('.waitClock')
+  await expect(clock).toContainText(/\d+秒/)
+  expect(await clock.evaluate(el=>el.getClientRects().length===1&&el.parentElement.offsetHeight<=el.offsetHeight+4)).toBe(true)
+ }
+ await page.evaluate(()=>{
+  B.over=1;G.hp=0
+  G.kill={e:B.e.n,em:B.e.e,c:B.intent.n,cd:B.intent,dmg:50}
+  lose()
+ })
+ for(const [width,height] of [[390,845],[360,800],[360,840]]){
+  await page.setViewportSize({width,height})
+  await expect(page.locator('#app .rescols .panel .card2').first()).toBeInViewport({ratio:0.99})
+  await expect.poll(()=>page.locator('.rescols .panel').first().evaluate(el=>el.scrollWidth-el.clientWidth)).toBe(0)
+ }
+})

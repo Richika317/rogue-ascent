@@ -67,7 +67,6 @@ window.Stage=(()=>{
   if(/^強化 ★/.test(key))return text.replace('強化',t('強化'))
   if(/^（効果×/.test(key))return text.replace('効果','')
   if(/^戦闘スピード：/.test(key))return text.replace('戦闘スピード：',t('戦闘スピード：'))
-  if(/^現在の画面：/.test(key))return ['','Screen','屏幕','화면'][lang]+' '+key.match(/\d+×\d+/)?.[0]
   if(/^端末：/.test(key))return ['','Device','设备','기기'][lang]+' · '+navigator.platform
   if(/^\d+階( 攻略中)?$/.test(key))return key.replace('階','F').replace('攻略中',t('攻略中'))
   if(/^敵の強さ ×/.test(key))return text.replace('敵の強さ',t('敵の強さ'))

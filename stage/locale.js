@@ -255,6 +255,11 @@ HP・MP満タン|HP and MP full|生命和魔力已满|HP·MP 가득 참
 注意！|Danger!|注意！|주의!
 シャッフル|Shuffle|洗牌|셔플
 行動できる！|Your turn|你的回合|내 차례
+表示領域|Viewport|显示区域|표시 영역
+ゲーム画面比|Game ratio|游戏比例|게임 비율
+自動に戻す|Use auto|恢复自动|자동으로 복귀
+行動可能|Ready|可行动|행동 가능
+秒|s|秒|초
 時間停止中|Paused|暂停|시간 정지
 制限なし|Unlimited|无限|무제한
 カード配布まで…|Dealing…|发牌中…|카드 배분 중…
