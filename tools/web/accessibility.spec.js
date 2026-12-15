@@ -6,7 +6,7 @@ for (const [width,height] of [[390,844],[844,390]]) {
     await page.addInitScript(()=>localStorage.setItem('mf-locale','ja'))
     await page.setViewportSize({width,height})
     await page.route('**/*',r=>new URL(r.request().url()).origin==='http://127.0.0.1:8077'?r.continue():r.abort())
-    await page.goto('http://127.0.0.1:8077/',{waitUntil:'domcontentloaded'})
+    await page.goto('http://127.0.0.1:8077/?nointro',{waitUntil:'domcontentloaded'})
     await expect(page.getByRole('button',{name:'冒険に出る'})).toBeVisible({timeout:150000})
     const {violations}=await new AxeBuilder({page}).analyze()
     await info.attach('axe',{body:JSON.stringify(violations),contentType:'application/json'})

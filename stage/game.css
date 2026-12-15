@@ -58,3 +58,29 @@ body:has(.reel) #gban{display:none!important}
 .gallery .gScene{height:min(44dvh,415px);isolation:isolate}
 .gallery .gScene b{background:#050919b8;padding:3px 9px}
 @media(max-height:490px){.gallery .gScene{height:calc(100dvh - 204px);min-height:85px}.gallery{max-height:98dvh;overflow:auto}.gallery label{padding:0 5px}}
+#mfFilm{position:fixed;inset:0;background:#04050b;z-index:2147483646;touch-action:manipulation;user-select:none;display:grid;place-items:center;cursor:pointer}
+#mfFilm video{width:100%;height:100%;position:absolute;inset:0;object-fit:contain;pointer-events:none}
+#mfFilm span,#mfFilm button{position:absolute;bottom:max(4%,env(safe-area-inset-bottom));color:#ffedca;font:14px system-ui;background:#070e1c99;border-radius:6px;padding:9px}
+#mfFilm span{right:4%}#mfFilm button{left:4%;font-size:20px}
+.mfDust{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:2}
+.mfDust i{position:absolute;bottom:-2%;border-radius:50%;aspect-ratio:1;background:#ffedb6;box-shadow:0 0 6px 2px #f9a84b;animation:drift 11s linear infinite}
+@keyframes drift{0%,100%{opacity:0}18%,64%{opacity:.76}36%,78%{opacity:.19}50%{transform:translate(-35px,-48vh)}100%{transform:translate(24px,-106vh)}}
+.mfShine{position:absolute;display:block;pointer-events:none;mask:url(../images/ui/title_logo.png) center/contain no-repeat;background:linear-gradient(112deg,transparent 39%,#ffe49166 46%,#fff9dff5 49%,#fff3b033 52%,transparent 58%) 100% 0/320% 100%;animation:shimmer 7s ease-in-out infinite}
+@keyframes shimmer{0%,10%{background-position:100% 0}37%,100%{background-position:0 0}}
+.reel .skillArt{position:absolute;left:25%;top:36%;translate:-50% -50%;height:46%;width:42%;display:flex;align-items:center;justify-content:center;gap:2%;pointer-events:none}
+.reel .skillArt img{height:100%;max-width:100%;object-fit:contain;filter:drop-shadow(0 0 17px var(--accent))}
+.reel .skillArt.trio img{width:31%;height:auto}
+.reel .skillArt:not(.trio) img{rotate:-8deg}
+.reel.skills .line{top:64%;text-align:center;font-size:clamp(18px,2.56vw,42px)}
+.reel .skillArt:empty,.reel.done .skillArt{display:none}
+@media(orientation:portrait){
+ .reel .skillArt{left:22%;height:27%;top:45%}
+ .reel .skillArt.trio{left:50%;width:94%;top:50%}
+ .reel.skills .line{font-size:5.2vw;top:64%}
+}
+.reel .skillArt.trio img{filter:drop-shadow(0 0 9px #85daff) drop-shadow(0 2px 3px #080812);max-height:100%}
+.reel.skills .card-particles{opacity:.8}
+@media(prefers-reduced-motion:no-preference){
+ .mfDust::after{content:"";position:absolute;top:9%;left:83%;width:clamp(45px,10vw,140px);height:2px;background:linear-gradient(90deg,#fffbea,#b8eaff8c,transparent);rotate:-24deg;filter:drop-shadow(0 0 5px #b4f3ff);animation:meteorTrail 14s linear infinite}
+ @keyframes meteorTrail{0%,19%{opacity:0;transform:translateX(0)}20%{opacity:1}24%,100%{opacity:0;transform:translateX(-34vw)}}
+}

@@ -5,7 +5,7 @@ test('Card registry, rendering and character introductions',async({page})=>{
  page.on('pageerror',err=>errors.push(err.message))
  await page.route('**/*',r=>r.request().url().startsWith('http://127.0.0.1:8077/')?r.continue():r.abort())
  await page.setViewportSize({width:844,height:390})
- await page.goto('http://127.0.0.1:8077/?lite',{waitUntil:'domcontentloaded'})
+ await page.goto('http://127.0.0.1:8077/?lite&nointro',{waitUntil:'domcontentloaded'})
  await page.waitForSelector('.ttl')
  await page.waitForTimeout(600)
  if(await page.locator('#nmi').count()){await page.fill('#nmi','Test');await page.press('#nmi','Enter')}
@@ -68,4 +68,17 @@ test('Seven composited film strips decode and the previous effect remains select
  expect(frames).toEqual(Array(7).fill([3200,2400]))
  await page.locator('dialog input').last().check()
  await expect(page.locator('.legacyFx')).toBeVisible()
+})
+test('Opening requires three rapid taps and reveals the title',async({page})=>{
+ await page.route('**/*',r=>r.request().url().startsWith('http://127.0.0.1:8077/')?r.continue():r.abort())
+ // Stub the media clock so this test also works on builds without H.264.
+ await page.addInitScript(()=>{HTMLMediaElement.prototype.play=()=>Promise.resolve()})
+ await page.route('**/opening.mp4*',async r=>{await new Promise(resolve=>setTimeout(resolve,3000));await r.abort()})
+ await page.goto('http://127.0.0.1:8077/?opening&lite',{waitUntil:'domcontentloaded'})
+ const overlay=page.locator('#mfFilm')
+ await expect(overlay).toBeVisible()
+ const state=await overlay.evaluate(e=>{e.click();e.click();const afterTwo=e.isConnected;e.click();return [afterTwo,e.isConnected]})
+ expect(state).toEqual([true,false])
+ await expect(page.locator('.ttl')).toBeVisible({timeout:30000})
+ await expect(page.locator('.mfDust')).toHaveCount(1)
 })

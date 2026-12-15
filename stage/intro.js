@@ -22,7 +22,7 @@ window.stageIntro=function(){
  const tr=(...v)=>v[['ja','en','zh','ko'].indexOf(document.documentElement.lang)]||v[0]
  const name=tr(c.n,en,Stage.t(c.n),Stage.t(c.n))
  const caption=tr(line1,Stage.t(c.cl)+'  /  HP '+c.hp,Stage.t(c.cl)+'  /  HP '+c.hp,Stage.t(c.cl)+'  /  HP '+c.hp)
- const action=tr(line2,Stage.t(CARDS[id].n),Stage.t(CARDS[id].n),Stage.t(CARDS[id].n))
+
  S.d=0
  ui(`<section id="ci" class="reel" style="--accent:${color};background-image:url(images/bg/${bg}.jpg)">
  <div class="halo">${icon}</div><img class="pose" src="${file}_st.png" alt=""><img class="pose" src="${pose}.png" alt=""><img class="pose" src="${file}_bu.png" alt="">
@@ -30,7 +30,38 @@ window.stageIntro=function(){
  <button class="rb">${Stage.t('戻る')}</button><span class="skip">${tr('3回タップでスキップ','Tap 3 times to skip','连点3次跳过','세 번 탭하여 건너뛰기')}</span>
  <button class="pri depart" hidden disabled>${tr('冒険へ出る','Start adventure','开始冒险','모험 시작')}  ›</button><div class="progress"></div></section>`)
  const e=document.getElementById('ci'),poses=e.querySelectorAll('img'),go=e.querySelector('.depart'),line=e.querySelector('.line'),back=e.querySelector('.rb')
- const timers=[],hits=[]
+ const timers=[],hits=[],pool=SPOOL[k].slice()
+ const display=document.createElement('div')
+ display.className='skillArt'+(k==='slime'?' trio':'')
+ e.append(display)
+ const imgFor=key=>key.startsWith('tf')?'images/enemies/'+BI['bsp'+key.slice(2)]:'images/cards/spw4_'+key.slice(3)+'.png'
+ for(const key of pool){const pre=new Image();pre.src=imgFor(key)}
+ const clearFX=()=>e.querySelectorAll('.card-particles').forEach(cv=>cv.remove())
+ function special(i){
+  const group=k==='slime'?pool.slice(3*i,3*i+3):[pool[i]]
+  clearFX()
+  e.classList.add('skills')
+  display.replaceChildren()
+  for(const key of group){
+   const pic=document.createElement('img');pic.dataset.skill=key;pic.src=imgFor(key);pic.alt=Stage.t(CARDS[key].n)
+   display.append(pic)
+   if(Stage.enabled())pic.animate([{transform:'translate(-65%,35%) scale(.26) rotate(-29deg)',opacity:0},{transform:'scale(1.1) rotate(7deg)',opacity:1,offset:.34},{transform:'scale(1)'}],{duration:650})
+  }
+  line.querySelector('small').textContent='✦  SPECIAL   0'+(i+1)+'   /   03  ✦'
+  shot(1,group.map(key=>Stage.t(CARDS[key].n).replace(/へ変身$/,'')).join('  ·  '))
+  if(Stage.enabled())poses[1].animate([{transform:'translateX(9%) scale(1)'},{transform:'translateX(-6%) scale(1.2)',offset:.37},{transform:'scale(1.07)'}],{duration:1620})
+  if(group.length===3){
+   if(!mute)SE.cast?.()
+   return
+  }
+  group.forEach((key,j)=>wait(390+j*135,()=>{
+   if(!Stage.enabled())return
+   const r=e.getBoundingClientRect()
+   const px=r.width<r.height?.23:.26
+   window.CardFX?.show(key,{left:r.width*px,top:r.height*(r.width<r.height?.47:.36),width:0,height:0},true,e)
+  }))
+  if(i<2)wait(1680,()=>CardFX.prepare(pool[(i+1)*(k==='slime'?3:1)]))
+ }
  let stopped=false
  function wait(ms,fn){timers.push(setTimeout(()=>{if(e.isConnected&&!stopped)fn()},ms))}
  function shot(i,word){
@@ -41,7 +72,7 @@ window.stageIntro=function(){
  function end(skip){
   if(stopped)return
   stopped=true;timers.forEach(clearTimeout);ciBgmStop(1)
-  e.classList.add('done')
+  clearFX();e.classList.remove('skills');e.classList.add('done')
   line.querySelector('small').textContent='◆　'+Stage.t(c.cl)+'　◆'
   if(skip)shot(2,name)
   go.hidden=false
@@ -57,8 +88,8 @@ window.stageIntro=function(){
   if(hits.length>=3)end(true)
  })
  shot(0,caption);ciBgm(music)
- wait(3600,()=>{shot(1,action);e.classList.add('strike')})
- wait(4150,()=>{const r=e.getBoundingClientRect();window.CardFX?.show(id,{left:r.width*.31,top:r.height*.36,width:0,height:0},false)})
- wait(7600,()=>{e.classList.remove('strike');line.querySelector('small').textContent='✦　'+en.toUpperCase()+'　✦';shot(2,name);e.classList.add('closeup')})
+ if(Stage.enabled())CardFX.prepare(pool[0])
+ for(let i=0;i<3;i++)wait(1370+i*2070,()=>special(i))
+ wait(7600,()=>{clearFX();display.replaceChildren();e.classList.remove('skills');line.querySelector('small').textContent='✦　'+en.toUpperCase()+'　✦';shot(2,name);e.classList.add('closeup')})
  wait(10000,()=>end(false))
 }
