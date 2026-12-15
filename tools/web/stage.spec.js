@@ -446,3 +446,39 @@ test('Lethal combo leads to one boss or final-form defeat and one victory',async
  }
  expect(errors).toEqual([])
 })
+
+test('Debug previews return without starting or changing an adventure',async({page})=>{
+ test.setTimeout(90000)
+ const errors=[]
+ page.on('pageerror',err=>errors.push(err.message))
+ await page.route('https://**',r=>r.abort())
+ await page.setViewportSize({width:390,height:844})
+ await page.goto('http://127.0.0.1:8077/?lite&nointro',{waitUntil:'domcontentloaded'})
+ await page.waitForSelector('.ttl')
+ await page.waitForTimeout(700)
+ if(await page.locator('#nmi').count()){await page.fill('#nmi','Test');await page.press('#nmi','Enter')}
+ await page.locator('.dbgv').click()
+ await page.getByRole('button',{name:'演出',exact:true}).click()
+ const saved=()=>page.evaluate(()=>[localStorage.getItem('hyakusou_run'),JSON.stringify(S),JSON.stringify(G)])
+ const before=await saved()
+ const tab=page.locator('.previewMenu')
+ await expect(tab.locator('[data-hero]')).toHaveCount(12)
+ await tab.getByText('オープニング').click()
+ await page.waitForFunction(()=>document.querySelector('#mfFilm video')?.currentTime>0)
+ await page.locator('#mfFilm .previewBack').click()
+ await tab.locator('[data-hero=slime]').click()
+ await page.evaluate(()=>{for(let i=0;i<3;i++)document.querySelector('#ci').click()})
+ await expect(page.locator('.depart')).toHaveText('もう一度')
+ await page.locator('.depart').click()
+ await page.locator('.reel .rb').click()
+ await tab.getByText('カード・技エフェクト').click()
+ await page.locator('dialog.gallery button').first().click()
+ await page.setViewportSize({width:844,height:390})
+ for(const name of ['祈り','宿屋','通常敵']){
+  await tab.getByText(name,{exact:true}).click()
+  await page.waitForSelector('.previewAgain')
+  await page.locator('.scenePreview .previewBack').click()
+ }
+ expect(await saved()).toEqual(before)
+ expect(errors).toEqual([])
+})

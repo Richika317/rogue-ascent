@@ -13,8 +13,8 @@ const cast={
  gori:['gori','sea','#ffd764','♣','sp_g3','勝負は、五ターンに一度。','今だ！　大きく賭けるぞ！','Gorainawo','Performer'],
  far:['war','dungeon','#ff9059','⚙','a24','整備完了。出力、最大。','道がないなら、正面から切り開く。','Farisio','Mechanic']
 }
-window.stageIntro=function(){
- const k=S.ch,c=CH[k],d=cast[k]
+window.stageIntro=function(k=S.ch,exitPreview){
+ const c=CH[k],d=cast[k]
  if(!d)return charIntro()
  const [music,bg,color,icon,id,line1,line2,en,role]=d
  const file='images/chars/'+c.st.replace(/_st$/,'')
@@ -23,7 +23,7 @@ window.stageIntro=function(){
  const name=tr(c.n,en,Stage.t(c.n),Stage.t(c.n))
  const caption=tr(line1,Stage.t(c.cl)+'  /  HP '+c.hp,Stage.t(c.cl)+'  /  HP '+c.hp,Stage.t(c.cl)+'  /  HP '+c.hp)
 
- S.d=0
+ if(!exitPreview)S.d=0
  ui(`<section id="ci" class="reel" style="--accent:${color};background-image:url(images/bg/${bg}.jpg)">
  <div class="halo">${icon}</div><img class="pose" src="${file}_st.png" alt=""><img class="pose" src="${pose}.png" alt=""><img class="pose" src="${file}_bu.png" alt="">
  <div class="line"><small>◆　${en.toUpperCase()}　◆</small><strong></strong></div>
@@ -79,8 +79,9 @@ window.stageIntro=function(){
   if(skip)setTimeout(()=>{go.disabled=false},550)
   else go.disabled=false
  }
- back.onclick=()=>{timers.forEach(clearTimeout);ciBgmStop(1);S.step=1;selR()}
- go.onclick=()=>{if(!stopped||go.disabled)return;go.disabled=true;back.disabled=true;ciGo()}
+ if(exitPreview)go.textContent='もう一度'
+ back.onclick=()=>{timers.forEach(clearTimeout);ciBgmStop(1);if(exitPreview)return exitPreview();S.step=1;selR()}
+ go.onclick=()=>{if(!stopped||go.disabled)return;go.disabled=true;back.disabled=true;if(exitPreview)return stageIntro(k,exitPreview);ciGo()}
  e.addEventListener('click',ev=>{
   if(ev.target.closest('button')||stopped)return
   const now=performance.now();hits.push(now)

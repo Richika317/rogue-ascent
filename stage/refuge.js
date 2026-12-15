@@ -159,6 +159,17 @@ window.Refuge=(()=>{
   raf=requestAnimationFrame(tick)
   return stop
  }
+ function gains(hp,fullHP,mp,fullMP){
+   const gains=document.createElement('div')
+   gains.className='restGains'
+   for(const [key,old,current] of [['HP',hp,fullHP],['MP',mp,fullMP]]){
+    const row=document.createElement('div')
+    row.style.setProperty('--before',Math.min(1,old/Math.max(1,current)))
+    row.innerHTML='<b>'+key+'</b><i></i><strong>+'+Math.max(0,current-old)+'</strong>'
+    gains.append(row)
+   }
+   return gains
+ }
  function stay(){
   const session=window.INN={st:0}
   const run=G,hp=G.hp,mp=G.mp
@@ -172,18 +183,10 @@ window.Refuge=(()=>{
    const result=document.querySelector('[data-inn]')
    result.classList.add('innDawn')
    if(canvas)result.prepend(canvas)
-   const gains=document.createElement('div')
-   gains.className='restGains'
-   for(const [key,old,current] of [['HP',hp,G.hp],['MP',mp,G.mp]]){
-    const row=document.createElement('div')
-    row.style.setProperty('--before',Math.min(1,old/Math.max(1,current)))
-    row.innerHTML='<b>'+key+'</b><i></i><strong>+'+Math.max(0,current-old)+'</strong>'
-    gains.append(row)
-   }
-   result.querySelector('button').before(gains)
+   result.querySelector('button').before(gains(hp,G.hp,mp,G.mp))
    try{SE.heal()}catch{}
   }
   if(!scene(host,true,finish))finish()
  }
- return {scene,stay}
+ return {scene,stay,gains}
 })()

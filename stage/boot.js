@@ -1,8 +1,8 @@
 // Start in parallel with asset loading. The title waits for the movie or a skip.
-window.playOpening=function(){
+window.playOpening=function(preview=false){
  const args=new URLSearchParams(location.search)
- if(!window.Stage||Stage.classic||args.has('effects')||args.has('nointro')||window.__fsim||
-    (!args.has('opening')&&(matchMedia('(prefers-reduced-motion: reduce)').matches||navigator.connection?.saveData)))return Promise.resolve()
+ if(!preview&&(!window.Stage||Stage.classic||args.has('effects')||args.has('nointro')||window.__fsim||
+    (!args.has('opening')&&(matchMedia('(prefers-reduced-motion: reduce)').matches||navigator.connection?.saveData))))return Promise.resolve()
  return new Promise(resolve=>{
   const panel=document.createElement('div'),clip=document.createElement('video')
   panel.id='mfFilm'
@@ -11,7 +11,7 @@ window.playOpening=function(){
   tip.textContent=({ja:'3回タップでスキップ',zh:'连点3次跳过',ko:'세 번 탭하여 건너뛰기'})[lang]||'Tap 3 times to skip'
   const speaker=document.createElement('button')
   speaker.setAttribute('aria-label','Sound')
-  clip.src='stage/opening.mp4?v=934';clip.playsInline=true;clip.muted=true
+  clip.src='stage/opening.mp4?v=934';clip.playsInline=true;clip.muted=!preview||mute
   clip.volume=Math.min(1,typeof VOL!=='undefined'?VOL.bgm:.5)
   panel.append(clip,speaker,tip);document.body.append(panel)
   const taps=[]
@@ -23,7 +23,14 @@ window.playOpening=function(){
   }
   const deadline=setTimeout(stop,44000)
   clip.onerror=stop
+ if(preview){
+  const back=document.createElement('button')
+  back.className='previewBack';back.textContent='戻る'
+  back.onclick=ev=>{ev.stopPropagation();stop()}
+  panel.append(back)
+ }
  clip.onended=()=>{
+  if(preview)return stop()
   if(ended)return
   ended=true
   clearTimeout(deadline)
