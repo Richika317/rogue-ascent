@@ -1,4 +1,5 @@
 # ローグ・アセント 開発ルール
+Codexの作業を引き継ぐときは、最初に [CODEX_HANDOFF.md](CODEX_HANDOFF.md) と HANDOFF.md を読み、現在のブランチと公開版を区別すること。
 
 - ユーザーは日本語話者。返事は日本語で短く、結果から先に。
 - 「更新」と言われたら公開（main に push → GitHub Pages）。言われるまでは公開しない。
