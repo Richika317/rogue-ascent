@@ -239,12 +239,164 @@ function sound(p,id){
 }
 // Offline-rendered light passes. Keep only the most recent decoded sheet on mobile.
 const featured={sp_w1:'astral',sp_m1:'fire',sp_m2:'bolt',sp_m3:'ice',sp_p1:'heal',grv:'void',a1:'blade'}
-const films=Object.fromEntries(Object.keys(profiles).map(id=>[id,featured[id]||id]))
+const guards=new Set(["c1", "w1", "d1", "d2", "d3", "gd1", "iga", "du1", "du2", "mb1", "sp_v2"])
+// Contact frames from tools/vfx/expand.py. Tied to the frame actually presented.
+const cues={
+ a1:[[6,"slash"]],
+ sp_w1:[[6,"crit"]],
+ sp_m1:[[6,"fire"]],
+ sp_m2:[[3,"bolt"],[7,"bolt"]],
+ sp_m3:[[6,"ice"]],
+ sp_p1:[[6,"heal"]],
+ grv:[[12,"grv"]],
+ a2:[[8,"crit"],[10,"fire"]],
+ a3:[[9,"slash"]],
+ a4:[[11,"fire"]],
+ a5:[[6,"bolt"],[8,"bolt"]],
+ a6:[[7,"pierce"]],
+ a7:[[7,"grv"],[10,"grv"],[13,"grv"]],
+ a8:[[6,"pierce"],[12,"pierce"],[18,"pierce"]],
+ a9:[[8,"cast"],[10,"grv"],[13,"grv"],[16,"grv"]],
+ a10:[[5,"slash"],[9,"slash"],[13,"slash"],[17,"slash"]],
+ a11:[[6,"fire"],[8,"fire"],[10,"fire"],[12,"fire"],[14,"fire"],[16,"fire"]],
+ a12:[[6,"slash"],[9,"slash"],[12,"slash"],[15,"slash"],[18,"slash"]],
+ a13:[[6,"crit"],[8,"crit"],[10,"crit"],[12,"crit"],[14,"crit"],[16,"crit"],[18,"crit"],[20,"slash"]],
+ a14:[[5,"slash"],[7,"slash"],[9,"slash"],[10,"slash"],[12,"slash"],[14,"slash"],[16,"slash"],[18,"slash"],[19,"slash"],[21,"slash"]],
+ a15:[[6,"grv"],[9,"slash"],[13,"slash"],[17,"slash"]],
+ a16:[[11,"ice"]],
+ a17:[[8,"fire"],[12,"fire"],[16,"fire"],[20,"fire"],[21,"crit"]],
+ a18:[[11,"slash"]],
+ a19:[[7,"bolt"],[8,"bolt"],[9,"bolt"],[14,"crit"],[18,"slash"],[20,"slash"]],
+ a20:[[10,"cast"]],
+ a21:[[6,"grv"],[13,"ice"],[18,"fire"]],
+ a22:[[7,"slash"]],
+ a23:[[6,"pierce"],[10,"pierce"]],
+ a24:[[8,"slash"],[12,"fire"],[14,"fire"],[16,"fire"]],
+ a25:[[10,"slash"],[14,"crit"]],
+ sb1:[[7,"ice"],[9,"slash"],[10,"slash"]],
+ h1:[[8,"heal"]],
+ h2:[[6,"heal"],[10,"heal"],[15,"heal"]],
+ h3:[[10,"drop"],[16,"heal"]],
+ h4:[[11,"heal"]],
+ h5:[[8,"cast"],[14,"heal"],[16,"heal"],[18,"heal"]],
+ ap1:[[7,"slash"],[10,"slash"],[12,"fire"]],
+ mu1:[[8,"cast"],[13,"cast"]],
+ dn1:[[8,"grv"],[11,"slash"]],
+ po1:[[9,"cast"]],
+ po2:[[7,"cast"],[14,"grv"],[16,"grv"],[18,"grv"]],
+ pa1:[[8,"bolt"],[11,"bolt"],[16,"bolt"]],
+ fz1:[[7,"ice"],[10,"ice"],[13,"ice"],[16,"ice"],[17,"ice"]],
+ sl1:[[10,"cast"]],
+ fk1:[[6,"cast"],[11,"cast"],[13,"slash"]],
+ fk2:[[6,"heal"],[8,"heal"],[10,"heal"],[12,"heal"],[14,"heal"]],
+ fk3:[[6,"slash"],[9,"slash"],[13,"fire"]],
+ fk4:[[11,"crit"],[12,"crit"],[13,"crit"],[14,"ice"]],
+ gl1:[[9,"grv"],[16,"grv"]],
+ gl2:[[6,"bolt"],[9,"bolt"],[12,"bolt"],[15,"bolt"],[18,"bolt"],[21,"bolt"]],
+ va1:[[6,"slash"],[14,"slash"]],
+ va2:[[6,"cast"],[12,"slash"],[14,"slash"],[16,"slash"],[18,"slash"]],
+ sp_w2:[[6,"slash"],[12,"slash"],[18,"slash"],[19,"crit"]],
+ sp_w3:[[6,"def"],[11,"crit"],[15,"fire"]],
+ sp_p2:[[7,"fire"],[8,"fire"],[9,"fire"],[12,"fire"],[13,"fire"],[14,"fire"],[15,"fire"],[16,"fire"],[17,"fire"],[19,"heal"]],
+ sp_p3:[[8,"cast"],[14,"heal"],[15,"heal"],[16,"heal"],[17,"heal"],[18,"heal"]],
+ sp_r1:[[5,"cast"],[7,"pierce"],[10,"pierce"],[13,"pierce"],[15,"bolt"]],
+ sp_r2:[[6,"slash"],[10,"slash"],[14,"slash"],[16,"cast"]],
+ sp_r3:[[6,"grv"],[14,"slash"],[18,"fire"]],
+ sp_g1:[[5,"fire"],[8,"fire"],[11,"fire"],[14,"fire"],[17,"fire"],[20,"fire"],[21,"crit"]],
+ sp_g2:[[6,"heal"],[12,"crit"],[15,"crit"],[19,"heal"]],
+ sp_g3:[[6,"crit"],[9,"crit"],[12,"crit"],[15,"bolt"],[18,"fire"],[19,"fire"],[20,"fire"],[21,"fire"],[22,"fire"]],
+ sp_v1:[[7,"cast"],[12,"heal"],[13,"heal"],[14,"heal"],[15,"heal"],[16,"heal"],[18,"slash"],[20,"slash"],[22,"slash"]],
+ sp_v3:[[7,"drop"],[10,"drop"],[13,"drop"],[15,"heal"],[19,"heal"]],
+ sp_x1:[[6,"slash"],[9,"slash"],[12,"slash"],[15,"slash"],[17,"def"],[18,"slash"]],
+ sp_x2:[[6,"ice"],[12,"crit"],[17,"bolt"],[18,"bolt"],[19,"bolt"]],
+ sp_x3:[[6,"cast"],[12,"bolt"],[13,"bolt"],[14,"bolt"],[15,"bolt"],[16,"bolt"],[17,"bolt"],[19,"crit"]],
+ sp_a1:[[6,"crit"],[7,"crit"],[8,"crit"],[9,"crit"],[10,"crit"],[11,"crit"],[12,"crit"],[13,"crit"],[14,"bolt"],[15,"bolt"],[16,"bolt"],[17,"bolt"],[18,"bolt"],[20,"heal"]],
+ sp_a2:[[6,"heal"],[9,"heal"],[10,"crit"],[12,"heal"],[14,"crit"],[15,"heal"],[16,"crit"],[18,"heal"]],
+ sp_a3:[[7,"slash"],[8,"slash"],[14,"slash"],[17,"crit"]],
+ sp_f1:[[7,"fire"],[9,"fire"],[11,"fire"],[13,"fire"],[15,"fire"],[16,"crit"],[20,"cast"]],
+ sp_f2:[[6,"cast"],[12,"fire"],[15,"slash"],[16,"slash"],[17,"slash"],[18,"slash"],[19,"slash"]],
+ sp_f3:[[6,"cast"],[9,"cast"],[12,"cast"],[13,"slash"],[15,"slash"],[17,"slash"],[19,"slash"]],
+ sp_d1:[[5,"pierce"],[7,"pierce"],[9,"pierce"],[11,"pierce"],[13,"pierce"],[15,"pierce"],[17,"pierce"],[19,"ice"]],
+ sp_d2:[[6,"cast"],[13,"pierce"],[15,"bolt"]],
+ sp_d3:[[6,"drop"],[11,"heal"],[13,"heal"],[15,"heal"],[17,"heal"]],
+ sp_u1:[[6,"grv"],[13,"slash"],[15,"slash"],[17,"slash"]],
+ sp_u2:[[5,"slash"],[6,"slash"],[7,"slash"],[12,"slash"],[13,"slash"],[14,"slash"],[17,"grv"],[18,"grv"],[19,"grv"],[20,"grv"]],
+ sp_u3:[[6,"grv"],[12,"bolt"],[17,"slash"],[19,"ice"]],
+ bsp0:[[11,"crit"],[14,"fire"],[15,"fire"],[16,"fire"],[17,"fire"]],
+ bsp1:[[6,"slash"],[10,"slash"],[14,"slash"],[18,"slash"],[19,"fire"]],
+ bsp2:[[6,"fire"],[8,"fire"],[10,"fire"],[12,"fire"],[14,"fire"],[16,"fire"],[18,"fire"]],
+ bsp3:[[7,"grv"],[12,"grv"],[17,"grv"]],
+ bsp4:[[7,"grv"],[14,"slash"]],
+ bsp5:[[7,"ice"],[8,"ice"],[9,"ice"],[10,"ice"],[11,"ice"],[12,"ice"],[13,"ice"],[14,"ice"],[17,"ice"]],
+ bsp6:[[6,"bolt"],[8,"bolt"],[10,"bolt"],[12,"bolt"],[14,"bolt"],[17,"crit"]],
+ bsp7:[[8,"slash"],[9,"slash"],[10,"slash"],[11,"slash"],[12,"slash"],[13,"slash"],[16,"bolt"],[18,"bolt"],[20,"bolt"]],
+ bsp8:[[6,"grv"],[8,"grv"],[10,"grv"],[12,"grv"],[14,"grv"],[16,"grv"],[18,"grv"]],
+ bsp9:[[6,"fire"],[8,"fire"],[10,"fire"],[12,"fire"],[14,"fire"],[16,"fire"],[17,"crit"]],
+ bsp10:[[8,"pierce"],[12,"crit"]],
+ bsp11:[[6,"cast"],[9,"cast"],[12,"cast"],[15,"slash"],[18,"slash"]],
+ bsp12:[[6,"pierce"],[11,"pierce"],[16,"pierce"],[17,"heal"]],
+ bsp13:[[8,"slash"],[12,"fire"]],
+ bsp14:[[8,"cast"],[11,"cast"],[14,"cast"],[15,"cast"],[17,"cast"]],
+ bsp15:[[6,"heal"],[8,"heal"],[10,"heal"],[12,"heal"],[15,"grv"]],
+ bsp16:[[6,"grv"],[12,"slash"],[13,"slash"],[14,"slash"]],
+ bsp17:[[5,"grv"],[7,"grv"],[9,"grv"],[11,"grv"],[13,"grv"],[15,"grv"],[17,"grv"],[19,"grv"]],
+ bsp18:[[6,"slash"],[9,"slash"],[12,"slash"],[15,"slash"],[17,"grv"],[19,"grv"]],
+ bsp19:[[8,"bolt"],[13,"heal"],[14,"heal"],[15,"heal"],[16,"heal"]],
+ bsp20:[[7,"fire"],[8,"fire"],[9,"fire"],[10,"fire"],[11,"fire"],[13,"crit"]],
+ bsp21:[[5,"bolt"],[7,"bolt"],[9,"bolt"],[11,"bolt"],[13,"bolt"],[15,"bolt"],[18,"bolt"]],
+ bsp22:[[6,"crit"],[13,"slash"],[16,"slash"]],
+ bsp23:[[6,"grv"],[14,"grv"]],
+ bsp24:[[5,"pierce"],[8,"pierce"],[11,"pierce"],[14,"pierce"],[17,"pierce"],[18,"bolt"]],
+ bsp25:[[9,"ice"],[14,"crit"],[15,"crit"]],
+ bsp26:[[6,"ice"],[8,"ice"],[10,"ice"],[12,"ice"],[14,"ice"],[16,"ice"],[18,"ice"],[19,"ice"],[20,"ice"],[21,"ice"]],
+ bsp27:[[6,"ice"],[8,"ice"],[10,"ice"],[12,"ice"],[14,"ice"],[16,"ice"],[18,"fire"]],
+ tf0:[[8,"ice"],[10,"ice"],[12,"ice"],[14,"ice"],[15,"crit"]],
+ tf1:[[9,"fire"],[11,"fire"]],
+ tf2:[[7,"fire"],[9,"fire"],[11,"fire"],[13,"fire"]],
+ tf3:[[9,"grv"],[12,"grv"],[15,"grv"]],
+ tf4:[[9,"slash"],[11,"slash"],[15,"grv"]],
+ tf5:[[8,"ice"],[11,"ice"],[14,"ice"]],
+ tf6:[[8,"bolt"],[12,"bolt"]],
+ tf7:[[9,"cast"]],
+ tf8:[[8,"grv"],[10,"grv"],[12,"grv"],[14,"grv"]],
+ tfb0:[[6,"ice"],[7,"ice"],[13,"crit"]],
+ tfb1:[[6,"slash"],[10,"slash"],[14,"slash"],[18,"slash"]],
+ tfb2:[[6,"fire"],[9,"fire"],[12,"fire"],[15,"fire"],[18,"fire"]],
+ tfb3:[[6,"grv"],[11,"grv"],[16,"grv"],[19,"heal"]],
+ tfb4:[[8,"slash"],[11,"slash"],[15,"grv"]],
+ tfb5:[[6,"ice"],[8,"ice"],[10,"ice"],[12,"ice"],[14,"ice"],[16,"ice"]],
+ tfb6:[[7,"bolt"],[10,"bolt"],[13,"bolt"],[16,"bolt"]],
+ tfb7:[[7,"slash"],[12,"slash"],[17,"slash"],[18,"cast"]],
+ tfb8:[[5,"grv"],[8,"grv"],[11,"grv"],[14,"grv"],[17,"grv"],[20,"grv"]]
+}
+const samples={ice:['ice',1],bolt:['bolt',2],fire:['fire',1.5],slash:['slash',1],crit:['crit',2],def:['def2',2],heal:['heal2',1.5],grv:['grv2',1],cast:['cast',1],drop:['drop',1],pierce:['pierce',1]}
+function preloadSound(id){
+ if(typeof smp!=='function'||mute||VOL.se<=0)return
+ const keys=new Set(cues[id]?.map(([,name])=>samples[name][0])||['def2'])
+ return Promise.all([...keys].map(k=>smp(k)))
+}
+const onsets=new WeakMap()
+function hitSound(name,count){
+ if(typeof SE==='undefined'||mute||VOL.se<=0)return
+ const [key,rate]=samples[name],buf=SMP[key]
+ if(!buf){SE.cast?.();return}
+ if(!onsets.has(buf)){
+  const data=buf.getChannelData(0)
+  let i=0
+  while(i<Math.min(data.length,buf.sampleRate*.28)&&Math.abs(data[i])<.035)i++
+  onsets.set(buf,Math.max(0,i/buf.sampleRate-.004))
+ }
+ const ctx=ac(),src=ctx.createBufferSource(),gain=ctx.createGain()
+ src.buffer=buf;src.playbackRate.value=rate
+ gain.gain.value=VOL.se*(SEG[name]||1)/Math.sqrt(Math.min(count,6))
+ src.connect(gain);gain.connect(seBus(ctx));src.start(0,onsets.get(buf))
+}
+const films=Object.fromEntries(Object.keys(profiles).filter(id=>!guards.has(id)).map(id=>[id,featured[id]||id]))
 const sheets=new Map()
 function fetchFilm(key){
  if(!sheets.has(key)){
   const img=new Image()
-  img.src='stage/vfx/'+key+'.webp'
+  img.src='stage/vfx/'+key+'.webp?v=931'
   sheets.set(key,img.decode().then(()=>img).catch(()=>{sheets.delete(key);return null}))
   if(sheets.size>(Stage.lite?1:2))sheets.delete(sheets.keys().next().value)
  }
@@ -260,29 +412,43 @@ function movie(cv,id,p,reverse,audible,scene,chain){
  const c=cv.getContext('2d')
  const done=()=>{cv.remove();live.delete(cv)}
  const timer=setTimeout(done,4500)
- fetchFilm(key).then(img=>{
+ const ready=audible?preloadSound(id):null
+ Promise.all([fetchFilm(key),Promise.race([ready,new Promise(resolve=>setTimeout(resolve,450))])]).then(([img])=>{
   clearTimeout(timer)
   if(!cv.isConnected)return done()
   if(!img){
+   if(audible)hitSound(cues[id][0][1],1)
    cv.width=cv.height=360;c.translate(180,180);frame(c,id,.42,true);setTimeout(done,380);return
   }
   const sw=img.naturalWidth/5,sh=img.naturalHeight/6
   const slow=scene?.closest('dialog')?.querySelector('input')?.checked
   const duration=(id==='a1'?740:scene?1510:1060)*(slow?2:1)
-  const start=performance.now()
-  if(audible)try{sound(p,id)}catch{}
+  let start
+  const events=cues[id]
+  let cursor=0
   const target=scene?.querySelector('img')
   if(target&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
    target.getAnimations().forEach(a=>a.cancel())
    target.animate([{filter:'brightness(1)'},{filter:'brightness(.36)',scale:1.05,offset:.16},{filter:'brightness(1.12)',scale:1.16,offset:.26},{filter:'brightness(.5)',scale:1.1,offset:.46},{filter:'brightness(1)',scale:1}],duration)
-   if(!['heal','shield','wall','wing','tea','up','stage','morph','drop'].includes(p.motif)&&key!=='void')target.animate([{translate:'0'},{translate:'-8px 3px'},{translate:'6px -2px'},{translate:'0'}],{duration:95,delay:duration*.25,iterations:3})
+   if(!['heal','shield','wall','wing','tea','up','stage','morph','drop'].includes(p.motif)&&key!=='void')target.animate([{translate:'0'},{translate:'-8px 3px'},{translate:'6px -2px'},{translate:'0'}],{duration:95,delay:duration*events[0][0]/30,iterations:3})
   }
   let last=-1
   function tick(now){
-   const t=(now-start)/duration,j=Math.floor(Math.max(0,t)*30)
+   start??=now
+   let j=Math.max(last,Math.floor(Math.max(0,now-start)*30/duration))
+   // Preserve contact frames even if the device skipped a render cycle.
+   const contact=events[cursor]?.[0]
+   if(j>contact&&j<45){
+    j=contact
+    start=now-j*duration/30
+   }
    if(j>=30||!cv.isConnected)return done()
    if(last!==j){
     last=j;c.drawImage(img,(j%5)*sw,Math.floor(j/5)*sh,sw,sh,0,0,w,h)
+    if(j===contact){
+     const [,name]=events[cursor++]
+     if(audible)hitSound(name,events.length)
+    }
     if(chain){
      c.globalCompositeOperation='lighter'
      for(let i=1;i<=Math.min(chain,2);i++){
@@ -301,6 +467,22 @@ function movie(cv,id,p,reverse,audible,scene,chain){
 function show(id,T,audible=true,parent=document.body,reverse=false,chain=0){
  const p=profiles[id]
  if(!p||!T)return false
+ if(guards.has(id)&&!parent.classList.contains('legacyFx')&&!location.search.includes('oldfx')){
+  if(audible)preloadSound(id)
+  const scene=parent.querySelector('.gScene')
+  const slow=scene?.closest('dialog')?.querySelector('input')?.checked
+  const r=scene?{left:0,top:0,width:scene.clientWidth,height:scene.clientHeight}:T
+  const shield=FXS.def(r,scene||(parent===document.body?null:parent),slow?2:1)
+  let sounded=false
+  function follow(){
+   if(!shield.isConnected||sounded)return
+   const progress=shield.getAnimations()[0]?.effect.getComputedTiming().progress
+   if(progress>=.35){sounded=true;if(audible)hitSound('def',1)}
+   else requestAnimationFrame(follow)
+  }
+  requestAnimationFrame(follow)
+  return true
+ }
  const lite=Stage.lite,cv=document.createElement('canvas'),size=Math.min(520,Math.max(220,Math.min(innerWidth,innerHeight)*.87))
  cv.width=cv.height=lite?340:540
  const c=cv.getContext('2d');if(!c)return false
@@ -360,10 +542,10 @@ function gallery(){
  replay.before(opts);opts.querySelectorAll('input')[1].onchange=e=>{dlg.classList.toggle('legacyFx',e.target.checked);play()}
  function play(){
   for(const b of shortcuts.children)b.classList.toggle('selected',b.dataset.card===select.value)
-  dlg.querySelectorAll('canvas').forEach(x=>x.remove())
+  dlg.querySelectorAll('canvas,.guardFx').forEach(x=>x.remove())
   const i=select.selectedIndex,id=select.value
   scene.querySelector('b').textContent=(i+1)+' / '+items.length+'　'+select.selectedOptions[0].textContent
-  const friendly=['heal','shield','wall','wing','tea','up','stage','morph'].includes(profiles[id]?.motif)
+  const friendly=guards.has(id)||['heal','shield','wall','wing','tea','up','stage','morph'].includes(profiles[id]?.motif)
   scene.querySelector('img').src=friendly?'images/chars/astral_st.png':'images/enemies/boss_dragon.webp'
   show(id,scene.getBoundingClientRect(),true,dlg)
  }
@@ -376,5 +558,13 @@ function gallery(){
  select.value=items.some(([id])=>id===requested)?requested:'sp_w1'
  play()
 }
-return {profiles,frame,show,resolve,gallery,films,prepare:id=>!location.search.includes("oldfx")&&films[id]&&fetchFilm(films[id])}
+function handles(card){
+ const id=resolve(card)
+ return !location.search.includes('oldfx')&&!!(films[id]||guards.has(id))
+}
+return {profiles,frame,show,resolve,gallery,films,guards,cues,handles,prepare(id){
+ if(location.search.includes('oldfx'))return
+ if(films[id]||guards.has(id))preloadSound(id)
+ return films[id]&&fetchFilm(films[id])
+}}
 })()

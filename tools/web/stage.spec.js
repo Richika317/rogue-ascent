@@ -62,15 +62,22 @@ test('All composited film strips decode and the previous effect remains selectab
  const frames=await page.evaluate(async()=>{
   const sizes=[]
   for(const id of Array.from(document.querySelectorAll("dialog select option"),o=>o.value)){
+   if(CardFX.guards.has(id))continue
    const img=await CardFX.prepare(id)
    sizes.push([img.src,img.naturalWidth,img.naturalHeight])
   }
   return sizes
  })
- expect(new Set(frames.map(([url])=>url)).size).toBe(137)
+ expect(new Set(frames.map(([url])=>url)).size).toBe(126)
  expect(frames.filter(([,w,h])=>w===3200&&h===2400)).toHaveLength(7)
- expect(frames.filter(([,w,h])=>w===2400&&h===1800)).toHaveLength(130)
+ expect(frames.filter(([,w,h])=>w===2400&&h===1800)).toHaveLength(119)
  await expect(page.locator('.fxPicks button')).toHaveCount(7)
+ const guards=await page.evaluate(()=>[...CardFX.guards])
+ expect(guards).toHaveLength(11)
+ for(const id of guards){
+  await page.selectOption('dialog select',id)
+  await expect(page.locator('.guardFx')).toHaveAttribute('src','images/fx/shield_cast.webp')
+ }
  await page.locator('dialog input').last().check()
  await expect(page.locator('.legacyFx')).toBeVisible()
 })
@@ -86,4 +93,35 @@ test('Opening requires three rapid taps and reveals the title',async({page})=>{
  expect(state).toEqual([true,false])
  await expect(page.locator('.ttl')).toBeVisible({timeout:30000})
  await expect(page.locator('.mfDust')).toHaveCount(1)
+})
+
+test('Impact audio starts on the painted contact frames at both speeds',async({page})=>{
+ test.setTimeout(60000)
+ await page.route('**/*',r=>r.request().url().startsWith('http://127.0.0.1:8077/')?r.continue():r.abort())
+ await page.goto('http://127.0.0.1:8077/?effects&card=d1',{waitUntil:'domcontentloaded'})
+ await page.waitForSelector('.fxPicks')
+ await page.locator('dialog .pri').click()
+ await page.evaluate(async()=>{
+  await Promise.all(['slash','fire','crit','heal2'].map(k=>smp(k)))
+  const draw=CanvasRenderingContext2D.prototype.drawImage
+  const start=AudioBufferSourceNode.prototype.start
+  window.contacts=[]
+  CanvasRenderingContext2D.prototype.drawImage=function(img,x,y,...rest){
+   if(img.src?.includes('/vfx/'))window.filmFrame=Math.round(x*5/img.naturalWidth+y*30/img.naturalHeight)
+   return draw.call(this,img,x,y,...rest)
+  }
+  AudioBufferSourceNode.prototype.start=function(...args){
+   if(args.length===2)window.contacts.push([window.filmFrame,Object.keys(SMP).find(k=>SMP[k]===this.buffer)])
+   return start.apply(this,args)
+  }
+ })
+ for(const id of ['sp_w2','sp_p2','a14']){
+  await page.locator('dialog input').first().setChecked(id==='sp_p2')
+  await page.evaluate(()=>{window.contacts=[]})
+  await page.selectOption('dialog select',id)
+  await page.waitForFunction(()=>window.contacts.length>0)
+  await page.waitForSelector('.gScene canvas',{state:'detached'})
+  const result=await page.evaluate(k=>({actual:window.contacts,expected:CardFX.cues[k].map(([j,s])=>[j,s==='heal'?'heal2':s])}),id)
+  expect(result.actual).toEqual(result.expected)
+ }
 })

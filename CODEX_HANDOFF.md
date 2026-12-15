@@ -1,6 +1,11 @@
 # Claude Code 向け引き継ぎ（2026-12-15）
 
-現在は experiment/all-card-films の v930。main は v925（4c2b171）。「更新」と言われるまで公開しない。
+現在は experiment/unique-vfx の v931。main は v925（4c2b171）。「更新」と言われるまで公開しない。
+
+## v931 技ごとの演出と効果音
+
+v930 の 1d15253 から実験用に分岐。最初の7素材を保持。ガード系11種は FXS.def と shield_cast.webp を共用し、それ以外の119種は tools/vfx/expand.py の shots で技別に指定。カード絵やボス絵の合成は廃止。sh_drop は8行、それ以外の sh_ 素材は7行。以前の8等分処理を戻さないこと。
+stage/cards.js の cues は各映像の0始まりの着弾フレームと音名。shots の時刻変更時は cues も合わせる。再生前に音声を読み込み、テクスチャと同じ描画ループで Web Audio を起動。通常のカード移動とカットインは維持。/?effects&card=sp_w2 で確認。戻す場合は experiment/all-card-films へ。
 
 ## v930 カード演出の映像化
 
