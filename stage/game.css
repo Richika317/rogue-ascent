@@ -51,3 +51,10 @@ body:has(.reel) #gban{display:none!important}
 .gallery select{font:inherit;min-width:0;background:#1e2845;color:white;padding:9px;flex:1;border:1px solid #b49860}
 .gallery .pri{width:100%;margin-top:5px}
 @media(max-height:460px){.gallery{padding:5px}.gallery button{min-height:30px;padding:4px 8px}.gallery .gScene{height:44dvh}}
+.fxPicks{display:flex;gap:4px;margin-top:6px}
+.fxPicks button{font:600 clamp(11px,2.6vmin,16px) system-ui;padding:6px 1px;flex:1;min-width:0;min-height:32px}
+.fxPicks .selected{color:#21140c;background:#ffe1a0}
+.gallery label{font:14px system-ui;cursor:pointer;padding:4px 8px}
+.gallery .gScene{height:min(44dvh,415px);isolation:isolate}
+.gallery .gScene b{background:#050919b8;padding:3px 9px}
+@media(max-height:490px){.gallery .gScene{height:calc(100dvh - 204px);min-height:85px}.gallery{max-height:98dvh;overflow:auto}.gallery label{padding:0 5px}}

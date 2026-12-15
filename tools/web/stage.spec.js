@@ -52,3 +52,20 @@ test('Cinema plays without changing the game save',async({page})=>{
  expect(await page.evaluate(()=>localStorage.getItem('hyakusou'))).toBeNull()
  expect(errors).toEqual([])
 })
+test('Seven composited film strips decode and the previous effect remains selectable',async({page})=>{
+ await page.setViewportSize({width:390,height:844})
+ await page.route('**/*',r=>r.request().url().startsWith('http://127.0.0.1:8077/')?r.continue():r.abort())
+ await page.goto('http://127.0.0.1:8077/?effects',{waitUntil:'domcontentloaded'})
+ await page.waitForSelector('.fxPicks')
+ const frames=await page.evaluate(async()=>{
+  const sizes=[]
+  for(const id of Object.keys(CardFX.films)){
+   const img=await CardFX.prepare(id)
+   sizes.push([img.naturalWidth,img.naturalHeight])
+  }
+  return sizes
+ })
+ expect(frames).toEqual(Array(7).fill([3200,2400]))
+ await page.locator('dialog input').last().check()
+ await expect(page.locator('.legacyFx')).toBeVisible()
+})

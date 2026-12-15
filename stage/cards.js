@@ -237,6 +237,65 @@ function sound(p,id){
  play(p.motif)
  if(p.second&&id.startsWith('sp_'))setTimeout(()=>play(p.second),155)
 }
+// Offline-rendered light passes. Keep only the most recent decoded sheet on mobile.
+const films={sp_w1:'astral',sp_m1:'fire',sp_m2:'bolt',sp_m3:'ice',sp_p1:'heal',grv:'void',a1:'blade'}
+const sheets=new Map()
+function fetchFilm(key){
+ if(!sheets.has(key)){
+  const img=new Image()
+  img.src='stage/vfx/'+key+'.webp'
+  sheets.set(key,img.decode().then(()=>img).catch(()=>{sheets.delete(key);return null}))
+  if(sheets.size>(Stage.lite?1:2))sheets.delete(sheets.keys().next().value)
+ }
+ return sheets.get(key)
+}
+function movie(cv,id,p,reverse,audible,scene,chain){
+ const key=films[id],w=640,h=400
+ cv.width=w;cv.height=h
+ cv.style.mixBlendMode='screen'
+ cv.style.aspectRatio='8/5'
+ cv.style.width=(scene?Math.min(scene.clientWidth*1.3,scene.clientHeight*2.05):Math.min(innerWidth*1.25,innerHeight*1.38,940))+'px'
+ if(reverse)cv.style.scale='-1 1'
+ const c=cv.getContext('2d')
+ const done=()=>{cv.remove();live.delete(cv)}
+ const timer=setTimeout(done,4500)
+ fetchFilm(key).then(img=>{
+  clearTimeout(timer)
+  if(!cv.isConnected)return done()
+  if(!img){
+   cv.width=cv.height=360;c.translate(180,180);frame(c,id,.42,true);setTimeout(done,380);return
+  }
+  const slow=scene?.closest('dialog')?.querySelector('input')?.checked
+  const duration=(id==='a1'?740:scene?1510:1060)*(slow?2:1)
+  const start=performance.now()
+  if(audible)try{sound(p,id)}catch{}
+  const target=scene?.querySelector('img')
+  if(target&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+   target.getAnimations().forEach(a=>a.cancel())
+   target.animate([{filter:'brightness(1)'},{filter:'brightness(.36)',scale:1.05,offset:.16},{filter:'brightness(1.12)',scale:1.16,offset:.26},{filter:'brightness(.5)',scale:1.1,offset:.46},{filter:'brightness(1)',scale:1}],duration)
+   if(!['heal','void'].includes(key))target.animate([{translate:'0'},{translate:'-8px 3px'},{translate:'6px -2px'},{translate:'0'}],{duration:95,delay:duration*.25,iterations:3})
+  }
+  let last=-1
+  function tick(now){
+   const t=(now-start)/duration,j=Math.floor(Math.max(0,t)*30)
+   if(j>=30||!cv.isConnected)return done()
+   if(last!==j){
+    last=j;c.drawImage(img,(j%5)*w,Math.floor(j/5)*h,w,h,0,0,w,h)
+    if(chain){
+     c.globalCompositeOperation='lighter'
+     for(let i=1;i<=Math.min(chain,2);i++){
+      const q=j-4*i
+      if(q>=0)c.drawImage(img,q%5*w,Math.floor(q/5)*h,w,h,180+(i%2?90:-90),80,w*.5,h*.5)
+     }
+     c.globalCompositeOperation='source-over'
+    }
+   }
+   requestAnimationFrame(tick)
+  }
+  requestAnimationFrame(tick)
+ })
+}
+
 function show(id,T,audible=true,parent=document.body,reverse=false,chain=0){
  const p=profiles[id]
  if(!p||!T)return false
@@ -253,6 +312,9 @@ function show(id,T,audible=true,parent=document.body,reverse=false,chain=0){
    scene.appendChild(cv)
  }else parent.appendChild(cv)
  live.add(cv)
+ if(films[id]&&!parent.classList.contains('legacyFx')&&!location.search.includes('oldfx')){
+  movie(cv,id,p,reverse,audible,parent.querySelector('.gScene'),chain);return true
+ }
  c.translate(cv.width/2,cv.height/2);c.scale((reverse?-1:1)*cv.width/360,cv.height/360)
  if(audible)try{sound(p,id)}catch(err){console.warn(err)}
  const start=performance.now(),duration=/^(sp_|bsp|tf)/.test(id)?1100:700
@@ -283,7 +345,19 @@ function gallery(){
  dlg.innerHTML='<div><strong>✦ '+Stage.t('カード演出')+'　'+items.length+'</strong><button>✕</button></div><div class="gScene"><img alt="" src="images/enemies/boss_dragon.webp"><b></b></div><div><button>◀</button><select aria-label="Card"></select><button>▶</button></div><button class="pri">↻ '+Stage.t('再生')+'</button>'
  const [close,prev,next,replay]=dlg.querySelectorAll('button'),select=dlg.querySelector('select'),scene=dlg.querySelector('.gScene')
  for(const [id,name] of items)select.add(new Option((id.startsWith('sp_')?'★ ':'')+Stage.t(name),id))
+ const shortcuts=document.createElement('nav')
+ shortcuts.className='fxPicks'
+ const labels=['斬撃','炎','雷','氷','回復','重力','一閃']
+ Object.keys(films).forEach((key,i)=>{
+  const b=document.createElement('button');b.textContent=labels[i];b.dataset.card=key
+  b.onclick=()=>{select.value=key;play()};shortcuts.append(b)
+ })
+ scene.before(shortcuts)
+ const opts=document.createElement('div')
+ opts.innerHTML='<label><input type="checkbox"> 0.5×</label><label><input type="checkbox"> 旧演出</label>'
+ replay.before(opts);opts.querySelectorAll('input')[1].onchange=e=>{dlg.classList.toggle('legacyFx',e.target.checked);play()}
  function play(){
+  for(const b of shortcuts.children)b.classList.toggle('selected',b.dataset.card===select.value)
   dlg.querySelectorAll('canvas').forEach(x=>x.remove())
   const i=select.selectedIndex,id=select.value
   scene.querySelector('b').textContent=(i+1)+' / '+items.length+'　'+select.selectedOptions[0].textContent
@@ -297,5 +371,5 @@ function gallery(){
  select.onchange=play;replay.onclick=play;scene.onclick=play
  document.body.appendChild(dlg);dlg.showModal();select.value='sp_w1';play()
 }
-return {profiles,frame,show,resolve,gallery}
+return {profiles,frame,show,resolve,gallery,films,prepare:id=>films[id]&&fetchFilm(films[id])}
 })()

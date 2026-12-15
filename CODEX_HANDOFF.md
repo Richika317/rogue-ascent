@@ -14,3 +14,7 @@
 - stage/cards.js は108カード＋ボス28＋重力。index.html の impactFx で描画。既存の act が数値処理を担当。新カードを追加する時は cards.js のレシピと locale.js を更新し、tools/web で npx playwright test stage.spec.js を実行する。
 - /?lite は軽量起動、/?effects は演出一覧、/stage/ は映像試写、/?classic は従来の演出と全素材先読み。stage/ 内の MP4 は既存のゲーム素材で作成した日本語版。動画中の数値は演出用。UIとカード名の一部に翻訳を適用。物語・スキル説明・バトルログは翻訳未完了。
 - スマホの先読みを削減したため、初回プレイ時に未取得の素材はネット接続が必要。アプリ向けパッケージやオフラインでの全素材配信は別途検証する。
+
+## v928 映像エフェクト試作
+
+experiment/cinematic-fx でアストインパクト、ブレイブフレア、エクスライトニング、フロストバインド、オートヒール、重力、一閃を30コマの加算用WebPシートに変更。残りはv927のまま。/?effects で7つのタブと旧演出スイッチを利用。以前の演出は /?effects&oldfx でも確認可能。作業前のブランチは experiment/astral-stage の f52d7e1。mainへは未反映。
