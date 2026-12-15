@@ -58,12 +58,38 @@ window.Stage=(()=>{
  add('AIオートプレイ','AI autoplay','自动战斗','AI 자동 플레이')
  for(const row of window.stageText.split('\n'))add(...row.split('|'))
  const t=s=>dict.get(s)?.[lang]||s
+ function label(text){
+  if(!lang)return text
+  const key=text.trim().replace(/^[^\p{L}（「\d]+/u,'')
+  if(dict.has(key))return text.replace(key,t(key))
+  if(key.endsWith('【ボス】'))return t(key.slice(0,-4))+' · '+t('ボス')
+  if(/^(物理|魔法)ダメージ /.test(key))return t(key.slice(0,2))+' '+key.split(' ')[1]
+  if(/^強化 ★/.test(key))return text.replace('強化',t('強化'))
+  if(/^（効果×/.test(key))return text.replace('効果','')
+  if(/^戦闘スピード：/.test(key))return text.replace('戦闘スピード：',t('戦闘スピード：'))
+  if(/^現在の画面：/.test(key))return ['','Screen','屏幕','화면'][lang]+' '+key.match(/\d+×\d+/)?.[0]
+  if(/^端末：/.test(key))return ['','Device','设备','기기'][lang]+' · '+navigator.platform
+  if(/^\d+階( 攻略中)?$/.test(key))return key.replace('階','F').replace('攻略中',t('攻略中'))
+  if(/^敵の強さ ×/.test(key))return text.replace('敵の強さ',t('敵の強さ'))
+  if(/^魔法・/.test(key))return t(key.slice(3))
+  if(/^シャッフル ⏱/.test(key))return '🔀 '+t('シャッフル')+(key.includes('連続不可')?' · '+t('連続不可'):' −1s')
+  if(key.startsWith('行動できる！'))return t('行動できる！')+(key.includes('時間停止中')?' · '+t('時間停止中')+' ':'')
+  if(key==='秒）')return 's'
+  if(key==='⚠時間が動き出した！'||key==='時間が動き出した！')return ['','⚠ Time resumed','⚠ 时间恢复','⚠ 시간 재개'][lang]
+  if(key==='凍っている…（あと')return ['','❄ Frozen ','❄ 冻结 ','❄ 빙결 '][lang]
+  return text
+ }
  function translate(a){
   if(!lang||!a||window.__fsim||window.AI?.on)return
   const it=document.createTreeWalker(a,NodeFilter.SHOW_TEXT)
   for(let n;n=it.nextNode();){
-   const s=n.data.trim().replace(/^[^\p{L}（「]+/u,'')
-   if(dict.has(s))n.data=n.data.replace(s,t(s))
+   if(n.parentElement.id==='nmv'||n.parentElement.closest('[aria-label="Language"]'))continue
+   const value=label(n.data)
+   if(value!==n.data)n.data=value
+  }
+  if(a.id==='st'){
+   a.querySelectorAll('#arsel optgroup').forEach((g,i)=>g.label=[[],['Landscape','Portrait'],['横屏','竖屏'],['가로','세로']][lang][i])
+   a.querySelectorAll('#arsel optgroup option').forEach(o=>o.textContent=o.value)
   }
  }
  const errors=[]
@@ -74,7 +100,12 @@ window.Stage=(()=>{
  addEventListener('error',e=>record('JS',e.lineno))
  addEventListener('unhandledrejection',()=>record('Promise'))
  function menu(){return '<div class="mfMenu"><a href="stage/">▶ '+t('映像を見る')+'</a><a href="#" onclick="event.preventDefault();CardFX.gallery()">✦ '+t('カード演出')+'</a><select aria-label="Language" onchange="Stage.locale(this.value)">'+['','ja','en','zh','ko'].map((v,i)=>'<option value="'+v+'" '+((read('locale')||'')===v?'selected':'')+'>'+[t('端末に合わせる'),'日本語','English','简体中文','한국어'][i]+'</option>').join('')+'</select></div>'}
- function options(){return menu()+'<div class="mfMenu"><label><input type="checkbox" '+(!classic?'checked':'')+' onchange="Stage.save(\'fx\',this.checked?\'on\':\'off\')">'+t('新演出')+'</label><label><input type="checkbox" '+(lite?'checked':'')+' onchange="Stage.save(\'lite\',this.checked?\'on\':\'off\')">'+t('軽量起動')+'</label><small>'+t('次回起動時に適用')+'</small><details><summary>'+t('エラー記録')+' ('+errors.length+')</summary>'+errors.map(e=>e.join(' ')).join('<br>')+'</details></div>'}
+ const skipIntro=k=>read('introOnce')==='on'&&read('seen-'+k)==='1'
+ const quickDefeat=()=>read('quickDefeat')==='on'
+ function preference(key,label){
+  return `<label><input type="checkbox" data-pref="${key}" ${read(key)==='on'?'checked':''} onchange="Stage.save(this.dataset.pref,this.checked?'on':'off')">${t(label)}</label>`
+ }
+ function options(){return menu()+'<div class="mfMenu"><label><input type="checkbox" '+(!classic?'checked':'')+' onchange="Stage.save(\'fx\',this.checked?\'on\':\'off\')">'+t('新演出')+'</label><label><input type="checkbox" '+(lite?'checked':'')+' onchange="Stage.save(\'lite\',this.checked?\'on\':\'off\')">'+t('軽量起動')+'</label><small>'+t('次回起動時に適用')+'</small><details><summary>'+t('エラー記録')+' ('+errors.length+')</summary>'+errors.map(e=>e.join(' ')).join('<br>')+'</details></div><div class="mfMenu pace">'+preference('introOnce','キャラ紹介は各キャラ初回のみ')+preference('quickDefeat','通常敵の撃破を短縮')+'</div>'}
  function impact(c,p,T){
   if(!enabled()||!window.CardFX)return false
   const id=CardFX.resolve(c)
@@ -87,5 +118,5 @@ window.Stage=(()=>{
   }
   return true
  }
- return {menu,options,impact,translate,enabled,t,save,lite,classic,locale:v=>{save('locale',v);location.reload()}}
+ return {skipIntro,quickDefeat,menu,options,impact,label,translate,enabled,t,save,lite,classic,locale:v=>{save('locale',v);location.reload()}}
 })()

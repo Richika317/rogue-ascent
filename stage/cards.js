@@ -549,7 +549,7 @@ const morph=id=>/^tf[0-8]$/.test(id)||id==='sp_u1'
 const formSrc=id=>id==='sp_u1'?'images/chars/wulfiaw_st.png':'images/enemies/'+BI[id]
 function anchor(parent,T,reverse,scene){
  if(scene)return [scene.clientWidth/2,scene.clientHeight/2,Math.min(scene.clientWidth,scene.clientHeight)]
- const actor=parent===document.body&&document.querySelector(reverse?'.arena .aenemy':'.arena .aface>img.cst')
+ const actor=parent===document.body?document.querySelector(reverse?'.arena .aenemy':'.arena .aface>img.cst'):null
  const r=actor?.getBoundingClientRect()||T
  return [r.left+r.width/2,r.top+r.height/2,Math.min(r.height||innerHeight*.5,innerHeight*.72,innerWidth*.75)]
 }
@@ -869,7 +869,18 @@ function gallery(){
  close.onclick=()=>dlg.close();dlg.onclose=()=>dlg.remove()
  prev.onclick=()=>{select.selectedIndex=(select.selectedIndex+items.length-1)%items.length;play()}
  next.onclick=()=>{select.selectedIndex=(select.selectedIndex+1)%items.length;play()}
- select.onchange=play;replay.onclick=play;scene.onclick=play
+ select.onchange=play;replay.onclick=play
+ scene.tabIndex=0
+ scene.setAttribute('role','button')
+ function resize(expand){
+  dlg.classList.toggle('expanded',expand)
+  scene.setAttribute('aria-expanded',String(expand))
+  scene.setAttribute('aria-label',Stage.t(expand?'戻る':'全画面で再生'))
+ }
+ resize(false)
+ scene.onclick=()=>{resize(!dlg.classList.contains('expanded'));play()}
+ scene.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();scene.click()}}
+ dlg.oncancel=e=>{if(dlg.classList.contains('expanded')){e.preventDefault();scene.click()}}
  document.body.appendChild(dlg);dlg.showModal()
  const requested=new URLSearchParams(location.search).get('card')
  select.value=items.some(([id])=>id===requested)?requested:'sp_w1'

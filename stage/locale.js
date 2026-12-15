@@ -156,3 +156,118 @@ window.stageText+='\n'+`オーバーナックル|Overknuckle|超重拳|오버 �
 雷獣へ変身|Become a Thunder Beast|变身雷兽|뇌수 변신
 堕天使長へ変身|Become a Fallen Angel|变身堕天使长|타락 천사장 변신
 魔王の影へ変身|Become the Shadow|变身魔王之影|마왕의 그림자 변신`
+
+window.stageText+='\n'+`AIおまかせ|AI play|自动战斗|AI 자동
+ログイン|Sign in|登录|로그인
+、データを守ろう| · Protect your save|，保护存档| · 저장 데이터 보호
+して、データを守ろう| · Protect your save|，保护存档| · 저장 데이터 보호
+新キャラクター|New hero|新角色|신규 캐릭터
+新カード|New card|新卡牌|신규 카드
+新アクセサリー|New accessory|新饰品|신규 장신구
+新スキン|New skin|新皮肤|신규 스킨
+実装|is here|登场|등장
+成長：|Growth · |成长：|성장 ·
+普通|Balanced|均衡|보통
+早熟|Early|早熟|조숙
+晩成|Late|晚成|대기만성
+大器晩成|Very late|大器晚成|후반 집중
+難しさ|Difficulty|难度|난이도
+クリティカル|Crit|暴击|치명타
+回避|Dodge|闪避|회피
+スペシャルカード|Special cards|特殊卡牌|스페셜 카드
+ボスを倒すと手に入る（強化もできる）|Defeat bosses to earn or upgrade these cards.|击败首领可获得或强化。|보스를 처치해 획득하거나 강화하세요.
+物理|Physical|物理|물리
+物理・防御|Hit & guard|攻防|공방
+魔法|Magic|魔法|마법
+回復魔法|Healing|治疗|회복 마법
+画面比|Aspect ratio|画面比例|화면 비율
+自動（近い画面比に合わせる）|Automatic (closest ratio)|自动匹配|자동 맞춤
+フルスクリーン（ボーダレス）|Full screen|全屏|전체 화면
+フルスクリーンを解除|Exit full screen|退出全屏|전체 화면 종료
+ブラウザの枠やバーを消して画面いっぱいに表示します　Escキーで解除できます|Hide browser controls. Press Esc to exit.|隐藏浏览器工具栏，按 Esc 退出。|브라우저 도구 모음을 숨깁니다. Esc로 종료합니다.
+画面いっぱいに引き伸ばす：ON|Stretch to fit · On|拉伸填满：开|화면 늘리기 · 켜짐
+画面いっぱいに引き伸ばす：OFF|Stretch to fit · Off|拉伸填满：关|화면 늘리기 · 꺼짐
+ONにすると、画面の縦横の比率が合わないときも、少し引き伸ばして余白なしで表示します（OFFでは、ずれが小さいときだけ引き伸ばします）|Fill the screen even when the aspect ratios differ.|即使比例不同也拉伸至全屏。|비율이 달라도 화면을 가득 채웁니다.
+BGM音量|Music|背景音乐|배경 음악
+SE音量|Sound effects|音效|효과음
+100%が標準です　SEはスライダーを離すとサンプル音が鳴ります|100% is the default. Release to preview sound effects.|默认音量为100%。松开滑块试听音效。|기본값은 100%입니다. 손을 떼면 효과음이 재생됩니다.
+音あり（タップでミュート）|Sound on|声音开启|소리 켜짐
+ミュート中（タップで解除）|Muted|静音|음소거
+カットイン：オン|Cut-ins · On|特写：开|컷인 · 켜짐
+カットイン：オフ|Cut-ins · Off|特写：关|컷인 · 꺼짐
+画面の揺れ：オン|Shake · On|震屏：开|화면 흔들림 · 켜짐
+画面の揺れ：オフ|Shake · Off|震屏：关|화면 흔들림 · 꺼짐
+揺れの強さ：弱|Shake · Low|震动：弱|강도 · 약
+揺れの強さ：中|Shake · Medium|震动：中|강도 · 중
+揺れの強さ：強|Shake · High|震动：强|강도 · 강
+戦闘スピード：|Battle speed |战斗速度：|전투 속도
+名前：|Name · |名字：|이름 ·
+変更|Edit|修改|변경
+履歴の共有：ON|Share runs · On|分享记录：开|기록 공유 · 켜짐
+履歴の共有：OFF|Share runs · Off|分享记录：关|기록 공유 · 꺼짐
+ONにすると、冒険が終わったときに記録が「みんなの履歴」へ投稿されます|When enabled, completed runs are posted to Community.|开启后，冒险结束时会将记录发布到公共记录。|켜면 모험 종료 시 모두의 기록에 게시됩니다.
+セーブの書き出し・読み込み|Export / import save|导出或导入存档|저장 내보내기 / 불러오기
+チュートリアルをもう一度見る|Replay tutorial|重看教程|튜토리얼 다시 보기
+セーブしてタイトルへ|Save and return to title|保存并返回标题|저장 후 타이틀로
+キャラ紹介は各キャラ初回のみ|Intros once per hero|每个角色仅首次播放介绍|캐릭터 소개 최초 1회만
+通常敵の撃破を短縮|Shorter normal defeats|缩短普通敌人退场|일반 적 처치 연출 단축
+タップでスキップ|Tap to skip|点击跳过|탭하여 건너뛰기
+全画面で再生|Play full screen|全屏播放|전체 화면 재생
+強化の確認|Confirm upgrade|确认强化|강화 확인
+強化前|Before|强化前|강화 전
+強化後|After|强化后|강화 후
+で強化|· Upgrade|强化|강화
+強化完了|Upgraded|强化完成|강화 완료
+お金が足りません|Not enough gold|金币不足|골드 부족
+カードの入れ替え|Swap cards|替换卡牌|카드 교체
+入れ替える|Swap|替换|교체
+手放す|Discard|舍弃|버리기
+入手|Receive|获得|획득
+指輪①|Ring 1|戒指①|반지①
+首飾り①|Necklace 1|项链①|목걸이①
+時間の指輪|Time Ring|时间戒指|시간의 반지
+なし|None|无|없음
+攻略中|Exploring|探索中|탐험 중
+草原|Meadow|草原|초원
+森|Forest|森林|숲
+海|Sea|大海|바다
+洞窟|Cave|洞穴|동굴
+浮島|Sky Isle|浮岛|공중섬
+神殿|Temple|神殿|신전
+宿|Inn|旅馆|여관
+宝箱|Chest|宝箱|보물 상자
+祈り|Prayer|祈祷|기도
+全回復|Full recovery|完全恢复|전체 회복
+経験値|XP|经验|경험치
+（必要経験値の50%）|(50% to level up)|（所需经验的50%）|(필요 경험치의 50%)
+お金のどれか|or gold|或金币|또는 골드
+敵と戦う|Fight|战斗|전투
+敵の強さ|Enemy power|敌人强度|적 강도
+アクセサリーが手に入るかも|Chance of an accessory|可能获得饰品|장신구 획득 기회
+カードやアクセサリーを買える|Buy cards and gear|购买卡牌与饰品|카드와 장신구 구매
+選んでもフロアは進みません|Stay on this floor|不会前往下一层|현재 층에 머무름
+HPが全回復する|Restore HP and MP|回满生命和魔力|HP와 MP 회복
+HP・MP満タン|HP and MP full|生命和魔力已满|HP·MP 가득 참
+ログ|Log|记录|기록
+敵の選択カード|Enemy move|敌方行动|적의 카드
+次|Next|下次|다음
+激昂|Rage|狂暴|격노
+注意！|Danger!|注意！|주의!
+シャッフル|Shuffle|洗牌|셔플
+行動できる！|Your turn|你的回合|내 차례
+時間停止中|Paused|暂停|시간 정지
+制限なし|Unlimited|无限|무제한
+カード配布まで…|Dealing…|发牌中…|카드 배분 중…
+先に動く|Acts first|先行动|선공
+ボス|Boss|首领|보스
+ゴーレム|Golem|魔像|골렘
+オーバーナックル|Overknuckle|重拳|오버 너클`
+window.stageText+='\n'+`階|F|层|층
+冒険へ出る|Start adventure|开始冒险|모험 시작
+強化|Upgrade|强化|강화
+連続不可|Wait|冷却中|대기
+バフ|Buff|增益|강화
+デバフ|Debuff|减益|약화
+が現れた！| appeared!|出现了！| 등장!
+あなたの「|Your |你的|나의
+防御アップ|Guard up|防御提升|방어 상승`

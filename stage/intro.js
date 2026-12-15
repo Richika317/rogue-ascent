@@ -76,7 +76,8 @@ window.stageIntro=function(k=S.ch,exitPreview){
   line.querySelector('small').textContent='◆　'+Stage.t(c.cl)+'　◆'
   if(skip)shot(2,name)
   go.hidden=false
-  if(skip)setTimeout(()=>{go.disabled=false},550)
+  if(!exitPreview)Stage.save('seen-'+k,'1')
+  if(skip)setTimeout(()=>{go.disabled=false;go.classList.add('ready')},550)
   else go.disabled=false
  }
  if(exitPreview)go.textContent='もう一度'

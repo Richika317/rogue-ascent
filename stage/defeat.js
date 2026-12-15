@@ -82,7 +82,7 @@ window.DefeatFX=(()=>{
   const cv=document.createElement('canvas'),c=cv.getContext('2d')
   if(!c||!img?.naturalWidth)return false
   const lite=Stage.lite,boss=level>=2,final=level===3
-  const duration=durations[level],impact=[.23,.38,.52,.62][level]
+  const duration=level===0&&Stage.quickDefeat()?480:durations[level],impact=[.23,.38,.52,.62][level]
   const world=final?'world_end':'rupture'
   prepare(level)
   const sprite=silhouette(img,lite?280:440)

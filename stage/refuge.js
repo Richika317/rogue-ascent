@@ -127,7 +127,7 @@ window.Refuge=(()=>{
   }
   function stop(){
    ended=true;cancelAnimationFrame(raf);clearTimeout(timer)
-   host.removeEventListener('click',complete)
+   host.removeEventListener('click',complete);tip.remove()
   }
   function complete(){
    if(ended)return
@@ -154,6 +154,10 @@ window.Refuge=(()=>{
    else raf=requestAnimationFrame(tick)
   }
   host.append(canvas)
+  const tip=document.createElement('span')
+  tip.className='restSkip'
+  tip.textContent=Stage.t('タップでスキップ')
+  if(host.id==='pry'||host.classList.contains('innFilm'))host.append(tip)
   const timer=setTimeout(complete,duration+1200)
   if(inn)host.addEventListener('click',complete)
   raf=requestAnimationFrame(tick)
