@@ -68,9 +68,10 @@ test('All composited film strips decode and the previous effect remains selectab
   }
   return sizes
  })
- expect(new Set(frames.map(([url])=>url)).size).toBe(104)
- expect(frames.filter(([,w,h])=>w===3200&&h===2400)).toHaveLength(7)
- expect(frames.filter(([,w,h])=>w===2400&&h===1800)).toHaveLength(97)
+ expect(new Set(frames.map(([url])=>url)).size).toBe(105)
+ expect(frames.filter(([,w,h])=>w===3200&&h===2400)).toHaveLength(8)
+ expect(frames.filter(([,w,h])=>w===2400&&h===1800)).toHaveLength(96)
+ expect(frames.filter(([,w,h])=>w===2880&&h===3000)).toHaveLength(1)
  await expect(page.locator('.fxPicks button')).toHaveCount(7)
  const guards=await page.evaluate(()=>[...CardFX.guards])
  expect(guards).toHaveLength(11)
@@ -153,4 +154,33 @@ test('Support effects use the caster and transformation switches at the flash',a
  await page.selectOption('dialog select','ap1')
  await page.waitForTimeout(1500)
  await expect(page.locator('.gScene>img').first()).toHaveAttribute('src',/astral_st/)
+})
+
+test('Final boss impacts and actual status changes',async({page})=>{
+ test.setTimeout(60000)
+ await page.route('**/*',r=>r.request().url().startsWith('http://127.0.0.1:8077/')?r.continue():r.abort())
+ await page.goto('http://127.0.0.1:8077/?effects&card=wend',{waitUntil:'domcontentloaded'})
+ await page.waitForSelector('.fxPicks')
+ await expect(page.locator('dialog select')).toHaveValue('wend')
+ expect(await page.evaluate(()=>[WEND(),gcard(5),bspCard(9,1)].map(CardFX.resolve))).toEqual(['wend','grv','bsp9'])
+ for(const id of ['grv','bsp9','wend']){
+  await page.selectOption('dialog select',id)
+  await expect(page.locator('.catastrophe canvas')).toBeVisible()
+  await expect(page.locator('.catastrophe')).toHaveCount(0,{timeout:8000})
+ }
+ await page.locator('.gallery button').first().click()
+ const states=await page.evaluate(()=>{
+  const T={left:100,top:100,width:100,height:100}
+  const read=()=>document.querySelector('.affliction>span')?.textContent||''
+  const old={poison:3,para:0}
+  CardFX.changes('po1',old,{...old},T,false)
+  const blocked=read()
+  CardFX.changes('po2',old,{poison:7},T,false)
+  const poison=read()
+  CardFX.changes('gl2',old,{frz:10},T,false)
+  return [blocked,poison,document.querySelector('.affliction img').src]
+ })
+ expect(states[0]).toBe('')
+ expect(states[1]).toContain('×7')
+ expect(states[2]).toContain('freeze.png')
 })

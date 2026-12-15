@@ -137,7 +137,7 @@ tfb7 spear blade:7:rain:3:5:62:112 vshield:18:still:1:0:0:98
 tfb8 tentacle void:5:pair:6:3:0:83
 """
 guards='c1 w1 d1 d2 d3 gd1 iga du1 du2 mb1 sp_v2'.split()
-original='a1 grv sp_w1 sp_m1 sp_m2 sp_m3 sp_p1'.split()
+original='a1 grv wend sp_w1 sp_m1 sp_m2 sp_m3 sp_p1'.split()
 plans={}
 for line in shots.strip().splitlines():
     key,path,*specs=line.split()

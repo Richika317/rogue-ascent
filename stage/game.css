@@ -96,3 +96,11 @@ body:has(.reel) #gban{display:none!important}
 .blessing .boons img{height:clamp(32px,calc(var(--span)*.29),70px);width:auto;max-width:none}
 .blessing>span{position:absolute;white-space:nowrap;translate:-50% 0;border:1px solid var(--tint);border-radius:16px;color:white;background:#080d20ef;padding:5px 11px;font:700 clamp(12px,2vmin,18px)/1.15 system-ui;box-shadow:0 0 13px #0009}
 .blessing i{position:absolute;width:3px;height:7px;border-radius:100%;background:white;box-shadow:0 0 6px 2px var(--tint);opacity:0}
+.supportFx.catastrophe{inset:0;width:100%;height:100%;overflow:hidden;z-index:901}
+.catastrophe canvas{position:absolute;max-width:none;height:auto;mask-image:radial-gradient(ellipse closest-side,black 68%,transparent 100%)}
+.supportFx.affliction{z-index:925;width:max-content;height:auto;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:4px}
+.affliction>img{height:clamp(42px,9vmin,76px);width:auto;max-width:none;filter:drop-shadow(0 0 9px var(--tint))}
+.affliction>span{border:1px solid var(--tint);border-bottom:3px solid var(--tint);color:var(--tint);background:#120719f5;padding:4px 12px;border-radius:6px;font:800 clamp(13px,2.3vmin,20px)/1.2 system-ui;white-space:nowrap}
+.affliction i{position:absolute;top:5%;left:50%;margin-left:50%;width:7px;height:8px;border:solid var(--tint);border-width:0 2px 2px 0;rotate:45deg;opacity:0;z-index:-1}
+.catTitle{position:absolute;inset:7% 0 auto;height:20%;display:grid;place-items:center;background-size:cover,auto 310%;background-position:center,18% 20%;background-repeat:no-repeat;color:#fff4d5;font:900 clamp(18px,4.4vmin,46px)/1.2 serif;letter-spacing:.13em;text-shadow:0 0 5px #130510,0 0 15px #ff6e28;mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent);opacity:0}
+.gScene .catTitle{font-size:clamp(14px,2.6vmin,24px)}

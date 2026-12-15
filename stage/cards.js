@@ -96,6 +96,7 @@ sp_d3 tea 96e7a9 5 0 heal
 sp_u1 moon ffa6da 3 -20 claw
 sp_u2 claw e62861 6 35 drain
 sp_u3 skull b67aff 6 0 eclipse
+wend eclipse ff6622 10 0 meteor
 grv eclipse 9442fc 6 0 down`
 for(const line of list.trim().split('\n'))add(line.split(' ')[0],line.slice(line.indexOf(' ')+1))
 const bosses=[
@@ -238,7 +239,7 @@ function sound(p,id){
  if(p.second&&id.startsWith('sp_'))setTimeout(()=>play(p.second),155)
 }
 // Offline-rendered light passes. Keep only the most recent decoded sheet on mobile.
-const featured={sp_w1:'astral',sp_m1:'fire',sp_m2:'bolt',sp_m3:'ice',sp_p1:'heal',grv:'void',a1:'blade'}
+const featured={sp_w1:'astral',sp_m1:'fire',sp_m2:'bolt',sp_m3:'ice',sp_p1:'heal',grv:'singularity',a1:'blade'}
 const guards=new Set(["c1", "w1", "d1", "d2", "d3", "gd1", "iga", "du1", "du2", "mb1", "sp_v2"])
 // Contact frames from tools/vfx/expand.py. Tied to the frame actually presented.
 const cues={
@@ -248,7 +249,8 @@ const cues={
  sp_m2:[[3,"bolt"],[7,"bolt"]],
  sp_m3:[[6,"ice"]],
  sp_p1:[[6,"heal"]],
- grv:[[12,"grv"]],
+ grv:[[3,"grv"],[15,"crit"]],
+ wend:[[2,"grv"],[11,"bolt"],[24,"ice"],[34,"crit"],[39,"fire"]],
  a2:[[8,"crit"],[10,"fire"]],
  a3:[[9,"slash"]],
  a4:[[11,"fire"]],
@@ -331,7 +333,7 @@ const cues={
  bsp6:[[6,"bolt"],[8,"bolt"],[10,"bolt"],[12,"bolt"],[14,"bolt"],[17,"crit"]],
  bsp7:[[8,"slash"],[9,"slash"],[10,"slash"],[11,"slash"],[12,"slash"],[13,"slash"],[16,"bolt"],[18,"bolt"],[20,"bolt"]],
  bsp8:[[6,"grv"],[8,"grv"],[10,"grv"],[12,"grv"],[14,"grv"],[16,"grv"],[18,"grv"]],
- bsp9:[[6,"fire"],[8,"fire"],[10,"fire"],[12,"fire"],[14,"fire"],[16,"fire"],[17,"crit"]],
+ bsp9:[[4,"fire"],[9,"fire"],[13,"crit"]],
  bsp10:[[8,"pierce"],[12,"crit"]],
  bsp11:[[6,"cast"],[9,"cast"],[12,"cast"],[15,"slash"],[18,"slash"]],
  bsp12:[[6,"pierce"],[11,"pierce"],[16,"pierce"],[17,"heal"]],
@@ -582,11 +584,148 @@ function transform(id,parent,T,audible,commit,automatic=false){
  requestAnimationFrame(step)
 }
 
-const films=Object.fromEntries(Object.keys(profiles).filter(id=>!guards.has(id)&&!morph(id)&&(!buffs[id]||id==='sp_p1')).map(id=>[id,featured[id]||id]))
+const specials={wend:"world_end",bsp9:"rupture"}
+const films=Object.fromEntries(Object.keys(profiles).filter(id=>!guards.has(id)&&!morph(id)&&(!buffs[id]||id==='sp_p1')).map(id=>[id,specials[id]||featured[id]||id]))
+const calamities={grv:[30,5,15,1650],bsp9:[30,5,13,1950],wend:[60,6,34,3550]}
+function calamity(id,parent,T,audible,impact){
+ const scene=parent.querySelector('.gScene'),host=scene||parent
+ const battle=!!impact,session=battle?B:null
+ const [frames,cols,hit,ms]=calamities[id],world=id==='wend'
+ const duration=ms*(scene?.closest('dialog')?.querySelector('input')?.checked?2:1)
+ const layer=document.createElement('div'),cv=document.createElement('canvas')
+ layer.className='catastrophe supportFx'
+ layer.style.position=scene?'absolute':'fixed'
+ host.appendChild(layer)
+ layer.appendChild(cv)
+ const banner=document.createElement('div')
+ const lord=scene||session?.e?.bn==='迷宮の主'
+ if(lord){
+  const phase=scene?3:1+(session.e.fi||0)
+  banner.className='catTitle'
+  banner.style.backgroundImage='linear-gradient(90deg,#09021500,#110420e8 54%,#09021500),url(images/enemies/boss_lord'+phase+'.webp)'
+  const labels={grv:['重力','Gravity','重力','중력'],bsp9:['大地崩壊','Earthshatter','大地崩坏','대지 붕괴'],wend:['ワールドエンド','World End','世界终焉','월드 엔드']}
+  banner.textContent=labels[id][Math.max(0,['ja','en','zh','ko'].indexOf(document.documentElement.lang.slice(0,2)))]
+  layer.appendChild(banner)
+ }
+ const c=cv.getContext('2d')
+ const events=cues[id],motion=!matchMedia('(prefers-reduced-motion: reduce)').matches
+ let applied=false,finished=false
+ function strike(){
+  if(applied)return
+  applied=true
+  if(battle&&B===session&&!B.abort)impact()
+ }
+ function done(){
+  finished=true
+  clearTimeout(timer)
+  layer.remove()
+  strike()
+ }
+ const timer=setTimeout(done,2400)
+ const audio=audible?preloadSound(id):null
+ Promise.all([fetchFilm(films[id]),Promise.race([audio,new Promise(r=>setTimeout(r,450))])]).then(([img])=>{
+  if(finished)return
+  clearTimeout(timer)
+  if(!img||!c)return done()
+  const sw=img.naturalWidth/cols,sh=img.naturalHeight/(frames/cols)
+  cv.width=sw;cv.height=sh
+  let start,last=-1,cursor=0
+  function draw(now){
+   if(!layer.isConnected||(battle&&B!==session))return done()
+   start??=now
+   let j=Math.max(last,Math.floor((now-start)*frames/duration))
+   const next=events[cursor]?.[0]
+   if(j>next&&j<frames*1.5){j=next;start=now-j*duration/frames}
+   if(j>=frames)return done()
+   if(j!==last){
+    last=j
+    const W=layer.clientWidth,H=layer.clientHeight
+    if(lord){
+     const progress=j/hit
+     banner.style.opacity=Math.max(0,Math.min(1,j/2,(.76-progress)*6))
+     banner.style.translate=motion?((progress-.32)*14)+'% 0':'0'
+    }
+    const fade=Math.min(1,j/4,(frames-1-j)/(world?10:6))
+    const size=Math.min(W*1.43,H*2.12)*(world?1.05:1)
+    const punch=motion&&j>=hit?Math.exp(-(j-hit)/4):0
+    const x=world||scene?W/2:Math.max(.28*W,Math.min(.72*W,T.left+T.width/2))
+    const y=world||scene?H/2:Math.max(.25*H,Math.min(.75*H,T.top+T.height/2))
+    layer.style.backgroundColor='rgba(3,0,13,'+fade*(world?.97:.60)+')'
+    cv.style.width=size+'px'
+    cv.style.left=x+'px';cv.style.top=y+'px'
+    cv.style.transform='translate(-50%,-50%) translate('+Math.sin(j*4)*punch*14+'px,'+Math.cos(j*3)*punch*9+'px) scale('+(1+punch*.14)+')'
+    cv.style.opacity=fade
+    c.drawImage(img,j%cols*sw,Math.floor(j/cols)*sh,sw,sh,0,0,sw,sh)
+    if(j===hit)strike()
+    if(j===next){
+     const name=events[cursor++][1]
+     if(audible)try{hitSound(name,2)}catch{}
+    }
+   }
+   requestAnimationFrame(draw)
+  }
+  requestAnimationFrame(draw)
+ }).catch(done)
+}
+const ailments={
+ atkdown:['atkdown','#ff806f','攻撃力 ↓','ATK ↓','攻击力 ↓','공격력 ↓'],
+ poison:['poison','#c3ff58','毒','Poison','中毒','중독'],
+ severe:['poison','#dd86ff','猛毒','Venom','剧毒','맹독'],
+ para:['paralysis','#ffe85b','麻痺','Paralyzed','麻痹','마비'],
+ frz:['freeze','#67eaff','氷結','Frozen','冰冻','빙결'],
+ slp:['sleep','#c7afff','睡眠','Asleep','睡眠','수면']
+}
+const previews={dn1:'atkdown',po1:'poison',po2:'severe',pa1:'para',fz1:'frz',sl1:'slp',gl1:'slp',gl2:'para',sp_r2:'poison'}
+function adverse(kind,T,player,scene,stack){
+ const info=ailments[kind]
+ if(!info)return
+ const [x,y,h]=anchor(scene||document.body,T,!player,scene)
+ const rate=scene?.closest('dialog')?.querySelector('input')?.checked?2:1
+ const el=document.createElement('div')
+ el.className='supportFx affliction'
+ el.style.cssText='position:'+(scene?'absolute':'fixed')+';--tint:'+info[1]+';left:'+x+'px;top:'+Math.max(62,y-h*.12)+'px'
+ const locale=Math.max(0,['ja','en','zh','ko'].indexOf(document.documentElement.lang.slice(0,2)))
+ el.innerHTML='<img alt="" src="images/icons/'+info[0]+'.png"><span></span>'
+ el.querySelector('span').textContent=info[locale+2]+(stack?' ×'+stack:'')
+ const root=scene||document.body
+ root.querySelectorAll('.affliction[data-side="'+player+'"]').forEach(e=>e.remove())
+ el.dataset.side=player
+ root.appendChild(el)
+ const w=el.offsetWidth/2+6
+ el.style.left=Math.max(w,Math.min(x,(scene?.clientWidth||innerWidth)-w))+'px'
+ for(let i=0;i<9;i++){
+  const mark=document.createElement('i')
+  el.appendChild(mark)
+  mark.style.left=(i-4)*14+'px'
+  mark.animate([{opacity:0,translate:'0 -68px'},{opacity:.95,offset:.4},{opacity:0,translate:'0 38px'}],{duration:700*rate,delay:(200+i%3*90)*rate})
+ }
+ const a=el.animate([{opacity:0,translate:'0 -35px'},{opacity:1,translate:'0 4px',offset:.19},{translate:'0 0',offset:.26},{opacity:1,offset:.81},{opacity:0,translate:'0 18px'}],{duration:1510*rate,delay:190*rate,fill:'backwards'})
+ a.onfinish=()=>el.remove()
+}
+function changes(id,prior,state,T,player){
+ if(!prior||!state)return
+ for(const key of ['slp','frz','para','atkdown','poison']){
+  const value=state[key]
+  if(!value||(key==='atkdown'?value===prior[key]:value<=(prior[key]||0)))continue
+  adverse(key==='poison'&&id==='po2'?'severe':key,T,player,null,key==='poison'?value:0)
+  break
+ }
+}
+
 function show(id,T,audible=true,parent=document.body,reverse=false,chain=0){
  const p=profiles[id]
  if(!p||!T)return false
  const modern=!parent.classList.contains('legacyFx')&&!location.search.includes('oldfx')
+ if(modern&&calamities[id]){
+  calamity(id,parent,T,audible)
+  return true
+ }
+ if(modern&&parent.classList.contains('gallery')){
+  const special=/^(?:tfb|bsp)([0-9]+)$/.exec(id)
+  const status=special?BSPC[+special[1]]?.st:null
+  const kind=previews[id]||({freeze:'frz',sleep:'slp'}[status]||status)
+  if(kind)adverse(kind,T,false,parent.querySelector('.gScene'))
+ }
  if(modern&&morph(id)){
   transform(id,parent,T,audible)
   return true
@@ -649,12 +788,12 @@ function show(id,T,audible=true,parent=document.body,reverse=false,chain=0){
 }
 function resolve(card){
  const id=String(card.id||card.fid||'').split('+')[0]
- return card.t==='grv'?'grv':id
+ return card.we||id==='wend'?'wend':card.t==='grv'?'grv':id
 }
 function gallery(){
  const dlg=document.createElement('dialog')
  dlg.className='gallery'
- const items=[...Object.entries(CARDS).map(([id,c])=>[id,c.n]),...BSPC.map((c,i)=>['bsp'+i,c.n]),['grv','重力']]
+ const items=[...Object.entries(CARDS).map(([id,c])=>[id,c.n]),...BSPC.map((c,i)=>['bsp'+i,c.n]),['grv','重力'],['wend','ワールドエンド']]
  dlg.innerHTML='<div><strong>✦ '+Stage.t('カード演出')+'　'+items.length+'</strong><button>✕</button></div><div class="gScene"><img alt="" src="images/enemies/boss_dragon.webp"><b></b></div><div><button>◀</button><select aria-label="Card"></select><button>▶</button></div><button class="pri">↻ '+Stage.t('再生')+'</button>'
  const [close,prev,next,replay]=dlg.querySelectorAll('button'),select=dlg.querySelector('select'),scene=dlg.querySelector('.gScene')
  for(const [id,name] of items)select.add(new Option((id.startsWith('sp_')?'★ ':'')+Stage.t(name),id))
@@ -693,7 +832,7 @@ function handles(card){
  const id=resolve(card)
  return !location.search.includes('oldfx')&&!!(films[id]||guards.has(id)||buffs[id]||morph(id))
 }
-return {profiles,buffs,morph,transform,frame,show,resolve,gallery,films,guards,cues,handles,prepare(id){
+return {profiles,changes,calamity,calamities,buffs,morph,transform,frame,show,resolve,gallery,films,guards,cues,handles,prepare(id){
  if(location.search.includes('oldfx'))return
  if(morph(id)){const img=new Image();img.src=formSrc(id);return img.decode().then(()=>img).catch(()=>null)}
  if(buffs[id]&&id!=='sp_p1'){if(!mute)smp(guards.has(id)?'def2':'bup');return}
