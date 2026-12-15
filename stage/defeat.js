@@ -23,15 +23,15 @@ window.DefeatFX=(()=>{
   try{
    if(kind==='break')level>=2?SE.bossDefeat():SE.defeat()
    else if(kind==='blast')SE.fire()
-   if(!level||mute||!VOL.se)return
+   if(!level||level===3||mute||!VOL.se)return
    const a=ac()
    if(!a)return
-   const rise=kind==='pull',blast=kind==='blast',len=rise?1.28:blast?.32:level===3?1.72:.82
+   const blast=kind==='blast',len=blast?.32:.82
    const osc=a.createOscillator(),gain=a.createGain(),t=a.currentTime
-   osc.frequency.setValueAtTime(rise?38:blast?114:158,t)
-   osc.frequency.exponentialRampToValueAtTime(rise?380:28,t+len)
+   osc.frequency.setValueAtTime(blast?114:158,t)
+   osc.frequency.exponentialRampToValueAtTime(28,t+len)
    gain.gain.setValueAtTime(.0001,t)
-   gain.gain.exponentialRampToValueAtTime(VOL.se*(blast?.09:.18)+.0001,t+(rise?len*.85:.018))
+   gain.gain.exponentialRampToValueAtTime(VOL.se*(blast?.09:.18)+.0001,t+.018)
    gain.gain.exponentialRampToValueAtTime(.0001,t+len)
    osc.connect(gain);gain.connect(seBus(a));osc.start();osc.stop(t+len)
   }catch{}
@@ -111,16 +111,38 @@ window.DefeatFX=(()=>{
    g.addColorStop(0,'white');g.addColorStop(.1,hue);g.addColorStop(1,hue+'00')
    c.fillStyle=g;c.fillRect(X-radius,Y-radius,2*radius,2*radius);c.restore()
   }
+  // Isolate the atlas cell before scaling. The outer glow must reach zero
+  // before the edge even when the entire blast fits inside the viewport.
+  const cell=final&&document.createElement('canvas'),buffer=cell&&cell.getContext('2d')
+  let feather
+  if(final){
+   cell.width=480;cell.height=300
+   feather=buffer.createRadialGradient(.5,.5,.29,.5,.5,.49)
+   feather.addColorStop(0,'#fff')
+   feather.addColorStop(.25,'#ffffffdc')
+   feather.addColorStop(.75,'#ffffff23')
+   feather.addColorStop(1,'#ffffff00')
+  }
   function film(key,t,X,Y,size,opacity=1){
    const sheet=textures.get(key)
    if(t<0||t>=1||!sheet?.complete||!sheet.naturalWidth)return
    const cols=key==='world_end'?6:5,n=Math.floor(t*(cols===6?60:30))
    const sw=sheet.naturalWidth/cols,sh=sheet.naturalHeight/(cols===6?10:6)
    f.save();f.globalCompositeOperation='screen';f.globalAlpha=opacity*clamp(Math.min(t*12,(1-t)*8))
-   f.drawImage(sheet,n%cols*sw,Math.floor(n/cols)*sh,sw,sh,X-size/2,Y-size*.3125,size,size*.625)
-   c.restore()
+   if(final){
+    buffer.save()
+    buffer.scale(cell.width,cell.height)
+    buffer.clearRect(0,0,1,1)
+    buffer.drawImage(sheet,n%cols*sw+1,Math.floor(n/cols)*sh+1,sw-2,sh-2,0,0,1,1)
+    buffer.globalCompositeOperation='destination-in'
+    buffer.fillStyle=feather
+    buffer.fillRect(0,0,1,1)
+    buffer.restore()
+    f.drawImage(cell,X-size/2,Y-size*.3125,size,size*.625)
+   }else f.drawImage(sheet,n%cols*sw,Math.floor(n/cols)*sh,sw,sh,X-size/2,Y-size*.3125,size,size*.625)
+   f.restore()
   }
-  let start,last=-100,ended=false,broken=false,pulled=false,flashes=0,raf
+  let start,last=-100,ended=false,broken=false,flashes=0,raf
   const bursts=level===3?7:boss?4:level?2:0
   function end(){
    if(ended)return
@@ -151,7 +173,6 @@ window.DefeatFX=(()=>{
     if(k>=0&&flashes<=i){if(k<.48)sound('blast',level);flashes=i+1}
     film('fire',k,x+Math.cos(a)*span*.25,y+Math.sin(a)*span*.16,span*(.79+.26*seed(i)))
    }
-   if(final&&t>.32&&!pulled){sound('pull',level);pulled=true}
    if(after>=0&&!broken){
     broken=true;sound('break',level)
     if(boss&&SV.shk!==0)scrShake(final?22:13,final?580:310)
