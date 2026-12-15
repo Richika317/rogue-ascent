@@ -136,3 +136,5 @@ body>.catTitle{position:fixed}
 @keyframes fillRest{from{transform:scaleX(var(--before))}}
 @keyframes refugeIn{from{opacity:0}}
 .ggb>.hpTrail{position:absolute;inset-block:0;z-index:1;pointer-events:none;transform-origin:left;background:linear-gradient(#ffe6df,#ffa6a6 45%,#de747c);opacity:.86}
+.defeatLight{mix-blend-mode:screen}
+.defeatFilm,.defeatLight{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:895}

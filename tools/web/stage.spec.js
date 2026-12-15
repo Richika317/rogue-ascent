@@ -406,3 +406,43 @@ test('Each combo hit breaks its own HP range, then one trail slides',async({page
  expect(result.frames).toEqual([[90,10,0],[90,10,0],[65,35,0],[60,40,1000]])
  expect(result.widths).toEqual([20,50,10])
 })
+
+test('Lethal combo leads to one boss or final-form defeat and one victory',async({page})=>{
+ test.setTimeout(110000)
+ const errors=[]
+ page.on('pageerror',err=>errors.push(err.message))
+ await page.route('https://**',r=>r.abort())
+ for(const [floor,width,height,tier] of [[10,844,390,'2'],[100,390,844,'3']]){
+  await page.setViewportSize({width,height})
+  await page.goto('http://127.0.0.1:8077/?lite&nointro',{waitUntil:'domcontentloaded'})
+  await page.waitForSelector('.ttl')
+  await page.waitForTimeout(700)
+  if(await page.locator('#nmi').count()){await page.fill('#nmi','Test');await page.press('#nmi','Enter')}
+  await page.evaluate(()=>{S.ch='war';S.d=0;start()})
+  await page.waitForTimeout(500)
+  await page.evaluate(floor=>{G.floor=floor;fight(true)},floor)
+  await page.waitForSelector('.arena .aenemy img')
+  await page.waitForTimeout(1500)
+  await page.evaluate(async()=>{
+   clearInterval(IV)
+   B.anim=0;B.e.hp=44;B.eB=0
+   if(B.e.forms){
+    B.e.fi=B.e.forms.length-1
+    B.e.e='img:'+B.e.forms[B.e.fi][0]
+   }
+   bt()
+   await document.querySelector('.aenemy img').decode()
+   window.victories=0
+   const savedWin=win
+   win=function(){window.victories++;return savedWin()}
+   PNQ=0
+   hit(1,13,1,0);hit(1,22,1,0);hit(1,24,1,0)
+   defeatFx();defeatFx()
+  })
+  await expect(page.locator('.defeatFilm')).toHaveAttribute('data-tier',tier,{timeout:12000})
+  await page.waitForFunction(()=>window.victories>0)
+  await expect(page.locator('.defeatFilm,.defeatLight')).toHaveCount(0)
+  expect(await page.evaluate(()=>[window.victories,B.dead])).toEqual([1,2])
+ }
+ expect(errors).toEqual([])
+})

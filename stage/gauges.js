@@ -150,5 +150,5 @@ window.GaugeFX=(()=>{
    }
   }
  }
- return {update,record}
+ return {update,record,pending:side=>!!snapshots.get(B)?.queues[side]}
 })()

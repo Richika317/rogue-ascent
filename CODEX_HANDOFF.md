@@ -1,6 +1,10 @@
 # Claude Code 向け引き継ぎ（2026-12-16）
 
-現在は experiment/hit-shards の v939。main は v925（4c2b171）。「更新」と言われるまで公開しない。
+現在は experiment/defeat の v940。main は v925（4c2b171）。「更新」と言われるまで公開しない。
+
+## v940 撃破演出
+
+stage/defeat.js は実際の敵画像に亀裂と発光、消滅を描画。通常敵0.98秒、ユニーク1.68秒、ボス3.15秒、迷宮の主の最終形態5.05秒。ボスの連鎖爆発に既存の fire・rupture、最終形態の収束と爆発に world_end の映像素材を使用。stage/gauges.js の pending で連撃のHP破片を最大1.4秒待つ。defeatFx の途中形態は従来の nextForm を優先。演出オフ・動きを減らす設定・高速シミュレーションは従来通り。tools/web/stage.spec.js に10階と100階の撃破テストを追加。戻す場合は v939（6a3aa89）。
 
 ## v939 連続攻撃のHP破片
 
