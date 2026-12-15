@@ -62,6 +62,10 @@ window.Stage=(()=>{
   if(!lang)return text
   const key=text.trim().replace(/^[^\p{L}（「\d]+/u,'')
   if(dict.has(key))return text.replace(key,t(key))
+  if(/^\d+階$/.test(key))return key.replace('階','F')
+  if(/^所持：[0-9]+個$/.test(key))return t('所持数')+' '+key.match(/\d+/)[0]
+  if(/^\+?\d+個$/.test(text.trim()))return text.replace('個','')
+  if(/^最大(HP|MP) /.test(key))return key.replace('最大',t('最大')+(lang===2?'':' '))
   if(key.endsWith('【ボス】'))return t(key.slice(0,-4))+' · '+t('ボス')
   if(/^(物理|魔法)ダメージ /.test(key))return t(key.slice(0,2))+' '+key.split(' ')[1]
   if(/^強化 ★/.test(key))return text.replace('強化',t('強化'))
@@ -71,7 +75,7 @@ window.Stage=(()=>{
   if(/^\d+階( 攻略中)?$/.test(key))return key.replace('階','F').replace('攻略中',t('攻略中'))
   if(/^敵の強さ ×/.test(key))return text.replace('敵の強さ',t('敵の強さ'))
   if(/^魔法・/.test(key))return t(key.slice(3))
-  if(/^シャッフル ⏱/.test(key))return '🔀 '+t('シャッフル')+(key.includes('連続不可')?' · '+t('連続不可'):' −1s')
+  if(/^シャッフル ⏱/.test(key))return '🔀 '+t('シャッフル')+(key.includes('連続不可')?' · '+t('連続不可'):' · CT 1'+t('秒'))
   if(key.startsWith('行動できる！'))return t('行動できる！')+(key.includes('時間停止中')?' · '+t('時間停止中')+' ':'')
   if(key==='秒）')return 's'
   if(key==='⚠時間が動き出した！'||key==='時間が動き出した！')return ['','⚠ Time resumed','⚠ 时间恢复','⚠ 시간 재개'][lang]

@@ -246,3 +246,61 @@ html:not(.vport) body:has(.ttl [onclick="saveIO()"]) #gban{display:none}
 html:not(.vport) .ttl .svbtn[onclick="saveIO()"]{min-height:var(--touchH)!important}
 html:not(.vport) .ttl #pwab{top:calc(max(8px,env(safe-area-inset-top,0px)) + max(38px,var(--touchH) + 6px))!important}
 html:not(.vport) body .selnav button,html body #app .row.fbar button,html.vport body #app .row.fbar button{min-height:var(--touchH)!important}
+
+/* The game renders into a scaled viewport. Keep reading sizes in screen pixels. */
+#readSetting{display:grid;grid-template-columns:1fr minmax(40%,auto);gap:6px 12px;align-items:center;margin:12px 0;padding:10px;background:#0b1626a6;border:1px solid #50617b;border-radius:10px}
+#readSetting select{font-size:18px;min-height:var(--touchH);width:100%}
+#readSetting small{grid-column:1/-1;color:#e2ecfa}
+html[data-reading=large]{--readSize:max(19px,13 * var(--readPx))}
+html[data-reading=xl]{--readSize:max(23px,16 * var(--readPx))}
+html[data-reading] #st small,html[data-reading] #cp .cpt,html[data-reading] #cp .cpn .cpt,html[data-reading] #zm .zt,html[data-reading] .gearInfo,html[data-reading] .reviewChoice .comparePair section>div:not(.reviewCard),html[data-reading] .rescols .rcm small{
+ font-size:var(--readSize)!important;line-height:1.42!important;overflow-wrap:anywhere;white-space:normal!important
+}
+html #cp{box-sizing:border-box;max-width:calc(98 * var(--vw));max-height:calc(98 * var(--vh));width:max-content;flex-wrap:nowrap;align-items:center}
+html #cp .cpt,html #cp .cpn .cpt{max-width:calc(34 * var(--vw));min-width:0;word-break:normal;overflow-wrap:anywhere}
+html #cp .cpn{min-width:0;flex:0 1 auto;border:0;padding:0}
+html #cp .cpc{flex:none}
+html #cp .cpn .cpt b,html #cp .cpt .phs,html #zm .zt .phs{white-space:normal;display:inline}
+html #cp .cpar{transform:none}
+html.vport #cp{flex-wrap:wrap}
+html.vport #cp .cpn{flex:1 1 100%;padding-top:8px;border-top:1px solid #ffffff30}
+html.vport #cp .cpt,html.vport #cp .cpn .cpt{max-width:none;flex:1 1 55%}
+html.vport #cp .cpar{transform:rotate(90deg)}
+html #zm .zt{max-height:calc(92 * var(--vh));overflow:auto;min-width:0}
+html[data-reading] #zm .zt{max-width:calc(64 * var(--vw))}
+html.vport[data-reading] #zm{flex-direction:column;gap:10px}
+html.vport[data-reading] #zm .zc{width:min(28vw,150px);flex:none}
+html.vport[data-reading] #zm .zt{max-width:96%;min-height:0}
+.gearInfo{font-size:16px;line-height:1.45;margin-top:8px;text-align:left;width:100%;overflow-wrap:anywhere}
+.gearInfo summary{border:1px solid #64728a;background:#101d30;color:#ffdc8e;padding:8px 12px;border-radius:8px;cursor:pointer;min-height:var(--touchH)}
+.gearInfo summary:active{background:#32445f}
+.gearInfo>div{padding:8px;border-bottom:1px solid #ffffff26;color:#e2efff}
+.gearInfo b{color:#fff}
+html .rescols.cols>div:first-child>.panel:has(.gearInfo){flex:none!important;height:auto!important;max-height:none!important;overflow:visible!important;align-items:stretch!important}
+html:not(.vport) .arena{--shuffleH:max(54px,calc(42 * var(--readPx)))}
+html:not(.vport) .arena .amid .astrip button[onclick="doShuf()"]{
+ position:absolute;left:103%;bottom:8px;width:40%;height:var(--shuffleH);min-width:0!important;min-height:0!important;white-space:normal!important;
+ padding:4px!important;font-size:clamp(15px,calc(12 * var(--readPx)),20px)!important;line-height:1.14;z-index:5
+}
+html:not(.vport) .arena .atg{bottom:calc(var(--shuffleH) + 16px)!important;height:calc(56% - var(--shuffleH) - 12px)!important}
+html:not(.vport) .arena .astrip{justify-content:center}
+html #st #readSetting,html #st #readSetting select{font-size:max(18px,calc(12 * var(--readPx)));line-height:1.25}
+html #st #readSetting select{min-width:0}
+html #st #readSetting small{font-size:max(16px,calc(11 * var(--readPx)))}
+html .rescols.cols>div:first-child:has(.gearInfo[open])>button.pri{position:static}
+html.vport body .arena .atop .wrnb{left:auto!important;right:calc(var(--aw) + 4 * var(--vw))!important;transform:none!important}
+html.vport.vwide body .arena .atop .wrnb{right:calc(var(--aw) - 9 * var(--vw))!important}
+html #cp .cpt b{overflow-wrap:anywhere}
+html #cp.textOnly .cpc{display:none}
+html #cp.textOnly .cpt,html #cp.textOnly .cpn .cpt{max-width:calc(86 * var(--vw))}
+html #cp.textOnly:has(.cpn) .cpt{max-width:calc(42 * var(--vw))}
+html.vport #cp.textOnly:has(.cpn) .cpt{max-width:calc(86 * var(--vw))}
+html .arena .astrip button{min-height:max(48px,var(--touchH))!important}
+html.vport body .arena .atg{bottom:calc(var(--cw)*1.79 + max(48px,var(--touchH)) + 20px)!important}
+html.vport body .arena .achar{bottom:calc(var(--cw)*1.79 + max(48px,var(--touchH)) + 17px)!important}
+html .defeatCause span{display:inline-block;max-width:100%;overflow-wrap:anywhere}
+.mfLibrary .libRead{min-width:0;overflow-wrap:anywhere}
+html[data-reading] .mfLibrary .libRead,html[data-reading] .mfLibrary .libRead b{font-size:var(--readSize)!important}
+html.vport #cp{width:min(calc(96 * var(--vw)),600px)}
+html.vport[data-reading] .mfLibrary>.grid:has(.libRead){grid-template-columns:minmax(0,1fr)!important}
+html .card2 .cnum .mhp{margin-left:.45em!important;border-left:1px solid #7e6148;padding-left:.4em;vertical-align:middle}

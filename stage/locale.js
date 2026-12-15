@@ -276,3 +276,36 @@ window.stageText+='\n'+`階|F|层|층
 が現れた！| appeared!|出现了！| 등장!
 あなたの「|Your |你的|나의
 防御アップ|Guard up|防御提升|방어 상승`
+
+window.stageText+='\n'+`説明の文字サイズ|Description size|说明字号|설명 글자 크기
+標準|Default|标准|기본
+大|Large|大|크게
+特大|Extra large|特大|아주 크게
+カード説明・装備・設定の補足に適用|Card details, gear and settings tips|用于卡牌、装备和设置提示|카드 설명, 장비 및 설정 도움말에 적용
+装備の詳細|Equipment|装备详情|장비 상세
+装備なし|No equipment|未装备|장비 없음
+変化後|Evolves into|进化后|진화 후
+画面を押すと閉じます|Tap to close|点击关闭|탭하여 닫기
+最大|Max|最大|최대
+力尽きた…|Defeated|冒险失败|쓰러졌습니다
+まで攻略した|cleared|已通关|돌파
+ダメージ|damage|伤害|피해
+所持数|Owned|持有|보유
+最終ステータス|Final stats|最终属性|최종 능력치
+タイトルへ|Back to title|返回标题|타이틀로
+デッキ|Deck|牌组|덱
+画像で保存|Save image|保存图片|이미지 저장
+ひとこと（40文字まで）|Note (40 characters)|留言（最多40字）|한마디 (최대 40자)
+載せる|Post|发布|게시
+履歴の共有がOFFなので、自分の履歴にだけ残ります|Sharing is off. Only you can see this note.|未开启分享，仅自己可见。|공유가 꺼져 있어 나만 볼 수 있습니다.
+みんなの履歴に、この冒険の記録と一緒に表示されます|This note will appear in the community records.|留言将显示在公共记录中。|모두의 기록에 함께 표시됩니다.`
+window.stageText+='\n'+`カード|Cards|卡牌|카드
+アクセサリー|Gear|饰品|장비
+指輪|Ring|戒指|반지
+首飾り|Necklace|项链|목걸이
+敵|Enemies|敌人|적
+無敵|Immune|无敌|무적
+ターン|turns|回合|턴
+変身|Shift|变身|변신
+クリティカル！|Critical!|暴击！|치명타!
+敵にやられた|Defeated by an enemy|被敌人击败|적에게 패배`

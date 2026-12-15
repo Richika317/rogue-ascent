@@ -135,3 +135,59 @@ test('The combat clock stays together and the fatal card fits on narrow screens'
   await expect.poll(()=>page.locator('.rescols .panel').first().evaluate(el=>el.scrollWidth-el.clientWidth)).toBe(0)
  }
 })
+
+test('Description preferences, combat values, landscape shuffle and equipment',async({page})=>{
+ await page.evaluate(()=>settings())
+ await page.selectOption('#readSize','xl')
+ await expect(page.locator('html')).toHaveAttribute('data-reading','xl')
+ await page.locator('#st>button').first().tap()
+ await page.evaluate(()=>{settings()})
+ await expect(page.locator('#readSize')).toHaveValue('xl')
+ await page.locator('#st>button').first().tap()
+ await page.evaluate(()=>{S.ch='war';S.d=0;start()})
+ await page.waitForSelector('.fcard')
+ const info=await page.evaluate(()=>{
+  const lines=id=>{const c=mk(id);return cdesc(c,c.v).join(' ')}
+  const errors=Object.keys(CARDS).filter(id=>{
+   const c=mk(id),desc=MFDetails.card(c,c.v)
+   return !desc?.length||/NaN|undefined|null/.test(desc.join(' '))
+  })
+  const base=lines('a8'),poison=lines('po1+3'),cast=lines('sp_m2')
+  const ch=G.ch
+  G.ch='mage'
+  const magic=lines('a5')
+  G.ch='rogue'
+  const guaranteed=lines('po1')
+  G.ch=ch
+  return {errors,base,poison,cast,magic,guaranteed}
+ })
+ expect(info.errors).toEqual([])
+ expect(info.base).toContain('5 × 3')
+ expect(info.poison).toContain('+3 · 90%')
+ expect(info.cast).toContain('詠唱 6秒 · CT 1秒')
+ expect(info.magic).toContain('15%')
+ expect(info.guaranteed).toContain('100%')
+ await page.setViewportSize({width:800,height:360})
+ await page.evaluate(()=>{G.floor=10;fight(true)})
+ await page.waitForSelector('.arena')
+ await page.waitForTimeout(1400)
+ await page.evaluate(()=>{
+  clearInterval(IV)
+  B.anim=B.lock=B.wt=B.noShuf=0
+  B.hand=['a5','a1','d1','d2','d3']
+  bt()
+ })
+ await expect(page.locator('.astrip button')).toBeInViewport({ratio:0.99})
+ const box=await page.locator('.astrip button').boundingBox()
+ const hand=await page.locator('.hand').boundingBox()
+ expect(box.x).toBeGreaterThan(hand.x+hand.width)
+ await page.locator('.astrip button').tap()
+ expect(await page.evaluate(()=>[B.noShuf,B.pd])).toEqual([1,1])
+ await page.evaluate(()=>{B.over=1;G.hp=0;G.acc=['tmx','hp'];G.kill={};lose()})
+ const gear=page.locator('.gearInfo')
+ await expect(gear).not.toHaveAttribute('open','')
+ await gear.locator('summary').tap()
+ await expect(gear.locator('div').first()).toContainText('20秒')
+ await gear.locator('summary').tap()
+ await expect(gear.locator('div').first()).toBeHidden()
+})
