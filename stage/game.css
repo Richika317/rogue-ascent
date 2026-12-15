@@ -135,3 +135,4 @@ body>.catTitle{position:fixed}
 .restGains i:after{content:"";display:block;height:100%;background:linear-gradient(0deg,currentColor 25%,white);transform-origin:left;animation:fillRest .74s .1s both}
 @keyframes fillRest{from{transform:scaleX(var(--before))}}
 @keyframes refugeIn{from{opacity:0}}
+.ggb>.hpTrail{position:absolute;inset-block:0;z-index:1;pointer-events:none;transform-origin:left;background:linear-gradient(#ffe6df,#ffa6a6 45%,#de747c);opacity:.86}

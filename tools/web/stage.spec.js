@@ -341,3 +341,31 @@ test('Prayer and inn settle once on completion or skip',async({page})=>{
  }
  expect(errors).toEqual([])
 })
+
+test('HP trail keeps its clock across redraws and restarts on consecutive hits',async({page})=>{
+ await page.setContent('<div class="apanel"><div class="gg-hp"></div></div>')
+ await page.addScriptTag({path:'../../stage/gauges.js'})
+ const result=await page.evaluate(()=>{
+  window.Stage={enabled:()=>true,lite:true}
+  window.G={hp:100}
+  window.B={pB:10,e:{hp:50,max:50}}
+  window.maxHP=()=>100
+  const host=document.querySelector('.gg-hp')
+  function render(ms,hp){
+   performance.now=()=>ms
+   G.hp=hp
+   host.innerHTML='<div class="ggb"></div>'
+   GaugeFX.update()
+   const bar=host.querySelector('.hpTrail')
+   if(!bar)return null
+   const timing=bar.getAnimations()[0].effect.getTiming()
+   return [Math.round(parseFloat(bar.style.width)),timing.delay,timing.duration]
+  }
+  render(0,100)
+  B.pB=0
+  return [render(10,100),render(20,80),render(720,80),render(820,60),
+   render(1900,60),render(2270,60),render(2400,30),render(2500,50)]
+ })
+ expect(result).toEqual([null,[20,1000,450],[20,300,450],[40,1000,450],
+  [40,-80,450],null,[30,1000,450],null])
+})

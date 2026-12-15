@@ -28,22 +28,51 @@ window.GaugeFX=(()=>{
   document.body.append(layer)
   layer.animate([{opacity:1},{opacity:1,offset:.7},{opacity:0}],570).onfinish=()=>layer.remove()
  }
+ // Keep the original clock across arena rebuilds, even during the slide.
+ const hold=1000,slide=450
+ function trail(track,old,from,to,now){
+  if(to>from)return
+  if(to<from){
+   // Continue a combo from the visible edge, without rewinding a moving trail.
+   const t=old?Math.max(0,Math.min(1,(now-old.time-hold)/slide)):1
+   const edge=old?from+(old.edge-from)*(1-t)**2:from
+   old={edge,time:now}
+  }
+  if(!old||now-old.time>=hold+slide||old.edge<=to)return
+  const bar=document.createElement('div')
+  bar.className='hpTrail'
+  bar.style.left=to*100+'%'
+  bar.style.width=(old.edge-to)*100+'%'
+  track.append(bar)
+  bar.animate([{transform:'scaleX(1)'},{transform:'scaleX(0)'}],{
+   delay:hold-(now-old.time),duration:slide,fill:'both',
+   easing:'cubic-bezier(.333333,.666667,.666667,1)'
+  }).onfinish=()=>bar.remove()
+  return old
+ }
  function update(){
   if(!window.Stage?.enabled()||!B||!G)return
   const prev=snapshots.get(B)
-  const next={p:[G.hp,B.pB||0,maxHP()],e:[B.e.hp,B.eB||0,B.e.max],form:B.e.fi}
+  const next={p:[G.hp,B.pB||0,maxHP()],e:[B.e.hp,B.eB||0,B.e.max],form:B.e.fi,trails:{}}
   snapshots.set(B,next)
   if(!prev)return
+  const now=performance.now()
   for(const side of ['p','e']){
    if(side==='e'&&prev.form!==next.form)continue
    const [hp,shield,max]=prev[side]
    if(!(max>0))continue
    const total=hp>max?hp+shield:max
+   if(!prev.trails[side]&&hp===next[side][0]&&shield===next[side][1])continue
+   const track=document.querySelector((side==='p'?'.apanel':'.atop')+' .gg-hp .ggb')
+   if(!track)continue
+   const [current,guard,limit]=next[side]
+   if(max===limit&&current<=hp&&(current<hp||prev.trails[side])){
+    const to=Math.max(0,current)/(current>limit?current+guard:limit)
+    next.trails[side]=trail(track,prev.trails[side],Math.max(0,hp)/total,to,now)
+   }
    for(const [i,kind] of ['hp','guard'].entries()){
     const value=Math.max(0,next[side][i])
     if(value>=prev[side][i])continue
-    const track=document.querySelector((side==='p'?'.apanel':'.atop')+' .gg-hp .ggb')
-    if(!track)continue
     const end=Math.min(1,prev[side][i]/total)
     scatter(track,side,kind,Math.min(end,value/total),end)
    }
