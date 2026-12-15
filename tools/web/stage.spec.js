@@ -299,3 +299,45 @@ test('Battle hand, enemy exit and damage fragments in both orientations',async({
  }
  expect(errors).toEqual([])
 })
+
+test('Prayer and inn settle once on completion or skip',async({page})=>{
+ test.setTimeout(90000)
+ const errors=[]
+ page.on('pageerror',err=>errors.push(err.message))
+ await page.route('https://**',r=>r.abort())
+ await page.setViewportSize({width:844,height:390})
+ await page.goto('http://127.0.0.1:8077/?lite&nointro',{waitUntil:'domcontentloaded'})
+ await page.waitForSelector('.ttl')
+ await page.waitForTimeout(700)
+ if(await page.locator('#nmi').count()){await page.fill('#nmi','Test');await page.press('#nmi','Enter')}
+ await page.evaluate(()=>{S.ch='war';S.d=0;start()})
+ await page.waitForTimeout(600)
+ for(const skip of [false,true]){
+  if(skip)await page.setViewportSize({width:390,height:844})
+  const gold=await page.evaluate(()=>{
+   const before=G.gold
+   G.opts=[{k:'p',pre:{t:2,g:100}}]
+   choose(0)
+   return before
+  })
+  if(skip){
+   await page.waitForSelector('#pry canvas',{state:'attached'})
+   await page.evaluate(()=>{prySkip();prySkip()})
+  }
+  await page.waitForSelector('#pryb')
+  await page.evaluate(()=>prySkip())
+  expect(await page.evaluate(()=>G.gold)).toBe(gold+100)
+  await page.locator('#pryb').click()
+  await page.waitForFunction(()=>mode==='field'&&!document.getElementById('pry'))
+  await page.evaluate(skip=>{
+   G.hp=maxHP()-24;G.mp=maxMP()-5;G.opts=[{k:'i'}]
+   choose(0)
+   if(skip)document.querySelector('.innFilm').click()
+  },skip)
+  await expect(page.locator('.restGains strong')).toHaveText(['+24','+5'])
+  expect(await page.evaluate(()=>innFull())).toBe(true)
+  await page.locator('#innb').click()
+  await page.waitForFunction(()=>mode==='field'&&!document.querySelector('.refuge'))
+ }
+ expect(errors).toEqual([])
+})

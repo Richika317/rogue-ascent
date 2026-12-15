@@ -1,6 +1,10 @@
 # Claude Code 向け引き継ぎ（2026-12-16）
 
-現在は experiment/boss-skill-titles の v936。main は v925（4c2b171）。「更新」と言われるまで公開しない。
+現在は experiment/prayer-inn の v937。main は v925（4c2b171）。「更新」と言われるまで公開しない。
+
+## v937 祈り・宿屋
+
+stage/refuge.js と stage/game.css にフロアの短い演出を追加。祈りは神殿と水鏡に雫が落ち、接触時に SE.drop を再生。宿屋は夜の街から室内、朝日へ移り HP と MP の回復量を表示。演出中のタップで結果へ進む。従来の prayResult と宿の全回復処理、BGM を利用。演出オフ・視差効果を減らす設定・高速シミュレーションでは従来の表示。tools/web/stage.spec.js に通常とスキップの確認を追加。戻す場合は v936（d23eb0a）。
 
 ## v936 カード配布・使用とゲージ破砕
 
