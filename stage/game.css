@@ -186,8 +186,8 @@ html:not(.vport) .panel:has(.starterDeck){box-shadow:inset 0 -20px 18px -15px #0
 html .panel:has(.starterDeck) .sphint span{white-space:normal!important}
 html.vport .rescols.cols{display:flex!important;flex-direction:column!important;height:auto!important;max-height:none!important;overflow:visible!important;gap:10px!important}
 html.vport .rescols.cols>div:first-child,html.vport .rescols.cols>.resR{width:100%!important;max-height:none!important;height:auto!important;overflow:visible!important;flex:none!important}
-html.vport .rescols.cols>div:first-child>.panel:first-child{flex:none!important;flex-direction:row!important;padding:14px!important}
-html.vport .rescols.cols>div:first-child>.panel:first-child>div+div{flex:none!important;width:100px!important;height:180px!important;min-height:0!important}
+html.vport .rescols.cols .resultStats>.panel:first-child{flex:none!important;flex-direction:row!important;padding:14px!important}
+html.vport .rescols.cols .resultStats>.panel:first-child>div+div{flex:none!important;width:100px!important;height:180px!important;min-height:0!important}
 html.vport .rescols.cols .resdk{height:auto!important;flex:none!important;max-height:none!important;overflow:visible!important}
 html.vport .rescols.cols .resdk .grid{grid-template-columns:repeat(5,1fr)!important;gap:6px!important}
 .resdk summary{cursor:pointer;padding:6px;font-size:18px;color:#ffda94}
@@ -227,7 +227,7 @@ html .gallery.expanded[open] .gScene{margin:0}
 .ttl button.resumeRun small{color:#3e2909!important;text-shadow:none!important}
 
 /* v944: leave room for the final card even with a long boss or skill name. */
-html.vport .rescols.cols>div:first-child>.panel:first-child>div:first-child{
+html.vport .rescols.cols .resultStats>.panel:first-child>div:first-child{
  min-width:0!important;flex:1 1 auto!important;word-break:normal!important;overflow-wrap:anywhere;text-wrap:balance
 }
 html.vport .rescols.cols .defeatCause{font-size:.92em;line-height:1.3}
@@ -276,7 +276,7 @@ html.vport[data-reading] #zm .zt{max-width:96%;min-height:0}
 .gearInfo summary:active{background:#32445f}
 .gearInfo>div{padding:8px;border-bottom:1px solid #ffffff26;color:#e2efff}
 .gearInfo b{color:#fff}
-html .rescols.cols>div:first-child>.panel:has(.gearInfo){flex:none!important;height:auto!important;max-height:none!important;overflow:visible!important;align-items:stretch!important}
+html .rescols.cols .resultStats>.panel:has(.gearInfo){flex:none!important;height:auto!important;max-height:none!important;overflow:visible!important;align-items:stretch!important}
 html:not(.vport) .arena{--shuffleH:max(54px,calc(42 * var(--readPx)))}
 html:not(.vport) .arena .amid .astrip button[onclick="doShuf()"]{
  position:absolute;left:103%;bottom:8px;width:40%;height:var(--shuffleH);min-width:0!important;min-height:0!important;white-space:normal!important;
