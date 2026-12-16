@@ -21,7 +21,7 @@ window.stageIntro=function(k=S.ch,exitPreview){
  const pose=k==='wulf'?'images/chars/wulfiaw_an':k==='slime'?'images/chars/slime_g_an':file+'_an'
  const tr=(...v)=>v[['ja','en','zh','ko'].indexOf(document.documentElement.lang)]||v[0]
  const name=tr(c.n,en,Stage.t(c.n),Stage.t(c.n))
- const caption=tr(line1,Stage.t(c.cl)+'  /  HP '+c.hp,Stage.t(c.cl)+'  /  HP '+c.hp,Stage.t(c.cl)+'  /  HP '+c.hp)
+ const caption=Stage.t(line1)
 
  if(!exitPreview)S.d=0
  ui(`<section id="ci" class="reel" style="--accent:${color};background-image:url(images/bg/${bg}.jpg)">
@@ -33,7 +33,18 @@ window.stageIntro=function(k=S.ch,exitPreview){
  const timers=[],hits=[],pool=SPOOL[k].slice()
  const display=document.createElement('div')
  display.className='skillArt'+(k==='slime'?' trio':'')
- e.append(display)
+ const dragon=document.createElement('img')
+ dragon.className='redDragon';dragon.src='images/enemies/boss_dragon.webp';dragon.alt=''
+ e.append(dragon,display)
+ // The dragon stays in the distance. A spell travels upfield from the hero.
+ const arena=new Image();arena.src='images/bg/boss_dragon.jpg'
+ const motion=Stage.enabled()
+ const {lift,reach}={
+  war:{lift:12,reach:20},mage:{lift:8,reach:3},priest:{lift:4,reach:1},
+  rogue:{lift:15,reach:26},val:{lift:22,reach:17},gra:{lift:5,reach:10},
+  ast:{lift:14,reach:5},gard:{lift:3,reach:8},wulf:{lift:16,reach:22},
+  slime:{lift:18,reach:8},gori:{lift:7,reach:13},far:{lift:4,reach:18}
+ }[k]
  const imgFor=key=>key.startsWith('tf')?'images/enemies/'+BI['bsp'+key.slice(2)]:'images/cards/spw4_'+key.slice(3)+'.png'
  for(const key of pool){const pre=new Image();pre.src=imgFor(key)}
  const clearFX=()=>e.querySelectorAll('.card-particles,.supportFx').forEach(cv=>cv.remove())
@@ -41,25 +52,37 @@ window.stageIntro=function(k=S.ch,exitPreview){
   const group=k==='slime'?pool.slice(3*i,3*i+3):[pool[i]]
   clearFX()
   e.classList.add('skills')
+  e.style.backgroundImage='url('+arena.src+')'
   display.replaceChildren()
   for(const key of group){
    const pic=document.createElement('img');pic.dataset.skill=key;pic.src=imgFor(key);pic.alt=Stage.t(CARDS[key].n)
    display.append(pic)
-   if(Stage.enabled())pic.animate([{transform:'translate(-65%,35%) scale(.26) rotate(-29deg)',opacity:0},{transform:'scale(1.1) rotate(7deg)',opacity:1,offset:.34},{transform:'scale(1)'}],{duration:650})
+   if(motion)pic.animate([
+    {transform:'translateY(65%) scale(.36) rotate(-17deg)',opacity:0},
+    {transform:'scale(1.08) rotate(4deg)',opacity:1,offset:.24},
+    {transform:'scale(1)',filter:'brightness(1)',opacity:1,offset:.5},
+    {transform:'translateY(-75%) scale(.27)',filter:'brightness(3)',opacity:0}
+   ],{duration:1050,fill:'forwards'})
   }
   line.querySelector('small').textContent='✦  SPECIAL   0'+(i+1)+'   /   03  ✦'
   shot(1,group.map(key=>Stage.t(CARDS[key].n).replace(/へ変身$/,'')).join('  ·  '))
-  if(Stage.enabled())poses[1].animate([{transform:'translateX(9%) scale(1)'},{transform:'translateX(-6%) scale(1.2)',offset:.37},{transform:'scale(1.07)'}],{duration:1620})
-  if(group.length===3){
-   if(!mute)SE.cast?.()
-   return
+  if(motion){
+   poses[1].animate([{transform:'scale(.96)'},{transform:'translate('+reach+'%,-'+lift+'%) scale(1.14)',offset:.38},{transform:'scale(1)'}],{duration:1650,easing:'ease-in-out'})
+   dragon.animate([{transform:'scale(.9)'},{transform:'scale(1.04)'},{transform:'scale(.96)'}],{duration:2020})
   }
-  group.forEach((key,j)=>wait(390+j*135,()=>{
-   if(!Stage.enabled())return
-   const r=e.getBoundingClientRect()
-   const px=r.width<r.height?.23:.26
-   window.CardFX?.show(key,{left:r.width*px,top:r.height*(r.width<r.height?.47:.36),width:0,height:0},true,e)
-  }))
+  for(const [j,key] of group.entries())wait(430+j*365,()=>{
+   if(!motion)return
+   const self=CardFX.buffs[key]||CardFX.morph(key)
+   const target=self?poses[1]:dragon
+   const r=target.getBoundingClientRect()
+   const point={left:r.left+r.width*.5,top:r.top+r.height*(self?.35:.48),width:0,height:0}
+   CardFX.show(key,point,true,e)
+   if(group.length===3)poses[1].src=imgFor(key)
+   if(!self)wait(360,()=>{
+    dragon.animate([{filter:'brightness(3)',translate:'0 -6%'},{filter:'brightness(1.3)',translate:'0 2%'},{filter:'brightness(1)',translate:'0 0'}],380)
+    if(SV.shk!==0)e.animate([{translate:'0 0'},{translate:'0 5px'},{translate:'0 -2px'},{translate:'0 0'}],195)
+   })
+  })
   if(i<2)wait(1680,()=>CardFX.prepare(pool[(i+1)*(k==='slime'?3:1)]))
  }
  let stopped=false
@@ -72,7 +95,7 @@ window.stageIntro=function(k=S.ch,exitPreview){
  function end(skip){
   if(stopped)return
   stopped=true;timers.forEach(clearTimeout);ciBgmStop(1)
-  clearFX();e.classList.remove('skills');e.classList.add('done')
+  clearFX();display.replaceChildren();e.style.backgroundImage='url(images/bg/'+bg+'.jpg)';e.classList.remove('skills');e.classList.add('done')
   line.querySelector('small').textContent='◆　'+Stage.t(c.cl)+'　◆'
   if(skip)shot(2,name)
   go.hidden=false
@@ -80,7 +103,7 @@ window.stageIntro=function(k=S.ch,exitPreview){
   if(skip)setTimeout(()=>{go.disabled=false;go.classList.add('ready')},550)
   else go.disabled=false
  }
- if(exitPreview)go.textContent='もう一度'
+ if(exitPreview)go.textContent=Stage.t('再生')
  back.onclick=()=>{timers.forEach(clearTimeout);ciBgmStop(1);if(exitPreview)return exitPreview();S.step=1;selR()}
  go.onclick=()=>{if(!stopped||go.disabled)return;go.disabled=true;back.disabled=true;if(exitPreview)return stageIntro(k,exitPreview);ciGo()}
  e.addEventListener('click',ev=>{
@@ -92,6 +115,6 @@ window.stageIntro=function(k=S.ch,exitPreview){
  shot(0,caption);ciBgm(music)
  if(Stage.enabled())CardFX.prepare(pool[0])
  for(let i=0;i<3;i++)wait(1370+i*2070,()=>special(i))
- wait(7600,()=>{clearFX();display.replaceChildren();e.classList.remove('skills');line.querySelector('small').textContent='✦　'+en.toUpperCase()+'　✦';shot(2,name);e.classList.add('closeup')})
+ wait(7600,()=>{e.style.backgroundImage='url(images/bg/'+bg+'.jpg)';clearFX();display.replaceChildren();e.classList.remove('skills');line.querySelector('small').textContent='✦　'+en.toUpperCase()+'　✦';shot(2,name);e.classList.add('closeup')})
  wait(10000,()=>end(false))
 }

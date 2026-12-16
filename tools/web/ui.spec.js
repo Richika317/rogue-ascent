@@ -36,7 +36,7 @@ test('Settings, fast back and compact gallery',async({page})=>{
  await page.keyboard.press('Escape')
  await expect(page.locator('.gallery select')).toBeVisible()
 })
-test('Upgrade and swap change the deck and balance only on confirmation',async({page})=>{
+test('Repeat upgrades without dialogs and optionally confirm swaps',async({page})=>{
  await page.evaluate(()=>{S.ch='war';S.d=0;start()})
  await page.waitForTimeout(900)
  await page.evaluate(()=>{G.gold=3000;G.opts=[{k:'s'}];G.lock=0;choose(0)})
@@ -48,12 +48,14 @@ test('Upgrade and swap change the deck and balance only on confirmation',async({
  const state=()=>page.evaluate(()=>[G.gold,G.deck[0],G.deck.length])
  const cost=await page.evaluate(()=>enhCost(G.deck[0]))
  await pick.tap()
- await back.tap()
+ await expect(page.locator(".reviewChoice")).toHaveCount(0)
  expect(await state()).toEqual([3000,'a1',20])
  await pick.tap()
- await accept.tap()
  await expect(page.locator('.reviewChoice')).toHaveCount(0)
  expect(await state()).toEqual([3000-cost,'a1+1',20])
+ const second=await page.evaluate(()=>enhCost(G.deck[0]))
+ await pick.tap()
+ expect(await state()).toEqual([3000-cost-second,'a1+2',20])
  await page.evaluate(()=>{enhClose();ask('c',0)})
  const pending=await state()
  const price=await page.evaluate(()=>DISX.c.p)
@@ -63,7 +65,11 @@ test('Upgrade and swap change the deck and balance only on confirmation',async({
  expect(await state()).toEqual(pending)
  await swap.tap()
  await accept.tap()
- expect(await page.evaluate(()=>[G.gold,G.deck.length])).toEqual([3000-cost-price,20])
+ expect(await page.evaluate(()=>[G.gold,G.deck.length])).toEqual([3000-cost-second-price,20])
+ await page.evaluate(()=>{Stage.save('confirmSwap','off');ask('c',1)})
+ await page.locator('.dnw [onclick="dis(1)"]').first().tap()
+ await expect(page.locator('.reviewChoice')).toHaveCount(0)
+ expect((await state())[2]).toEqual(20)
 })
 test('Valkyria plays support effects, skip preference is per hero',async({page})=>{
  const errors=[]
@@ -81,6 +87,8 @@ test('Valkyria plays support effects, skip preference is per hero',async({page})
 
 test('Ratio changes, rotation, and recovery in the margin',async({page})=>{
  await page.evaluate(()=>settings())
+ expect(await page.evaluate(()=>[FIT_ON(),AR_CUR()])).toEqual([true,'auto'])
+ await page.evaluate(()=>fitTog())
  const ratios=await page.locator('#arsel optgroup option').evaluateAll(options=>options.map(o=>o.value))
  expect(ratios).toHaveLength(13)
  for(const ratio of ratios){
@@ -190,4 +198,68 @@ test('Description preferences, combat values, landscape shuffle and equipment',a
  await expect(gear.locator('div').first()).toContainText('20秒')
  await gear.locator('summary').tap()
  await expect(gear.locator('div').first()).toBeHidden()
+})
+
+test('Battle speed drives hand and gauge effects, with an in-place boss defeat',async({page})=>{
+ await page.evaluate(()=>{S.ch='war';S.d=0;start()})
+ await page.waitForSelector('.fcard')
+ await page.evaluate(()=>{G.floor=10;fight(true)})
+ await page.waitForTimeout(1700)
+ await page.evaluate(()=>{clearInterval(IV);B.anim=B.lock=B.wt=0;bt()})
+ for(const speed of [1,2,4,8]){
+  const result=await page.evaluate(rate=>{
+   SV.spd=rate
+   Stage.syncSpeed()
+   B.hand=['a5','a1','a8','d1','d2']
+   B.e.hp-=5
+   bt()
+   const rates=selector=>[...document.querySelectorAll(selector)].flatMap(el=>el.getAnimations().filter(a=>!a.animationName).map(a=>a.playbackRate))
+   const deal=rates('.portraitBack'),trail=rates('.hpTrail'),shards=rates('.gaugeBreak i')
+   HandFX.discard(1)
+   return [deal,trail,shards,rates('[data-exit]')].map(list=>[...new Set(list)])
+  },speed)
+  expect(result).toEqual([[speed],[speed],[speed],[speed]])
+  await page.waitForTimeout(Math.ceil(1600/speed))
+ }
+ await page.evaluate(()=>{SV.spd=1;Stage.syncSpeed();B.e.hp=0;defeatFx()})
+ await expect.poll(()=>page.evaluate(()=>document.querySelector('.arena .aenemy img')?.getAnimations().some(a=>a.effect.getTiming().duration===820))).toBe(true)
+ await expect(page.locator('.defeatFilm,.defeatLight')).toHaveCount(0)
+ await expect(page.locator('#rw')).toBeVisible()
+})
+
+test('Language and hand settings, localized boss lines and action logs',async({page})=>{
+ await expect(page.locator('.ttl .mfMenu')).toHaveCount(0)
+ await page.evaluate(()=>settings())
+ await page.selectOption('#handSide','left')
+ expect(await page.evaluate(()=>Stage.leftHand())).toBe(true)
+ for(const lang of ['en','zh','ko']){
+  await page.evaluate(l=>Stage.save('locale',l),lang)
+  await page.reload({waitUntil:'domcontentloaded'})
+  await page.waitForSelector('.ttl')
+  const values=await page.evaluate(()=>{
+   S.ch='war';S.d=0;start()
+   return [Stage.log('ゴーレム【ボス】が現れた！'),Stage.log('あなたの「三段突き」→ 15ダメージ（合計3ヒット）'),Stage.dialogue('……侵入者、確認',0,'b',0),Stage.guide('<h3>⏱ CT</h3><p>敵のゲージは進みます</p>')]
+  })
+  expect(values.join(' ')).not.toMatch(lang==='zh'?/[ぁ-んァ-ン]/:/[ぁ-んァ-ン一-龯]/)
+  expect(values[1]).toContain('15')
+ }
+})
+
+test('Prayer and chest return to the same floor without a second blackout',async({page})=>{
+ await page.evaluate(()=>{S.ch='war';S.d=0;start()})
+ await page.waitForSelector('.fcard')
+ await page.waitForTimeout(1000)
+ const floor=await page.evaluate(()=>{
+  G.opts=[{k:'p',pre:{t:0}},{k:'c',pre:{ids:['hp1','hp2','hp3']}},{k:'s'}]
+  G.lock=0;choose(0);prySkip()
+  return G.floor
+ })
+ await expect(page.locator('#pryb')).toBeVisible()
+ await page.evaluate(()=>PRYN())
+ await page.waitForTimeout(640)
+ expect(await page.evaluate(()=>[G.floor,G.lock,Number(getComputedStyle(document.querySelector('#fx')).opacity)])).toEqual([floor,0,0])
+ await page.evaluate(()=>choose(1))
+ await expect(page.locator('#chbox')).toBeVisible()
+ await page.evaluate(()=>chDone())
+ expect(await page.evaluate(()=>[G.floor,G.lock])).toEqual([floor,0])
 })

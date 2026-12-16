@@ -4,7 +4,7 @@ window.DefeatFX=(()=>{
  const smooth=x=>{x=clamp(x);return x*x*(3-2*x)}
  const seed=i=>{const n=Math.sin(i*77.73+913)*43758.545;return n-Math.floor(n)}
  const tier=e=>e.boss?(e.bn==='迷宮の主'?3:2):e.mini?1:0
- const durations=[980,1680,3150,5050]
+ const durations=[980,1680]
  const textures=new Map(),finishing=new WeakSet()
  function texture(key){
   if(!textures.has(key)){
@@ -16,14 +16,13 @@ window.DefeatFX=(()=>{
   return textures.get(key)
  }
  function prepare(level){
-  if(level)texture('fire')
-  if(level>=2)texture(level===3?'world_end':'rupture')
+  if(level===1)texture('fire')
  }
  function sound(kind,level){
   try{
-   if(kind==='break')level>=2?SE.bossDefeat():SE.defeat()
+   if(kind==='break')SE.defeat()
    else if(kind==='blast')SE.fire()
-   if(!level||level===3||mute||!VOL.se)return
+   if(!level||mute||!VOL.se)return
    const a=ac()
    if(!a)return
    const blast=kind==='blast',len=blast?.32:.82
@@ -64,26 +63,41 @@ window.DefeatFX=(()=>{
    erosion[i]=.42*r+.61*Math.min(1,Math.sqrt(b-a))+.09*seed(i)
    if(src[i*4+3]>150&&seed(i+101)<.013)sparks.push([u,v,erosion[i],seed(i+4),seed(i+8)])
   }
-  return {surface,sparks,burn(amount,final){
+  return {surface,sparks,burn(amount){
    for(let i=0;i<erosion.length;i++){
     const j=i*4
     if(!src[j+3])continue
     const d=erosion[i]-amount
     if(d<0){pixels[j+3]=0;continue}
     const light=clamp(1-d/.105)
-    pixels[j]=src[j]+light*(final?185:400)
+    pixels[j]=src[j]+light*400
     pixels[j+1]=src[j+1]+light*light*300
-    pixels[j+2]=src[j+2]+(final?light*380:light**4*255)
+    pixels[j+2]=src[j+2]+light**4*255
    }
    ctx.putImageData(frame,0,0)
   }}
  }
  function run(img,level,done,valid=()=>true){
+  if(!img)return false
+  if(level>=2){
+   // Keep the original sprite in its arena slot until the reward screen.
+   const duration=Stage.enabled()?(level===3?1250:820):300
+   const fall=img.animate([
+    {opacity:1,translate:'0 0'},
+    {opacity:.93,translate:'0 2%',filter:'brightness(1.6)',offset:.18},
+    {opacity:0,translate:'0 14%',filter:'grayscale(1)'}
+   ],{duration,easing:'ease-in',fill:'forwards'})
+   let completed=false
+   const settle=()=>{if(!completed){completed=true;if(valid())done()}}
+   fall.onfinish=fall.oncancel=settle
+   setTimeout(settle,duration+160)
+   try{SE.bossDefeat()}catch{}
+   return true
+  }
   const cv=document.createElement('canvas'),c=cv.getContext('2d')
   if(!c||!img?.naturalWidth)return false
-  const lite=Stage.lite,boss=level>=2,final=level===3
-  const duration=level===0&&Stage.quickDefeat()?480:durations[level],impact=[.23,.38,.52,.62][level]
-  const world=final?'world_end':'rupture'
+  const lite=Stage.lite
+  const duration=level===0&&Stage.quickDefeat()?480:durations[level],impact=[.23,.38][level]
   prepare(level)
   const sprite=silhouette(img,lite?280:440)
   const r=img.getBoundingClientRect(),W=innerWidth,H=innerHeight
@@ -111,39 +125,17 @@ window.DefeatFX=(()=>{
    g.addColorStop(0,'white');g.addColorStop(.1,hue);g.addColorStop(1,hue+'00')
    c.fillStyle=g;c.fillRect(X-radius,Y-radius,2*radius,2*radius);c.restore()
   }
-  // Isolate the atlas cell before scaling. The outer glow must reach zero
-  // before the edge even when the entire blast fits inside the viewport.
-  const cell=final&&document.createElement('canvas'),buffer=cell&&cell.getContext('2d')
-  let feather
-  if(final){
-   cell.width=480;cell.height=300
-   feather=buffer.createRadialGradient(.5,.5,.29,.5,.5,.49)
-   feather.addColorStop(0,'#fff')
-   feather.addColorStop(.25,'#ffffffdc')
-   feather.addColorStop(.75,'#ffffff23')
-   feather.addColorStop(1,'#ffffff00')
-  }
   function film(key,t,X,Y,size,opacity=1){
    const sheet=textures.get(key)
    if(t<0||t>=1||!sheet?.complete||!sheet.naturalWidth)return
    const cols=key==='world_end'?6:5,n=Math.floor(t*(cols===6?60:30))
    const sw=sheet.naturalWidth/cols,sh=sheet.naturalHeight/(cols===6?10:6)
    f.save();f.globalCompositeOperation='screen';f.globalAlpha=opacity*clamp(Math.min(t*12,(1-t)*8))
-   if(final){
-    buffer.save()
-    buffer.scale(cell.width,cell.height)
-    buffer.clearRect(0,0,1,1)
-    buffer.drawImage(sheet,n%cols*sw+1,Math.floor(n/cols)*sh+1,sw-2,sh-2,0,0,1,1)
-    buffer.globalCompositeOperation='destination-in'
-    buffer.fillStyle=feather
-    buffer.fillRect(0,0,1,1)
-    buffer.restore()
-    f.drawImage(cell,X-size/2,Y-size*.3125,size,size*.625)
-   }else f.drawImage(sheet,n%cols*sw,Math.floor(n/cols)*sh,sw,sh,X-size/2,Y-size*.3125,size,size*.625)
+   f.drawImage(sheet,n%cols*sw,Math.floor(n/cols)*sh,sw,sh,X-size/2,Y-size*.3125,size,size*.625)
    f.restore()
   }
   let start,last=-100,ended=false,broken=false,flashes=0,raf
-  const bursts=level===3?7:boss?4:level?2:0
+  const bursts=level?2:0
   function end(){
    if(ended)return
    ended=true;cancelAnimationFrame(raf);clearTimeout(timeout)
@@ -154,48 +146,31 @@ window.DefeatFX=(()=>{
   const timeout=setTimeout(end,duration+550)
   function draw(t){
    const after=t-impact,phase=clamp(after/(1-impact))
-   const charge=clamp(t/impact),pull=final?smooth((t-.33)/.27)*(1-smooth(after/.07)):0
+   const charge=clamp(t/impact)
    const flash=Math.exp(-Math.abs(after)*duration/(after<0?26:124))
-   const burn=charge*(boss?.19:.10)+smooth(phase*1.8)*1.05
+   const burn=charge*.10+smooth(phase*1.8)*1.05
    c.clearRect(0,0,W,H);f.clearRect(0,0,W,H)
-   c.fillStyle='rgba(4,2,18,'+((boss?.73:.27)*smooth(charge*4)+pull*.24)*(1-smooth(phase*1.22))+')'
+   c.fillStyle='rgba(4,2,18,'+(.27*smooth(charge*4))*(1-smooth(phase*1.22))+')'
    c.fillRect(0,0,W,H)
    if(phase<.56){
-    sprite.burn(burn,final)
-    const scale=(1+.042*charge+.22*phase)*(final?1-.97*smooth((t-.33)/.25):1)
-    const shake=SV.shk===0?0:span*(boss?.012:.006)*charge
+    sprite.burn(burn)
+    const scale=(1+.042*charge+.22*phase)
+    const shake=SV.shk===0?0:span*.006*charge
     c.save();c.translate(x+Math.sin(t*283)*shake,y+Math.sin(t*228)*shake)
     c.scale(scale,scale);c.globalAlpha=1-smooth(phase*2.1)
     c.drawImage(sprite.surface,-r.width/2,-r.height/2,r.width,r.height);c.restore()
    }
    for(let i=0;i<bursts;i++){
-    const a=i*2.4+.5,k=(t-.04-i*(final?.05:.082))*duration/720
+    const a=i*2.4+.5,k=(t-.04-i*.082)*duration/720
     if(k>=0&&flashes<=i){if(k<.48)sound('blast',level);flashes=i+1}
     film('fire',k,x+Math.cos(a)*span*.25,y+Math.sin(a)*span*.16,span*(.79+.26*seed(i)))
    }
    if(after>=0&&!broken){
     broken=true;sound('break',level)
-    if(boss&&SV.shk!==0)scrShake(final?22:13,final?580:310)
    }
-   if(boss){
-    const speed=final?.88:.78
-    const collapse=final?smooth((t-.39)/.18):0
-    const eruption=final?smooth((after+.012)/.09):1
-    const size=final?(1-collapse*.92+eruption*.98)*Math.min(1.68*W,2.55*H):Math.min(1.64*W,2.15*H)
-    film(world,after/speed+(final?34/60:13/30),x,y,size,final?.86:.92)
-   }
-   const hue=final?'#93bcff':'#ffad43'
-   if(final&&pull>0){
-    c.save();c.translate(x,y);c.globalCompositeOperation='lighter'
-    for(let i=0;i<(lite?90:180);i++){
-     const a=i*2.4+pull*1.7,dist=(1-pull)*unit*(.25+seed(i)*1.2)
-     c.strokeStyle='rgba(152,202,255,'+pull*seed(i+11)+')';c.lineWidth=1+seed(i)*2
-     c.beginPath();c.moveTo(dist*Math.cos(a),dist*Math.sin(a));c.lineTo(dist*.8*Math.cos(a-.065),dist*.8*Math.sin(a-.065));c.stroke()
-    }
-    c.restore()
-   }
-   glow(x,y,span*.48*(1-pull*.94),hue,charge*(1-smooth(phase*2))*.62)
-   glow(x,y,(boss?1.45:.68)*span,hue,flash)
+   const hue='#ffad43'
+   glow(x,y,span*.48,hue,charge*(1-smooth(phase*2))*.62)
+   glow(x,y,.68*span,hue,flash)
    c.save();c.globalCompositeOperation='lighter'
    for(const [u,v,delay,p,q] of sprite.sparks){
     const life=(phase-.32*delay)/(q*.35+.39)
@@ -210,6 +185,7 @@ window.DefeatFX=(()=>{
   }
   function tick(now){
    if(!valid()||!cv.isConnected)return end()
+   now=Stage.now(now)
    start??=now
    const ms=now-start
    if(ms>=duration)return end()
@@ -228,12 +204,12 @@ window.DefeatFX=(()=>{
   if(!img?.naturalWidth)return false
   finishing.add(session)
   const level=tier(B.e),valid=()=>B===session&&!session.abort&&!!G
-  prepare(level)
+  if(level<2)prepare(level)
   B.over=1;clearInterval(IV);bt()
-  const start=performance.now()
+  const start=Stage.now()
   function launch(){
    if(!valid())return
-   if(window.GaugeFX?.pending('e')&&performance.now()-start<1400)return requestAnimationFrame(launch)
+   if(window.GaugeFX?.pending('e')&&Stage.now()-start<1400)return requestAnimationFrame(launch)
    const target=document.querySelector('.arena .aenemy img')
    const finish=()=>{if(valid()){session.dead=2;win()}}
    try{

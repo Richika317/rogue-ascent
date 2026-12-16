@@ -57,10 +57,102 @@ window.Stage=(()=>{
  add('パッチノート','Patch notes','更新日志','패치 노트')
  add('AIオートプレイ','AI autoplay','自动战斗','AI 자동 플레이')
  for(const row of window.stageText.split('\n'))add(...row.split('|'))
- const t=s=>dict.get(s)?.[lang]||s
+ const t=s=>dict.get(s)?.[lang]||(lang&&window.mfSupplement?.[s]?.[lang-1])||s
+ const jp=/[ぁ-ヿ一-龯]/
+ const alt=s=>s.split('|')[lang-1]
+ const seen=new WeakMap()
+ let ready=false,parts
+ function guide(html){
+  if(!lang)return html
+  const plain=html.replace(/<[^>]+>/g,'')
+  const row=window.mfGuide.find(([key])=>plain.includes(key))
+  return row?'<p>'+row[lang]+'</p>':html
+ }
+ function dialogue(raw,bi,who,i){
+  if(!lang||!window.mfLines)return raw
+  if(G.ch==='slime'&&who==='p')return raw
+  const {bosses,heroes}=mfLines
+  const lines=who==='b'?bosses[bi]:heroes[G.ch]
+  return lines?alt(lines[+(i>1||i===1&&who==='b')]):t(raw)
+ }
+ // Bind late: the main script declares the data after Stage has loaded.
+ function bind(){
+  if(ready||!lang||!window.mfLines||typeof MFDetails==='undefined')return
+  const {heroes,speech}=mfLines
+  const register=(ja,value)=>{if(ja&&value)dict.set(ja,[ja,...value.split('|')])}
+  for(const [k,a] of Object.entries(ACC)){
+   const [name,effect]=MFDetails.gearText(k,a)
+   for(const [key,value] of [[a.n,name],[a.d,effect]]){
+    if(!key||value===key)continue
+    const entry=dict.get(key)||[key];entry[lang]=value;dict.set(key,entry)
+   }
+  }
+  for(const [key,source] of Object.entries({bs:BSAY,pl:PLN,sh:SHH,fr:FRZSAY,pa:PARSAY,wb:WBS})){
+   for(const [ch,moods] of Object.entries(source)){
+    for(const [mood,set] of Object.entries(moods)){
+     const hero=heroes[ch]||heroes.wulf
+     const line=key==='fr'||key==='pa'?speech[mood==='e'?'free':key==='fr'?'frozen':'para']:
+      mood==='start'?hero[0]:mood==='boss'?hero[1]:speech[mood]
+     for(const raw of set)if(jp.test(raw))register(raw,line)
+    }
+   }
+  }
+  for(const raw of SKL)register(raw,speech.browse)
+  for(const raw of SLPSAY)register(raw,'Zzz…|呼……|쿨쿨…')
+  for(const [key,lines] of Object.entries(SHM))for(const raw of lines)register(raw,key.startsWith('rest')?speech[key]:speech.sale)
+  ready=true
+  const keys=[...dict.keys()].filter(k=>k&&jp.test(k)&&k.length<=36&&!/[\\^$.*+?()[\]{}|]/.test(k)).sort((a,b)=>b.length-a.length)
+  parts=new RegExp(keys.join('|'),'gu')
+ }
+ function composite(s){
+  if(!parts||!jp.test(s))return s
+  if(dict.has(s))return t(s)
+  if(/^残り\s*\d+回$/.test(s))return t('残り')+' '+s.match(/\d+/)[0]
+  const sp=lang===2?'':' '
+  return s.replace(parts,m=>sp+t(m)+sp).replace(/ +/g,' ').trim()
+ }
+ function log(s){
+  if(!lang)return s
+  const result=s.replaceAll('【ボス】',' · '+t('ボス')+' ').split(/(「[^」]*」|　|→|！|（|）|・)/).map(chunk=>{
+   if(chunk.startsWith('「'))return t(chunk.slice(1,-1))
+   if(chunk==='の'||chunk==='！')return ''
+   if(chunk==='・')return '·'
+   chunk=chunk.trim().replace(/の$/,'').replace(/^(の|を)/,'').replaceAll('、',' · ')
+   if(chunk.includes('秒間凍らせた'))chunk=chunk.replace(/を(?=\d)/,' ')
+   chunk=chunk.replace(/(HP|CT)(が|を)(?=\d)/g,'$1 ')
+   return composite(chunk)
+  }).filter(Boolean).join(' ')
+  return result.replaceAll('（','(').replaceAll('）',')').replace(/ +/g,' ').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+ }
+ function node(n){
+  const el=n.parentElement
+  if(!el||!jp.test(n.data)||seen.get(n)===n.data||el.closest('script,style,textarea,input,[contenteditable],.rcml,.rcmv,#nmv,#dtx,[aria-label="Language"],[translate="no"],.alog,#logvb'))return
+  const value=label(n.data)
+  if(value!==n.data)n.data=value
+  seen.set(n,value)
+ }
+ function localize(){
+  if(!lang||window.__fsim)return
+  bind()
+  translate(document.body)
+  new MutationObserver(rows=>{
+   if(window.__fsim||window.AI?.on)return
+   for(const row of rows){
+    if(row.type==='characterData'){node(row.target);continue}
+    for(const el of row.addedNodes){
+     if(!el.isConnected)continue
+     if(el.nodeType===3)node(el)
+     else if(el.nodeType===1)translate(el)
+    }
+   }
+  }).observe(document.body,{childList:true,subtree:true,characterData:true})
+ }
+ if(lang)document.addEventListener('DOMContentLoaded',localize,{once:true})
+
  function label(text){
   if(!lang)return text
   const key=text.trim().replace(/^[^\p{L}（「\d]+/u,'')
+  if(dict.has(text.trim()))return text.replace(text.trim(),t(text.trim()))
   if(dict.has(key))return text.replace(key,t(key))
   if(/^\d+階$/.test(key))return key.replace('階','F')
   if(/^所持：[0-9]+個$/.test(key))return t('所持数')+' '+key.match(/\d+/)[0]
@@ -80,16 +172,16 @@ window.Stage=(()=>{
   if(key==='秒）')return 's'
   if(key==='⚠時間が動き出した！'||key==='時間が動き出した！')return ['','⚠ Time resumed','⚠ 时间恢复','⚠ 시간 재개'][lang]
   if(key==='凍っている…（あと')return ['','❄ Frozen ','❄ 冻结 ','❄ 빙결 '][lang]
-  return text
+  if(window.mfSupplement?.[key])return text.replace(key,()=>t(key))
+  return text.replace(text.trim(),()=>composite(text.trim()))
  }
  function translate(a){
   if(!lang||!a||window.__fsim||window.AI?.on)return
   const it=document.createTreeWalker(a,NodeFilter.SHOW_TEXT)
-  for(let n;n=it.nextNode();){
-   if(n.parentElement.id==='nmv'||n.parentElement.closest('[aria-label="Language"]'))continue
-   const value=label(n.data)
-   if(value!==n.data)n.data=value
-  }
+  for(let n;n=it.nextNode();)node(n)
+  for(const tag of a.querySelectorAll('.sbub[data-n],.pbub[data-n]'))tag.dataset.n=t(tag.dataset.n)
+  if(a.matches?.('.sbub[data-n],.pbub[data-n]'))a.dataset.n=t(a.dataset.n)
+  for(const input of a.querySelectorAll('[placeholder]'))if(jp.test(input.placeholder))input.placeholder=label(input.placeholder)
   if(a.id==='st'){
    a.querySelectorAll('#arsel optgroup').forEach((g,i)=>g.label=[[],['Landscape','Portrait'],['横屏','竖屏'],['가로','세로']][lang][i])
    a.querySelectorAll('#arsel optgroup option').forEach(o=>o.textContent=o.value)
@@ -108,7 +200,46 @@ window.Stage=(()=>{
  function preference(key,label){
   return `<label><input type="checkbox" data-pref="${key}" ${read(key)==='on'?'checked':''} onchange="Stage.save(this.dataset.pref,this.checked?'on':'off')">${t(label)}</label>`
  }
- function options(){return menu()+'<div class="mfMenu"><label><input type="checkbox" '+(!classic?'checked':'')+' onchange="Stage.save(\'fx\',this.checked?\'on\':\'off\')">'+t('新演出')+'</label><label><input type="checkbox" '+(lite?'checked':'')+' onchange="Stage.save(\'lite\',this.checked?\'on\':\'off\')">'+t('軽量起動')+'</label><small>'+t('次回起動時に適用')+'</small><details><summary>'+t('エラー記録')+' ('+errors.length+')</summary>'+errors.map(e=>e.join(' ')).join('<br>')+'</details></div><div class="mfMenu pace">'+preference('introOnce','キャラ紹介は各キャラ初回のみ')+preference('quickDefeat','通常敵の撃破を短縮')+'</div>'}
+ const leftHand=()=>read('hand')==='left'
+ const confirmSwap=()=>read('confirmSwap')!=='off'
+ function controls(){
+  return `<div class="mfMenu pace"><label>${t('利き手')} <select id="handSide" onchange="Stage.save('hand',this.value)"><option value="right">${t('右手')}</option><option value="left" ${leftHand()?'selected':''}>${t('左手')}</option></select></label><label><input type="checkbox" data-pref="confirmSwap" ${confirmSwap()?'checked':''} onchange="Stage.save('confirmSwap',this.checked?'on':'off')">${t('カード交換時に確認する')}</label></div>`
+ }
+ // setTimeout in index.html already uses battle time. Keep RAF, WAAPI
+ // and CSS on that timeline too, without scaling the timeout a second time.
+ let base=0,wall=0,rate=1
+ const now=(time=performance.now())=>base+(time-wall)*rate
+ const tracked=new WeakSet()
+ function pace(a){
+  if(rate===1||!a)return a
+  tracked.add(a)
+  a.playbackRate=rate
+  return a
+ }
+ function syncSpeed(){
+  const next=(mode==='battle'||mode==='boss')?spdC():1
+  if(next===rate)return
+  const time=performance.now()
+  base=now(time);wall=time;rate=next
+  for(const a of document.getAnimations()){
+   if(tracked.has(a)||a.effect?.target?.closest('.arena,#cutin,#fx')){
+    tracked.add(a);a.updatePlaybackRate(next)
+   }
+  }
+ }
+ const animate=Element.prototype.animate
+ if(animate)Element.prototype.animate=function(...args){
+  const animation=animate.apply(this,args)
+  return rate===1||this.closest('#st,#mn,dialog,.mfMenu')?animation:pace(animation)
+ }
+ function cssPace(e){
+  if(rate===1||e.target.closest('#st,#mn,dialog,.mfMenu'))return
+  for(const a of e.target.getAnimations())if(!tracked.has(a))pace(a)
+ }
+ document.addEventListener('animationstart',cssPace,true)
+ document.addEventListener('transitionrun',cssPace,true)
+ const screenTarget=()=>({left:0,top:0,width:innerWidth,height:innerHeight})
+ function options(){return menu()+controls()+'<div class="mfMenu"><label><input type="checkbox" '+(!classic?'checked':'')+' onchange="Stage.save(\'fx\',this.checked?\'on\':\'off\')">'+t('新演出')+'</label><label><input type="checkbox" '+(lite?'checked':'')+' onchange="Stage.save(\'lite\',this.checked?\'on\':\'off\')">'+t('軽量起動')+'</label><small>'+t('次回起動時に適用')+'</small><details><summary>'+t('エラー記録')+' ('+errors.length+')</summary>'+errors.map(e=>e.join(' ')).join('<br>')+'</details></div><div class="mfMenu pace">'+preference('introOnce','キャラ紹介は各キャラ初回のみ')+preference('quickDefeat','通常敵の撃破を短縮')+'</div>'}
  function impact(c,p,T){
   if(!enabled()||!window.CardFX)return false
   const id=CardFX.resolve(c)
@@ -121,5 +252,5 @@ window.Stage=(()=>{
   }
   return true
  }
- return {skipIntro,quickDefeat,menu,options,impact,label,translate,enabled,t,save,lite,classic,locale:v=>{save('locale',v);location.reload()}}
+ return {guide,speed:()=>rate,dialogue,log,now,syncSpeed,screenTarget,leftHand,confirmSwap,skipIntro,quickDefeat,menu,options,impact,label,translate,enabled,t,save,lite,classic,locale:v=>{save('locale',v);location.reload()}}
 })()

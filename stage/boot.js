@@ -14,6 +14,28 @@ window.playOpening=function(preview=false){
   clip.src='stage/opening.mp4?v=934';clip.playsInline=true;clip.muted=!preview||mute
   clip.volume=Math.min(1,typeof VOL!=='undefined'?VOL.bgm:.5)
   panel.append(clip,speaker,tip);document.body.append(panel)
+  // Follow the subject of each shot when cropping a wide master for phones.
+  // Blend into the full logo framing over the last title shot.
+  const shots=[[0,18,25],[3,12,12],[3.9,12,76],[4.5,76,76],[5.3,76,55],[6,55,16],
+   [6.8,50,57],[10.5,73,36],[11.55,36,15],[12,15,80],[13.3,80,70],
+   [14.9,17,26],[17.5,50,50],[21.7,84,22],[22.65,22,12],[24.3,28,56],[25.65,44,79],[27.55,50,50]]
+  const focus=()=>{
+   if(!panel.isConnected||ended)return
+   const t=clip.currentTime
+   let i=0
+   while(shots[i+1]?.[0]<=t)i++
+   const [start,a,b]=shots[i]||shots[0]
+   const u=Math.min(1,(t-start)/((shots[i+1]?.[0]||30)-start))
+   const width=panel.clientWidth,height=panel.clientHeight
+   const crop=width/height<16/9
+   const scale=crop&&t<27.55?1.092:1
+   clip.style.transform='scale('+scale+')'
+   clip.style.objectPosition=(crop?a+(b-a)*u*u*(3-2*u):50)+'% 50%'
+   panel.classList.toggle('logoFrame',t>=27.55)
+   if(!clip.paused)frame=requestAnimationFrame(focus)
+  }
+  let frame
+  clip.addEventListener('playing',()=>{cancelAnimationFrame(frame);focus()})
   const taps=[]
   let ended=false
   const stop=()=>{
@@ -25,7 +47,7 @@ window.playOpening=function(preview=false){
   clip.onerror=stop
  if(preview){
   const back=document.createElement('button')
-  back.className='previewBack';back.textContent='戻る'
+  back.className='previewBack';back.textContent=Stage.t('戻る')
   back.onclick=ev=>{ev.stopPropagation();stop()}
   panel.append(back)
  }

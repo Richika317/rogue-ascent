@@ -26,7 +26,7 @@ window.HandFX=(()=>{
   }
   const cards=[...hand.querySelectorAll('.card2')]
   if(!cards.length)return
-  const now=performance.now()
+  const now=Stage.now()
   if(!starts.has(B.hand))starts.set(B.hand,now)
   const elapsed=now-starts.get(B.hand)
   const travel=250,stagger=57,half=78

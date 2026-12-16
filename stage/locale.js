@@ -309,3 +309,8 @@ window.stageText+='\n'+`カード|Cards|卡牌|카드
 変身|Shift|变身|변신
 クリティカル！|Critical!|暴击！|치명타!
 敵にやられた|Defeated by an enemy|被敌人击败|적에게 패배`
+window.stageText+='\n'+`利き手|Dominant hand|惯用手|주로 쓰는 손
+右手|Right|右手|오른손
+左手|Left|左手|왼손
+カード交換時に確認する|Confirm card swaps|换牌时确认|카드 교체 시 확인
+選択後、同じカードをタップで強化（最大3回）|Tap again to upgrade (up to 3 times)|再次点击强化（最多3次）|다시 눌러 강화 (최대 3회)`

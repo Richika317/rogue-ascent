@@ -56,7 +56,7 @@ window.GaugeFX=(()=>{
   const state=snapshots.get(B)
   if(!state||loss<=0||!Stage.enabled())return
   const side=toEnemy?'e':'p'
-  state.hits[side].push({loss,at:performance.now()+delay,rose})
+  state.hits[side].push({loss,at:Stage.now()+delay,rose})
  }
  function playHits(side,track,queue){
   const {battle,steps,max}=queue
@@ -64,7 +64,7 @@ window.GaugeFX=(()=>{
   function paint(){
    clearTimeout(queue.timer)
    if(B!==battle||B.abort||!track.isConnected)return
-   const time=performance.now()
+   const time=Stage.now()
    // A slow frame must not merge several impacts into one burst.
    if(steps.length&&steps[0].at<=time){
     const {loss}=steps.shift()
@@ -84,7 +84,7 @@ window.GaugeFX=(()=>{
     bar.style.left=queue.hp/max*100+'%'
     bar.style.width=(queue.edge-queue.hp/max)*100+'%'
     track.append(bar)
-    queue.timer=setTimeout(paint,Math.max(1,steps[0].at-performance.now()))
+    queue.timer=setTimeout(paint,Math.max(1,steps[0].at-Stage.now()))
    }else{
     const state=snapshots.get(battle)
     delete state.queues[side]
@@ -126,7 +126,7 @@ window.GaugeFX=(()=>{
   const next={p:[G.hp,B.pB||0,maxHP()],e:[B.e.hp,B.eB||0,B.e.max],form:B.e.fi,trails:{},queues:{},hits:{p:[],e:[]}}
   snapshots.set(B,next)
   if(!prev)return
-  const now=performance.now()
+  const now=Stage.now()
   for(const side of ['p','e']){
    if(side==='e'&&prev.form!==next.form)continue
    const [hp,shield,max]=prev[side]

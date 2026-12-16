@@ -304,3 +304,41 @@ html[data-reading] .mfLibrary .libRead,html[data-reading] .mfLibrary .libRead b{
 html.vport #cp{width:min(calc(96 * var(--vw)),600px)}
 html.vport[data-reading] .mfLibrary>.grid:has(.libRead){grid-template-columns:minmax(0,1fr)!important}
 html .card2 .cnum .mhp{margin-left:.45em!important;border-left:1px solid #7e6148;padding-left:.4em;vertical-align:middle}
+
+/* Result controls belong below the stats, even before gear details open. */
+html body #app .rescols.cols>div:first-child>button.pri{position:static!important;box-shadow:none;flex:none}
+html.vport body.shopbg #app>.shopwrap.v2 .shband>.shopown:first-child .sown,
+html.vport body.shopbg #app>.shopwrap.v2 .shband>.shopown .sown.sown{left:50%!important;transform:translateX(-50%)!important;max-width:100%!important;object-fit:contain;object-position:center top;height:auto!important;top:20%!important}
+#enh h2+small{max-width:48%;line-height:1.25;white-space:normal}
+#enh .enc{touch-action:manipulation}
+body>.catTitle,.catastrophe>.catTitle{left:0;right:0;text-align:center;white-space:normal;line-height:1.1;overflow-wrap:anywhere;padding:0 4%;text-wrap:balance}
+#mfFilm{overflow:hidden}
+#mfFilm video{object-fit:cover}
+#mfFilm.logoFrame{background:linear-gradient(#060921aa,#060921aa),url(../images/bg/title.jpg) center/cover}
+#mfFilm.logoFrame video{object-fit:contain;mask-image:linear-gradient(transparent,black 12% 88%,transparent);height:min(56.25vw,100%);top:50%;translate:0 -50%}
+#ci.reel{container-type:size}
+#ci.reel .halo{display:none}
+#ci .redDragon{display:none}
+#ci.skills .redDragon{display:block;position:absolute;top:2%;left:43%;width:55%;height:69%;object-fit:contain;filter:drop-shadow(0 8px 10px #330411)}
+#ci.skills .pose.now{top:8%;left:22%;width:50%;height:103%;object-fit:contain;z-index:1}
+#ci.skills .skillArt{left:46%;top:51%;height:37%;z-index:2}
+#ci.skills .line{inset:auto 4% 7%;width:92%;z-index:3;font-size:min(4.8cqh,4.7cqw);background:linear-gradient(90deg,transparent,#100514df 30% 70%,transparent)}
+#ci.skills .line small{font-size:min(3cqh,3cqw);margin:0}
+#ci .skip,#ci button{z-index:6}
+#ci.skills .skip{opacity:.6;font-size:min(2.3cqh,3cqw);bottom:1%}
+#ci.skills .skillArt.trio{width:35%}
+@container (aspect-ratio < 1/1){
+ #ci.skills .redDragon{top:4%;left:0;width:100%;height:39%}
+ #ci.skills .pose.now{left:36%;top:36%;width:85%;height:55%}
+ #ci.skills .skillArt{left:72%;top:53%;height:22%}
+ #ci.skills .skillArt.trio{left:50%;width:85%}
+ #ci.skills .line{padding:2% 0;font-size:5.3cqw;bottom:8%}
+ #ci.reel .pose.now{max-width:126%;object-fit:contain;object-position:center top}
+}
+html body .arena .astrip>span>b:has(.waitClock){display:inline-flex;align-items:center;gap:.25em;white-space:nowrap;font-size:min(1em,3.3vw)}
+html:not(:lang(ja)) .sbub,html:not(:lang(ja)) .pbub,html:not(:lang(ja)) .dtext{overflow-wrap:anywhere;line-height:1.25}
+#enh .engr.dim .enc.sel .enw::after{opacity:0}
+#enh .engr.dim .enc.sel .card2{outline:4px solid #ffdc73;box-shadow:0 0 14px #ffd45c}
+#enh .enhp>div:first-child{height:clamp(46px,8vh,84px)}
+#enh .enhp h2+small{font-size:clamp(13px,2.45vh,22px)!important;color:#ffe8a3;font-weight:bold;line-height:1.18;overflow-wrap:anywhere}
+html.vport #enh .enhp h2+small{font-size:clamp(15px,2.35vh,22px)!important}

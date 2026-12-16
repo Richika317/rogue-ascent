@@ -389,7 +389,7 @@ function hitSound(name,count){
   onsets.set(buf,Math.max(0,i/buf.sampleRate-.004))
  }
  const ctx=ac(),src=ctx.createBufferSource(),gain=ctx.createGain()
- src.buffer=buf;src.playbackRate.value=rate
+ src.buffer=buf;src.playbackRate.value=rate*Stage.speed()
  gain.gain.value=VOL.se*(SEG[name]||1)/Math.sqrt(Math.min(count,6))
  src.connect(gain);gain.connect(seBus(ctx));src.start(0,onsets.get(buf))
 }
@@ -428,6 +428,10 @@ function movie(cv,id,p,reverse,audible,scene,chain,onContact){
  cv.style.aspectRatio='8/5'
  cv.style.width=(scene?Math.min(scene.clientWidth*1.3,scene.clientHeight*2.05):Math.min(innerWidth*1.25,innerHeight*1.38,940))+'px'
  const boss=/^(bsp|tfb)\d+$/.test(id)
+ if(boss&&reverse&&!scene){
+  cv.style.left='50%';cv.style.top='50%'
+  cv.style.width=Math.max(innerWidth,Math.min(innerHeight*1.5,innerWidth*2))+'px'
+ }
  const incoming=scene?id.startsWith('bsp'):reverse
  const motion=!matchMedia('(prefers-reduced-motion: reduce)').matches
  const depth=motion&&!buffs[id]&&!['heal','drop','up'].includes(p.motif)
@@ -488,23 +492,21 @@ function movie(cv,id,p,reverse,audible,scene,chain,onContact){
   }
   let last=-1
   function tick(now){
-   start??=now
+   now=Stage.now(now);start??=now
    const elapsed=Math.max(0,now-start)/duration
    const frame=elapsed<impactAt?elapsed*contactFrame/impactAt:contactFrame+(elapsed-impactAt)*(30-contactFrame)/(1-impactAt)
    let j=Math.max(last,Math.floor(frame))
    // Preserve contact frames even if the device skipped a render cycle.
    const contact=events[cursor]?.[0]
-   if(j>contact&&j<45){
-    j=contact
-    start=now-duration*(impactAt+(j-contactFrame)*(1-impactAt)/(30-contactFrame))
-   }
+   if(cursor===0&&j>contact)j=contactFrame
    if(j>=30||!cv.isConnected)return done()
    if(last!==j){
     if(depth)project(j,contactFrame)
     last=j;c.drawImage(img,(j%5)*sw,Math.floor(j/5)*sh,sw,sh,0,0,w,h)
-    if(j===contact){
+    if(j>=contact){
      if(strike()===false)return done()
      const [,name]=events[cursor++]
+     while(events[cursor]?.[0]<=j)cursor++
      if(audible)hitSound(name,events.length)
     }
     if(chain){
@@ -614,7 +616,7 @@ function transform(id,parent,T,audible,commit,automatic=false){
  let switched=false,start
  function step(now){
   if(!fx.isConnected||(battle&&(B!==session||session.abort||session.over))){halo?.cancel();fx.remove();return}
-  start??=now
+  now=Stage.now(now);start??=now
   let ms=(now-start)*2300/duration
   if(!switched&&ms>=1150){
    if(!img.complete&&ms<1550)ms=1149
@@ -679,10 +681,10 @@ function calamity(id,parent,T,audible,impact){
   let start,last=-1,cursor=0
   function draw(now){
    if(!layer.isConnected||(battle&&B!==session))return done()
-   start??=now
+   now=Stage.now(now);start??=now
    let j=Math.max(last,Math.floor((now-start)*frames/duration))
    const next=events[cursor]?.[0]
-   if(j>next&&j<frames*1.5){j=next;start=now-j*duration/frames}
+   if(!applied&&last<hit&&j>hit)j=hit
    if(j>=frames)return done()
    if(j!==last){
     last=j
@@ -695,8 +697,8 @@ function calamity(id,parent,T,audible,impact){
     const fade=Math.min(1,j/4,(frames-1-j)/(world?10:6))
     const size=Math.min(W*1.43,H*2.12)*(world?1.05:1)
     const punch=motion&&j>=hit?Math.exp(-(j-hit)/4):0
-    const x=world||scene?W/2:T.left+T.width/2
-    const y=world||scene?H/2:Math.max(.25*H,Math.min(.75*H,T.top+T.height/2))
+    const x=battle||world||scene?W/2:T.left+T.width/2
+    const y=battle||world||scene?H/2:Math.max(.25*H,Math.min(.75*H,T.top+T.height/2))
     layer.style.backgroundColor='rgba(3,0,13,'+fade*(world?.97:.60)+')'
     cv.style.width=size+'px'
     cv.style.left=x+'px';cv.style.top=y+'px'
@@ -704,8 +706,9 @@ function calamity(id,parent,T,audible,impact){
     cv.style.opacity=fade
     c.drawImage(img,j%cols*sw,Math.floor(j/cols)*sh,sw,sh,0,0,sw,sh)
     if(j===hit)strike()
-    if(j===next){
+    if(j>=next){
      const name=events[cursor++][1]
+     while(events[cursor]?.[0]<=j)cursor++
      if(audible)try{hitSound(name,2)}catch{}
     }
    }
@@ -816,10 +819,10 @@ function show(id,T,audible=true,parent=document.body,reverse=false,chain=0,onCon
  }
  c.translate(cv.width/2,cv.height/2);c.scale((reverse?-1:1)*cv.width/360,cv.height/360)
  if(audible)try{sound(p,id)}catch(err){console.warn(err)}
- const start=performance.now(),duration=/^(sp_|bsp|tf)/.test(id)?1100:700
+ const start=Stage.now(),duration=/^(sp_|bsp|tf)/.test(id)?1100:700
  let prev=-100
  function tick(now){
-  const ms=now-start,t=ms/duration
+  const ms=Stage.now(now)-start,t=ms/duration
   if(!cv.isConnected||t>=1){live.delete(cv);cv.remove();return}
   if(ms-prev>=(lite?30:14)){
    prev=ms;c.clearRect(-180,-180,360,360);frame(c,id,t,lite)
@@ -890,7 +893,7 @@ function handles(card){
  const id=resolve(card)
  return !location.search.includes('oldfx')&&!!(films[id]||guards.has(id)||buffs[id]||morph(id))
 }
-return {profiles,changes,calamity,calamities,buffs,morph,transform,frame,show,resolve,gallery,films,guards,cues,handles,prepare(id){
+return {skillTitle,profiles,changes,calamity,calamities,buffs,morph,transform,frame,show,resolve,gallery,films,guards,cues,handles,prepare(id){
  if(location.search.includes('oldfx'))return
  if(morph(id)){const img=new Image();img.src=formSrc(id);return img.decode().then(()=>img).catch(()=>null)}
  if(buffs[id]&&id!=='sp_p1'){if(!mute)smp(guards.has(id)?'def2':'bup');return}
