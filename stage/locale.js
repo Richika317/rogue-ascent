@@ -314,3 +314,81 @@ window.stageText+='\n'+`利き手|Dominant hand|惯用手|주로 쓰는 손
 左手|Left|左手|왼손
 カード交換時に確認する|Confirm card swaps|换牌时确认|카드 교체 시 확인
 選択後、同じカードをタップで強化（最大3回）|Tap again to upgrade (up to 3 times)|再次点击强化（最多3次）|다시 눌러 강화 (최대 3회)`
+
+window.stageText+=`
+岩盤圧壊|Bedrock Crush|岩盘碾压|암반 압쇄
+城壁震撃|Rampart Shock|城墙震击|성벽 충격
+戦王の斧|Warlord's Axe|战王之斧|전왕의 도끼
+狂乱大行進|Frenzied March|狂乱进军|광란의 행진
+紅蓮の翼|Crimson Wings|红莲之翼|홍련의 날개
+竜牙の捕食|Devouring Fang|龙牙吞噬|포식의 용아
+骨牢|Bone Prison|骨牢|뼈 감옥
+冥府の饗宴|Feast of Souls|冥府盛宴|명계의 향연
+夜葬剣|Nightfall Blade|夜葬剑|밤의 장송검
+黒鎧の反撃|Blacksteel Riposte|黑甲反击|흑갑의 반격
+氷晶牢獄|Frost Prison|冰晶牢笼|얼음 감옥
+雪華連槍|Snowlance Flurry|雪花连枪|눈꽃 연창
+雷牙双撃|Twin Thunder Fangs|雷牙双击|쌍뢰아
+紫電穿孔|Violet Bolt|紫电穿刺|자전 관통
+堕天の子守歌|Fallen Lullaby|堕天摇篮曲|타락한 자장가
+黒翼の磔刑|Blackwing Impale|黑翼穿刺|흑익의 꿰뚫기
+影縫い|Shadow Bind|缚影|그림자 속박
+蝕む闇|Devouring Dark|侵蚀之暗|잠식하는 어둠
+迷宮封鎖|Labyrinth Seal|迷宫封锁|미궁 봉쇄
+終焉の城塞|Citadel of Doom|终焉堡垒|종말의 성채
+双角突進|Twin Horn Charge|双角冲锋|쌍각 돌진
+踏み砕き|Trample|践踏|짓밟기
+風切り羽|Gale Feathers|风切羽|바람깃
+鷲爪拘束|Talon Snare|鹰爪束缚|발톱 구속
+翠竜穿|Jade Dragon Thrust|翠龙穿刺|비룡 관통
+緑鱗陣|Emerald Scales|绿鳞阵|녹린진
+古獣の遠吠え|Ancient Howl|古兽长嚎|고대 야수의 포효
+喰らう鉤爪|Ravenous Claws|吞噬利爪|포식의 발톱
+茨の枷|Thorn Shackles|荆棘枷锁|가시 족쇄
+毒花の舞|Toxic Bloom|毒花之舞|독화의 춤
+根の牢獄|Root Prison|树根牢狱|뿌리 감옥
+樹皮の要塞|Bark Fortress|树皮要塞|나무껍질 요새
+海神の裁き|Sea God's Verdict|海神裁决|해신의 심판
+水圧粉砕|Crushing Depths|水压粉碎|수압 분쇄
+触腕封じ|Tentacle Bind|触腕封锁|촉수 봉쇄
+深海の吸盤|Abyssal Siphon|深海吸盘|심해의 흡반
+深淵の氷息|Abyssal Frost|深渊冰息|심연의 얼음 숨결
+海竜の牙|Sea Dragon Fang|海龙之牙|해룡의 송곳니
+紫晶の鎧|Amethyst Armor|紫晶之铠|자수정 갑옷
+晶石圧殺|Crystal Crush|晶石碾压|수정 압쇄
+晶光屈折|Prismatic Light|晶光折射|수정 굴절광
+水晶の刃|Crystal Blade|水晶之刃|수정 칼날
+黒曜結界|Obsidian Ward|黑曜结界|흑요 결계
+黒曜の杭|Obsidian Stake|黑曜之桩|흑요 말뚝
+天秤の鎖|Chains of Justice|天秤之链|천칭의 사슬
+断罪の雷|Judgment Bolt|断罪之雷|단죄의 번개
+太陽のたてがみ|Solar Mane|太阳鬃毛|태양의 갈기
+日輪の爪|Solar Claws|日轮之爪|일륜의 발톱
+嵐の咆哮|Storm Roar|风暴咆哮|폭풍의 포효
+雷雲落とし|Thunderfall|雷云坠落|뇌운 낙하
+陽光の城壁|Solar Rampart|阳光城墙|햇살 성벽
+暁の聖槍|Dawn Lance|拂晓圣枪|새벽의 성창
+皆既日蝕|Total Eclipse|日全食|개기일식
+陽光収奪|Stolen Sunlight|夺取阳光|햇빛 강탈
+星雲の檻|Nebula Cage|星云牢笼|성운의 감옥
+流星雨|Meteor Shower|流星雨|유성우`
+window.stageText+=`
+行動ごとに盾＋1|Gain 1 shield per action|每次行动获得1点护盾|행동마다 보호막 +1
+激昂中は会心率2倍|Double critical chance while enraged|激怒时暴击率翻倍|격노 시 치명타 확률 2배
+HP半分未満で一度だけ、5ターン毎回最大HPの5%を回復|Once below half HP, heal 5% of max HP for 5 turns|生命低于一半时触发一次，连续5回合恢复最大生命的5%|HP 절반 미만 시 한 번만 5턴간 최대 HP의 5% 회복
+吸血の回復量3倍|Triple life drain healing|吸血恢复量3倍|흡혈 회복량 3배
+物理攻撃のダメージの25%が盾を貫通|25% of physical damage bypasses shields|物理伤害的25%穿透护盾|물리 피해 25%가 보호막 관통
+攻撃時5%で氷結|5% freeze on attack|攻击时5%冰冻|공격 시 5% 빙결
+攻撃時5%で麻痺|5% paralysis on attack|攻击时5%麻痹|공격 시 5% 마비
+攻撃時5%で睡眠|5% sleep on attack|攻击时5%睡眠|공격 시 5% 수면
+魔法威力1.5倍|Magic damage ×1.5|魔法威力×1.5|마법 위력 1.5배
+盾の獲得量3倍|Triple shield gain|护盾获得量3倍|보호막 획득량 3배
+次の手札−1|Next hand −1|下次手牌−1|다음 손패 −1
+次の手札−2|Next hand −2|下次手牌−2|다음 손패 −2
+手札−1|Hand −1|手牌−1|손패 −1
+手札−2|Hand −2|手牌−2|손패 −2
+手札減少|Fewer cards|手牌减少|손패 감소
+1ターンだけ配布枚数が減る|Draw fewer cards for one turn|一回合内减少抽牌数|한 턴 동안 뽑는 카드 감소
+姿の切替|Form change|形态切换|변신
+🌕 狼|🌕 Wolf|🌕 狼|🌕 늑대
+🌙 通常|🌙 Human|🌙 常态|🌙 인간`

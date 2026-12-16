@@ -66,7 +66,7 @@ test('All composited film strips decode and the previous effect remains selectab
    const img=await CardFX.prepare(id)
    sizes.push([img.src,img.naturalWidth,img.naturalHeight])
   }
-  return sizes
+  return [...new Map(sizes.map(item=>[item[0],item])).values()]
  })
  expect(new Set(frames.map(([url])=>url)).size).toBe(105)
  expect(frames.filter(([,w,h])=>w===3200&&h===2400)).toHaveLength(8)
@@ -206,7 +206,7 @@ test('Boss and copied skills show their names and portraits, then clear on repla
  await page.goto('http://127.0.0.1:8077/?effects&card=bsp0',{waitUntil:'domcontentloaded'})
  await page.waitForSelector('.fxPicks')
  const cases=await page.evaluate(()=>Object.keys(CardFX.profiles).filter(id=>/^(bsp|tfb)\d+$/.test(id)).map(id=>[id,Stage.t(BSPC[+id.slice(3)].n),BI[id]]))
- expect(cases).toHaveLength(37)
+ expect(cases).toHaveLength(84+9)
  for(const [id,name,file] of cases){
   await page.selectOption('dialog select',id)
   const title=page.locator('.gScene .catTitle')
