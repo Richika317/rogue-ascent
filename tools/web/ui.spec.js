@@ -222,8 +222,8 @@ test('Battle speed drives hand and gauge effects, with an in-place boss defeat',
   await page.waitForTimeout(Math.ceil(1600/speed))
  }
  await page.evaluate(()=>{SV.spd=1;Stage.syncSpeed();B.e.hp=0;defeatFx()})
- await expect.poll(()=>page.evaluate(()=>document.querySelector('.arena .aenemy img')?.getAnimations().some(a=>a.effect.getTiming().duration===820))).toBe(true)
- await expect(page.locator('.defeatFilm,.defeatLight')).toHaveCount(0)
+ await expect(page.locator('.defeatFilm[data-tier="2"]')).toBeVisible()
+ await expect(page.locator('.defeatLight')).toBeVisible()
  await expect(page.locator('#rw')).toBeVisible()
 })
 
@@ -302,4 +302,34 @@ test('Device settings, store rotation, upgrade preview and landscape discard',as
  await expect(page.locator('.dis-no')).toBeInViewport({ratio:0.99})
  await page.locator('.dg10 .card2').last().scrollIntoViewIfNeeded()
  await expect(page.locator('.dg10 .card2').last()).toBeInViewport({ratio:0.99})
+})
+
+test('Wolf form, enemy specials, hand penalty and buff lock',async({page})=>{
+ await page.evaluate(()=>{S.ch='wulf';S.d=0;start()})
+ await page.waitForSelector('.fcard')
+ const decks=await page.evaluate(()=>{
+  const list=BOSS.map(([n],i)=>{
+   G.floor=10*(i+1)
+   const m=mkEnemy(true),forced=fixedCards[n]
+   return [m.deck.filter(c=>c.bsp).length,!forced||m.deck.filter(c=>c.id===forced).map(c=>c.enh).join()==='3']
+  })
+  G.floor=10;fight(true)
+  return list
+ })
+ expect(decks).toEqual(Array.from({length:10},()=>[3,true]))
+ await page.waitForTimeout(1800)
+ const result=await page.evaluate(()=>{
+  clearInterval(IV)
+  const first=[G.hp,maxHP(),effCT(mk('a8+3'))]
+  hit(false,22,true);wfSet(0,0)
+  const normal=[G.hp,effCT(mk('a8+3')),wfHand(['sp_u2','sp_u3'],0).some(x=>x.startsWith('sp_u'))]
+  const enemy={deck:[{t:'atkup'}],s:1}
+  const draws=Array.from({length:6},()=>enemyDraw(enemy).t)
+  enemyImpact(bspCard(9,1),B.S.p)
+  B.loss=B.nextLoss
+  const short=dealHand().length
+  B.loss=0
+  return [first,normal,draws,short,dealHand().length,BSPC.length,BSPC.every((_,i)=>!!CardFX.films['bsp'+i])]
+ })
+ expect(result).toEqual([[80,40,1.5],[40,3,false],['atkup','atk','atk','atk','atk','atkup'],3,5,84,true])
 })

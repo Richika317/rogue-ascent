@@ -342,3 +342,30 @@ html:not(:lang(ja)) .sbub,html:not(:lang(ja)) .pbub,html:not(:lang(ja)) .dtext{o
 #enh .enhp>div:first-child{height:clamp(46px,8vh,84px)}
 #enh .enhp h2+small{font-size:clamp(13px,2.45vh,22px)!important;color:#ffe8a3;font-weight:bold;line-height:1.18;overflow-wrap:anywhere}
 html.vport #enh .enhp h2+small{font-size:clamp(15px,2.35vh,22px)!important}
+.gaugeBreak.mp{color:#4adfff}
+.gaugeBreak.hp i{box-shadow:0 0 7px #ff3a2d,0 0 12px #ff9c31}
+.gg-mp .hpTrail{background:linear-gradient(#f1feff,#5ebcff);box-shadow:0 0 9px #53cbff}
+.shopown .sown[src*="wulfia"]{scale:1.24;transform-origin:50% 80%}
+.card2.spg .cbi{top:11%;left:5%;width:90%;height:48%;background:radial-gradient(#6f4578,#170a26);object-fit:contain}
+#ci .demoStatus{display:none}
+#ci.skills .demoStatus{display:block;position:absolute;inset:0;z-index:4;pointer-events:none}
+#ci .demoStatus>div{position:absolute;min-width:23%;background:#09091bd9;padding:.3em .65em;border:1px solid #b49763;border-radius:.45em;color:#fff;font-size:min(3.2cqw,3cqh);font-weight:bold}
+#ci .demoStatus i{display:block;height:.32em;transition:transform .28s;transform-origin:left;background:linear-gradient(90deg,#eb2a38,#ffbd77)}
+#ci .heroMeter i{background:linear-gradient(90deg,#298cd9,#87fff3)}
+#ci .foeMeter{top:12%;right:4%}
+#ci .foeMeter:after{content:attr(data-status);position:absolute;right:4%;top:110%;font-size:1.4em;text-shadow:1px 1px 3px black}
+#ci .heroMeter{top:18%;left:4%}
+#ci .demoStatus .demoResult{bottom:24%;left:50%;translate:-50%;white-space:nowrap;min-width:0;text-align:center;color:#ffdf98}
+#ci .demoResult:empty{display:none}
+#ci .demoFloat{position:fixed;z-index:950;translate:-50% -50%;font-size:min(5cqh,6cqw);font-weight:900;text-shadow:0 2px 4px #10051a,0 0 12px #31082b;white-space:nowrap}
+#ci.reel:is(.closeup,.done) .pose.now{object-fit:contain;object-position:center bottom;height:96%;top:4%;left:68%;width:64%;animation:none;transform:none}
+#ci.reel.closeup .pose.now{animation:heroLand 2.4s cubic-bezier(.15,.64,.23,1) both}
+@keyframes heroLand{0%{transform:translate(22%,16%) scale(.68);opacity:0}26%{opacity:1;transform:scale(1.03)}100%{transform:none}}
+@container (aspect-ratio < 1/1){
+ #ci .demoStatus>div{min-width:42%;font-size:3.25cqw}
+ #ci .heroMeter{top:43%}
+ #ci .foeMeter{top:9%}
+ #ci .demoStatus .demoResult{bottom:23%;font-size:4cqw}
+ #ci.reel:is(.closeup,.done) .pose.now{left:50%;width:112%;top:7%;height:64%}
+ #ci.reel:is(.closeup,.done) .line{top:68%;font-size:8cqw}
+}

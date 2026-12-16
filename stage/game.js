@@ -252,5 +252,5 @@ window.Stage=(()=>{
   }
   return true
  }
- return {guide,speed:()=>rate,dialogue,log,now,syncSpeed,screenTarget,leftHand,confirmSwap,skipIntro,quickDefeat,menu,options,impact,label,translate,enabled,t,save,lite,classic,locale:v=>{save('locale',v);location.reload()}}
+ return {guide,span:(ms,min)=>Math.max(ms,min*rate),speed:()=>rate,dialogue,log,now,syncSpeed,screenTarget,leftHand,confirmSwap,skipIntro,quickDefeat,menu,options,impact,label,translate,enabled,t,save,lite,classic,locale:v=>{save('locale',v);location.reload()}}
 })()

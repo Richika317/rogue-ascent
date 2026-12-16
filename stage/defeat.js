@@ -4,7 +4,7 @@ window.DefeatFX=(()=>{
  const smooth=x=>{x=clamp(x);return x*x*(3-2*x)}
  const seed=i=>{const n=Math.sin(i*77.73+913)*43758.545;return n-Math.floor(n)}
  const tier=e=>e.boss?(e.bn==='迷宮の主'?3:2):e.mini?1:0
- const durations=[980,1680]
+ const durations=[980,1680,2480,3840]
  const textures=new Map(),finishing=new WeakSet()
  function texture(key){
   if(!textures.has(key)){
@@ -16,13 +16,15 @@ window.DefeatFX=(()=>{
   return textures.get(key)
  }
  function prepare(level){
-  if(level===1)texture('fire')
+  if(level)texture('fire')
+  if(level>1)texture('rupture')
+  if(level===3)texture('world_end')
  }
  function sound(kind,level){
   try{
    if(kind==='break')SE.defeat()
    else if(kind==='blast')SE.fire()
-   if(!level||mute||!VOL.se)return
+   if(!level||level>1||mute||!VOL.se)return
    const a=ac()
    if(!a)return
    const blast=kind==='blast',len=blast?.32:.82
@@ -79,9 +81,9 @@ window.DefeatFX=(()=>{
  }
  function run(img,level,done,valid=()=>true){
   if(!img)return false
-  if(level>=2){
+  if(level>=2&&!Stage.enabled()){
    // Keep the original sprite in its arena slot until the reward screen.
-   const duration=Stage.enabled()?(level===3?1250:820):300
+   const duration=300
    const fall=img.animate([
     {opacity:1,translate:'0 0'},
     {opacity:.93,translate:'0 2%',filter:'brightness(1.6)',offset:.18},
@@ -97,7 +99,7 @@ window.DefeatFX=(()=>{
   const cv=document.createElement('canvas'),c=cv.getContext('2d')
   if(!c||!img?.naturalWidth)return false
   const lite=Stage.lite
-  const duration=level===0&&Stage.quickDefeat()?480:durations[level],impact=[.23,.38][level]
+  const duration=level===0&&Stage.quickDefeat()?480:Stage.span(durations[level],[240,540,1150,1900][level]),impact=[.23,.38,.43,.52][level]
   prepare(level)
   const sprite=silhouette(img,lite?280:440)
   const r=img.getBoundingClientRect(),W=innerWidth,H=innerHeight
@@ -135,7 +137,7 @@ window.DefeatFX=(()=>{
    f.restore()
   }
   let start,last=-100,ended=false,broken=false,flashes=0,raf
-  const bursts=level?2:0
+  const bursts=[0,2,6,10][level]
   function end(){
    if(ended)return
    ended=true;cancelAnimationFrame(raf);clearTimeout(timeout)
@@ -150,25 +152,34 @@ window.DefeatFX=(()=>{
    const flash=Math.exp(-Math.abs(after)*duration/(after<0?26:124))
    const burn=charge*.10+smooth(phase*1.8)*1.05
    c.clearRect(0,0,W,H);f.clearRect(0,0,W,H)
-   c.fillStyle='rgba(4,2,18,'+(.27*smooth(charge*4))*(1-smooth(phase*1.22))+')'
-   c.fillRect(0,0,W,H)
+   if(level<2)c.fillStyle='rgba(4,2,18,'+(.27*smooth(charge*4))*(1-smooth(phase*1.22))+')'
+   if(level<2)c.fillRect(0,0,W,H)
    if(phase<.56){
     sprite.burn(burn)
-    const scale=(1+.042*charge+.22*phase)
+    const scale=level>=2?1:(1+.042*charge+.22*phase)
     const shake=SV.shk===0?0:span*.006*charge
     c.save();c.translate(x+Math.sin(t*283)*shake,y+Math.sin(t*228)*shake)
     c.scale(scale,scale);c.globalAlpha=1-smooth(phase*2.1)
     c.drawImage(sprite.surface,-r.width/2,-r.height/2,r.width,r.height);c.restore()
    }
    for(let i=0;i<bursts;i++){
-    const a=i*2.4+.5,k=(t-.04-i*.082)*duration/720
-    if(k>=0&&flashes<=i){if(k<.48)sound('blast',level);flashes=i+1}
+    const a=i*2.4+.5,k=(t-.04-i*(level>1?.055:.082))*durations[level]/720
+    if(k>=0&&flashes<=i){if(k<.48&&(level<2||i%3===0))sound('blast',level);flashes=i+1}
     film('fire',k,x+Math.cos(a)*span*.25,y+Math.sin(a)*span*.16,span*(.79+.26*seed(i)))
    }
    if(after>=0&&!broken){
-    broken=true;sound('break',level)
+    broken=true
+    if(level>=2){try{SE.bossDefeat();if(SV.shk!==0)scrShake(level===3?24:14,460)}catch{}}
+    else sound('break',level)
    }
-   const hue='#ffad43'
+   if(level>=2){
+    film('rupture',(t-impact+.16)*1.65,x,y,unit*2.1)
+    if(level===3){
+     film('world_end',(t-.16)*1.22,x,y,Math.max(W,H)*1.5)
+     film('fire',(t-.64)*2.8,x,y,unit*2.25)
+    }
+   }
+   const hue=level===3?'#b876ff':'#ffad43'
    glow(x,y,span*.48,hue,charge*(1-smooth(phase*2))*.62)
    glow(x,y,.68*span,hue,flash)
    c.save();c.globalCompositeOperation='lighter'
@@ -189,7 +200,7 @@ window.DefeatFX=(()=>{
    start??=now
    const ms=now-start
    if(ms>=duration)return end()
-   if(ms-last>=(lite?31:15)){
+   if(ms-last>=(lite?25:13)){
     last=ms
     draw(ms/duration)
    }

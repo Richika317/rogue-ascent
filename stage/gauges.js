@@ -10,26 +10,26 @@ window.GaugeFX=(()=>{
   layer.className='gaugeBreak '+kind
   layer.dataset.side=side
   layer.style.cssText='left:'+(r.left+r.width*start)+'px;top:'+(r.bottom-height)+'px;width:'+width+'px;height:'+height+'px'
-  const count=Math.min(Stage.lite?14:26,Math.max(3,Math.ceil(width/5)))
+  const count=Math.min(Stage.lite?21:38,Math.max(7,Math.ceil(width/3)))
   const step=width/count
   for(let i=0;i<count;i++){
    const shard=document.createElement('i')
    shard.style.cssText='left:'+i*step+'px;width:'+(step+.6)+'px'
    layer.append(shard)
-   const dx=(i/count-.5)*28+Math.random()*30-15
-   const dy=18+Math.random()*36,spin=Math.random()*440-220
+   const dx=(i/count-.5)*64+Math.random()*50-25
+   const dy=26+Math.random()*64,spin=Math.random()*440-220
    const down=side==='e'&&r.top<68
    shard.animate([
     {transform:'none',opacity:1},
     {transform:'translate('+dx+'px,'+(down?dy:-dy)+'px) rotate('+spin+'deg)',opacity:1,offset:.47},
     {transform:'translate('+dx*1.6+'px,'+(down?dy*2:62-dy)+'px) rotate('+spin*2+'deg) scale(.12)',opacity:0}
-   ],{duration:360+Math.random()*165,delay:Math.random()*42,fill:'both'})
+   ],{duration:Stage.span(360+Math.random()*165,260+Math.random()*100),delay:Math.random()*42,fill:'both'})
   }
   document.body.append(layer)
-  layer.animate([{opacity:1},{opacity:1,offset:.7},{opacity:0}],570).onfinish=()=>layer.remove()
+  layer.animate([{opacity:1},{opacity:1,offset:.7},{opacity:0}],Stage.span(570,400)).onfinish=()=>layer.remove()
  }
  // Keep the original clock across arena rebuilds, even during the slide.
- const hold=1000,slide=450
+ let hold=1000,slide=450
  function trail(track,old,from,to,now){
   if(to>from)return
   if(to<from){
@@ -68,7 +68,7 @@ window.GaugeFX=(()=>{
    // A slow frame must not merge several impacts into one burst.
    if(steps.length&&steps[0].at<=time){
     const {loss}=steps.shift()
-    if(steps.length)steps[0].at=Math.max(steps[0].at,time+Math.min(70,2700/queue.count))
+    if(steps.length)steps[0].at=Math.max(steps[0].at,time+Stage.span(Math.min(70,2700/queue.count),Math.min(48,700/queue.count)))
     const from=queue.hp
     queue.hp=Math.max(queue.final,from-loss)
     if(queue.hp<from)scatter(track,side,'hp',queue.hp/max,from/max)
@@ -123,10 +123,18 @@ window.GaugeFX=(()=>{
  function update(){
   if(!window.Stage?.enabled()||!B||!G)return
   const prev=snapshots.get(B)
-  const next={p:[G.hp,B.pB||0,maxHP()],e:[B.e.hp,B.eB||0,B.e.max],form:B.e.fi,trails:{},queues:{},hits:{p:[],e:[]}}
+  hold=Stage.span(1000,480)
+  slide=Stage.span(450,260)
+  const next={mp:G.mp,mpMax:maxMP(),p:[G.hp,B.pB||0,maxHP()],e:[B.e.hp,B.eB||0,B.e.max],form:B.e.fi,trails:{},queues:{},hits:{p:[],e:[]}}
   snapshots.set(B,next)
   if(!prev)return
   const now=Stage.now()
+  const mp=document.querySelector('.apanel .gg-mp .ggb')
+  if(mp&&next.mpMax>0&&next.mpMax===prev.mpMax&&next.mp<=prev.mp){
+   const from=prev.mp/next.mpMax,to=next.mp/next.mpMax
+   if(from>to)scatter(mp,'p','mp',to,from)
+   next.mpTrail=trail(mp,prev.mpTrail,from,to,now)
+  }
   for(const side of ['p','e']){
    if(side==='e'&&prev.form!==next.form)continue
    const [hp,shield,max]=prev[side]

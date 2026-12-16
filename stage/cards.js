@@ -378,6 +378,7 @@ function preloadSound(id){
  return Promise.all([...keys].map(k=>smp(k)))
 }
 const onsets=new WeakMap()
+const lastCue=new Map()
 function hitSound(name,count){
  if(typeof SE==='undefined'||mute||VOL.se<=0)return
  const [key,rate]=samples[name],buf=SMP[key]
@@ -389,9 +390,19 @@ function hitSound(name,count){
   onsets.set(buf,Math.max(0,i/buf.sampleRate-.004))
  }
  const ctx=ac(),src=ctx.createBufferSource(),gain=ctx.createGain()
- src.buffer=buf;src.playbackRate.value=rate*Stage.speed()
+ // Cue offsets follow combat time. Sample pitch is always the 1x pitch.
+ const fast=Stage.speed()>1
+ if(fast&&ctx.currentTime-(lastCue.get(key)??-1)<.057)return
+ lastCue.set(key,ctx.currentTime)
+ src.buffer=buf;src.playbackRate.value=rate
+ if(fast){
+  const end=ctx.currentTime+(count>2?.24:.46)
+  gain.gain.setValueAtTime(VOL.se*(SEG[name]||1)/Math.sqrt(Math.min(count,6)),end-.085)
+  gain.gain.linearRampToValueAtTime(0,end)
+  src.onended=()=>gain.disconnect()
+ }
  gain.gain.value=VOL.se*(SEG[name]||1)/Math.sqrt(Math.min(count,6))
- src.connect(gain);gain.connect(seBus(ctx));src.start(0,onsets.get(buf))
+ src.connect(gain);gain.connect(seBus(ctx));src.start(0,onsets.get(buf));if(fast)src.stop(ctx.currentTime+(count>2?.25:.47))
 }
 
 const sheets=new Map()
@@ -456,7 +467,7 @@ function movie(cv,id,p,reverse,audible,scene,chain,onContact){
   return apply?.()
  }
  const done=()=>{shadow?.remove();banner?.remove();cv.remove();live.delete(cv);strike()}
- const timer=setTimeout(done,4500)
+ const timer=(window.__RST||setTimeout)(done,4500)
  const ready=audible?preloadSound(id):null
  Promise.all([fetchFilm(key),Promise.race([ready,new Promise(resolve=>setTimeout(resolve,450))])]).then(([img])=>{
   clearTimeout(timer)
@@ -468,7 +479,7 @@ function movie(cv,id,p,reverse,audible,scene,chain,onContact){
   }
   const sw=img.naturalWidth/5,sh=img.naturalHeight/6
   const slow=scene?.closest('dialog')?.querySelector('input')?.checked
-  const duration=(boss?(scene?2100:1550):id==='a1'?740:scene?1510:1060)*(slow?2:1)
+  const duration=Stage.span((boss?(scene?2100:1550):id==='a1'?740:scene?1510:1060)*(slow?2:1),boss?650:id.startsWith('sp_')?525:375)
   let start
   const events=cues[id]
   const contactFrame=events[0][0]
@@ -568,7 +579,7 @@ function blessing(id,parent,T,reverse,audible,scene,rate){
  ;(scene||parent).appendChild(el)
  const margin=label.offsetWidth/2+6
  label.style.left=Math.max(margin-x,Math.min(0,W-margin-x))+'px'
- const duration=(scene?1920:1520)*rate
+ const duration=Stage.span((scene?1920:1520)*rate,560)
  for(let i=0;i<16;i++){
   const light=document.createElement('i')
   el.appendChild(light)
@@ -594,7 +605,7 @@ function transform(id,parent,T,audible,commit,automatic=false){
  const target=scene?.querySelector(':scope > img')||(battle?document.querySelector('.arena .aface>img.cst'):null)
  const session=battle?B:null
  const rate=scene?.closest('dialog')?.querySelector('input')?.checked?2:1
- const duration=(automatic?1240:scene||battle?2300:1240)*rate
+ const duration=Stage.span((automatic?1240:scene||battle?2300:1240)*rate,650)
  const img=new Image()
  img.src=automatic&&!session.wf?'images/chars/wulfia_st.png':formSrc(id)
  const fx=document.createElement('div')
@@ -649,7 +660,7 @@ function calamity(id,parent,T,audible,impact){
  const scene=parent.querySelector('.gScene'),host=scene||parent
  const battle=!!impact,session=battle?B:null
  const [frames,cols,hit,ms]=calamities[id],world=id==='wend'
- const duration=ms*(scene?.closest('dialog')?.querySelector('input')?.checked?2:1)
+ const duration=Stage.span(ms,world?1320:775)*(scene?.closest('dialog')?.querySelector('input')?.checked?2:1)
  const layer=document.createElement('div'),cv=document.createElement('canvas')
  layer.className='catastrophe supportFx'
  layer.style.position=scene?'absolute':'fixed'
@@ -670,7 +681,7 @@ function calamity(id,parent,T,audible,impact){
   layer.remove()
   strike()
  }
- const timer=setTimeout(done,2400)
+ const timer=(window.__RST||setTimeout)(done,2400)
  const audio=audible?preloadSound(id):null
  Promise.all([fetchFilm(films[id]),Promise.race([audio,new Promise(r=>setTimeout(r,450))])]).then(([img])=>{
   if(finished)return

@@ -47,43 +47,156 @@ window.stageIntro=function(k=S.ch,exitPreview){
  }[k]
  const imgFor=key=>key.startsWith('tf')?'images/enemies/'+BI['bsp'+key.slice(2)]:'images/cards/spw4_'+key.slice(3)+'.png'
  for(const key of pool){const pre=new Image();pre.src=imgFor(key)}
- const clearFX=()=>e.querySelectorAll('.card-particles,.supportFx').forEach(cv=>cv.remove())
+ const clearFX=()=>e.querySelectorAll('.card-particles,.supportFx,.demoFloat').forEach(cv=>cv.remove())
+ // The preview runs in an isolated demonstration, never mutating the active run.
+ const examples={
+  war:['HP 25%  •  ×2','3 HIT','🛡 +30'],
+  mage:['🔥 140','⚡ 156  •  35%','❄ 5s'],
+  priest:['HP +3.5% / s','HP 0 → 60%','HP +45%'],
+  rogue:['CT 0.5s','☠ +2','CRITICAL ×2'],
+  val:['50%  •  +2 HIT','🛡 150','1 HIT → HP +1%'],
+  gra:['🛡 +10','🛡 30 → 60','HP 120 → −120'],
+  ast:['MP 160 → 80','MP 0  •  5T','ATK ×20  •  CT 1s'],
+  gard:['🛡 BYPASS','🛡 ×2','ATK ↑  •  MAGIC ↑  •  HP ↑'],
+  wulf:['HP +100%','FLOOR ×3','HP ↑  •  CT 5s → 1s'],
+  gori:['COUNTER ×5','ATK ×5  •  5T','−10% G  •  555'],
+  far:['💤','💤 → ×2','💤']
+ }
+ const captions={
+  war:'瀕死で威力が増す。攻撃と同時に盾を得る。',
+  mage:'炎で焼き、雷で痺れさせ、氷で止める。',
+  priest:'自動回復と復活で、何度でも立ち上がる。',
+  rogue:'素早く毒を仕込み、会心の一撃で仕留める。',
+  val:'追撃を重ね、一撃ごとに傷を癒やす。',
+  gra:'自分の盾と残りHPを一撃の威力に変える。',
+  ast:'残りMPを威力に変える魔法と、次の一撃を強める歌。',
+  gard:'盾を貫く槍と、味方を強くする一杯。',
+  wulf:'狼の姿で開戦。5ターンごとに姿が変わる。',
+  slime:'ボスの姿と技を借りて戦う。',
+  gori:'反撃と大博打。5ターン目が勝負だ。',
+  far:'敵が激昂したら、睡眠と追撃で逆転する。'
+ }
+ const portrait=()=>e.clientWidth<e.clientHeight
+ const hud=document.createElement('div')
+ hud.className='demoStatus'
+ hud.innerHTML='<div class="foeMeter"><span></span><i></i></div><div class="heroMeter"><span></span><i></i></div><div class="demoResult"></div>'
+ e.append(hud)
+ const foe=hud.firstChild,hero=foe.nextSibling,result=hud.lastChild
+ let hp=600,life=({priest:35,war:25,val:60,gard:65})[k]||100
+ function meter(node,label,n){
+  node.firstChild.textContent=label
+  node.lastChild.style.transform='scaleX('+Math.min(1,n/100)+')'
+ }
+ function refresh(){
+  meter(foe,Stage.t('炎竜')+'   '+hp+' / 600',hp/6)
+  meter(hero,name+'   HP '+life+'%',life)
+ }
+ function float(target,text,healing=false){
+  const el=document.createElement('b')
+  el.className='demoFloat'
+  el.textContent=text
+  el.style.color=healing?'#9dffcf':'#ffdf95'
+  const r=target.getBoundingClientRect()
+  el.style.left=Math.max(innerWidth*.16,Math.min(innerWidth*.84,r.left+r.width*.5))+'px'
+  el.style.top=(r.top+r.height*.4)+'px'
+  e.append(el)
+  el.animate([{opacity:0,scale:.6},{opacity:1,scale:1.26,offset:.17},{opacity:1,scale:1,translate:'0 -40%',offset:.72},{opacity:0,translate:'0 -95%'}],780).onfinish=()=>el.remove()
+ }
+ function strike(damage,tag){
+  hp=Math.max(0,hp-damage);refresh()
+  float(dragon,tag||'−'+damage)
+  if(!motion)return
+  dragon.animate([{filter:'brightness(3.2)',translate:'0 -5%'},{translate:'0 4%'},{translate:'0 -2%'},{filter:'brightness(1)',translate:'0 0'}],390)
+  if(SV.shk!==0)e.animate([{translate:'0 0'},{translate:'0 5px'},{translate:'0 -3px'},{translate:'0 0'}],180)
+ }
+ function apply(key,i){
+  if(stopped||!e.classList.contains('skills'))return
+  result.textContent=examples[k]?.[i]||Stage.t(CARDS[key].n)
+  result.animate([{scale:.65,opacity:0},{scale:1.12,opacity:1},{scale:1}],260)
+  const status=(symbol)=>{foe.dataset.status=symbol}
+  const heal=n=>{life=Math.min(100,life+n);refresh();float(poses[1],'+'+n+'%',true)}
+  const follow=(amount,delay=530)=>wait(delay,()=>{
+   const r=dragon.getBoundingClientRect()
+   if(motion)CardFX.show('a2',r,true,e)
+   wait(210,()=>strike(amount))
+  })
+  if(key.startsWith('tf')){
+   poses[1].src=imgFor(key)
+   const form=+key.slice(2)
+   meter(hero,Stage.t(BOSS[form][0])+'   HP '+TFH[form]+'  MP '+TFM[form],100)
+   poses[1].animate([{filter:'brightness(4)',scale:.6},{scale:1.2,offset:.6},{filter:'brightness(1)',scale:1}],320)
+   return
+  }
+  switch(key){
+   case 'sp_w2':for(let j=0;j<3;j++)wait(155*j,()=>strike(15));break
+   case 'sp_w3':strike(10);float(poses[1],'🛡 +30',true);break
+   case 'sp_m2':strike(156);status('⚡');break
+   case 'sp_m3':status('❄');dragon.style.filter='saturate(.45) hue-rotate(185deg) brightness(1.7)';float(dragon,'❄ 5s');break
+   case 'sp_r2':strike(20);status('☠ +2');break
+   case 'sp_p1':heal(3.5);wait(880,()=>heal(3.5));break
+   case 'sp_p2':life=0;refresh();poses[1].animate([{opacity:1},{opacity:.05,offset:.45},{opacity:1,filter:'brightness(2)'}],780);wait(420,()=>heal(60));break
+   case 'sp_p3':heal(45);break
+   case 'sp_v1':follow(12,160);wait(570,()=>strike(12));wait(790,()=>strike(12));break
+   case 'sp_v2':float(poses[1],'🛡 150',true);break
+   case 'sp_v3':follow(12);wait(740,()=>heal(1));break
+   case 'sp_x1':strike(20);float(poses[1],'🛡 +10',true);break
+   case 'sp_a3':follow(200);break
+   case 'sp_g1':float(poses[1],'−10');life-=10;refresh();follow(50,270);wait(630,()=>{life=100;refresh();float(poses[1],'+555',true)});break
+   case 'sp_g2':follow(50);break
+   case 'sp_u1':poses[1].src='images/chars/wulfiaw_an.png';life=200;refresh();float(poses[1],'+100%',true);break
+   case 'sp_u3':life=70;refresh();wait(420,()=>healWolf());break
+   case 'sp_f1':case 'sp_f3':strike(60);status('💤');break
+   case 'sp_f2':status('');strike(120);break
+   case 'sp_d3':float(poses[1],examples[k][i],true);wait(400,()=>heal(15));follow(30);break
+   case 'sp_a2':float(poses[1],'MP −0',true);wait(400,()=>{const r=dragon.getBoundingClientRect();if(motion)CardFX.show('a4',r,true,e);wait(260,()=>strike(14))});break
+   default:strike(({war:[60],mage:[140],gra:[20,60,120],gard:[40,60],ast:[160],rogue:[15,20,100],wulf:[0,90],gori:[0,0,555]})[k]?.[i]||30)
+  }
+ }
+ function healWolf(){life=80;refresh();float(poses[1],'HP ↑',true)}
  function special(i){
   const group=k==='slime'?pool.slice(3*i,3*i+3):[pool[i]]
   clearFX()
   e.classList.add('skills')
   e.style.backgroundImage='url('+arena.src+')'
   display.replaceChildren()
+  result.textContent=''
+  if(k==='gard')foe.dataset.status=i<2?'🛡 30':''
+  if(k==='gra'&&i===1)float(poses[1],'🛡 30',true)
+  if(!i){refresh();if(k==='wulf')poses[1].src=file+'_an.png'}
   for(const key of group){
    const pic=document.createElement('img');pic.dataset.skill=key;pic.src=imgFor(key);pic.alt=Stage.t(CARDS[key].n)
    display.append(pic)
    if(motion)pic.animate([
-    {transform:'translateY(65%) scale(.36) rotate(-17deg)',opacity:0},
-    {transform:'scale(1.08) rotate(4deg)',opacity:1,offset:.24},
-    {transform:'scale(1)',filter:'brightness(1)',opacity:1,offset:.5},
-    {transform:'translateY(-75%) scale(.27)',filter:'brightness(3)',opacity:0}
-   ],{duration:1050,fill:'forwards'})
+    {transform:'translate(-75%,80%) scale(.26) rotate(-32deg)',opacity:0},
+    {transform:'scale(1.08) rotate(5deg)',opacity:1,offset:.22},
+    {transform:'scale(1)',filter:'brightness(1)',opacity:1,offset:.52},
+    {transform:'translateY(-86%) scale(.22)',filter:'brightness(3)',opacity:0}
+   ],{duration:930,fill:'forwards'})
   }
   line.querySelector('small').textContent='✦  SPECIAL   0'+(i+1)+'   /   03  ✦'
   shot(1,group.map(key=>Stage.t(CARDS[key].n).replace(/へ変身$/,'')).join('  ·  '))
   if(motion){
-   poses[1].animate([{transform:'scale(.96)'},{transform:'translate('+reach+'%,-'+lift+'%) scale(1.14)',offset:.38},{transform:'scale(1)'}],{duration:1650,easing:'ease-in-out'})
-   dragon.animate([{transform:'scale(.9)'},{transform:'scale(1.04)'},{transform:'scale(.96)'}],{duration:2020})
+
+   const kick=i===1?-1:1
+   poses[1].animate([
+    {transform:'translate(-23%,18%) scale(.8) rotate(-5deg)'},
+    {transform:'translate(0,2%) scale(1.07)',offset:.22},
+    {transform:'translate('+reach+'%,-'+lift+'%) scale(1.22) rotate('+kick*5+'deg)',offset:.37},
+    {transform:'translate(0,1%) scale(.93)',offset:.61},
+    {transform:'scale(1.05)'}
+   ],{duration:2060,easing:'ease-in-out'})
+   dragon.animate([{transform:'translateY(-8%) scale(.78)'},{transform:'scale(1.16) rotate('+kick*3+'deg)',offset:.39},{transform:'scale(.94)'}],{duration:2020})
+   e.animate([{backgroundSize:'135% auto',backgroundPosition:'25% 52%'},{backgroundSize:'165% auto',backgroundPosition:'70% 35%',offset:.38},{backgroundSize:'135% auto',backgroundPosition:'48% 55%'}].map(f=>portrait()?{...f,backgroundSize:f.backgroundSize==='135% auto'?'auto 112%':'auto 145%'}:f),2070)
   }
-  for(const [j,key] of group.entries())wait(430+j*365,()=>{
-   if(!motion)return
-   const self=CardFX.buffs[key]||CardFX.morph(key)
-   const target=self?poses[1]:dragon
-   const r=target.getBoundingClientRect()
+  for(const [j,key] of group.entries())wait(345+j*455,()=>{
+   const self=CardFX.buffs[key]||CardFX.morph(key),target=self?poses[1]:dragon,r=target.getBoundingClientRect()
    const point={left:r.left+r.width*.5,top:r.top+r.height*(self?.35:.48),width:0,height:0}
-   CardFX.show(key,point,true,e)
-   if(group.length===3)poses[1].src=imgFor(key)
-   if(!self)wait(360,()=>{
-    dragon.animate([{filter:'brightness(3)',translate:'0 -6%'},{filter:'brightness(1.3)',translate:'0 2%'},{filter:'brightness(1)',translate:'0 0'}],380)
-    if(SV.shk!==0)e.animate([{translate:'0 0'},{translate:'0 5px'},{translate:'0 -2px'},{translate:'0 0'}],195)
-   })
+   let done=false
+   const contact=()=>{if(!done&&e.isConnected){done=true;apply(key,i)}}
+   if(motion&&group.length===1)CardFX.show(key,point,true,e,false,0,contact)
+   wait(group.length>1?65:self?300:625,contact)
   })
-  if(i<2)wait(1680,()=>CardFX.prepare(pool[(i+1)*(k==='slime'?3:1)]))
+  if(i<2)wait(1450,()=>CardFX.prepare(pool[(i+1)*(k==='slime'?3:1)]))
  }
  let stopped=false
  function wait(ms,fn){timers.push(setTimeout(()=>{if(e.isConnected&&!stopped)fn()},ms))}
@@ -112,7 +225,7 @@ window.stageIntro=function(k=S.ch,exitPreview){
   while(now-hits[0]>1000)hits.shift()
   if(hits.length>=3)end(true)
  })
- shot(0,caption);ciBgm(music)
+ shot(0,tr(captions[k],caption,caption,caption));ciBgm(music)
  if(Stage.enabled())CardFX.prepare(pool[0])
  for(let i=0;i<3;i++)wait(1370+i*2070,()=>special(i))
  wait(7600,()=>{e.style.backgroundImage='url(images/bg/'+bg+'.jpg)';clearFX();display.replaceChildren();e.classList.remove('skills');line.querySelector('small').textContent='✦　'+en.toUpperCase()+'　✦';shot(2,name);e.classList.add('closeup')})

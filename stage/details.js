@@ -42,8 +42,10 @@ window.MFDetails=(()=>{
    if(b.acc)add('命中 @0%|Accuracy @0%|命中 @0%|명중 @0%',b.acc)
    if(b.drain)add('与ダメージの半分を回復|Heal for half the damage dealt|恢复伤害量的50%|피해의 50% 회복')
    if(b.pierce)add(pierce)
+   if(b.handLoss&&!/^tfb/.test(id))add('次の手札 −@0（1ターン）|Next hand −@0 for one turn|下回合手牌 −@0|다음 턴 손패 −@0',b.handLoss)
+   if(b.blk)add(guard,b.blk*(b.bn==='迷宮の主'?3:1))
    if(b.st==='atkdown')add('敵の攻撃 −@0（3回）|Next 3 enemy attacks −@0|敌方下3次攻击 −@0|적 공격 3회 −@0',Math.max(3,Math.round(c.v*.4)))
-   else if(names[b.st])lines.push(tr(names[b.st])+(b.st==='poison'?' +'+(c.pw||b.pw):'')+' · '+chance(b.st,b.p))
+   else if(names[b.st])lines.push(tr(names[b.st])+(b.st==='poison'?' +'+(c.pw||b.pw):'')+' · '+chance(b.st,b.p,!!c.bsp&&!/^tfb/.test(id)))
    if(/^tfb/.test(id))add(wolf)
   }else switch(type){
    case 'atk':case 'multi':case 'pierce':case 'drain':
@@ -137,7 +139,7 @@ window.MFDetails=(()=>{
    case 'spgsr':hit();add(pierce);break
    case 'spgrp':add('物理攻撃。敵の盾×@0。盾なしなら自分のLv分|Physical hit for enemy shield ×@0, or your level if unshielded|物理攻击，敌方护盾×@0，无盾则为自身等级|적 보호막 ×@0 물리 공격. 없으면 내 레벨만큼',c.x||2);break
    case 'sptea':add('5ターン、回復・物理・魔法 ×@0|5 turns of ×@0 healing, physical and magic power|5回合内恢复、物理和魔法×@0|5턴간 회복·물리·마법 ×@0',c.x||1.7);break
-   case 'spwmo':add('5ターン狼に変身。通常時の出現率 @0%|Become a wolf for 5 turns. @0% draw chance in normal form|变狼5回合，常态抽到概率@0%|5턴간 늑대로 변신. 평상시 등장 확률 @0%',c.wp||10);break
+   case 'spwmo':add('最大HP分の一時HPを得て5ターン狼に変身。通常時の出現率 @0%|Become a wolf for 5 turns. @0% draw chance in normal form|变狼5回合，常态抽到概率@0%|5턴간 늑대로 변신. 평상시 등장 확률 @0%',c.wp||10);break
    case 'spwcn':hit();add(wolf);add('基礎威力は階層×@0|Base power is floor ×@0|基础威力为楼层×@0|기본 위력은 층수 ×@0',1+level);break
    case 'spwdp':add(wolf);add('変身終了まで毎ターン最大HPの@0%回復。元のCT5秒以上は1秒に|Until form ends, heal @0% max HP each turn. Base CT ≥5s becomes 1s.|变身结束前每回合回复最大HP的@0%，原CT≥5秒变为1秒|변신 종료까지 매 턴 최대 HP @0% 회복. 기본 CT 5초 이상은 1초로 변경',c.v||10);break
    case 'grv':add('最大HPの@0%を削り、盾も@0%減少。防御・回避不可|Remove @0% of max HP and @0% of shield. Cannot be blocked or dodged.|扣除最大HP的@0%和护盾的@0%，不可防御或闪避|최대 HP의 @0%와 보호막 @0% 감소. 방어·회피 불가',c.we?99:c.v);break
