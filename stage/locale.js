@@ -1,5 +1,6 @@
 // Text displayed by the experimental menus. Japanese card IDs and rule text stay stable.
-window.stageText=`アストラル|Astral|阿斯特拉尔|아스트랄
+window.stageText=`入手できるカードはありません|No eligible cards to collect|没有可获得的卡牌|획득 가능한 카드가 없습니다
+アストラル|Astral|阿斯特拉尔|아스트랄
 エルフィン|Elfin|艾尔芬|엘핀
 ゼヴ|Zev|泽夫|제브
 イーヤ|Iya|伊娅|이야
@@ -376,7 +377,7 @@ window.stageText+=`
 行動ごとに盾＋1|Gain 1 shield per action|每次行动获得1点护盾|행동마다 보호막 +1
 激昂中は会心率2倍|Double critical chance while enraged|激怒时暴击率翻倍|격노 시 치명타 확률 2배
 HP半分未満で一度だけ、5ターン毎回最大HPの5%を回復|Once below half HP, heal 5% of max HP for 5 turns|生命低于一半时触发一次，连续5回合恢复最大生命的5%|HP 절반 미만 시 한 번만 5턴간 최대 HP의 5% 회복
-吸血の回復量3倍|Triple life drain healing|吸血恢复量3倍|흡혈 회복량 3배
+HPが50%未満になると戦闘中一度だけ最大HPの25%を回復|Once per battle, restore 25% of max HP when below 50% HP|生命低于50%时恢复最大生命的25%，每场战斗仅一次|전투 중 한 번, HP가 50% 미만이 되면 최대 HP의 25% 회복
 物理攻撃のダメージの25%が盾を貫通|25% of physical damage bypasses shields|物理伤害的25%穿透护盾|물리 피해 25%가 보호막 관통
 攻撃時5%で氷結|5% freeze on attack|攻击时5%冰冻|공격 시 5% 빙결
 攻撃時5%で麻痺|5% paralysis on attack|攻击时5%麻痹|공격 시 5% 마비
@@ -392,3 +393,18 @@ HP半分未満で一度だけ、5ターン毎回最大HPの5%を回復|Once belo
 姿の切替|Form change|形态切换|변신
 🌕 狼|🌕 Wolf|🌕 狼|🌕 늑대
 🌙 通常|🌙 Human|🌙 常态|🌙 인간`
+window.stageText+=`
+凍結を防いだ|Freeze resisted|抵抗冻结|빙결 저항
+麻痺を防いだ|Paralysis resisted|抵抗麻痹|마비 저항
+睡眠を防いだ|Sleep resisted|抵抗睡眠|수면 저항
+攻撃ダウンを無効化した|Attack reduction blocked|已抵消攻击降低|공격력 감소 무효
+耐性で毒を防いだ|Poison resisted|抵抗中毒|중독 저항
+耐性で状態異常を防いだ|Status effect resisted|抵抗异常状态|상태 이상 저항
+ウルフィアの変身が解けた…（攻撃のダメージ×0.8）|Wulfia returns to human form (damage ×0.8)|乌尔菲娅变回人形（伤害×0.8）|울피아가 인간으로 복귀 (피해 ×0.8)
+通常の姿で戦闘開始。5ターンごとに狼と通常を切り替える。狼に変身時、最大HPの30%を回復。攻撃は通常時×0.8、狼時×2。|Start human. Switch form every 5 turns. Becoming a wolf restores 30% of max HP. Attack ×0.8 as a human and ×2 as a wolf.|以人形开战，每5回合切换形态。变狼时回复最大生命值的30%。人形攻击×0.8，狼形×2。|인간으로 시작해 5턴마다 변신. 늑대가 되면 최대 HP의 30% 회복. 인간 공격 ×0.8, 늑대 공격 ×2.
+通常の物理攻撃は50%で追撃。連撃は全ヒット分を再判定（三段突きなら3回）。威力を半減しながら最大12回追撃（最低威力1）　魔法のMP消費×0.8　守りが3倍になる代わりに蓄積しない（盾を使うと今の盾を新しい値に貼り直し、自分のターンになると守りが消える）　魔法攻撃でも敵の盾を半分無視せず、物理と同じように盾で防がれる（ローズの追撃だけは例外で半分無視）　戦闘中3回まで、HPが0になる攻撃を耐えて、HPが最大HPの50%になる　敵から受ける魔法攻撃のダメージ-10%　敵から受ける状態異常の確率が10%下がる　レベルアップでHP+4・MP+6|Normal physical attacks have a 50% chance to repeat the entire sequence, including all hits. Up to 12 repeats, halving power each time (min 1). Magic MP cost ×0.8. Shields ×3, replaced on use and lost on your turn. Your magic does not bypass shields except Rose repeats. Survive lethal damage 3 times per battle with 50% HP. Incoming magic damage −10% and status chance −10 points. HP +4, MP +6 per level.|普通物理攻击有50%概率再次判定全部打击，最多追加12次，每次威力减半，最低1。魔法消耗×0.8。护盾×3，覆盖旧盾，自己回合消失。除蔷薇追击外魔法不穿盾。每战可抵挡3次致命伤并恢复至50%生命。魔法减伤10%，异常概率降低10个百分点。每级HP+4、MP+6。|일반 물리 공격은 50% 확률로 모든 타격을 다시 판정. 최대 12회 반복하며 위력은 매번 절반(최소 1). 마법 MP ×0.8. 보호막 ×3, 덮어쓰며 내 턴에 사라짐. 로즈 추격 외 마법은 보호막 관통 불가. 전투당 3회 치명상 시 HP 50%로 생존. 마법 피해 −10%, 상태 이상 확률 −10%p. 레벨마다 HP +4, MP +6.
+5ターンごとに変身。狼になるとHPを回復し、攻撃は2倍。|Transform every 5 turns. Wolf form heals you and doubles attack.|每5回合变身。变狼时恢复生命，攻击翻倍。|5턴마다 변신. 늑대가 되면 HP 회복, 공격력 2배.
+ウルフィアが狼に変身した！ダメージ×2・最大HPの30%回復|Wulfia transformed! Damage ×2, restore 30% max HP|乌尔菲娅变狼！伤害×2，回复最大生命值的30%|울피아가 늑대로 변신! 피해 ×2, 최대 HP의 30% 회복`
+
+window.stageText+='\n'+`CT短縮系の指輪は1個まで|Equip only one CT reduction ring|只能装备一枚缩短CT的戒指|CT 단축 반지는 하나만 착용 가능
+付け替えると今の指輪は失われます|Replacing the equipped ring will discard it|更换后会失去当前戒指|교체하면 현재 반지가 사라집니다`

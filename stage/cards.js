@@ -324,7 +324,7 @@ const cues={
  sp_u1:[[6,"grv"],[13,"slash"],[15,"slash"],[17,"slash"]],
  sp_u2:[[5,"slash"],[6,"slash"],[7,"slash"],[12,"slash"],[13,"slash"],[14,"slash"],[17,"grv"],[18,"grv"],[19,"grv"],[20,"grv"]],
  sp_u3:[[6,"grv"],[12,"bolt"],[17,"slash"],[19,"ice"]],
- bsp0:[[11,"crit"],[14,"fire"],[15,"fire"],[16,"fire"],[17,"fire"]],
+ bsp0:[[11,"crit"]],
  bsp1:[[6,"slash"],[10,"slash"],[14,"slash"],[18,"slash"],[19,"fire"]],
  bsp2:[[6,"fire"],[8,"fire"],[10,"fire"],[12,"fire"],[14,"fire"],[16,"fire"],[18,"fire"]],
  bsp3:[[7,"grv"],[12,"grv"],[17,"grv"]],

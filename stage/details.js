@@ -44,7 +44,7 @@ window.MFDetails=(()=>{
    if(b.pierce)add(pierce)
    if(b.handLoss&&!/^tfb/.test(id))add('次の手札 −@0（1ターン）|Next hand −@0 for one turn|下回合手牌 −@0|다음 턴 손패 −@0',b.handLoss)
    if(b.blk)add(guard,b.blk*(b.bn==='迷宮の主'?3:1))
-   if(b.st==='atkdown')add('敵の攻撃 −@0（3回）|Next 3 enemy attacks −@0|敌方下3次攻击 −@0|적 공격 3회 −@0',Math.max(3,Math.round(c.v*.4)))
+   if(b.st==='atkdown')add('相手の攻撃 −@0（3行動）|Target attack −@0 for 3 actions|对方攻击 −@0，持续3次行动|상대 공격 −@0, 3회 행동',Math.max(3,Math.round(c.v*.4)))
    else if(names[b.st])lines.push(tr(names[b.st])+(b.st==='poison'?' +'+(c.pw||b.pw):'')+' · '+chance(b.st,b.p,!!c.bsp&&!/^tfb/.test(id)))
    if(/^tfb/.test(id))add(wolf)
   }else switch(type){
@@ -92,12 +92,12 @@ window.MFDetails=(()=>{
     lines.push(tr(names[type])+' · '+chance(type,c.p))
     if(type==='para')add('次の3回はカード不発・シャッフル不可|Next 3 plays fail. No shuffle.|接下来3次出牌无效，无法洗牌|카드 3회 무효, 셔플 불가')
     if(type==='freeze')add('10秒間行動不能|Cannot act for 10s|10秒内无法行动|10초 행동 불가')
-    if(type==='sleep')add('毎ターンHP 1%回復。被ダメージ×2、被弾で起床|Heal 1% HP each turn. Take ×2 damage and wake on hit.|每回合回复1%生命，受伤×2并醒来|매 턴 HP 1% 회복. 피격 시 피해 ×2, 잠에서 깸')
+    if(type==='sleep')add('毎ターンHP 1%回復。被ダメージ×2、物理・魔法の被弾で起床|Heal 1% HP each turn. Take ×2 damage and wake on physical or magic hits.|每回合回复1%生命，受伤×2并醒来|매 턴 HP 1% 회복. 피격 시 피해 ×2, 잠에서 깸')
     break
    case 'evade':add('攻撃を2回無効化|Negate 2 attacks|抵挡2次攻击|공격 2회 무효');break
    case 'atkup':case 'mgup':
     add('次の@0攻撃2回 ×@1|Next 2 @0 attacks ×@1|下2次@0攻击 ×@1|다음 @0 공격 2회 ×@1',t(type==='atkup'?'物理':'魔法'),c.m);break
-   case 'atkdown':add('敵の攻撃3回 ×@0|Next 3 enemy attacks ×@0|敌方下3次攻击 ×@0|적 공격 3회 ×@0',c.m);break
+   case 'atkdown':add('敵の攻撃 ×@0（3行動。防御・回復も数える）|Attack ×@0 for 3 actions, including guard and heal|敌方攻击 ×@0，持续3次行动，含防御和回复|적 공격 ×@0, 방어와 회복 포함 3회 행동',c.m);break
    case 'defup':add('被ダメージ −@0（3回）。発動中は回数のみ更新|Take @0 less for 3 attacks. Refreshes existing buff.|3次受击减伤@0。已有强化时仅刷新次数|3회 피해 −@0. 기존 효과는 횟수만 갱신',v);break
    case 'mbar':add('@0ターン、魔法ダメージの1/3を盾に変換|Gain ⅓ of magic damage as shield for @0 turns|@0回合内，魔法伤害的1/3转为护盾|@0턴 동안 마법 피해의 1/3을 보호막으로 획득',enemy?5:5+level);break
    case 'spimp':hit();add('HP 25%以下で威力×2|×2 at ≤25% HP|HP≤25%时×2|HP 25% 이하 ×2');break
@@ -139,14 +139,15 @@ window.MFDetails=(()=>{
    case 'spgsr':hit();add(pierce);break
    case 'spgrp':add('物理攻撃。敵の盾×@0。盾なしなら自分のLv分|Physical hit for enemy shield ×@0, or your level if unshielded|物理攻击，敌方护盾×@0，无盾则为自身等级|적 보호막 ×@0 물리 공격. 없으면 내 레벨만큼',c.x||2);break
    case 'sptea':add('5ターン、回復・物理・魔法 ×@0|5 turns of ×@0 healing, physical and magic power|5回合内恢复、物理和魔法×@0|5턴간 회복·물리·마법 ×@0',c.x||1.7);break
-   case 'spwmo':add('最大HP分の一時HPを得て5ターン狼に変身。通常時の出現率 @0%|Become a wolf for 5 turns. @0% draw chance in normal form|变狼5回合，常态抽到概率@0%|5턴간 늑대로 변신. 평상시 등장 확률 @0%',c.wp||10);break
+   case 'spwmo':add('5ターン狼に変身し最大HPの30%を回復。通常時の出現率 @0%|Become a wolf for 5 turns and heal 30% of max HP. Draw chance in human form @0%|变狼5回合，回复最大生命值的30%。常态抽到概率@0%|5턴간 늑대로 변신하고 최대 HP의 30% 회복. 평상시 등장 확률 @0%',c.wp||10);break
    case 'spwcn':hit();add(wolf);add('基礎威力は階層×@0|Base power is floor ×@0|基础威力为楼层×@0|기본 위력은 층수 ×@0',1+level);break
-   case 'spwdp':add(wolf);add('変身終了まで毎ターン最大HPの@0%回復。元のCT5秒以上は1秒に|Until form ends, heal @0% max HP each turn. Base CT ≥5s becomes 1s.|变身结束前每回合回复最大HP的@0%，原CT≥5秒变为1秒|변신 종료까지 매 턴 최대 HP @0% 회복. 기본 CT 5초 이상은 1초로 변경',c.v||10);break
+   case 'spwdp':add(wolf);add('変身終了まで毎ターン最大HPの@0%回復。元のCT5秒以上は最大3秒（自身・詠唱を除く）|Heal @0% max HP per turn while transformed. Cap base CT ≥5s at 3s except this card and chants|变身期间每回合回复最大HP的@0%，原CT≥5秒时上限3秒（自身与吟唱除外）|변신 중 매 턴 최대 HP @0% 회복. 기본 CT 5초 이상은 최대 3초(자신과 영창 제외)',c.v||10);break
    case 'grv':add('最大HPの@0%を削り、盾も@0%減少。防御・回避不可|Remove @0% of max HP and @0% of shield. Cannot be blocked or dodged.|扣除最大HP的@0%和护盾的@0%，不可防御或闪避|최대 HP의 @0%와 보호막 @0% 감소. 방어·회피 불가',c.we?99:c.v);break
    default:return null
   }
   if(c.mg&&ATK.includes(type)&&type!=='spice'&&(enemy||G?.ch!=='val'))add('半分は盾を無視|Half bypasses shields|一半无视护盾|절반은 보호막 무시')
   if(EVO[id]&&CARDS[EVO[id]])add('最大強化 → @0|Max upgrade → @0|满级 → @0|최대 강화 → @0',t(CARDS[EVO[id]].n))
+  if(levelCards.has(type))add('キャラのレベル参照|Scales with character level|随角色等级变化|캐릭터 레벨에 비례')
   const cost=[]
   if(c.mp)cost.push('MP '+c.mp)
   if(c.chg)cost.push(tr('詠唱|Cast|吟唱|시전')+' '+c.chg[0]+sec)
@@ -168,7 +169,7 @@ window.MFDetails=(()=>{
   guard:'Ward Necklace|守护项链|수호 목걸이|戦闘開始時に盾 +8|Start with 8 shield|开战时护盾 +8|전투 시작 시 보호막 +8',
   ibara:'Briar Ring|荆棘戒指|덩굴 반지|物理被弾時に30反撃|Reflect 30 on physical hits|受到物理攻击时反击30|물리 피격 시 30 반격',
   grar:'Graziel Ring|格拉齐尔戒指|그라지엘 반지|盾の10%を物理攻撃に加算|Add 10% of shield to physical attacks|物理攻击附加护盾的10%|물리 공격에 보호막의 10% 추가',
-  valr:'Valkyria Ring|瓦尔基里戒指|발키리아 반지|連撃カード命中100%|Multi-hit accuracy 100%|连击牌命中100%|연타 카드 명중 100%',
+  valr:'Valkyria Ring|瓦尔基里戒指|발키리아 반지|自分の連撃カード命中100%|Your multi-hit cards have 100% accuracy|己方连击牌命中100%|내 연타 카드 명중 100%',
   gor:'Gorainawo Ring|戈莱纳沃戒指|고라이나워 반지|戦闘・祈りのG×3。戦闘後10%で報酬なし＋所持金半減|Triple battle and prayer gold. 10% risk after battle of no payout and losing half your gold.|战斗和祈祷金币×3。战后10%概率无奖励且金币减半|전투·기도 골드 ×3. 전투 후 10% 확률로 보상 없이 소지금 절반 손실',
   zev:'Zev Ring|泽夫戒指|제브 반지|CT 0.9秒以下なら30%でCT 0|30% chance to skip CT of 0.9s or less|CT≤0.9秒时30%概率免冷却|CT 0.9초 이하면 30% 확률로 CT 0',
   aster:'Astella Ring|阿斯特拉戒指|아스텔라 반지|被ダメージの10%をMPで肩代わり（アステラは100%）。自然回復に最大MPの5%加算|MP absorbs 10% of damage (Astella 100%). Regen +5% max MP.|MP抵消10%伤害（阿斯特拉100%），自然恢复增加最大MP的5%|MP로 피해 10% 흡수 (아스텔라 100%). 자연 회복에 최대 MP 5% 추가',
@@ -179,7 +180,7 @@ window.MFDetails=(()=>{
   oni:'Ogre Ring|鬼神戒指|귀신 반지|単発の物理攻撃×2|Single-hit physical attacks ×2|单次物理攻击×2|단발 물리 공격 ×2',
   arc:'Archmage Ring|大法师戒指|대마법사 반지|魔法×1.3|Magic ×1.3|魔法×1.3|마법 ×1.3',
   fmg:'Quick Spell Ring|高速魔法戒指|고속 마법 반지|魔法CT ×0.7|Magic CT ×0.7|魔法CT ×0.7|마법 CT ×0.7',
-  asn:'Assassin Ring|刺客戒指|암살 반지|物理CT ×0.7|Physical CT ×0.7|物理CT ×0.7|물리 CT ×0.7',
+  asn:'Assassin Ring|刺客戒指|암살 반지|物理CT ×0.8|Physical CT ×0.8|物理CT ×0.8|물리 CT ×0.8',
   crt:'Critical Ring|暴击戒指|치명타 반지|10%で会心（×2・盾無視）|10% crit (×2, ignores shields)|10%暴击（×2，无视护盾）|치명타 10% (×2, 보호막 무시)',
   hlf:'Half Pierce Ring|半穿透戒指|반관통 반지|防御を物理は半分、魔法は全て無視|Physical ignores half of defense, magic ignores all|物理无视一半防御，魔法无视全部|물리는 방어 절반, 마법은 전부 무시',
   bsk:'Berserker Ring|狂战士戒指|광전사 반지|最大HP半減・物理×1.5|Half max HP, physical ×1.5|最大HP减半，物理×1.5|최대 HP 절반, 물리 ×1.5',

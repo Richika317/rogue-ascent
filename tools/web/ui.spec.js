@@ -320,16 +320,384 @@ test('Wolf form, enemy specials, hand penalty and buff lock',async({page})=>{
  await page.waitForTimeout(1800)
  const result=await page.evaluate(()=>{
   clearInterval(IV)
-  const first=[G.hp,maxHP(),effCT(mk('a8+3'))]
+  const first=[G.hp,maxHP(),aV(mk("a2"),true),effCT(mk('a8+3'))]
   hit(false,22,true);wfSet(0,0)
   const normal=[G.hp,effCT(mk('a8+3')),wfHand(['sp_u2','sp_u3'],0).some(x=>x.startsWith('sp_u'))]
+  G.hp=25
+  wfSet(1,0)
+  const again=[G.hp,aV(mk("a2"),true),effCT(mk("sp_u3"))]
+  hit(false,5,true);wfSet(0,0)
+  again.push(G.hp)
   const enemy={deck:[{t:'atkup'}],s:1}
   const draws=Array.from({length:6},()=>enemyDraw(enemy).t)
   enemyImpact(bspCard(9,1),B.S.p)
   B.loss=B.nextLoss
   const short=dealHand().length
   B.loss=0
-  return [first,normal,draws,short,dealHand().length,BSPC.length,BSPC.every((_,i)=>!!CardFX.films['bsp'+i])]
+  return [first,normal,again,draws,short,dealHand().length,BSPC.length,BSPC.every((_,i)=>!!CardFX.films['bsp'+i])]
  })
- expect(result).toEqual([[80,40,1.5],[40,3,false],['atkup','atk','atk','atk','atk','atkup'],3,5,84,true])
+ expect(result).toEqual([[50,50,8,3],[28,3,false],[40,20,10,35],['atkup','atk','atk','atk','atk','atkup'],3,5,84,true])
+})
+
+test('Skeleton King heals below half only once across forms and does not revive',async({page})=>{
+ await page.evaluate(()=>{S.ch='war';S.d=0;start()})
+ await page.waitForSelector('.fcard')
+ await page.evaluate(()=>{G.floor=40;fight(true)})
+ await page.waitForSelector('.arena .aenemy img')
+ const values=await page.evaluate(()=>{
+  clearInterval(IV)
+  const e=B.e
+  e.hp=e.max=200
+  hit(true,100,true)
+  const result=[e.hp]
+  hit(true,1,true)
+  result.push(e.hp)
+  hit(true,50,true)
+  result.push(e.hp)
+  e.fi++;e.hp=e.max=400
+  hit(true,201,true)
+  result.push(e.hp)
+  B.e=mkEnemy(true)
+  hit(true,B.e.max,true)
+  result.push(B.e.hp)
+  B.e=mkEnemy(true)
+  B.e.max=200;B.e.hp=100;B.S.e.poison=2
+  poisonTick(false)
+  result.push(B.e.hp)
+  return result
+ })
+ expect(values).toEqual([100,149,99,199,0,148])
+})
+
+test('Reapplication logs match immunity, boss passives and resistance equipment',async({page})=>{
+ await page.evaluate(()=>{S.ch='war';S.d=0;start()})
+ await page.waitForSelector('.fcard')
+ await page.evaluate(()=>{G.floor=60;fight(true)})
+ await page.waitForSelector('.arena .aenemy img')
+ const results=await page.evaluate(()=>{
+  clearInterval(IV)
+  G.bonus=10000;G.hp=maxHP();G.acc=[]
+  B.e.hp=B.e.max=10000
+  const random=Math.random,results=[]
+  try{
+   for(const [key,boss,id,i] of [['frz','氷の女王','fz1',5],['para','雷獣','pa1',6],['slp','堕天使長','sl1',MSP['フォレストクイーン']]]){
+    B.e.bn=boss
+    Math.random=()=>.2
+    const cast=c=>[play(c,0),B.S.p[key]]
+    const first=cast(mk(id,1,1))
+    B.S.p[key]=0 // The watcher detects the transition before the next play.
+    const regular=cast(mk(id,1,1)),special=cast(bspCard(i,1))
+    G.ch='far' // No evasion, so a 1% roll reaches the passive.
+    Math.random=()=>.01
+    const passive=cast(mk('a2',1,1))
+    G.ch='war';Math.random=()=>.2
+    play(mk('d1'),1)
+    const next=cast(mk(id,1,1))
+    results.push([first,regular,special,passive,next])
+    B.S.p[key]=0
+    play(mk('d1'),1)
+   }
+   G.acc=['nd'];B.e.bn='魔王の影'
+   const down=[play(bspCard(8,1),0),B.S.p.atkdown]
+   G.acc=['nr_p'];Math.random=()=>.7
+   const poison=[play(bspCard(7,1),0),B.S.p.poison]
+   play(mk('sp_m3'),1);B.S.e.frz=0
+   const ice=[play(mk('sp_m3'),1),B.S.e.frz]
+   return {results,down,poison,ice}
+  }finally{Math.random=random}
+ })
+ for(const [i,[first,regular,special,passive,next]] of results.results.entries()){
+  const label=['凍結','麻痺','睡眠'][i]+'を防いだ！'
+  expect(first[1]).toBeGreaterThan(0)
+  for(const [log,state] of [regular,special,passive]){
+   expect(state).toBe(0)
+   expect(log).toContain(label)
+   expect(log).not.toMatch(/凍った！|麻痺した！|眠ってしまった！/)
+  }
+  expect(next[1]).toBe(first[1])
+ }
+ expect(results.down).toEqual([expect.stringContaining('攻撃ダウンを無効化した'),null])
+ expect(results.poison).toEqual([expect.stringContaining('耐性で毒を防いだ'),0])
+ expect(results.ice).toEqual([expect.stringContaining('凍結を防いだ'),0])
+})
+
+test('Wulfia alternates five normal and five wolf turns',async({page})=>{
+ await page.evaluate(()=>{S.ch='wulf';S.d=0;start()})
+ await page.waitForSelector('.fcard')
+ await page.evaluate(()=>{G.floor=10;fight(true)})
+ await page.waitForFunction(()=>!!B.hand)
+ const result=await page.evaluate(()=>{
+  clearInterval(IV)
+  const sample=()=>[B.wf,6-B.wc,G.hp]
+  const trace=[sample()]
+  B.noShuf=1;turnStart();trace.push(sample());B.noShuf=0
+  for(let i=0;i<10;i++){turnStart();trace.push(sample())}
+  return trace
+ })
+ const wolf=n=>[1,n,50],human=n=>[0,n,50]
+ expect(result).toEqual([human(5),...[5,4,3,2,1].map(human),...[5,4,3,2,1].map(wolf),human(5)])
+})
+
+test('Special previews, CT, boss passives and magic wake-up',async({page})=>{
+ await page.evaluate(()=>{S.ch='wulf';S.d=0;start()})
+ await page.waitForSelector('.fcard')
+ await page.evaluate(()=>{G.floor=10;fight(true)})
+ await page.waitForFunction(()=>!!B.hand)
+ const values=await page.evaluate(()=>{
+  clearInterval(IV)
+  const golem=B.e.deck.filter(c=>c.bsp).map(c=>[c.hits,c.acc])
+  const strikes=B.e.deck.filter(c=>c.id==='a1'||c.id==='d2').map(c=>c.n)
+  const defense=Object.keys(CARDS).filter(k=>['def','defup','wall','evade'].includes(CARDS[k].t)).every(id=>mk(id).ct===mk(id+'+3').ct)
+  wfSet(1,0)
+  const c=mk('sp_u2'),before=effCT(c)
+  play(mk('sp_u3'),true)
+  const after=effCT(c)
+  B.e.bn='堕天使長'
+  const random=Math.random
+  Math.random=()=>.04
+  play(gcard(1),false)
+  const asleep=B.S.p.slp
+  B.pB=50
+  hit(false,1,false,true)
+  const awake=B.S.p.slp
+  Math.random=random
+  LB.sp={}
+  SPOOL.gori.forEach(libSp)
+  const w=mk('sp_w1')
+  return {golem,strikes,defense,before,after,asleep,awake,preview:LB.sp,level:cdesc(w,w.v).join(' '),damage:[CARDS.a24.v,CARDS.a25.v]}
+ })
+ expect(values).toMatchObject({defense:true,before:5,after:3,asleep:1,awake:0,preview:{},damage:[25,50]})
+ expect(values.strikes).toEqual(['一閃','一閃'])
+ expect(values.golem).toHaveLength(3)
+ expect(values.golem.every(([hits,chance])=>hits===1&&chance>0&&chance<100)).toBeTruthy()
+ expect(values.level).toContain('レベル参照')
+})
+
+test('Boss decks and drops follow the actual encounter',async({page})=>{
+ await page.evaluate(()=>{S.ch='war';S.d=0;start()})
+ await page.waitForSelector('.fcard')
+ const result=await page.evaluate(()=>{
+  SV.cd=Object.keys(CARDS).filter(id=>!CARDS[id].nr&&!SPC[id]&&!CARDS[id].bsp)
+  SV.off=[]
+  const bosses=BOSS.map(([name],i)=>{
+   G.floor=10*(i+1)
+   const e=mkEnemy(true),base=e.deck.filter(c=>!c.bsp&&c.t!=='grv')
+   const list=eSt(0,G.floor,0,true,name).cards.map(c=>c.id)
+   const valid=Array.from({length:30},()=>enemyDrops(e)).every(drops=>drops.length===3&&new Set(drops).size===3&&drops.every(k=>base.some(c=>c.id===k.split('+')[0]&&c.enh===mk(k).enh)))
+   return [base.length,e.deck.length,base.every(c=>list.includes(c.id))&&list.every(id=>base.some(c=>c.id===id)),valid]
+  })
+  SV.cd=['a2','a1','a4','h1']
+  const deck=[{...mk('a2',1.23,1),fm:123},mk('a5'),gcard(1),bspCard(0,1)]
+  const drops=enemyDrops({deck})
+  G.ch='gori'
+  return {bosses,drops,forbidden:enemyDrops({deck:[mk('a4'),mk('h1')]})}
+ })
+ expect(result.bosses).toEqual(Array.from({length:10},()=>[10,15,true,true]))
+ expect(result.drops).toEqual(['a2+0+123'])
+ expect(result.forbidden).toEqual([])
+})
+
+test('Attack down expires before the second forecast, including identical cards',async({page})=>{
+ await page.evaluate(()=>{S.ch='war';S.d=0;start()})
+ await page.waitForSelector('.fcard')
+ await page.evaluate(()=>{G.floor=10;fight(true)})
+ await page.waitForFunction(()=>!!B.hand)
+ const trace=await page.evaluate(()=>{
+  clearInterval(IV)
+  const read=()=>{
+   bt()
+   const cards=document.querySelectorAll('.arena .aecard .card2')
+   return Array.from(cards,c=>[!!c.querySelector('.cflg:not(.up)'),c.querySelector('.cnum').textContent.trim()])
+  }
+  const strike=mk('a2',1,1)
+  B.intent=strike
+  B.e.nq={...strike}
+  play(mk('dn1+3'),true)
+  const t=[read()]
+  play(mk('d1',1,1),false)
+  t.push(read())
+  play(mk('h1',1,1),false)
+  t.push(read())
+  const orig=Math.random
+  Math.random=()=>.5
+  B.pB=0
+  const hp=G.hp
+  play(strike,false)
+  t.push(read(),hp-G.hp)
+  play(B.e.nq,false)
+  t.push(hp-G.hp)
+  Math.random=orig
+  return t
+ })
+ const reduced=[true,'3'],normal=[false,'6']
+ expect(trace).toEqual([[reduced,reduced],[reduced,reduced],[reduced,normal],[normal,normal],3,9])
+})
+
+test('Valkyria Ring only improves player hits and Haste never delays Swift Strike',async({page})=>{
+ await page.evaluate(()=>{S.ch='war';S.d=0;start()})
+ await page.waitForSelector('.fcard')
+ await page.evaluate(()=>{G.floor=10;fight(true)})
+ await page.waitForFunction(()=>!!B.hand)
+ const result=await page.evaluate(()=>{
+  clearInterval(IV)
+  G.acc=['valr',null,'tmr',null]
+  const foe=mk('a12',1,1),own=mk('a12')
+  const accuracy=[mhP(own,0),mhP(foe,0),cnum(own,3).includes('100%'),cnum(foe,3).includes('80%')]
+  const ct=[own.ct,foe.ct,mk('a12+3').ct,effCT(own)]
+  B.e.hp=B.e.max=1000
+  B.eB=B.pB=0
+  const hp=G.hp,rand=Math.random,anim=playAnim
+  try{
+   Math.random=()=>.9
+   play(foe,false)
+   play(own,true)
+   const hits=[hp-G.hp,1000-B.e.hp]
+   G.ch='rogue'
+   G.acc=['tmr',null,null,null]
+   B.hand=['a23'];B.anim=B.lock=0
+   playAnim=(c,p,r,done)=>done()
+   const swift=effCT(mk('a23'))
+   tap(0)
+   return {accuracy,ct,hits,swift:[swift,B.pd]}
+  }finally{Math.random=rand;playAnim=anim}
+ })
+ expect(result).toEqual({accuracy:[1,.8,true,true],ct:[3,3,3,2.8],hits:[0,15],swift:[0,0]})
+})
+
+test('CT rings share a single slot, including old saves and direct swaps',async({page})=>{
+ await page.evaluate(()=>{S.ch='war';S.d=0;start()})
+ await page.waitForSelector('.fcard')
+ const result=await page.evaluate(()=>{
+  SV.slr=1
+  const ids=['tmr','asn','fmg','zev','tstop']
+  for(const first of ids)for(const second of ids){
+   G.acc=[first,null,null,null]
+   G.inv=[second]
+   if(!accConf(first,second)||accConf(first,'valr')||canWear(second,2)||!canWear(second,0))return [first,second]
+   invSwap(0,2)
+   if(G.acc[2]||G.inv[0]!==second)return 'invalid swap'
+  }
+  G.acc=['asn',null,'tmr',null]
+  G.inv=['valr','grar']
+  restoreRings()
+  restoreRings()
+  menu()
+  return [G.acc,G.inv]
+ })
+ expect(result).toEqual([['asn',null,null,null],['valr','grar','tmr']])
+ for(const size of [{width:390,height:844},{width:844,height:390}]){
+  await page.setViewportSize(size)
+  await expect(page.locator('[onclick="invSwap(2,2)"]')).toBeDisabled()
+  await expect(page.locator('[onclick="invSwap(2,0)"]')).toBeEnabled()
+ }
+ await page.locator('[onclick="invSwap(2,0)"]').click({timeout:3500})
+ expect(await page.evaluate(()=>[G.acc[0],G.inv[2]])).toEqual(['tmr','asn'])
+ await page.evaluate(()=>{document.querySelector('#mn')?.remove();equip('fmg',()=>{})})
+ await expect(page.locator('[onclick="sw(2)"]')).toBeDisabled()
+ await expect(page.locator('[onclick="sw(0)"]')).toBeEnabled()
+})
+
+test('Golem specials resolve once on hit and never damage on miss',async({page})=>{
+ await page.evaluate(()=>{S.ch='war';S.d=0;start()})
+ await page.waitForSelector('.fcard')
+ await page.evaluate(()=>{G.floor=10;fight(true)})
+ await page.waitForFunction(()=>!!B.hand)
+ const result=await page.evaluate(()=>{
+  clearInterval(IV)
+  const rand=Math.random,original=hit
+  let count=0
+  hit=(...args)=>{count++;return original(...args)}
+  try{
+   return B.e.deck.filter(c=>c.bsp).map(c=>{
+    const trial=r=>{
+     G.hp=100;B.pB=0;count=0;Math.random=()=>r
+     play(c,false)
+     return [count,100-G.hp]
+    }
+    return [c.acc,c.hits,CardFX.cues[c.id].length,trial(.2),trial(.9)]
+   })
+  }finally{Math.random=rand;hit=original}
+ })
+ expect(result).toEqual([[30,1,1,[1,42],[0,0]],[40,1,1,[1,33],[0,0]],[35,1,1,[1,39],[0,0]]])
+})
+
+test('Late boss decks, Shadow Bind cooldown and final boss criticals',async({page})=>{
+ await page.evaluate(()=>{S.ch='war';S.d=0;start()})
+ await page.waitForSelector('.fcard')
+ await page.evaluate(()=>{G.floor=100;fight(true)})
+ await page.waitForFunction(()=>!!B.hand)
+ const result=await page.evaluate(()=>{
+  clearInterval(IV)
+  const decks=[60,70,80,90].map(f=>{G.floor=f;return mkEnemy(true)})
+  const counts=decks.slice(0,3).map((e,i)=>{
+   const [removed,added]=[['a16','a2'],['a5','a1'],['sl1','a1']][i]
+   return [removed,added].map(id=>e.deck.filter(c=>c.id===id).length)
+  })
+  G.floor=100
+  const rand=Math.random
+  try{
+   const shadow=decks[3]
+   shadow.deck=shadow.deck.filter(c=>!c.bsp||c.n==='影縫い')
+   Math.random=()=>0
+   const order=Array.from({length:5},()=>pickI(shadow).n==='影縫い')
+   G.acc=[]
+   const damage=B.e.deck.filter(c=>c.bsp).map(c=>{
+    const roll=r=>{
+     Math.random=()=>r
+     G.hp=5000;B.pB=0;B.S.p=nS()
+     play(c,false)
+     return 5000-G.hp
+    }
+    return [c.n,roll(.06),roll(.5)]
+   })
+   return {counts,order,damage}
+  }finally{Math.random=rand}
+ })
+ expect(result.counts).toEqual([[2,1],[2,1],[0,1]])
+ expect(result.order).toEqual([true,false,true,false,true])
+ expect(result.damage.map(d=>d[0])).toEqual(['大地崩壊','迷宮封鎖','終焉の城塞'])
+ for(const [name,crit,normal] of result.damage){
+  expect(normal).toBeGreaterThan(0)
+  expect(crit).toBe(name==='迷宮封鎖'?normal*2:normal)
+ }
+})
+
+test('Only sleep, freeze and paralysis prevent dodging on both sides',async({page})=>{
+ await page.evaluate(()=>{S.ch='war';S.d=0;start()})
+ await page.waitForSelector('.fcard')
+ await page.evaluate(()=>{G.floor=10;fight(true)})
+ await page.waitForFunction(()=>!!B.hand)
+ const result=await page.evaluate(()=>{
+  clearInterval(IV)
+  const rand=Math.random
+  function trial(P,status,source='card'){
+   G.ch=source==='rogue'?'rogue':'war'
+   G.acc=source==='ring'?['dg5']:[]
+   Math.random=()=>source==='ring'?.08:source==='rogue'?.2:source==='base'?.01:.5
+   B.S={p:nS(),e:nS()}
+   B.dgq=0
+   const target=P?B.e:G, key=P?'eB':'pB', state=P?B.S.e:B.S.p
+   const hp=target.hp=500
+   if(status)state[status]=status==='atkdown'?{n:1,v:1}:1
+   if(source==='card'||source==='inv')state.evade={p:100,n:3,inv:source==='inv'}
+   B[key]=500
+   const card={...mk('a1',1,!P)}
+   if(source==='miss')card.acc=10
+   const log=play(card,P)
+   return [target.hp===hp,B[key]<500,!!state.slp,log.includes('目を覚ました'),log.includes('回避した'),!!B.dgq]
+  }
+  try{
+   const states=['slp','frz','para','poison','atkdown',null]
+   return {sets:[...['card','base','rogue','ring'].map(src=>states.map(s=>trial(false,s,src))),states.map(s=>trial(true,s))],
+    inv:trial(false,'slp','inv'),miss:trial(false,'slp','miss')}
+  }finally{Math.random=rand}
+ })
+ for(const [i,set] of result.sets.entries()){
+  // Low rolls used to force natural and ring dodges also force shield-piercing criticals.
+  const blocked=i!==1&&i!==3
+  expect(set[0]).toEqual([blocked,blocked,false,true,false,false])
+  for(const row of set.slice(1,3))expect(row).toEqual([blocked,blocked,false,false,false,false])
+  for(const row of set.slice(3))expect(row).toEqual([true,false,false,false,true,i!==4])
+ }
+ for(const row of [result.inv,result.miss])expect(row).toEqual([true,false,true,false,false,false])
 })

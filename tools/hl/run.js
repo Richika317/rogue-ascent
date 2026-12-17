@@ -1,6 +1,6 @@
 'use strict';
 /* ブラウザなしで index.html のゲームをそのまま動かす（高速テスト用）
-   使い方: node run.js <html> --chars war,mage --n 1 [--seed 11] [--out res.json]  */
+   使い方: node run.js <html> --chars war,mage --n 1 [--seed 11] [--all-cards] [--out res.json]  */
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const { performance: perf } = require('perf_hooks');
 const { makeDOM } = require('./dom.js');
@@ -173,6 +173,13 @@ async function main() {
   const { W, run } = B;
   await new Promise((res, rej) => { const t = setInterval(() => { try { if (run("[...document.querySelectorAll('button')].some(x=>x.textContent.includes('冒険に出る'))")) { clearInterval(t); res(); } } catch (e) { } }, 20); setTimeout(() => { clearInterval(t); rej(new Error('title timeout')); }, 120000); });
   const tReady = perf.now();
+  // Compare unlock pools without changing equipment or simulating a victory.
+  if (a.includes('--all-cards')) {
+    run(`SV.cd=Object.keys(CARDS).filter(k=>{
+      const c=CARDS[k];
+      return !c.nr&&!SPC[k]&&!c.sp&&!c.bsp&&c.t!=='evade'&&(c.tier||1)<99;
+    })`);
+  }
   run(`document.querySelectorAll('#nmd').forEach(x=>x.remove());SV.ch=Object.keys(CH);` + (seed != null ? `Math.random=(()=>{let s=${+seed};return()=>{s=(s*1103515245+12345)%2147483648;return s/2147483648}})();` : '') + `simStart(${JSON.stringify(chars)},${n})`);
   await new Promise(res => { const t = setInterval(() => { if (!run('FSIM.on')) { clearInterval(t); res(); } }, 50); });
   const tEnd = perf.now();

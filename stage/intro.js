@@ -58,7 +58,7 @@ window.stageIntro=function(k=S.ch,exitPreview){
   gra:['🛡 +10','🛡 30 → 60','HP 120 → −120'],
   ast:['MP 160 → 80','MP 0  •  5T','ATK ×20  •  CT 1s'],
   gard:['🛡 BYPASS','🛡 ×2','ATK ↑  •  MAGIC ↑  •  HP ↑'],
-  wulf:['HP +100%','FLOOR ×3','HP ↑  •  CT 5s → 1s'],
+  wulf:['HP +30%','FLOOR ×2','HP ↑  •  CT 5s → 3s'],
   gori:['COUNTER ×5','ATK ×5  •  5T','−10% G  •  555'],
   far:['💤','💤 → ×2','💤']
  }
@@ -71,7 +71,7 @@ window.stageIntro=function(k=S.ch,exitPreview){
   gra:'自分の盾と残りHPを一撃の威力に変える。',
   ast:'残りMPを威力に変える魔法と、次の一撃を強める歌。',
   gard:'盾を貫く槍と、味方を強くする一杯。',
-  wulf:'狼の姿で開戦。5ターンごとに姿が変わる。',
+  wulf:'5ターンごとに変身。狼になるとHPを回復し、攻撃は2倍。',
   slime:'ボスの姿と技を借りて戦う。',
   gori:'反撃と大博打。5ターン目が勝負だ。',
   far:'敵が激昂したら、睡眠と追撃で逆転する。'
@@ -82,7 +82,7 @@ window.stageIntro=function(k=S.ch,exitPreview){
  hud.innerHTML='<div class="foeMeter"><span></span><i></i></div><div class="heroMeter"><span></span><i></i></div><div class="demoResult"></div>'
  e.append(hud)
  const foe=hud.firstChild,hero=foe.nextSibling,result=hud.lastChild
- let hp=600,life=({priest:35,war:25,val:60,gard:65})[k]||100
+ let hp=600,life=({priest:35,war:25,val:60,gard:65,wulf:60})[k]||100
  function meter(node,label,n){
   node.firstChild.textContent=label
   node.lastChild.style.transform='scaleX('+Math.min(1,n/100)+')'
@@ -143,7 +143,7 @@ window.stageIntro=function(k=S.ch,exitPreview){
    case 'sp_a3':follow(200);break
    case 'sp_g1':float(poses[1],'−10');life-=10;refresh();follow(50,270);wait(630,()=>{life=100;refresh();float(poses[1],'+555',true)});break
    case 'sp_g2':follow(50);break
-   case 'sp_u1':poses[1].src='images/chars/wulfiaw_an.png';life=200;refresh();float(poses[1],'+100%',true);break
+   case 'sp_u1':poses[1].src='images/chars/wulfiaw_an.png';heal(30);break
    case 'sp_u3':life=70;refresh();wait(420,()=>healWolf());break
    case 'sp_f1':case 'sp_f3':strike(60);status('💤');break
    case 'sp_f2':status('');strike(120);break
