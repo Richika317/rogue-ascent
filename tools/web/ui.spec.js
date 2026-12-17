@@ -779,3 +779,33 @@ test('Constant cooldown cuts stop at 0.3s while chance effects and short cards k
   swift:[0,0],fast:[.5,.4,.3,.2,.1,0],transform:0
  })
 })
+
+test('The multiplier badge matches the real power of prayer cards',async({page})=>{
+ await page.evaluate(()=>{S.ch='war';S.d=0;start()})
+ await page.waitForSelector('.fcard')
+ const result=await page.evaluate(async()=>{
+  const badge=c=>{const x=+c.fm||1;return x>=10?x/100:x}
+  const power=id=>{const c=mk(id);return [c.v,c.mp,badge(c)]}
+  // Cards saved by earlier versions keep the multiplier only in the fourth field.
+  const saved=['a3','a5','h1','d1'].map(id=>[power(id+'+1+0+158'),power(id+'+1+158')])
+  // A real prayer reward, taken through the same screen as the player uses.
+  G.floor=45;G.deck=G.deck.slice(0,10)
+  G.ppz=[{t:'c',id:'a3'}];G.pn={t:'p'}
+  prayOffer()
+  await new Promise(r=>setTimeout(r,300))
+  const shown=document.querySelector('#rw .cfm')?.textContent
+  const before=mk(RWL.r[0]).v
+  take(RWL.r[0],0)
+  const got=mk(G.deck.find(k=>k.startsWith('a3+')))
+  // When both fields exist, the badge follows the one that sets the power.
+  const mixed=mk('a3+0+120+158')
+  return {saved,shown,badge:'×'+badge(got),power:got.v,before,expected:Math.round(CARDS.a3.v*badge(got)),scaled:badge(got)>1.2,mixed:[mixed.v,badge(mixed)],fid:mixed.fid}
+ })
+ for(const [before,after] of result.saved)expect(before).toEqual(after)
+ expect(result.scaled).toBe(true)
+ expect(result.shown).toBe(result.badge)
+ expect(result.power).toBe(result.expected)
+ expect(result.before).toBe(result.power)
+ expect(result.mixed).toEqual([18,1.2])
+ expect(result.fid).toBe('a3+0+120+158')
+})
