@@ -141,7 +141,7 @@ window.MFDetails=(()=>{
    case 'sptea':add('5ターン、回復・物理・魔法 ×@0|5 turns of ×@0 healing, physical and magic power|5回合内恢复、物理和魔法×@0|5턴간 회복·물리·마법 ×@0',c.x||1.7);break
    case 'spwmo':add('5ターン狼に変身し最大HPの30%を回復。通常時の出現率 @0%|Become a wolf for 5 turns and heal 30% of max HP. Draw chance in human form @0%|变狼5回合，回复最大生命值的30%。常态抽到概率@0%|5턴간 늑대로 변신하고 최대 HP의 30% 회복. 평상시 등장 확률 @0%',c.wp||10);break
    case 'spwcn':hit();add(wolf);add('基礎威力は階層×@0|Base power is floor ×@0|基础威力为楼层×@0|기본 위력은 층수 ×@0',1+level);break
-   case 'spwdp':add(wolf);add('変身終了まで毎ターン最大HPの@0%回復。元のCT5秒以上は最大3秒（自身・詠唱を除く）|Heal @0% max HP per turn while transformed. Cap base CT ≥5s at 3s except this card and chants|变身期间每回合回复最大HP的@0%，原CT≥5秒时上限3秒（自身与吟唱除外）|변신 중 매 턴 최대 HP @0% 회복. 기본 CT 5초 이상은 최대 3초(자신과 영창 제외)',c.v||10);break
+   case 'spwdp':add(wolf);add('発動時と変身中の毎ターン開始時に最大HPの@0%回復。元のCT5秒以上は最大3秒（自身・詠唱を除く）|Heal @0% max HP on use and each turn start in wolf form. Cap base CT ≥5s at 3s except this card and chants|发动时及变身期间每回合开始回复最大HP的@0%，原CT≥5秒时上限3秒（自身与吟唱除外）|발동 시와 변신 중 매 턴 시작 시 최대 HP @0% 회복. 기본 CT 5초 이상은 최대 3초(자신과 영창 제외)',c.v||10);break
    case 'grv':add('最大HPの@0%を削り、盾も@0%減少。防御・回避不可|Remove @0% of max HP and @0% of shield. Cannot be blocked or dodged.|扣除最大HP的@0%和护盾的@0%，不可防御或闪避|최대 HP의 @0%와 보호막 @0% 감소. 방어·회피 불가',c.we?99:c.v);break
    default:return null
   }

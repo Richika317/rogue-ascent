@@ -378,7 +378,6 @@ function preloadSound(id){
  return Promise.all([...keys].map(k=>smp(k)))
 }
 const onsets=new WeakMap()
-const lastCue=new Map()
 function hitSound(name,count){
  if(typeof SE==='undefined'||mute||VOL.se<=0)return
  const [key,rate]=samples[name],buf=SMP[key]
@@ -392,8 +391,6 @@ function hitSound(name,count){
  const ctx=ac(),src=ctx.createBufferSource(),gain=ctx.createGain()
  // Cue offsets follow combat time. Sample pitch is always the 1x pitch.
  const fast=Stage.speed()>1
- if(fast&&ctx.currentTime-(lastCue.get(key)??-1)<.057)return
- lastCue.set(key,ctx.currentTime)
  src.buffer=buf;src.playbackRate.value=rate
  if(fast){
   const end=ctx.currentTime+(count>2?.24:.46)
@@ -509,16 +506,17 @@ function movie(cv,id,p,reverse,audible,scene,chain,onContact){
    let j=Math.max(last,Math.floor(frame))
    // Preserve contact frames even if the device skipped a render cycle.
    const contact=events[cursor]?.[0]
-   if(cursor===0&&j>contact)j=contactFrame
+   if(j>contact)j=contact
    if(j>=30||!cv.isConnected)return done()
    if(last!==j){
     if(depth)project(j,contactFrame)
     last=j;c.drawImage(img,(j%5)*sw,Math.floor(j/5)*sh,sw,sh,0,0,w,h)
     if(j>=contact){
      if(strike()===false)return done()
-     const [,name]=events[cursor++]
-     while(events[cursor]?.[0]<=j)cursor++
-     if(audible)hitSound(name,events.length)
+     while(events[cursor]?.[0]===j){
+      const name=events[cursor++][1]
+      if(audible)hitSound(name,events.length)
+     }
     }
     if(chain){
      c.globalCompositeOperation='lighter'
@@ -695,6 +693,8 @@ function calamity(id,parent,T,audible,impact){
    now=Stage.now(now);start??=now
    let j=Math.max(last,Math.floor((now-start)*frames/duration))
    const next=events[cursor]?.[0]
+   // Skip only frames without a sound or damage cue.
+   if(j>next)j=next
    if(!applied&&last<hit&&j>hit)j=hit
    if(j>=frames)return done()
    if(j!==last){
@@ -717,9 +717,8 @@ function calamity(id,parent,T,audible,impact){
     cv.style.opacity=fade
     c.drawImage(img,j%cols*sw,Math.floor(j/cols)*sh,sw,sh,0,0,sw,sh)
     if(j===hit)strike()
-    if(j>=next){
+    while(events[cursor]?.[0]===j){
      const name=events[cursor++][1]
-     while(events[cursor]?.[0]<=j)cursor++
      if(audible)try{hitSound(name,2)}catch{}
     }
    }

@@ -239,7 +239,7 @@ test('Front and back casts stay on axis and resolve once at contact',async({page
     if(!canvas.isConnected||!canvas.style.transform.includes('scale('))continue
     const rect=canvas.getBoundingClientRect()
     first??=rect.width
-    drift=Math.max(drift,Math.abs(rect.x+rect.width/2-190))
+    drift=Math.max(drift,Math.abs(rect.x+rect.width/2-(incoming?innerWidth/2:190)))
    }
    observer.disconnect()
    return {hits,first,at,drift}
@@ -346,8 +346,8 @@ test('HP trail keeps its clock across redraws and restarts on consecutive hits',
  await page.setContent('<div class="apanel"><div class="gg-hp"></div></div>')
  await page.addScriptTag({path:'../../stage/gauges.js'})
  const result=await page.evaluate(()=>{
-  window.Stage={enabled:()=>true,lite:true}
-  window.G={hp:100}
+  window.Stage={enabled:()=>true,lite:true,span:(ms,min)=>Math.max(ms,min),now:()=>performance.now()}
+  window.maxMP=()=>20;window.G={hp:100,mp:20}
   window.B={pB:10,e:{hp:50,max:50}}
   window.maxHP=()=>100
   const host=document.querySelector('.gg-hp')
@@ -374,8 +374,8 @@ test('Each combo hit breaks its own HP range, then one trail slides',async({page
  await page.setContent('<div class="atop"><div class="gg-hp"></div></div>')
  await page.addScriptTag({path:'../../stage/gauges.js'})
  const result=await page.evaluate(()=>{
-  window.Stage={enabled:()=>true,lite:true}
-  window.G={hp:100}
+  window.Stage={enabled:()=>true,lite:true,span:(ms,min)=>Math.max(ms,min),now:()=>performance.now()}
+  window.maxMP=()=>20;window.G={hp:100,mp:20}
   window.B={pB:0,e:{hp:100,max:100}}
   window.maxHP=()=>100
   let time=0,tick
@@ -448,6 +448,7 @@ test('Lethal combo leads to one boss or final-form defeat and one victory',async
 })
 
 test('Debug previews return without starting or changing an adventure',async({page})=>{
+ await page.addInitScript(()=>localStorage.setItem('mf-locale','ja'))
  test.setTimeout(90000)
  const errors=[]
  page.on('pageerror',err=>errors.push(err.message))
@@ -468,7 +469,7 @@ test('Debug previews return without starting or changing an adventure',async({pa
  await page.locator('#mfFilm .previewBack').click()
  await tab.locator('[data-hero=slime]').click()
  await page.evaluate(()=>{for(let i=0;i<3;i++)document.querySelector('#ci').click()})
- await expect(page.locator('.depart')).toHaveText('もう一度')
+ await expect(page.locator('.depart')).toHaveText('再生')
  await page.locator('.depart').click()
  await page.locator('.reel .rb').click()
  await tab.getByText('カード・技エフェクト').click()
@@ -481,4 +482,81 @@ test('Debug previews return without starting or changing an adventure',async({pa
  }
  expect(await saved()).toEqual(before)
  expect(errors).toEqual([])
+})
+
+test('Combo contacts survive dropped frames at 1x and 4x without pitch changes',async({page})=>{
+ test.setTimeout(90000)
+ await page.route('https://**',r=>r.abort())
+ await page.goto('http://127.0.0.1:8077/?effects&card=d1',{waitUntil:'domcontentloaded'})
+ await page.locator('dialog .pri').click()
+ await page.locator('dialog.gallery button').first().click()
+ await page.evaluate(async()=>{
+  await Promise.all(['slash','crit','fire'].map(k=>smp(k)))
+  const draw=CanvasRenderingContext2D.prototype.drawImage
+  const start=AudioBufferSourceNode.prototype.start
+  window.played=[]
+  CanvasRenderingContext2D.prototype.drawImage=function(img,x,y,...rest){
+   if(img.src?.includes('/vfx/'))window.frameNo=Math.round(x*5/img.naturalWidth+y*30/img.naturalHeight)
+   return draw.call(this,img,x,y,...rest)
+  }
+  AudioBufferSourceNode.prototype.start=function(...args){
+   if(args.length===2)window.played.push([window.frameNo,Object.keys(SMP).find(k=>SMP[k]===this.buffer),this.playbackRate.value])
+   return start.apply(this,args)
+  }
+  // Simulate a busy renderer without slowing down audio or the game clock.
+  const raf=window.requestAnimationFrame.bind(window)
+  window.requestAnimationFrame=fn=>window.__RST(()=>raf(fn),70)
+  mode='battle'
+ })
+ for(const id of ['sp_w2','a14','bsp9']){
+  let normal
+  for(const speed of [1,4]){
+   const result=await page.evaluate(async({speed,id})=>{
+    SV.spd=speed
+    Stage.syncSpeed()
+    window.played=[]
+    await CardFX.prepare(id)
+    let hits=0
+    const host=document.createElement('div')
+    document.body.append(host)
+    CardFX.show(id,{left:20,top:100,width:100,height:100},true,host,false,0,()=>{hits++})
+    while(host.querySelector('canvas'))await new Promise(resolve=>window.__RST(resolve,30))
+    host.remove()
+    return {speed:Stage.speed(),hits,played:window.played,expected:CardFX.cues[id]}
+   },{id,speed})
+   expect(result.speed).toBe(speed)
+   expect(result.played.map(([frame,key])=>[frame,key])).toEqual(result.expected)
+   if(id!=='bsp9')expect(result.hits).toBe(1)
+   if(speed===1)normal=result.played
+   else expect(result.played).toEqual(normal)
+  }
+ }
+})
+
+test('Boss control grace lasts two actions and Death Penalty heals immediately',async({page})=>{
+ await page.route('**/*',r=>r.request().url().startsWith('http://127.0.0.1:8077/')?r.continue():r.abort())
+ await page.goto('http://127.0.0.1:8077/',{waitUntil:'domcontentloaded'})
+ const result=await page.evaluate(()=>{
+  S.ch='wulf';S.d=0;start()
+  G.floor=70;fight(true);clearInterval(IV)
+  const p=B.S.p
+  p.para=1
+  act(mk('d1'),1)
+  const probe=(type,key)=>{applyControl(p,type,0,'ok');return [B._ccI.p[key]||0,!!p[key]]}
+  const para=[probe('para','para')]
+  for(let i=0;i<2;i++){act(mk('d1'),1);para.push(probe('para','para'))}
+  B.e.bn='堕天使長';p.para=0;p.slp=1;B.pB=100
+  hit(false,5)
+  const sleep=[probe('sleep','slp')]
+  B.wf=1;B.wc=5;G.hp=1
+  const c=mk('sp_u3')
+  act(c,1)
+  const healed=G.hp===1+Math.max(1,Math.round(maxHP()*c.v/100))
+  sleep.push(probe('sleep','slp'))
+  act(mk('d1'),1)
+  sleep.push(probe('sleep','slp'))
+  return {para,sleep,healed,ct:c.ct}
+ })
+ const expected=[[2,false],[1,false],[0,true]]
+ expect(result).toEqual({para:expected,sleep:expected,healed:true,ct:10})
 })
