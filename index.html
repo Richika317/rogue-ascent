@@ -4,7 +4,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <script src="config.js"></script>
 <script src="services.js"></script>
-<script defer src="stage/usability.js?v=948"></script><link rel="stylesheet" href="stage/game.css?v=948"><script src="stage/locale.js?v=960"></script><script src="stage/encounters.js?v=948"></script><script src="stage/supplement.js?v=948"></script><script src="stage/game.js?v=948"></script><script src="stage/details.js?v=960"></script><script src="stage/boot.js?v=948"></script><script src="stage/intro.js?v=949"></script><script src="stage/cards.js?v=960"></script><script src="stage/refuge.js?v=948"></script><script src="stage/hand.js?v=948"></script><script src="stage/gauges.js?v=948"></script><script src="stage/defeat.js?v=948"></script><script src="stage/debug.js?v=948"></script>
+<script defer src="stage/usability.js?v=948"></script><link rel="stylesheet" href="stage/game.css?v=948"><script src="stage/locale.js?v=960"></script><script src="stage/encounters.js?v=948"></script><script src="stage/supplement.js?v=948"></script><script src="stage/game.js?v=948"></script><script src="stage/details.js?v=962"></script><script src="stage/boot.js?v=948"></script><script src="stage/intro.js?v=949"></script><script src="stage/cards.js?v=960"></script><script src="stage/refuge.js?v=948"></script><script src="stage/hand.js?v=948"></script><script src="stage/gauges.js?v=948"></script><script src="stage/defeat.js?v=948"></script><script src="stage/debug.js?v=948"></script>
 <meta name="theme-color" content="#0f1722">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1735,7 +1735,7 @@ Object.assign(ACC.heal,{n:'癒しの首飾り'});Object.assign(ACC.fang,{n:'吸�
 const CH={war:{n:'剣士',hp:80,deck:dk({a1:4,a8:1,a2:5,a4:1,a10:2,d1:4,h1:3}),d:'バランス型 HP80 MP20（レベルアップでHP+6・MP+3）　固有：単発の物理攻撃×1.2／HP半分以下で物理攻撃×1.5・物理のクリティカル率20%／赤ゲージ(25%以下)で物理攻撃×2・受けるダメージ-30%／物理攻撃を当てると攻撃力の40%の防御'},
 mage:{n:'魔法使い',hp:60,deck:dk({a4:6,a2:2,a1:2,a10:1,a11:3,d1:4,h1:2}),acc:'ring1',d:'火力型 HP60 MP100（レベルアップでHP+5・MP+10）　固有：魔法の次に使う魔法カードのCT×0.7／通常魔法攻撃の威力×1.6／状態異常の成功率+5%／ボスを倒すたび最大MP+10／魔法で与えたダメージの1/5の防御を得る',c:2},
 priest:{n:'イーヤ',hp:85,deck:dk({a11:5,a4:3,d1:6,h1:6}),acc:'heal',d:'回復型 HP85 MP60（レベルアップでHP+6・MP+7）　固有：回復力×1.2／魔法攻撃×1.2／物理攻撃×0.8／回復でHP上限の2倍まで超過（超えた分は半分）／余剰回復の次のターンだけ魔法×2',c:2},
-rogue:{n:'ゼヴ',hp:28,deck:dk({a8:2,a6:2,a10:10,d1:3,h1:3}),d:'手数型 HP28 MP25（レベルアップでHP+6・MP+2） 連撃と貫通を所持　固有：回避30%／回避するとCT-0.3秒／魔法のCT×1.2／クリティカル率10%・回避後の次のターンは30%／攻撃カードのCT-0.1秒／CT0.9以下のカードを使うと20%でCTが0になる／毒の確率100%・蓄積2倍・氷結/麻痺/睡眠中の敵への毒ダメージ2倍／ヒールはMP0／戦闘・祈りでもらえるお金×1.5',c:4}};
+rogue:{n:'ゼヴ',hp:28,deck:dk({a8:2,a6:2,a10:10,d1:3,h1:3}),d:'手数型 HP28 MP25（レベルアップでHP+6・MP+2） 連撃と貫通を所持　固有：回避30%／回避するとCT-0.3秒／クリティカル率10%・回避後の次のターンは30%／攻撃カードのCT-0.1秒／CT0.9以下のカードを使うと20%でCTが0になる／毒の確率100%・蓄積2倍・氷結/麻痺/睡眠中の敵への毒ダメージ2倍／ヒールはMP0／戦闘・祈りでもらえるお金×1.5',c:4}};
 Object.assign(CH.war,{n:'アストラル',cl:'戦士',st:'astral_st',bu:'astral_bu',fc:'astral_fc'});Object.assign(CH.mage,{n:'エルフィン',cl:'魔法使い',st:'elfin_st',bu:'elfin_bu',fc:'elfin_fc'});delete CH.mage.c;CH.priest.cl='僧侶';Object.assign(CH.priest,{st:'iya_st',bu:'iya_bu',fc:'iya_fc'});CH.rogue.cl='盗賊';CH.gori={n:'ゴライナウォ',cl:'アミューズメントスタッフ',hp:55,deck:dk({a1:6,a2:3,a10:2,d1:9}),d:'賭け型 HP55 MP55（レベルアップでHP+5・MP+5）　固有：戦闘終了時に最大HPの5%回復／5ターンに1回最大HPの5%回復し、そのターンの攻撃・防御カード×5（それ以外のターンは攻撃カード×0.5）／敵の攻撃ダメージ-5（最低1）／5で割れる階では攻撃・防御カード×1.5（ボス・ユニーク戦は×2）／下1桁が5の階で敵を倒すとお金5倍／スペシャルが手札にやや来やすい／入手カードは物理攻撃とシールドのみ（MP消費・魔法・回復・状態異常は出ない）',c:4};Object.assign(CH.gori,{st:'gorin_st',bu:'gorin_bu',fc:'gorin_fc',fch:'gorin_fc2'});Object.assign(CH.rogue,{st:'zev_st',bu:'zev_bu',fc:'zev_fc',fch:'zev_fc2'});
 const LOCS=[{n:'草原',m:1.2,e:'🌾',en:[['ボア','img:g_boar',0.83],['ゴブリン','img:g_goblin',1.0],['ウィード','img:g_weed',0.99],['ディア','img:g_deer',0.99],['バグ','img:g_bug',0.84],['グラスボア','img:g_grassboar',0.9],['リーフスライム','img:g_leafslime',0.75],['ソーンリザード','img:g_thorn',0.85],['ブロッサムディア','img:g_blossom',0.99],['ダンデライオン','img:g_dandelion',0.9]]},{n:'森',m:1.3,e:'🌲',en:[['スライム','img:f_slime',0.75],['マンドラゴラ','img:f_mandragora',0.98],['ウルフ','img:f_wolf',0.97],['ビー','img:f_bee',0.99],['ロック','img:f_rock',0.96],['バード','img:f_bird',1.0],['バークゴブリン','img:f_barkgob',0.85],['ファンガスウルフ','img:f_fungwolf',0.97],['ヴァインサーペント','img:f_vine',0.95],['ランタンモス','img:f_moth',0.95],['トレント','img:f_treant',1.05],['エイコーンインプ','img:f_acorn',0.8]]},{n:'海',m:1.4,e:'🌊',en:[['サハギン','img:s_sahagin',1.1],['クラーケン','img:s_kraken',0.9],['人食い貝','img:s_clam',0.9],['コーラルクラブ','img:s_crab',0.85],['シーサーペント','img:s_serpent',0.95],['ニードルフィッシュ','img:s_needle',0.85],['ジェリーメイジ','img:s_jelly',0.95],['マリンナイト','img:s_knight',1.0],['デビルスター','img:s_star',0.9],['アビスアングラー','img:s_angler',0.95],['リーフタートル','img:s_turtle',1.0],['シェルトロール','img:s_troll',1.05],['シーホースランサー','img:s_seahorse',1.0],['アクアエレメンタル','img:s_aqua',1.0]]},{n:'洞窟',m:1.6,e:'🕳️',en:[['インスタントゴーレム','img:c_golem',0.95],['フレイムリザード','img:c_lizard',0.85],['ケイブベア','img:c_bear',1.0],['ジャイアントバット','img:c_bat',0.95],['クリスタルスパイダー','img:c_spider',0.95],['マッシュリザード','img:c_mushroom',0.95],['クリスタルゴーレム','img:c_crystal',0.95],['ロックワーム','img:c_worm',0.95],['クリスタルモール','img:c_mole',0.95],['マグマスライム','img:c_magma',0.95],['クリスタルバット','img:c_cbat',0.95],['クリスタルトード','img:c_toad',0.9],['ケイブビースト','img:c_beast',1.0],['ボルトビートル','img:c_beetle',0.9],['マッシュミミック','img:c_mimic',0.9],['オブシディアンラム','img:c_ram',1.0],['スタラクタイトインプ','img:c_imp',0.85],['ケイブシャーマン','img:c_shaman',1.0]]},{n:'浮島',m:1.8,e:'☁️',en:[['ハーピー','img:k_harpy',0.95],['ワイバーン','img:k_wyvern',0.95],['クラウドスピリット','img:k_cloud',0.85],['サンダーバード','img:k_thunder',0.95],['スカイジェリーフィッシュ','img:k_jelly',0.85],['サンダーディア','img:k_deer',0.95],['エアガーディアン','img:k_guard',0.95],['スカイマンタ','img:k_manta',0.95],['フローラフェアリー','img:k_flora',0.95],['アイランドゴーレム','img:k_island',0.95],['スカイナイト','img:k_knight',0.95],['ウィンドグリフォン','img:k_griffon',0.95],['クラウドロード','img:k_lord',0.95],['フォレストゴーレム','img:k_forest',0.95],['スターマンタ','img:k_star',0.95],['セレスティアルシープ','img:k_sheep',0.95],['ベルフェアリー','img:k_fairy',0.9],['サンダーオーブ','img:k_orb',0.9],['ペガサス','img:k_pegasus',1.0],['レインボーバード','img:k_rainbow',1.0]]},{n:'神殿',m:2,e:'🏛️',en:[['石像兵','img:t_statue',1.0],['亡霊騎士','img:t_knight',1.0],['堕天使','img:t_angel',1.0],['ガーゴイル','img:t_gargoyle',0.95],['ダークプリースト','img:t_priest',1.0],['神殿守護騎士','img:t_guard',1],['ファントムライダー','img:t_rider',1],['聖翼の天使','img:t_seraph',1],['スフィンクス','img:t_sphinx',1],['ホーリーレリック','img:t_relic',0.95],['阿修羅の石像','img:t_asura',1],['カースグリモワール','img:t_grimoire',0.95],['聖奏の守護者','img:t_organ',1],['聖獣アストラ','img:t_beast',1],['アビスプリースト','img:t_abyss',1],['ロイヤルパラディン','img:t_paladin',1],['大天使','img:t_archangel',1],['デモンロード','img:t_demon',1],['アーク・リッチ','img:t_lich',1],['聖獣レオガル','img:t_leogal',0.95],['セラフィムコア','img:t_core',0.95],['アビスクイーン','img:t_queen',1],['テンプルコロッサス','img:t_colossus',1],['フェニックス','img:t_phoenix',1],['星界の神官','img:t_astral',1]]}];
 const BOSSBG=[0,0,'b_dragon','b_skel','b_dk','b_ice','b_thunder','b_fallen','b_shadow','b_lord'];const BOSS=[['ゴーレム','img:boss_golem',1.25],['オークキング','img:boss_orc',1.25],['炎竜','img:boss_dragon.webp',1.0],['骸骨王','img:boss_skel1.webp',0.9],['闇の騎士','img:boss_dk1.webp',1.05],['氷の女王','img:boss_ice1.webp',0.85],['雷獣','img:boss_thunder1.webp',1.0],['堕天使長','img:boss_fallen1.webp',1.0],['魔王の影','img:boss_shadow1.webp',0.8],['迷宮の主','img:boss_lord1.webp',1.0]];
@@ -1766,7 +1766,7 @@ const SPH={a5:['para',5],a16:['freeze',5],gl1:['sleep',5],gl2:['rand',50]};
 const pBc=()=>typeof B!='undefined'&&B&&!B.over&&B.pB?Math.round(B.pB):0,SBK=[0,.15,.3,.5];
 const mpMax=()=>typeof G!='undefined'&&G&&G.ch?maxMP():20,mpCur=()=>typeof G!='undefined'&&G&&G.ch?Math.max(1,G.mp||0):20;
 const MG=['fk1','fk2','fk3','fk4','a20','a21','a17','w1','a16','h1','h2','h3','a4','a11','a5','a9','sp_m1','sp_m2','sp_m3'];const MH={va1:[1,1],va2:Array(20).fill(1),a8:[.8,.8,.8],a12:[.8,.8,.8,.8,.8],a13:[.8,.8,.8,.8,.8,.8,.8],a14:[.8,.8,.8,.8,.8,.8,.8,.8,.8,.8],a15:[.8,.8,.8,.8,.8,.8,.8,.8,.8,.8,.8,.8,.8,.8,.8,.8]};const mhN=c=>(MH[c.id]||[1,1,1]).length,mhP=(c,i,player=!(c.en||c.eC))=>player&&G?.acc?.includes('valr')?1:(MH[c.id]?.[i]??.8);
-const CT={gl1:5,gl2:5,gd1:10,iga:5,va1:10,va2:8,fk1:.8,fk2:.8,fk3:.8,fk4:.8,a22:2,a23:0,h4:50,h5:5,a18:5,a19:5,a20:5,a21:5,sb1:5,c1:5,a17:5,w1:3,a16:2.8,a12:3,a13:5,a14:6.5,a15:9,a10:.9,a11:.8,a1:1.5,a2:2,a4:1.5,a3:3,a24:4,a25:7,a5:2,a6:2.5,a7:1.8,a8:3,a9:4,d1:1.5,d2:2.5,d3:4,h1:2,h2:2.8,h3:3.5};
+const CT={gl1:5,gl2:5,gd1:10,iga:5,va1:10,va2:8,fk1:.8,fk2:.8,fk3:.8,fk4:.8,a22:2,a23:0,h4:50,h5:5,a18:5,a19:5,a20:5,a21:5,sb1:5,c1:5,a17:5,w1:3,a16:2.8,a12:3,a13:5,a14:6.5,a15:9,a10:.9,a11:.5,a1:1.5,a2:2,a4:1.5,a3:3,a24:4,a25:7,a5:2,a6:2.5,a7:1.8,a8:3,a9:4,d1:1.5,d2:2.5,d3:4,h1:2,h2:2.8,h3:3.5};
 Object.assign(CARDS,{a18:{n:'未熟な斬撃',t:'atk',v:1,tier:1,e:'🗡️',c:3,only:'war',minF:50},a19:{n:'アストラルフィニッシュ',t:'atk',v:100,tier:3,e:'🌟',nr:1},a20:{n:'未熟な魔方陣',t:'atk',v:1,tier:1,e:'🔮',c:3,only:'mage',minF:50},a21:{n:'エルフィン・ジ・エンド',t:'atk',v:500,tier:3,e:'🌌',nr:1},fk1:{n:'風',t:'atk',v:10,tier:2,e:'🍃',c:3,only:'rogue',minF:50,ne:1},fk2:{n:'林',t:'atk',v:10,tier:2,e:'🌲',c:3,only:'rogue',minF:50,ne:1},fk3:{n:'火',t:'atk',v:10,tier:2,e:'🔥',c:3,only:'rogue',minF:50,ne:1},fk4:{n:'山',t:'atk',v:10,tier:2,e:'⛰️',c:3,only:'rogue',minF:50,ne:1},gl1:{n:'悪い滑舌',t:'atk',v:5,p:5,tier:1,e:'🗣️',c:3,only:'gori',minF:50},gl2:{n:'異常なる早口',t:'atk',v:5,p:50,tier:3,e:'🌀',nr:1},gd1:{n:'貧弱な守り',t:'def',v:1,tier:1,e:'🛡️',c:3,only:'gra',minF:50},iga:{n:'イージスの盾',t:'evade',v:0,p:100,tier:3,e:'🔱',nr:1},va1:{n:'2連撃',t:'multi',v:1,tier:2,e:'💫',c:3,only:'val',minF:50},va2:{n:'ヴァルハラ',t:'multi',v:10,tier:3,e:'⚔️',nr:1},a22:{n:'幼い斬撃',t:'atk',v:1,tier:1,e:'🗡️',c:3,only:'rogue',minF:50},a23:{n:'瞬撃',t:'atk',v:10,tier:3,e:'⚡',nr:1},h4:{n:'少ない癒し',t:'heal',v:1,tier:1,e:'💧',c:3,only:'priest',minF:50},h5:{n:'フルヒール',t:'heal',v:1,tier:3,e:'✨',nr:1}});
 Object.assign(CARDS,{ap1:{n:'物理攻撃アップ',t:'atkup',v:0,m:1.5,tier:1,e:'⬆️'},mu1:{n:'魔力アップ',t:'mgup',v:0,m:1.5,tier:1,e:'🔮'},du1:{n:'防御アップ',t:'defup',v:3,tier:1,e:'🔰'},du2:{n:'防御アップ大',t:'defup',v:6,tier:2,e:'🔰',c:2},mb1:{n:'マジックバリア',t:'mbar',v:5,tier:2,e:'🛡️',c:3},
 dn1:{n:'攻撃ダウン',t:'atkdown',v:0,m:.8,tier:1,e:'⬇️'},
@@ -1891,6 +1891,12 @@ function gbanOff(){const d=document.getElementById('gban');if(d){d._ro?.disconne
 {const _cd0=cdesc0;cdesc0=function(c,v){const a=_cd0.apply(this,arguments);try{if(c&&['freeze','para','sleep','spice','spbolt'].includes(c.t)&&Array.isArray(a)){const i=a.findIndex(x=>/^(消費MP|CT)/.test(x));const t='解けた直後は、相手が1回行動するまで同じ状態異常にならない';if(i>=0)a.splice(i,0,t);else a.push(t)}}catch(e){}return a}}
 /* 凍結・麻痺・睡眠は、解けたら、その側が1回行動するまで同じ状態異常にはならない（別の状態異常にはなる） */
 // Count completed card actions, including during accelerated simulation.
+// 睡眠は1行動ごとに30%で起きる。5回続けて起きられなければ、6回目の行動で必ず起きる
+const SLEEP_MAX=5
+function sleepRoll(me){
+ const woke=Math.random()<.3
+ return woke||(me.slpN||0)>=SLEEP_MAX
+}
 function controlGrace(side,key){
  return side==='p'&&((key==='para'&&B.e?.bn==='雷獣')||(key==='slp'&&B.e?.bn==='堕天使長'))?2:1
 }
@@ -1927,6 +1933,7 @@ const applyControl=(()=>{const KS=['frz','para','slp'],on=(x,k)=>!!(x&&(k=='slp'
    return label+'！'
   }
   target[key]=type==='freeze'?duration:type==='para'?3:1
+  if(key==='slp')target.slpN=0
   apply?.()
   return success
  }
@@ -2009,7 +2016,7 @@ function dkIdx(deck){const bp={};const B0=k=>{const id=String(k).split('+')[0];i
 function dkSort(deck){return dkIdx(deck).map(i=>deck[i])}
 /* ゴライナウォ：スペシャルが手札にほんの少し来やすい（手札に無いとき10%で1枚入れ替わる） */
 function dealHand(){const h=shuf(DKB()).slice(0,5-(B?.loss||0));if(G&&G.ch=='gori'&&G.spe&&h.length&&!h.includes(G.spe)&&Math.random()<.10)h[Math.floor(Math.random()*h.length)]=G.spe;return h}
-const GVER='v960';window.MF_VERSION=GVER;function showTitle(){G=null;setMode('title');ui(`<div class=ttl data-bg=title><h1><img class=tlogo src="images/ui/title_logo.png?v=830" alt="ローグ・アセント：メニー・フェイツ"></h1><div class=panel style="display:inline-flex;flex-direction:column;gap:8px;align-items:stretch;min-width:min(300px,calc(86*var(--vw)));padding:12px 16px;margin:4px 0">${hasRun()?'<button class="pri resumeRun" onclick=resume()>続きから '+savedAdventurer()+'</button>':''}<button class="${hasRun()?'newRun':'pri'}" onclick=sel()>冒険に出る</button></div><br>${SV.tutDone?'':'<button onclick=tutStart()>📖 チュートリアル <small style="color:var(--am)">（はじめての方はこちら）</small></button><br>'}<div class=ttlw><button class=stonebtn onclick=stoneShop() aria-label="奇跡の石ショップ"><span class=sbr style="max-width:84%;white-space:nowrap"><img class=gem src=images/ui/gem.png alt="" style="width:calc(var(--sz)*${String(SV.stones).length>4?.24:.34})!important;height:calc(var(--sz)*${String(SV.stones).length>4?.24:.34})!important"><b class=sbn style="font-size:calc(var(--sz)*${({1:.19,2:.19,3:.19,4:.16,5:.135})[String(SV.stones).length]||.115})!important">${SV.stones}</b></span><small>奇跡の石<br>ショップ</small></button><button onclick=simScr()>⚔ 模擬戦闘</button> <button onclick=statView()>📈 プレイ記録</button> <button onclick=lib()>📚 資料一覧</button><br><button onclick=onlScr()>🌐 みんなの履歴</button><br><button class=dbgv onclick=dbg()>🛠 デバッグ</button><br><small style="opacity:.8;text-shadow:0 1px 3px #000;color:#c8d4ea">${GVER}</small></div>${(matchMedia('(display-mode: standalone)').matches||navigator.standalone)?'':'<button class=svbtn id=pwab onclick=pwaInst()>📲 アプリをインストール</button>'}<button class=svbtn onclick=saveIO()>${gLbl()}</button><button class=svbtn onclick=settings()>⚙ 設定</button><button class="svbtn pnb" onclick=pnView()>📝 パッチノート</button></div>`);window.titleGlow?.()}
+const GVER='v963';window.MF_VERSION=GVER;function showTitle(){G=null;setMode('title');ui(`<div class=ttl data-bg=title><h1><img class=tlogo src="images/ui/title_logo.png?v=830" alt="ローグ・アセント：メニー・フェイツ"></h1><div class=panel style="display:inline-flex;flex-direction:column;gap:8px;align-items:stretch;min-width:min(300px,calc(86*var(--vw)));padding:12px 16px;margin:4px 0">${hasRun()?'<button class="pri resumeRun" onclick=resume()>続きから '+savedAdventurer()+'</button>':''}<button class="${hasRun()?'newRun':'pri'}" onclick=sel()>冒険に出る</button></div><br>${SV.tutDone?'':'<button onclick=tutStart()>📖 チュートリアル <small style="color:var(--am)">（はじめての方はこちら）</small></button><br>'}<div class=ttlw><button class=stonebtn onclick=stoneShop() aria-label="奇跡の石ショップ"><span class=sbr style="max-width:84%;white-space:nowrap"><img class=gem src=images/ui/gem.png alt="" style="width:calc(var(--sz)*${String(SV.stones).length>4?.24:.34})!important;height:calc(var(--sz)*${String(SV.stones).length>4?.24:.34})!important"><b class=sbn style="font-size:calc(var(--sz)*${({1:.19,2:.19,3:.19,4:.16,5:.135})[String(SV.stones).length]||.115})!important">${SV.stones}</b></span><small>奇跡の石<br>ショップ</small></button><button onclick=simScr()>⚔ 模擬戦闘</button> <button onclick=statView()>📈 プレイ記録</button> <button onclick=lib()>📚 資料一覧</button><br><button onclick=onlScr()>🌐 みんなの履歴</button><br><button class=dbgv onclick=dbg()>🛠 デバッグ</button><br><small style="opacity:.8;text-shadow:0 1px 3px #000;color:#c8d4ea">${GVER}</small></div>${(matchMedia('(display-mode: standalone)').matches||navigator.standalone)?'':'<button class=svbtn id=pwab onclick=pwaInst()>📲 アプリをインストール</button>'}<button class=svbtn onclick=saveIO()>${gLbl()}</button><button class=svbtn onclick=settings()>⚙ 設定</button><button class="svbtn pnb" onclick=pnView()>📝 パッチノート</button></div>`);window.titleGlow?.()}
 const chS=k=>({hp:CH[k].hp,mp:MPB[k]||20,cr:(k=='rogue'||k=='far')?10:5,ev:k=='rogue'?30:k=='far'?0:5});
 const chSt=k=>{const v=chS(k),g=(l,x,c)=>`<div style="display:flex;align-items:center;gap:8px;margin-top:5px"><b style="width:2.3em;font-size:clamp(13px,calc(3.4*var(--vh)),17px);color:${c}">${l}</b><span style="flex:1;height:clamp(10px,calc(2.6*var(--vh)),14px);background:#0a0f17;border-radius:7px;overflow:hidden"><i style="display:block;height:100%;width:${Math.min(100,x/(x>100?2:1))}%;background:${c}"></i></span><b style="min-width:4.4em;text-align:right;font-size:clamp(13px,calc(3.4*var(--vh)),17px)">${x}<small style="display:inline;font-size:.7em;color:#9fb0c6"> /${x>100?200:100}</small></b></div>`,b=(l,x,c)=>`<span style="flex:1 1 0;background:#0a0f17;border:1px solid var(--ln);border-radius:8px;padding:3px 4px;text-align:center;white-space:nowrap"><small>${l}</small> <b style="font-size:clamp(14px,calc(3.6*var(--vh)),18px);color:${c}">${x}</b></span>`;return`<div style="margin-top:6px">${g('HP',v.hp,'#4fcf6a')}${g('MP',v.mp,'#4f8bf0')}<div style="display:flex;gap:6px;margin-top:8px">${b('クリティカル',v.cr+'%','#ffb15a')}${b('回避',v.ev+'%','#9fe8ff')}</div></div>`};
 function charInfo(k){const c=CH[k],a=c.acc,ar=a&&ACC[a].k=='r'?a:null,an=a&&ACC[a].k=='n'?a:null,e=(t,x)=>`<div>${t}：${x?ACC[x].e+ACC[x].n+'（'+ACC[x].d+'）':'なし'}</div>`;
@@ -2330,10 +2337,14 @@ const GRV=[[30,0,10,1],[35,0,12,2],[40,0,15,3],[45,0,18,4],[50,0,20,5]],gcard=i=
 /* 手札のカードには、指輪やキャラの力で変わった実際のCTを出す（短くなったら緑） */
 // 時短の下限は、元から短いCTを延ばさない。
 function hasteCT(c,seconds){
- if(seconds<=.2||c.mg||!ATK.includes(c.t)||!A('tmr'))return seconds
- return Math.max(.2,+(seconds-.2).toFixed(2))
+ if(seconds<=CT_MIN||c.mg||!ATK.includes(c.t)||!A('tmr'))return seconds
+ return Math.max(CT_MIN,+(seconds-.2).toFixed(2))
 }
-function effCT(c){try{if(!c||c.chg)return c?c.ct:0;if(/^fk[1-4]$/.test(c.id))return c.ct;if(B?.fks>0&&c.mg&&c.ct<=.9)return .3;let p=c.ct*((A('asn')&&!c.mg&&ATK.includes(c.t))?.8:1)*((A('fmg')&&c.mg)?.7:1)*((G.ch=='rogue'&&c.mg)?1.2:1)*((G.ch=='mage'&&B&&B.mq&&c.mg)?.7:1);p=hasteCT(c,p);return +p.toFixed(1)}catch(e){return c.ct}}
+// 指輪や固有能力による短縮は0.3秒まで。カード自体のCTが0.3秒未満のもの（瞬撃・ファストアタックなど）はそのまま。
+// 確率で発動する「CT0」（ゼヴリング・時止めの指輪・ゼヴの固有能力）はこの下限の対象外。
+const CT_MIN=.3
+function floorCT(c,seconds){return Math.max(Math.min(CT_MIN,c.ct||0),seconds)}
+function effCT(c){try{if(!c||c.chg)return c?c.ct:0;if(/^fk[1-4]$/.test(c.id))return c.ct;if(B?.fks>0&&c.mg&&c.ct<=.9)return .3;let p=c.ct*((A('asn')&&!c.mg&&ATK.includes(c.t))?.8:1)*((A('fmg')&&c.mg)?.7:1)*((G.ch=='mage'&&B&&B.mq&&c.mg)?.7:1);p=floorCT(c,hasteCT(c,p));return +p.toFixed(1)}catch(e){return c.ct}}
 function ctHand(h,c){try{const e=effCT(c);if(c.chg||Math.abs(e-c.ct)<.05)return h;return h.replace(/<span class=cct>[^<]*<\/span>/,`<span class="cct ${e<c.ct?'ctdn':'ctup'}" title="もとのCT ${c.ct}秒">${e}</span>`)}catch(e){return h}}
 const ENEMY_MP_MULTIPLIER=10;
 const emp=(f,b)=>Math.round((12+f*.5)*(b?2:1));
@@ -2886,8 +2897,8 @@ function act(c,P){
  if(!P&&B.e.bn==='魔王の影')B.e.lastShadow=!!shadowBind(c)
  const me=SS(P),nm=P?'あなた':B.e.n;let msg='';B.fz=0;B.evd=0;
  if(me.slp){const heal=Math.max(1,Math.round((P?maxHP():B.e.max)*.01));hl(P,heal);
-  if((()=>{const w=me.slpR!=null?me.slpR:Math.random()<.3;me.slpR=null;return w})()){me.slp=0;msg=`${nm}は目を覚ました！　`}
-  else{B.fz=1;toast(`${nm}は寝ている…`,P);popN(P?'p':'e',P?'💤 眠っている':'💤 睡眠中','#9a8cff',0,1);return`${nm}は寝ている…（HP+${heal}）`+poisonTick(P)}}
+  if((()=>{const w=me.slpR!=null?me.slpR:sleepRoll(me);me.slpR=null;return w})()){me.slp=0;msg=`${nm}は目を覚ました！　`}
+  else{me.slpN=(me.slpN||0)+1;B.fz=1;toast(`${nm}は寝ている…`,P);popN(P?'p':'e',P?'💤 眠っている':'💤 睡眠中','#9a8cff',0,1);return`${nm}は寝ている…（HP+${heal}）`+poisonTick(P)}}
  if(me.para>0){me.para--;B.fz=1;toast(`${nm}は麻痺で動けない！`,P);popN(P?'p':'e',P?'⚡ 痺れている':'⚡ 麻痺中','#ffd400',0,1);return`${nm}は麻痺で動けない！（「${c.n}」は不発）`+(me.para==0?'　麻痺が治った！':'')+poisonTick(P)}
  return msg+play(c,P)+poisonTick(P)}
 function nextForm(){const E=B.e;B.over=1;B.lock=1;clearInterval(IV);
@@ -3067,7 +3078,7 @@ const SKL=['そのカード、今日入ったばかりだよ！','アクセサ�
 function sbSay(t){const e=document.querySelector('.sbub');if(!e||(G.shop&&(G.shop.ask||G.shop.bye)))return;e.textContent=t}
 const hudG0=()=>`<div class="hud shhud"><div class=hfw>${cp(G.ch,'fc','hf')}</div><div class=shnm><div><b class=k>${CH[G.ch].n}</b><span class=shlv>Lv${G.lv}</span></div><small>${G.adv?G.floor-1:G.floor}階 攻略中</small></div><div class=shbars>${gg('hp',G.hp,maxHP(),'','HP '+hpT())}${gg('mp',G.mp,maxMP(),'','MP '+G.mp+'/'+maxMP())}</div><div class=sgold><small>所持金</small><span class=sgv><b>${G.gold}</b><i class=gi></i></span></div></div>`;
 /* ===== 資料一覧 ===== */
-const ABL={war:'単発の物理攻撃の攻撃力×1.2（魔法と連撃系には乗らない）、HPが半分以下（黄ゲージ）で物理攻撃のダメージ×1.5・物理攻撃のクリティカル率20%、赤ゲージ(25%以下)で物理攻撃のダメージ×2・受けるダメージ-30%、物理攻撃を当てると攻撃力の40%の防御を得る',mage:'魔法を使った次の魔法カードのCT×0.7、通常の魔法攻撃の威力×1.6、状態異常カードの成功率+5%、魔法を使ったターンもMPが半分回復、ボスを倒すたびに最大MPが10上がる（その冒険のあいだ）、魔法で与えたダメージの1/5の防御（盾）を得る',priest:'回復カードの回復力×1.2、魔法攻撃の威力×1.2、物理攻撃の威力×0.8、回復でHPが最大HPの2倍まで増える（超えた分は半分・戦闘中のみ）、魔法を使ったターンもMPが半分回復、余剰回復した次のターンだけ魔法攻撃の威力×2',rogue:'常に回避率30%／回避したとき自分のCTが0.3秒短くなる／魔法のCT×1.2／回避した次の自分のターン、クリティカル率30％（通常のクリティカル率は10％）／攻撃カードのCT-0.1秒／CT0.9以下のカードを使うと20%でCTが0になる／毒の付与確率100％・蓄積2倍・氷結/麻痺/睡眠中の敵への毒ダメージ2倍／ヒールカードはMP消費なし（物理扱い）／獲得ゴールド×1.5'};
+const ABL={war:'単発の物理攻撃の攻撃力×1.2（魔法と連撃系には乗らない）、HPが半分以下（黄ゲージ）で物理攻撃のダメージ×1.5・物理攻撃のクリティカル率20%、赤ゲージ(25%以下)で物理攻撃のダメージ×2・受けるダメージ-30%、物理攻撃を当てると攻撃力の40%の防御を得る',mage:'魔法を使った次の魔法カードのCT×0.7、通常の魔法攻撃の威力×1.6、状態異常カードの成功率+5%、魔法を使ったターンもMPが半分回復、ボスを倒すたびに最大MPが10上がる（その冒険のあいだ）、魔法で与えたダメージの1/5の防御（盾）を得る',priest:'回復カードの回復力×1.2、魔法攻撃の威力×1.2、物理攻撃の威力×0.8、回復でHPが最大HPの2倍まで増える（超えた分は半分・戦闘中のみ）、魔法を使ったターンもMPが半分回復、余剰回復した次のターンだけ魔法攻撃の威力×2',rogue:'常に回避率30%／回避したとき自分のCTが0.3秒短くなる／回避した次の自分のターン、クリティカル率30％（通常のクリティカル率は10％）／攻撃カードのCT-0.1秒／CT0.9以下のカードを使うと20%でCTが0になる／毒の付与確率100％・蓄積2倍・氷結/麻痺/睡眠中の敵への毒ダメージ2倍／ヒールカードはMP消費なし（物理扱い）／獲得ゴールド×1.5'};
 const CHP={war:{pers:'冷静で落ち着いている　けれど、胸の内には熱いものを秘めていて、いざという時は熱血に戦う',kind:'バランス型の戦士　剣一本で迷宮に挑む'},
 mage:{pers:'ふわふわしていて優しい　けれど、ダメなものにはちゃんと「ダメ」と言える芯の強さがある',kind:'高い火力を持つ魔法使い　MPが多く、魔法で押し切る'},
 priest:{pers:'いつも優しく微笑んでいて、周りを和ませる　でも、ちょっとだけ悪い子な一面も',kind:'回復が得意な僧侶　回復で最大HPを超えて耐え、長期戦に強い'},
@@ -3367,7 +3378,7 @@ function tap(i){if(B.over||!B.hand||B.lock||B.anim)return;if(B.S.p.frz>0){toast(
  const el=document.querySelectorAll('.hand .card2')[i],rect=el?el.getBoundingClientRect():null;
  const c=mk(B.hand[i]),sp=B.S.p,skip=0;
  if(c.mp>G.mp){toast('MPが足りない！',1);SE.whiff&&SE.whiff();return}if(fLock(c)){toast('激昂中しか使えない！',1);SE.whiff&&SE.whiff();return}G.mp-=c.mp;if(SPC[c.id])SE.spSel();
- window.HandFX?.discard(i,c);B.hand=null;B.pt=0;B.pd=c.ct*((A('asn')&&!c.mg&&ATK.includes(c.t))?.8:1)*((A('fmg')&&c.mg)?.7:1)*((G.ch=='rogue'&&c.mg)?1.2:1)*((G.ch=='mage'&&B.mq&&c.mg)?.7:1);B.pd=hasteCT(c,B.pd);if(A('tstop')&&Math.random()<.05){B.pd=0;B.tstop=1;setTimeout(()=>{try{popN('p','時止め！','#9fe8ff',0,1)}catch(e){}},150)}if(A('zev')&&B.pd>0&&c.ct<=.9&&Math.random()<.3){B.pd=0;B.tstop=1;setTimeout(()=>{try{popN('p','ゼヴ！ CT0','#9fe8ff',0,1)}catch(e){}},150)}if(G.ch=='rogue'&&B.pd>0&&c.ct<=.9&&Math.random()<.2){B.pd=0;B.tstop=1;setTimeout(()=>{try{popN('h','CT短縮！','#9fe8ff',0,1)}catch(e){}},150)}B.mq=c.mg?1:0;B.noShuf=0;if(/^fk[1-4]$/.test(c.id))B.pd=c.ct;else if(B.fks>0&&c.mg&&c.ct<=.9)B.pd=.3;
+ window.HandFX?.discard(i,c);B.hand=null;B.pt=0;B.pd=c.ct*((A('asn')&&!c.mg&&ATK.includes(c.t))?.8:1)*((A('fmg')&&c.mg)?.7:1)*((G.ch=='mage'&&B.mq&&c.mg)?.7:1);B.pd=floorCT(c,hasteCT(c,B.pd));if(A('tstop')&&Math.random()<.05){B.pd=0;B.tstop=1;setTimeout(()=>{try{popN('p','時止め！','#9fe8ff',0,1)}catch(e){}},150)}if(A('zev')&&B.pd>0&&c.ct<=.9&&Math.random()<.3){B.pd=0;B.tstop=1;setTimeout(()=>{try{popN('p','ゼヴ！ CT0','#9fe8ff',0,1)}catch(e){}},150)}if(G.ch=='rogue'&&B.pd>0&&c.ct<=.9&&Math.random()<.2){B.pd=0;B.tstop=1;setTimeout(()=>{try{popN('h','CT短縮！','#9fe8ff',0,1)}catch(e){}},150)}B.mq=c.mg?1:0;B.noShuf=0;if(/^fk[1-4]$/.test(c.id))B.pd=c.ct;else if(B.fks>0&&c.mg&&c.ct<=.9)B.pd=.3;
  if(c.chg){SE.cast&&SE.cast();B.pend=c;B.pd=c.chg[0];B.pt=0;B.log2=B.log;B.n=(B.n||0)+1;B.log=`⏳ ${c.n} 詠唱開始！（${c.chg[0]}秒後に自動発動）`;popN('p','詠唱開始','#9cc8ff',0,1);try{fxAt(rectOfPlayer(),'cast')}catch(e){}bt();return}
  const run=()=>{B.anim=0;const e0=B.e.hp;B.log2=B.log;B.n=(B.n||0)+1;B.log=act(c,1);sayLow();{const hf=(c.mg||c.mp)&&(G.ch=='mage'||G.ch=='priest');if(!c.mg&&!c.mp||hf||(G.ch=='ast'&&B.onsU)){const g=mpRegen((hf?.5:1)*((G.ch=='ast'&&ATK.includes(c.t)&&!c.mg&&(c.ct||0)>=2)?1.5:1));if(g>0)popN('p','MP '+g,'#7fb4ff',0,1)}}if(B.e.hp<e0)B.shk='e';
   if(G.hp<=0&&!soulSave()){G.kill={e:B.e.n,em:B.e.e,c:'毒',cd:null};B.over=1;clearInterval(IV);bt();return setTimeout(playerDown,800)}
@@ -3449,7 +3460,7 @@ function cdesc0(c,v){const t=c.t,s=[];
  else if(t=='poison')s.push(`${c.p}%の確率で相手を毒にする　毒は蓄積（+${c.pw}）して解除できず、相手の行動のあとに蓄積ぶんのダメージを与える`);
  else if(t=='para')s.push('30%の確率で相手を麻痺にする　麻痺した側は、カードを3回選ぶまでカードが発動せず、シャッフルもできない');
  else if(t=='freeze')s.push('40%の確率で相手を凍らせる　10秒間行動できない');
- else if(t=='sleep')s.push('35%の確率で相手を眠らせる　眠っている間は毎ターンHPが1%回復するが、受けるダメージは2倍になる　攻撃されると起き、カードを選ぶときにも30%で起きる');
+ else if(t=='sleep')s.push('35%の確率で相手を眠らせる　眠っている間は毎ターンHPが1%回復するが、受けるダメージは2倍になる　攻撃されると起き、カードを選ぶときにも30%で起きる（5回続けて起きられなければ次で必ず起きる）');
  else if(t=='atkup')s.push(c.m?`自分が物理攻撃を2回するまで、物理攻撃のダメージが${c.m}倍になる　魔法攻撃には効かない　重ねがけはできず、もう一度使うと2回に戻る`:`自分が物理攻撃を2回するまで、物理攻撃が+${v}される　魔法攻撃には効かない　重ねがけはできず、もう一度使うと2回に戻る`);
  else if(t=='mbar')s.push(`${5+(c.enh||0)}ターンの間、魔法で与えたダメージの3分の1の防御を得る　強化するたび1ターンずつ伸びる`);  else if(t=='mgup')s.push(`自分が魔法攻撃を2回するまで、魔法攻撃のダメージが${c.m}倍になる　物理攻撃には効かない　重ねがけはできず、もう一度使うと2回に戻る`);
  else if(t=='atkdown')s.push(c.m?`相手が3回行動するまで、相手の攻撃のダメージが${c.m}倍になる　重ねがけはできず、もう一度使うと3回に戻る`:`相手が3回行動するまで、相手の攻撃が-${v}される　重ねがけはできず、もう一度使うと3回に戻る`);
@@ -3857,7 +3868,7 @@ document.addEventListener('contextmenu',e=>{if(get(e.target))e.preventDefault()}
 /* カードにカーソル/長押しで「使用後のCT位置」をタイムラインに表示 */
 (function(){const css=document.createElement('style');css.textContent='.atg.ghon{z-index:60!important}.atg .tm.gh{opacity:.9;border-style:dashed!important;border-color:#ffe08a!important;box-shadow:0 0 10px #ffd870!important;z-index:3;pointer-events:none}.atg .tm.gh small{color:#ffe08a;font-weight:700;top:100%;left:0;text-shadow:0 1px 3px #000;line-height:1.2;background:rgba(8,12,19,.8);padding:1px 3px;border-radius:4px}.atg .tm.gh small b{display:block;font-size:10px}.atg .tm.gh::after{content:"";position:absolute;left:100%;top:50%;width:260%;border-top:2px dashed rgba(255,224,138,.8)}';document.head.appendChild(css);
 let GH=null;
-const pdOf=c=>{if(c.chg)return c.chg[0];let p=c.ct*((A('asn')&&!c.mg&&ATK.includes(c.t))?.8:1)*((A('fmg')&&c.mg)?.7:1)*((G.ch=='rogue'&&c.mg)?1.2:1)*((G.ch=='mage'&&B.mq&&c.mg)?.7:1);p=hasteCT(c,p);return wfCT(c,p)};
+const pdOf=c=>{if(c.chg)return c.chg[0];let p=c.ct*((A('asn')&&!c.mg&&ATK.includes(c.t))?.8:1)*((A('fmg')&&c.mg)?.7:1)*((G.ch=='mage'&&B.mq&&c.mg)?.7:1);p=floorCT(c,hasteCT(c,p));return wfCT(c,p)};
 const pos=r=>`calc(28px + (100% - 84px)*${Math.min(r,8)/8})`;
 const clear=()=>{GH=null;const a=document.querySelector('.atg');if(a)a.classList.remove('ghon');const g=document.getElementById('tmg');if(g)g.remove()};
 const place=()=>{const g=document.getElementById('tmg');if(!g||GH==null||!B||!B.hand){return}g.style.top=pos(GH.p)};
@@ -4486,7 +4497,7 @@ function cardRate(id){/* デッキ評価用：1秒あたりの価値 */const c=m
  if(c.mp)v*=Math.max(.55,1-c.mp/Math.max(8,maxMP())*.9);return v}
 /* AI：キャラのパッシブを踏まえたデッキ評価 */
 {const _cr=cardRate;cardRate=function(id){let v=_cr(id);try{const c=mk(id),ch=G&&G.ch,ct0=Math.max(.6,c.ct||1),mg=!!c.mg||MG.includes(String(c.fid||c.id||'').split('+')[0]),atk=ISATK(c);
- let ct=ct0;if(ch=='gra')ct*=1.2;if(ch=='rogue'){if(mg)ct*=1.2;if(atk)ct=Math.max(.3,ct-.1);if(ct<=.9)ct*=.8}if(ch=='mage'&&mg)ct*=.85;
+ let ct=ct0;if(ch=='gra')ct*=1.2;if(ch=='rogue'){if(atk)ct=Math.max(.3,ct-.1);if(ct<=.9)ct*=.8}if(ch=='mage'&&mg)ct*=.85;
  if(atk||c.t=='heal'||c.t=='def'||c.t=='wall')v*=ct0/Math.max(.3,ct);
  if(c.t=='heal'){if(ch=='priest')v*=1.5;else if(ch=='gra')v*=.5;else if(ch=='ast')v=.3;if(ch=='rogue'&&c.mp)v/=Math.max(.55,1-c.mp/Math.max(8,maxMP())*.9)}
  if(c.t=='def'||c.t=='wall'){if(ch=='gra')v*=1.8;if(ch=='val')v*=.7}
@@ -4499,6 +4510,32 @@ function cardRate(id){/* デッキ評価用：1秒あたりの価値 */const c=m
  if(ch=='ast'&&atk&&!mg&&(c.ct||0)>=2)v+=1.5;
  if(c.mp&&c.t!='heal'){const k=ch=='gra'?1.2:ch=='val'&&mg?.8:ch=='ast'?1.3:(ch=='mage'||ch=='priest')&&mg?.6:1;if(k!=1){const p0=Math.max(.55,1-c.mp/Math.max(8,maxMP())*.9),p1=Math.max(.55,1-c.mp*k/Math.max(8,maxMP())*.9);v*=p1/p0}}
  }catch(e){}return v};AI.__cr=x=>cardRate(x)}
+/* MPの値段：MPが尽きると、シャッフル（1秒）でしか取り戻せない。その待ち時間をカードのCTに足して比べる */
+const mpFight=()=>40+1.6*(G.floor||1) // ボス戦の長さの目安（秒）。実測で序盤は約40〜60、終盤は約200
+const turnRegen=()=>Math.max(1,maxMP()*(.07*(G.ch=='ast'?2:1)+(A('aster')?.05:0)))
+const cardRegen=c=>{const half=G.ch=='mage'||G.ch=='priest';return half&&(c.mg||c.mp)?.5:c.mg||c.mp?0:1}
+let mpMemo={key:'',need:0}
+// Share of the deck's MP use that the starting pool cannot cover in a long fight (0 to 1).
+function mpShort(){
+ const key=G.ch+maxMP()+G.acc+G.deck+'|'+G.floor
+ if(mpMemo.key===key)return mpMemo.need
+ const gain=turnRegen(),ring=A('mr2')?.1:A('mr1')?.05:0
+ let drain=0,time=0
+ for(const k of G.deck){const c=mk(k);drain+=(c.mp||0)-cardRegen(c)*gain-ring*maxMP();time+=Math.max(.3,c.ct||0)}
+ const used=drain/Math.max(1,time)*mpFight()
+ mpMemo={key,need:used>0?Math.max(0,1-maxMP()/used):0}
+ return mpMemo.need
+}
+{const _crm=cardRate;cardRate=function(id){let v=_crm(id);try{if(!G||G.ch=='ast')return v
+ const c=mk(id)
+ if(!(ISATK(c)||['heal','def','wall'].includes(c.t)))return v
+ if(c.mp&&!(c.t=='heal'&&G.ch=='rogue')){
+  const ch=G.ch,mg=c.mg,k=c.t=='heal'?1:ch=='gra'?1.2:ch=='val'&&mg?.8:(ch=='mage'||ch=='priest')&&mg?.6:1
+  v/=Math.max(.55,1-c.mp*k/Math.max(8,maxMP())*.9)
+ }
+ const ct=Math.max(.3,c.ct||0),wait=Math.max(0,(c.mp||0)/turnRegen()-cardRegen(c))*mpShort()
+ v*=ct/(ct+wait)
+ }catch(e){}return v}}
 function deckRates(){return G.deck.map(k=>({k,r:cardRate(k),c:mk(k)}))}
 function cardWorth(id,deck){/* 新カードをデッキに入れる価値（役割の不足を加味） */const c=mk(id),r=cardRate(id),d=deck||deckRates();
  const cnt=f=>d.filter(x=>f(x.c)).length,heals=cnt(x=>x.t=='heal'),defs=cnt(x=>x.t=='def'||x.t=='wall'),atks=cnt(x=>ISATK(x));
@@ -4519,7 +4556,7 @@ function incoming(T,shield,full){/* 次に自分が動けるまで（T秒）に�
  while(t<=T+1e-6&&d<9999){let h,ab;if(first){h=intentDmg(full);if(skip>0){skip--;h=0}ab=absorb(h,inH,ip,im)}else{h=av.hit*(full?1.2:.85);if(skip>0){skip--;h=0}const s0=sh,a1=absorb(h,1,0,0);sh=s0;const a2=absorb(h,1,0,1);sh=s0;ab=(1-pf)*((1-mf)*a1+mf*a2);sh=Math.max(0,s0-ab)}first=0;d+=h-ab;t+=Math.max(.6,av.ct)}
  if(B.S.p&&B.S.p.poison>0)d+=B.S.p.poison;return d}
 /* キャラの特徴を踏まえた実際のクールタイム */
-function effCT(c){let t=Math.max(0,c.ct||0);const ch=G.ch;if(ch=='gra')t*=1.2;if(ch=='rogue'){if(c.mg)t*=1.2;if(ISATK(c))t=Math.max(0,t-.1);if(t<=.9)t*=.8}if(ch=='mage'&&B.mgn&&c.mg)t*=.7;t=Math.max(.3,t);if(ch=='wulf'&&typeof wfCT=='function')t=Math.max(.1,wfCT(c,t));return t}
+function effCT(c){let t=Math.max(0,c.ct||0);const ch=G.ch;if(ch=='gra')t*=1.2;if(ch=='rogue'){if(ISATK(c))t=Math.max(0,t-.1);if(t<=.9)t*=.8}if(ch=='mage'&&B.mgn&&c.mg)t*=.7;t=Math.max(.3,t);if(ch=='wulf'&&typeof wfCT=='function')t=Math.max(.1,wfCT(c,t));return t}
 /* 敵の盾を踏まえたダメージ：雑魚の盾は攻撃が当たればはがれる／ボス・ユニークの盾は削った分だけ減って残る／魔法は盾を半分無視 */
 function dmgVs(c){const e=B.e,boss=!!(e.boss||e.mini),pierce=c.t=='pierce'||c.pierce;let per;try{per=aV(c,1)}catch(x){per=c.v||0}
  let n=c.t=='multi'?mhN(c):(c.hits||1);const ex=hitsE(c)/Math.max(1,n);const half=c.mg&&!(G.ch=='val');
@@ -4586,11 +4623,32 @@ function battleCtx(){const mx=maxHP(),hr=G.ch=='ast'?(G.hp+G.mp)/(mx+maxMP()):G.
  const ttkMe=B.e.hp/Math.max(.5,myRate),ttkE=G.hp/Math.max(.5,av.dps);
  const cz=caution(B.e.n);const wD=Math.max(.4,Math.min(3,av.dps/Math.max(.5,myRate)*1.2+.3));const hc=Math.min(1,hr);const wH=(1+2.2*Math.pow(1-hc,2)+(ttkE<ttkMe?.6:0))*(1+cz*.35);
  return{av,myRate,wD:wD*AI.P.kD,wH:wH*AI.P.kH,long:ttkMe>4||cz>.5,rate:myRate*wD*AI.P.kD*AI.P.rate,mpw:(G.ch=='ast'?wH*.9:(G.ch=='mage'||G.ch=='priest'?.12:G.mp<maxMP()*.3?.8:.25)*(G.ch=='val'?.8:G.ch=='gra'?1.2:1)*Math.max(.1,1.2-G.mp/Math.max(1,maxMP()))),resist:0}}
+/* シャッフルした場合の見込み：デッキの全カードを今の場面で採点し、5枚引いたときの最高点の期待値を出す */
+function redrawScore(ctx){
+ if(B.noShuf||(B.S.p&&B.S.p.para>0)||B.S.p.slp)return -1e9
+ const mp=Math.min(maxMP(),G.mp+turnRegen()),et=B.et,mp0=G.mp
+ const before=incoming(1,G.ch=='val'?0:(B.pB||0)),worst=incoming(1,G.ch=='val'?0:(B.pB||0),1)
+ if(worst>=G.hp)return -1e9
+ let list
+ try{
+  B.et=Math.min((B.ed||0),(et||0)+1);G.mp=mp
+  const seen=new Map()
+  list=DKB().map(k=>{
+   if(!seen.has(k)){const c=mk(k);seen.set(k,c.mp>mp||fLock(c)?-3*ctx.rate:scoreCard(c,ctx))}
+   return seen.get(k)
+  }).sort((a,b)=>b-a)
+ }finally{B.et=et;G.mp=mp0}
+ // Chance that the k-th best card is the best one in a five-card hand.
+ const n=list.length,draw=Math.min(5,n)
+ let expected=0,left=1
+ for(let i=0;i<n&&left>1e-6;i++){const p=left*Math.min(1,draw/(n-i));expected+=p*list[i];left-=p}
+ return expected-ctx.rate-before*ctx.wH*AI.P.inc
+}
 function battleAct(){if(!B||B.over||!B.hand||B.lock||B.anim)return false;if(B.S&&B.S.p&&B.S.p.frz>0)return false;
  const ctx=battleCtx(),hand=B.hand.map(id=>mk(id));let best=-1,bs=-1e9;/* 削れていないのに守ってばかり→攻めに切り替える */const key=B.e.n+'|'+B.e.max;if(AI.stK===key&&B.e.hp>=AI.stH)AI.stall=(AI.stall||0)+1;else AI.stall=0;AI.stK=key;AI.stH=B.e.hp;if(AI.stall>=2){const k=1+.6*(AI.stall-1);ctx.wD*=k;ctx.rate*=.7}
  const SC=[];hand.forEach((c,i)=>{if(c.mp>G.mp){SC.push(c.n+':MP');return}if(fLock(c)){SC.push(c.n+':LOCK');return}const s=scoreCard(c,ctx);SC.push(c.n+':'+Math.round(s));if(s>bs){bs=s;best=i}});if(AI.dbg)(AI.L=AI.L||[]).push(`F${G.floor} HP${G.hp}/${maxHP()} sh${B.pB||0} MP${G.mp} | E ${B.e.n} ${B.e.hp}/${B.e.max} sh${B.eB||0} next:${B.intent&&B.intent.n}(${Math.round(intentDmg())}) in ${((B.ed||0)-(B.et||0)).toFixed(1)}s | wD${ctx.wD.toFixed(2)} wH${ctx.wH.toFixed(2)} rate${ctx.rate.toFixed(1)} | ${SC.join(' ')} => ${best>=0?hand[best].n:'-'}`);
  const cards=[...document.querySelectorAll('.arena .hand [onclick^="tap("]')];
- if(best<0||(bs<-ctx.rate*1.5&&!B.noShuf&&!(B.S.p&&B.S.p.para>0)&&G.hp>maxHP()*.35)){const sh=find(/^doShuf\(/);if(sh){mark(sh,()=>{if(B&&B.hand&&!B.noShuf)doShuf()});return true}}
+ if(best<0||redrawScore(ctx)>bs+ctx.rate*.15){const sh=find(/^doShuf\(/);if(sh){mark(sh,()=>{if(B&&B.hand&&!B.noShuf)doShuf()});return true}}
  if(best<0)return false;const el=cards.find(e=>oc(e).startsWith('tap('+best+')'));
  mark(el,()=>{if(B&&B.hand&&!B.over&&!B.lock){const cc=hand[best];tap(best);try{B.mgn=!!cc.mg}catch(e){}}});return true}
 
@@ -5068,7 +5126,7 @@ const CHDF={war:1,rogue:1,val:2,priest:2,gra:2,gard:3,mage:3,ast:4,far:4,gori:5,
 const GRC={'早熟':'#ff6b6b','普通':'#f2f4f8','晩成':'#6fb2ff','大器晩成':'#ffd24a'};
 function chGD(k){const g=CHGR[k],d=CHDF[k];if(!g&&!d)return'';return`<span class=chgd>${g?`<span>成長：<b style="color:${GRC[g]||'#fff'}">${g}</b></span>`:''}${d?`<span>難しさ <b class=chdst>${'★'.repeat(d)}<i>${'★'.repeat(5-d)}</i></b></span>`:''}</span>`}
 /* ===== パッチノート（タイトルの設定の右） ===== */
-const PN=[["v960","2026/12/17",["氷の女王・雷獣・堕天使長の通常の追加状態異常率を5%から2%に変更。","雷獣戦の麻痺、堕天使長戦の睡眠は解除後2回行動するまで再発しません。","ウルフィアのデス・ペナルティは発動時にもHPを回復。","高速戦闘や描画が重い場面で、連撃の効果音が抜けたり映像とずれたりする問題を修正。"]],["v959","2026/12/17",["敵も味方も、物理攻撃を盾で完全に防いだときに睡眠から目覚めるようになりました。","睡眠・氷結・麻痺の間は敵も味方も回避できません。毒と攻撃ダウンは回避に影響しません。"]],["v958","2026/12/17",["氷の女王の氷塊1枚を重撃に、雷獣の雷撃1枚と堕天使長の睡眠をそれぞれ一閃に変更。","魔王の影は影縫いを連続で使わなくなりました。迷宮の主の大地崩壊と終焉の城塞はクリティカルが発生しなくなりました。"]],["v957","2026/12/17",["ゴーレムの大盾2枚を一閃2枚に変更。"]],["v956","2026/12/17",["CT短縮系の指輪は確率でCTを0にするものも含めて1個まで。装備中の2個目は再開時にアイテムスロットへ移動。","ゴーレムの専用技は低命中の重い一撃に統一。全10体のボスの通常デッキを個性に合わせて調整。"]],["v955","2026/12/17",["ヴァルキュリアリングの必中効果を自分の連撃だけに修正。時短の指輪で瞬撃などのCTが延びる問題を修正。","五月雨斬りのCTを4秒から3秒に短縮。5連撃と命中率はそのままです。"]],["v954","2026/12/17",["迷宮が複数あるように読めるパッチノートの表記を修正しました。"]],["v953","2026/12/17",["攻撃ダウンが切れる後続カードの予告表示と威力を修正。効果時間の説明を3行動に統一。"]],["v952","2026/12/17",["ボス10体のデッキを調整。戦闘報酬には、戦った敵のデッキに入っていた入手可能なカードだけが最大3枚並びます。"]],["v951","2026/12/16",["ウルフィアの初期HPを40から50に、通常時の攻撃倍率を0.5倍から0.8倍に引き上げました。"]],["v950","2026/12/16",["轟断のCTを5秒から4秒に、天地両断のCTを10秒から7秒に短縮。威力はそれぞれ25、50のままです。"]],["v949","2026/12/16",["敵の攻撃威力を従来の60%に変更（割合ダメージを除く）。迷宮の主の合計HPを9,500に調整。キャラごとの難易度を更新","凍結・麻痺・睡眠を防いだときの戦闘ログを修正。攻撃ダウン無効のネックレスがボス専用技にも有効に","全敵のMP倍率を30倍から10倍に調整","骸骨王の吸血回復量3倍を廃止。HPが50%未満になると戦闘中一度だけ最大HPの25%を回復","ウルフィアは通常で開戦。5ターンごとに交代し、狼になると最大HPの30%回復、攻撃×2。一時HPと変身によるCT短縮を廃止","デス・ペナルティはCT10秒。発動中は元のCT5秒以上の対象カードが最長3秒に","轟断は威力25、天地両断は50。アサシンの指輪は物理CT×0.8。防御カードの強化でCTは短縮されません","ゴーレムの専用技は命中率つきの単発攻撃に。堕天使長は重力を含む攻撃で睡眠判定。魔法命中時の起床を修正","レベル参照カードにLvを表示。連撃の追撃説明とゴライナウォの資料表示を修正"]],["v948","2026/12/16",["高速戦闘で効果音の音程を維持。着弾とダメージを同期し、HP・MP減少と撃破の演出を強化","全12人の紹介で専用カードを実演。戦闘ログの折りたたみと画面サイズ変更時の配置を改善","ウルフィアは変身して戦闘開始。変身中は最大HP分の一時HPを獲得し、強化前CTが3秒以上のカードはCT半減。イーヤの初期デッキを20枚に調整","ボスに固有パッシブを追加。ボスとユニークに専用技を各2枚追加。次の手札が1枚または2枚減る技が登場","敵のMPを30倍に変更。ユニークのHPとボスのデッキ、状態異常の確率、敵の強化技の連続使用を調整"]],["v947","2026/12/16",["店の画面回転と敗北時の戻るボタンを修正","設定を5分類に整理。対応端末で購入・強化の振動を選択可能","横画面でカード交換と手札詳細を見やすく調整。長押しで強化前後を比較","高速戦闘でも操作エラーを読めるよう調整。店に不足額を表示"]],["v946","2026/12/16",["大技とゲージ、配布やカード使用の演出が戦闘スピードに連動", "ボス撃破はその場で、専用技は画面中央へ。ゴーレムの拳が復活", "カードは選択後に連打で強化。設定に交換の確認と利き手を追加", "キャラ紹介で炎竜と対決。画面比に合わせて映像とショップ、リザルトの配置を調整", "会話、戦闘ログ、イベントの翻訳を追加"]],["v945","2026/12/16",[
+const PN=[["v963","2026/12/17",["ゼヴの「魔法のCT×1.2」をなくしました。魔法もカードに書かれたCTのまま使えます。"]],["v962","2026/12/17",["火炎のCTを0.8秒から0.5秒に短縮（敵が使う火炎も同じ）。","指輪や固有能力でCTを短縮できるのは0.3秒までに。ファストアタックや瞬撃など、もともと短いカードはそのままです。確率でCTが0になる効果も変わりません。"]],["v961","2026/12/17",["睡眠が長引きすぎないように変更。5回続けて起きられなかったときは、次の行動で必ず目を覚まします（敵も味方も同じ）。"]],["v960","2026/12/17",["氷の女王・雷獣・堕天使長の通常の追加状態異常率を5%から2%に変更。","雷獣戦の麻痺、堕天使長戦の睡眠は解除後2回行動するまで再発しません。","ウルフィアのデス・ペナルティは発動時にもHPを回復。","高速戦闘や描画が重い場面で、連撃の効果音が抜けたり映像とずれたりする問題を修正。"]],["v959","2026/12/17",["敵も味方も、物理攻撃を盾で完全に防いだときに睡眠から目覚めるようになりました。","睡眠・氷結・麻痺の間は敵も味方も回避できません。毒と攻撃ダウンは回避に影響しません。"]],["v958","2026/12/17",["氷の女王の氷塊1枚を重撃に、雷獣の雷撃1枚と堕天使長の睡眠をそれぞれ一閃に変更。","魔王の影は影縫いを連続で使わなくなりました。迷宮の主の大地崩壊と終焉の城塞はクリティカルが発生しなくなりました。"]],["v957","2026/12/17",["ゴーレムの大盾2枚を一閃2枚に変更。"]],["v956","2026/12/17",["CT短縮系の指輪は確率でCTを0にするものも含めて1個まで。装備中の2個目は再開時にアイテムスロットへ移動。","ゴーレムの専用技は低命中の重い一撃に統一。全10体のボスの通常デッキを個性に合わせて調整。"]],["v955","2026/12/17",["ヴァルキュリアリングの必中効果を自分の連撃だけに修正。時短の指輪で瞬撃などのCTが延びる問題を修正。","五月雨斬りのCTを4秒から3秒に短縮。5連撃と命中率はそのままです。"]],["v954","2026/12/17",["迷宮が複数あるように読めるパッチノートの表記を修正しました。"]],["v953","2026/12/17",["攻撃ダウンが切れる後続カードの予告表示と威力を修正。効果時間の説明を3行動に統一。"]],["v952","2026/12/17",["ボス10体のデッキを調整。戦闘報酬には、戦った敵のデッキに入っていた入手可能なカードだけが最大3枚並びます。"]],["v951","2026/12/16",["ウルフィアの初期HPを40から50に、通常時の攻撃倍率を0.5倍から0.8倍に引き上げました。"]],["v950","2026/12/16",["轟断のCTを5秒から4秒に、天地両断のCTを10秒から7秒に短縮。威力はそれぞれ25、50のままです。"]],["v949","2026/12/16",["敵の攻撃威力を従来の60%に変更（割合ダメージを除く）。迷宮の主の合計HPを9,500に調整。キャラごとの難易度を更新","凍結・麻痺・睡眠を防いだときの戦闘ログを修正。攻撃ダウン無効のネックレスがボス専用技にも有効に","全敵のMP倍率を30倍から10倍に調整","骸骨王の吸血回復量3倍を廃止。HPが50%未満になると戦闘中一度だけ最大HPの25%を回復","ウルフィアは通常で開戦。5ターンごとに交代し、狼になると最大HPの30%回復、攻撃×2。一時HPと変身によるCT短縮を廃止","デス・ペナルティはCT10秒。発動中は元のCT5秒以上の対象カードが最長3秒に","轟断は威力25、天地両断は50。アサシンの指輪は物理CT×0.8。防御カードの強化でCTは短縮されません","ゴーレムの専用技は命中率つきの単発攻撃に。堕天使長は重力を含む攻撃で睡眠判定。魔法命中時の起床を修正","レベル参照カードにLvを表示。連撃の追撃説明とゴライナウォの資料表示を修正"]],["v948","2026/12/16",["高速戦闘で効果音の音程を維持。着弾とダメージを同期し、HP・MP減少と撃破の演出を強化","全12人の紹介で専用カードを実演。戦闘ログの折りたたみと画面サイズ変更時の配置を改善","ウルフィアは変身して戦闘開始。変身中は最大HP分の一時HPを獲得し、強化前CTが3秒以上のカードはCT半減。イーヤの初期デッキを20枚に調整","ボスに固有パッシブを追加。ボスとユニークに専用技を各2枚追加。次の手札が1枚または2枚減る技が登場","敵のMPを30倍に変更。ユニークのHPとボスのデッキ、状態異常の確率、敵の強化技の連続使用を調整"]],["v947","2026/12/16",["店の画面回転と敗北時の戻るボタンを修正","設定を5分類に整理。対応端末で購入・強化の振動を選択可能","横画面でカード交換と手札詳細を見やすく調整。長押しで強化前後を比較","高速戦闘でも操作エラーを読めるよう調整。店に不足額を表示"]],["v946","2026/12/16",["大技とゲージ、配布やカード使用の演出が戦闘スピードに連動", "ボス撃破はその場で、専用技は画面中央へ。ゴーレムの拳が復活", "カードは選択後に連打で強化。設定に交換の確認と利き手を追加", "キャラ紹介で炎竜と対決。画面比に合わせて映像とショップ、リザルトの配置を調整", "会話、戦闘ログ、イベントの翻訳を追加"]],["v945","2026/12/16",[
  "設定からカード説明・補足文の文字サイズを3段階で選べます",
  "カード説明を効果・条件・消費の順に整理し、4言語に対応。横持ちではシャッフルを手札から離して右下に配置",
  "リザルトの装備はタップで効果を開閉できるようになりました"
@@ -5142,7 +5200,7 @@ function uiScrLoad(a,o){try{if(uiScrKey(a)!==o.k)return;const fix=[];o.L.forEach
   d.set.call(this,v);if(sv)try{const h=this.querySelector('h2,h3,b.k');if((h?h.textContent:'')===sv.k2){sv.k=uiScrKey(this);uiScrLoad(this,sv)}}catch(e){}}})})();
 
 /* 自分が眠っている（起きられなかった）・痺れているときは、カードを投げる演出をせず「眠っている」「痺れている」と出すだけにする */
-{const _pa=playAnim;playAnim=function(c,P,rect,cb){try{if(P&&B&&B.S&&B.S.p){const me=B.S.p;if(me.slp){me.slpR=Math.random()<.3;if(!me.slpR)return cb()}else if(me.para>0)return cb()}}catch(e){}return _pa.apply(this,arguments)}}
+{const _pa=playAnim;playAnim=function(c,P,rect,cb){try{if(P&&B&&B.S&&B.S.p){const me=B.S.p;if(me.slp){me.slpR=sleepRoll(me);if(!me.slpR)return cb()}else if(me.para>0)return cb()}}catch(e){}return _pa.apply(this,arguments)}}
 
 /* ===== ⚡ 高速シミュレーション（デバッグ・AI専用）=====
    ゲームの処理はそのまま使い、「時間」だけを仮想にして待ち時間をゼロにする。

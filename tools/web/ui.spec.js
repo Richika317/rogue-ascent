@@ -286,6 +286,7 @@ test('Device settings, store rotation, upgrade preview and landscape discard',as
  await page.setViewportSize({width:844,height:390})
  await expect(page.locator('.shopwrap:not(.v2)')).toBeVisible()
  expect(await stock()).toBe(before)
+ await expect(page.locator('#shopblk')).toHaveCount(0)
  await page.evaluate(()=>enhOpen())
  const card=page.locator('.enc .card2').first()
  const r=await card.boundingBox()
@@ -383,7 +384,8 @@ test('Reapplication logs match immunity, boss passives and resistance equipment'
    for(const [key,boss,id,i] of [['frz','氷の女王','fz1',5],['para','雷獣','pa1',6],['slp','堕天使長','sl1',MSP['フォレストクイーン']]]){
     B.e.bn=boss
     Math.random=()=>.2
-    const cast=c=>[play(c,0),B.S.p[key]]
+    const cast=c=>[act(c,0),B.S.p[key]]
+    const guard=()=>{for(let n=controlGrace('p',key);n>0;n--)act(mk('d1'),1)}
     const first=cast(mk(id,1,1))
     B.S.p[key]=0 // The watcher detects the transition before the next play.
     const regular=cast(mk(id,1,1)),special=cast(bspCard(i,1))
@@ -391,18 +393,18 @@ test('Reapplication logs match immunity, boss passives and resistance equipment'
     Math.random=()=>.01
     const passive=cast(mk('a2',1,1))
     G.ch='war';Math.random=()=>.2
-    play(mk('d1'),1)
+    guard()
     const next=cast(mk(id,1,1))
     results.push([first,regular,special,passive,next])
     B.S.p[key]=0
-    play(mk('d1'),1)
+    guard()
    }
    G.acc=['nd'];B.e.bn='魔王の影'
    const down=[play(bspCard(8,1),0),B.S.p.atkdown]
    G.acc=['nr_p'];Math.random=()=>.7
    const poison=[play(bspCard(7,1),0),B.S.p.poison]
-   play(mk('sp_m3'),1);B.S.e.frz=0
-   const ice=[play(mk('sp_m3'),1),B.S.e.frz]
+   act(mk('sp_m3'),1);B.S.e.frz=0
+   const ice=[act(mk('sp_m3'),1),B.S.e.frz]
    return {results,down,poison,ice}
   }finally{Math.random=random}
  })
@@ -454,7 +456,7 @@ test('Special previews, CT, boss passives and magic wake-up',async({page})=>{
   const after=effCT(c)
   B.e.bn='堕天使長'
   const random=Math.random
-  Math.random=()=>.04
+  Math.random=()=>.01 // Below the 2% passive chance.
   play(gcard(1),false)
   const asleep=B.S.p.slp
   B.pB=50
@@ -700,4 +702,80 @@ test('Only sleep, freeze and paralysis prevent dodging on both sides',async({pag
   for(const row of set.slice(3))expect(row).toEqual([true,false,false,false,true,i!==4])
  }
  for(const row of [result.inv,result.miss])expect(row).toEqual([true,false,true,false,false,false])
+})
+
+test('Sleep ends by the sixth action for both sides',async({page})=>{
+ await page.evaluate(()=>{S.ch='war';S.d=0;start()})
+ await page.waitForSelector('.fcard')
+ await page.evaluate(()=>{G.floor=10;fight(true)})
+ await page.waitForFunction(()=>!!B.hand)
+ const result=await page.evaluate(()=>{
+  clearInterval(IV)
+  B.e.hp=B.e.max=100000
+  const random=Math.random
+  // Number of failed actions before waking when the 30% roll never succeeds.
+  const run=(P,prerolled)=>{
+   const me=SS(P),card=mk('d1')
+   let failed=0
+   while(me.slp&&failed<20){
+    if(prerolled)me.slpR=sleepRoll(me)
+    if(/は寝ている/.test(act(card,P)))failed++
+   }
+   return failed
+  }
+  const doze=P=>{B._ccI={p:{},e:{}};applyControl(SS(P),'sleep',10,'')}
+  try{
+   Math.random=()=>.99
+   const out=[]
+   for(const [P,pre] of [[true,false],[false,false],[true,true]]){doze(P);out.push(run(P,pre))}
+   // Waking early by damage must not shorten the next sleep.
+   doze(true)
+   for(let i=0;i<3;i++)act(mk('d1'),true)
+   SS(true).slp=0
+   doze(true);out.push(run(true,false))
+   // The regular 30% roll still works.
+   doze(true);Math.random=()=>.2;out.push(run(true,false))
+   return out
+  }finally{Math.random=random}
+ })
+ expect(result).toEqual([5,5,5,5,0])
+})
+
+test('Constant cooldown cuts stop at 0.3s while chance effects and short cards keep theirs',async({page})=>{
+ await page.evaluate(()=>{S.ch='rogue';S.d=0;start()})
+ await page.waitForSelector('.fcard')
+ await page.evaluate(()=>{G.floor=10;fight(true)})
+ await page.waitForFunction(()=>!!B.hand)
+ const result=await page.evaluate(()=>{
+  clearInterval(IV)
+  const random=Math.random
+  // Returns the shown CT and the wait actually applied by playing the card.
+  const use=(ch,ring,id,roll,mq=0)=>{
+   G.ch=ch;G.acc=[ring,null,null,null];G.mp=999
+   B.e.hp=B.e.max=1e6;G.hp=maxHP()
+   B.anim=B.lock=B.over=B.pd=0;B.mq=mq;B.free=0
+   B.hand=[id];B.S.p.slp=B.S.p.para=B.S.p.frz=0
+   const shown=effCT(mk(id))
+   Math.random=()=>roll
+   tap(0)
+   return [shown,+B.pd.toFixed(2)]
+  }
+  try{
+   return {
+    flame:mk('a11').ct,enemyFlame:mk('a11',1,1).ct,
+    combo:use('mage','fmg','a11',.99,1),
+    zev:use('war','zev','a11',.01),
+    stop:use('war','tstop','a3',.01),
+    passive:use('rogue',null,'a10',.01),
+    zevMagic:['a11','a4','a5'].map(id=>use('rogue',null,id,.99)),
+    swift:use('war','tmr','a23',.99),
+    fast:[0,1,2,3,4,5].map(n=>{G.spl={sp_r1:n};return mk('sp_r1').ct}),
+    transform:mk('tf0').ct
+   }
+  }finally{Math.random=random}
+ })
+ expect(result).toEqual({
+  flame:.5,enemyFlame:.5,combo:[.3,.3],zev:[.5,0],stop:[3,0],passive:[.8,0],zevMagic:[[.5,.5],[1.5,1.5],[2,2]],
+  swift:[0,0],fast:[.5,.4,.3,.2,.1,0],transform:0
+ })
 })

@@ -92,7 +92,10 @@ window.MFDetails=(()=>{
     lines.push(tr(names[type])+' · '+chance(type,c.p))
     if(type==='para')add('次の3回はカード不発・シャッフル不可|Next 3 plays fail. No shuffle.|接下来3次出牌无效，无法洗牌|카드 3회 무효, 셔플 불가')
     if(type==='freeze')add('10秒間行動不能|Cannot act for 10s|10秒内无法行动|10초 행동 불가')
-    if(type==='sleep')add('毎ターンHP 1%回復。被ダメージ×2、物理・魔法の被弾で起床|Heal 1% HP each turn. Take ×2 damage and wake on physical or magic hits.|每回合回复1%生命，受伤×2并醒来|매 턴 HP 1% 회복. 피격 시 피해 ×2, 잠에서 깸')
+    if(type==='sleep'){
+     add('毎ターンHP 1%回復。被ダメージ×2|Heal 1% HP each turn. Take ×2 damage|每回合回复1%生命，受伤×2|매 턴 HP 1% 회복. 피격 시 피해 ×2')
+     add('攻撃を受けると起床。最長5行動|Wake on physical or magic hits. Lasts up to 5 actions|受到攻击时醒来。最多持续5次行动|공격을 받으면 깨어남. 최대 5회 행동')
+    }
     break
    case 'evade':add('攻撃を2回無効化|Negate 2 attacks|抵挡2次攻击|공격 2회 무효');break
    case 'atkup':case 'mgup':
