@@ -382,11 +382,11 @@ HPが50%未満になると戦闘中一度だけ最大HPの25%を回復|Once per 
 あと2回行動するまで|For the next two actions: |接下来两次行动前|다음 2회 행동까지
 変身中だけ使える　発動時と変身中の各ターン開始時に最大HPの|Wolf form only. On use and each turn start in this form, restore |仅限变身中。使用时及变身期间每回合开始恢复最大HP的|변신 중에만 사용. 발동 시와 변신 중 매 턴 시작 시 최대 HP의
 %を回復　変身中は元のCTが5秒以上のカードを最大3秒に短縮（このカードを除く）|% of max HP. While transformed, other cards with base CT ≥5s have CT capped at 3s.|%。变身中其他原始CT≥5秒的卡牌CT最多3秒。|% 회복. 변신 중 기본 CT 5초 이상인 다른 카드의 CT는 최대 3초.
-攻撃時2%で氷結|2% freeze on attack|攻击时2%冰冻|공격 시 2% 빙결
-攻撃時2%で麻痺|2% paralysis on attack|攻击时2%麻痹|공격 시 2% 마비
+攻撃時5%で氷結|5% freeze on attack|攻击时5%冰冻|공격 시 5% 빙결
+攻撃時2%で麻痺　行動後5%で次のCTが0|2% paralysis on attack. 5% chance its next CT is 0|攻击时2%麻痹，行动后5%下次CT为0|공격 시 2% 마비. 행동 후 5% 확률로 다음 CT 0
 攻撃時2%で睡眠|2% sleep on attack|攻击时2%睡眠|공격 시 2% 수면
 魔法威力1.5倍|Magic damage ×1.5|魔法威力×1.5|마법 위력 1.5배
-盾の獲得量3倍|Triple shield gain|护盾获得量3倍|보호막 획득량 3배
+盾の獲得量3倍　与えたダメージの20%の盾を得る|Triple shield gain. Gains 20% of damage dealt as shield|护盾获得量3倍，造成伤害的20%转为护盾|보호막 획득량 3배. 준 피해의 20%를 보호막으로
 次の手札−1|Next hand −1|下次手牌−1|다음 손패 −1
 次の手札−2|Next hand −2|下次手牌−2|다음 손패 −2
 手札−1|Hand −1|手牌−1|손패 −1

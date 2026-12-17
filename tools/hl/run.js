@@ -180,7 +180,7 @@ async function main() {
       return !c.nr&&!SPC[k]&&!c.sp&&!c.bsp&&c.t!=='evade'&&(c.tier||1)<99;
     })`);
   }
-  run(`document.querySelectorAll('#nmd').forEach(x=>x.remove());SV.ch=Object.keys(CH);` + (seed != null ? `Math.random=(()=>{let s=${+seed};return()=>{s=(s*1103515245+12345)%2147483648;return s/2147483648}})();` : '') + `simStart(${JSON.stringify(chars)},${n})`);
+  run(`document.querySelectorAll('#nmd').forEach(x=>x.remove());SV.ch=Object.keys(CH);` + (seed != null ? `Math.random=(()=>{let s=${+seed};return()=>{s=(Math.imul(s,1664525)+1013904223)>>>0;return s/4294967296}})();` : '') + `simStart(${JSON.stringify(chars)},${n})`);
   await new Promise(res => { const t = setInterval(() => { if (!run('FSIM.on')) { clearInterval(t); res(); } }, 50); });
   const tEnd = perf.now();
   const r = run("JSON.stringify({vt:FSIM.vt,ms:FSIM.doneAt-FSIM.t0,errs:FSIM.errs,res:FSIM.res.map(x=>({ch:x.ch,f:x.f,win:x.win,vsec:x.vsec,lv:x.h&&x.h.lv,gold:x.h&&x.h.gold,hp:x.h&&x.h.hp,deck:x.h&&x.h.deck&&x.h.deck.join(','),sp:x.sp,plan:x.plan,kn:x.h&&x.h.kn,stuck:x.stuck,fsp:x.fsp,h:x.h&&{win:x.h.win,kn:x.h.kn,hf:x.h.f,spl:x.h.spl}}))})");

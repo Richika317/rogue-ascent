@@ -531,8 +531,8 @@ test('Attack down expires before the second forecast, including identical cards'
   Math.random=orig
   return t
  })
- const reduced=[true,'3'],normal=[false,'6']
- expect(trace).toEqual([[reduced,reduced],[reduced,reduced],[reduced,normal],[normal,normal],3,9])
+ const reduced=[true,'5'],normal=[false,'10'] // Bosses attack at full power.
+ expect(trace).toEqual([[reduced,reduced],[reduced,reduced],[reduced,normal],[normal,normal],5,15])
 })
 
 test('Valkyria Ring only improves player hits and Haste never delays Swift Strike',async({page})=>{
@@ -620,7 +620,7 @@ test('Golem specials resolve once on hit and never damage on miss',async({page})
    })
   }finally{Math.random=rand;hit=original}
  })
- expect(result).toEqual([[30,1,1,[1,42],[0,0]],[40,1,1,[1,33],[0,0]],[35,1,1,[1,39],[0,0]]])
+ expect(result).toEqual([[30,1,1,[1,50],[0,0]],[40,1,1,[1,47],[0,0]],[35,1,1,[1,58],[0,0]]])
 })
 
 test('Late boss decks, Shadow Bind cooldown and final boss criticals',async({page})=>{
@@ -808,4 +808,63 @@ test('The multiplier badge matches the real power of prayer cards',async({page})
  expect(result.before).toBe(result.power)
  expect(result.mixed).toEqual([18,1.2])
  expect(result.fid).toBe('a3+0+120+158')
+})
+
+test('Defense up, counter and boss passives follow the v967 rules',async({page})=>{
+ await page.evaluate(()=>{S.ch='war';S.d=0;start()})
+ await page.waitForSelector('.fcard')
+ await page.evaluate(()=>{G.floor=10;fight(true)})
+ await page.waitForFunction(()=>!!B.hand)
+ const r=await page.evaluate(()=>{
+  clearInterval(IV)
+  const random=Math.random,out={}
+  const badge=id=>{const d=document.createElement('div');d.innerHTML=cardH(mk(id),mk(id).v);return d.querySelector('.cfm')?.textContent||''}
+  const boss=f=>{G.floor=f;const e=mkEnemy(true,false);B.e=e;B.eB=0;B.pB=0;B.over=B.anim=B.lock=0;B.S={p:nS(),e:nS()};B._ccI={p:{},e:{}};G.hp=G.bonus=9000;G.hp=maxHP();B.weCT=0;return e}
+  try{
+   Math.random=()=>.99
+   out.defup=['du1','du1+3','du2'].map(id=>[mk(id).v,mk(id).ct]);out.badge=[badge('du1+0+158'),badge('c1+0+0+158')]
+   out.hp=[80,90,100].map(f=>bossTotHP(f,0,0))
+   const lord=boss(100);out.lordForms=[lord.max];for(const k of [1,2])out.lordForms.push(formHP('迷宮の主')[k])
+   // Bosses hit at full power, other enemies at 60%.
+   const hitCard={...mk('a2',1,1),v:100};out.power=[aV(hitCard,0)];lord.boss=false;out.power.push(aV(hitCard,0));lord.boss=true
+   // The lord gains 20% of what it deals, blocked damage included.
+   B.pB=30;act({...hitCard},0);out.lordShield=B.eB
+   // Counter: damage is stored and returned on the third player turn.
+   const turns=id=>{boss(10);B.e.hp=B.e.max=100000;act(mk(id),1);act({...hitCard},0);const seen=[];for(let i=0;i<3;i++){ctrTurn('p');seen.push(100000-B.e.hp)}return seen}
+   out.counter=['c1','c1+1','c1+2','c1+3'].map(turns)
+   // The enemy's counter uses the same three-action delay.
+   boss(10);B.e.hp=B.e.max=100000;act({...mk('c1',1,1)},0);const dealt=B.e.hp;act(mk('a2'),1);const taken=dealt-B.e.hp,hp=G.hp
+   out.enemyCounter=[ctrTurn('e'),ctrTurn('e')].map(String).concat(hp-G.hp);B.pB=0;ctrTurn('e');out.enemyCounter.push(hp-G.hp===taken&&taken>0)
+   // Thunder beast: 5% for an instant next action, but never for a gravity cast.
+   boss(70);B.intent=mk('a2',1,1);const wait=enemyWait();Math.random=()=>.04;const fast=enemyWait();B.intent=gcard(1);const cast=enemyWait()
+   out.thunder=[wait>0,fast,cast>0]
+   // Ice queen freezes at 5%, the fallen angel keeps 2%.
+   const status=f=>{boss(f);Math.random=()=>.03;return enemyImpact({},B.S.p)!==''};out.status=[status(60),status(80)]
+   return out
+  }finally{Math.random=random}
+ })
+ expect(r.defup).toEqual([[9,5],[16,5],[18,8]])
+ expect(r.badge).toEqual(['×1.58',''])
+ expect(r.hp).toEqual([6000,8000,17999])
+ expect(r.lordForms).toEqual([3000,5000,9999])
+ expect(r.power).toEqual([100,60])
+ expect(r.lordShield).toBe(20)
+ expect(r.counter).toEqual([[0,0,100],[0,0,130],[0,0,150],[0,0,200]])
+ expect(r.enemyCounter).toEqual(['','',0,true])
+ expect(r.thunder).toEqual([true,0,true])
+ expect(r.status).toEqual([true,false])
+})
+
+test('Graziel starts with 30% of HP as shield and adds a fifth of it to single hits',async({page})=>{
+ await page.evaluate(()=>{S.ch='gra';S.d=0;start()})
+ await page.waitForSelector('.fcard')
+ await page.evaluate(()=>{G.floor=10;G.acc=[null,null,null,null];G.hp=maxHP();fight(true)})
+ await page.waitForFunction(()=>!!B.hand)
+ const result=await page.evaluate(()=>{
+  clearInterval(IV)
+  const open=B.pB,plain=(B.pB=0,mod(mk('a2'))),multi=mod(mk('a8'))
+  B.pB=100
+  return [open===Math.floor(maxHP()*.3),mod(mk('a2'))-plain,mod(mk('a8'))-multi]
+ })
+ expect(result).toEqual([true,20,0])
 })

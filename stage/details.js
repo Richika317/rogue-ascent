@@ -72,14 +72,19 @@ window.MFDetails=(()=>{
    case 'sbk':
     add('自分の盾を物理攻撃に変換|Convert your shield to physical damage|将自身护盾转为物理伤害|내 보호막을 물리 피해로 전환')
     add('使用後の盾 @0%|Shield retained @0%|保留护盾 @0%|남는 보호막 @0%',enemy?0:Math.round(100*SBK[Math.min(3,level)]));break
-   case 'ctr':case 'spmnt':
-    add('次の自分のターンまで被ダメージ×@0で反撃|Counter ×@0 until your next turn|下回合前反击所受伤害×@0|내 다음 턴까지 받은 피해 ×@0 반격',type==='ctr'?c.m||1:5+level)
+   case 'ctr':
+    add('3ターン後、受けたダメージ×@0を返す|After 3 turns, return damage taken ×@0|3回合后返还期间所受伤害×@0|3턴 후 그동안 받은 피해 ×@0 반격',c.m||1)
     add('盾の分も含む。魔法は半分、毒は対象外|Includes blocked damage. Half for magic. No poison.|含护盾吸收量，魔法减半，毒无效|보호막 포함. 마법은 절반, 독 제외')
-    if(type==='spmnt')add('被弾ごとにHP +555|Heal 555 HP per hit taken|每次受击HP +555|피격 시 HP +555')
+    add('再使用で3ターンに戻る|Reuse resets to 3 turns, keeping stored damage|再次使用重置为3回合，保留累计伤害|다시 사용하면 3턴으로 초기화, 누적 피해 유지')
+    break
+   case 'spmnt':
+    add('次の自分のターンまで被ダメージ×@0で反撃|Counter ×@0 until your next turn|下回合前反击所受伤害×@0|내 다음 턴까지 받은 피해 ×@0 반격',5+level)
+    add('盾の分も含む。魔法は半分、毒は対象外|Includes blocked damage. Half for magic. No poison.|含护盾吸收量，魔法减半，毒无效|보호막 포함. 마법은 절반, 독 제외')
+    add('被弾ごとにHP +555|Heal 555 HP per hit taken|每次受击HP +555|피격 시 HP +555')
     break
    case 'wall':case 'def':
     add(!enemy&&G?.ch==='val'?'盾を@0に置換|Set shield to @0|护盾重置为@0|보호막을 @0로 교체':guard,v)
-    if(type==='wall')add('防御アップ −4（3回）。発動中は回数のみ更新|Block 4 more for 3 attacks. Refreshes existing buff.|3次受击减伤4。已有强化时仅刷新次数|3회 피해 −4. 기존 효과는 횟수만 갱신')
+    if(type==='wall')add('防御アップ −4（3回）。強い効果は残る|Block 4 more for 3 attacks. Keeps a stronger buff.|3次受击减伤4。保留更强的效果|3회 피해 −4. 더 강한 효과는 유지')
     break
    case 'heal':
     if(id==='h5')add('HP全回復（超過回復中は上限まで）|Full heal, including active overheal|回满HP，溢出治疗时回至上限|HP 완전 회복, 초과 회복 중에는 상한까지')
@@ -101,7 +106,7 @@ window.MFDetails=(()=>{
    case 'atkup':case 'mgup':
     add('次の@0攻撃2回 ×@1|Next 2 @0 attacks ×@1|下2次@0攻击 ×@1|다음 @0 공격 2회 ×@1',t(type==='atkup'?'物理':'魔法'),c.m);break
    case 'atkdown':add('敵の攻撃 ×@0（3行動。防御・回復も数える）|Attack ×@0 for 3 actions, including guard and heal|敌方攻击 ×@0，持续3次行动，含防御和回复|적 공격 ×@0, 방어와 회복 포함 3회 행동',c.m);break
-   case 'defup':add('被ダメージ −@0（3回）。発動中は回数のみ更新|Take @0 less for 3 attacks. Refreshes existing buff.|3次受击减伤@0。已有强化时仅刷新次数|3회 피해 −@0. 기존 효과는 횟수만 갱신',v);break
+   case 'defup':add('被ダメージ −@0（3回）。重ならない|Take @0 less for 3 attacks. Does not stack.|3次受击减伤@0。不可叠加|3회 피해 −@0. 중첩 불가',v);break
    case 'mbar':add('@0ターン、魔法ダメージの1/3を盾に変換|Gain ⅓ of magic damage as shield for @0 turns|@0回合内，魔法伤害的1/3转为护盾|@0턴 동안 마법 피해의 1/3을 보호막으로 획득',enemy?5:5+level);break
    case 'spimp':hit();add('HP 25%以下で威力×2|×2 at ≤25% HP|HP≤25%时×2|HP 25% 이하 ×2');break
    case 'sptrip':hit(false,3);add('HP半分以下で威力×1.5|×1.5 at ≤50% HP|HP≤50%时×1.5|HP 50% 이하 ×1.5');break
