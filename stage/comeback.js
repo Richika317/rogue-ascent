@@ -79,4 +79,32 @@
  for(const k of ['touchend','click','keydown'])
   window.addEventListener(k,e=>{if(e.isTrusted)revive()},{capture:true,passive:true})
  window.SoundReturn={leave,back,revive,state:()=>({broken,away:!!left})}
+
+ // ---- Screen size after returning -------------------------------------
+ // iOS can report a stale size while the app comes back, and may not send a
+ // resize afterwards, leaving the stage too tall or narrow. Fit again whenever
+ // the real size or the safe area differs from the one last fitted.
+ const sizeKey=()=>{
+  try{
+   const p=document.getElementById('arprobe'),s=p&&getComputedStyle(p)
+   return [RAWW(),RAWH(),s?.paddingTop,s?.paddingRight,s?.paddingBottom,s?.paddingLeft].join()
+  }catch{return ''}
+ }
+ let fitted=''
+ // Remember the size every fit was made for (the resize listener keeps the
+ // original function, so it is recorded separately).
+ const fit=AR_APPLY
+ AR_APPLY=function(){fitted=sizeKey();return fit.apply(this,arguments)}
+ addEventListener('resize',()=>{fitted=sizeKey()})
+ const refit=()=>{
+  if(window.__fsim||document.hidden)return
+  if(sizeKey()!==fitted)AR_APPLY()
+ }
+ const refitSoon=()=>{for(const ms of [0,300,900,2000])setTimeout(refit,ms)}
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)refitSoon()})
+ window.addEventListener('pageshow',refitSoon)
+ window.addEventListener('focus',refitSoon)
+ window.visualViewport?.addEventListener('resize',refitSoon)
+ setInterval(refit,1000)
+ window.ScreenReturn={refit,key:sizeKey}
 })()
