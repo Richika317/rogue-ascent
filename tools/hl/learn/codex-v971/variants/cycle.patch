@@ -1,0 +1,113 @@
+--- a/index.html
++++ b/index.html
+@@ -4625,4 +4625,5 @@
+ const accC=k=>{
+  if(AI.P.acx&&G){
++  if(G.ch==='ast'&&/^hp[2-5]?$/.test(k))return (ACC[k].c||1)+5
+   if(k==='tmx')return .1
+   if(k==='book')return G.floor<55?6:G.floor<85?3.5:1
+@@ -4941,8 +4942,10 @@
+ function quota(){
+  const P=AI.P,ch=G.ch
+- if(ch=='gori')return{def:8}
++ if(ch=='gori')return{def:6}
+  const q={heal:P.qh,atkdown:P.qdn,buff:P.qb,def:P.qd}
+  if(ch=='ast'){q.heal=0;q.def=4}
+- if(ch=='gra')q.def=P.qd+2
++ if(ch=='gra'){q.def=7;q.heal=2;q.buff=3;q.atkdown=4}
++ if(ch=='slime'){q.heal=4;q.def=2}
++ if(ch=='far'){q.heal=4;q.buff=2}
+  return q
+ }
+@@ -5023,5 +5026,5 @@
+ /* 高速シミュレーションでスペシャルを指定したとき（'キャラ|スペシャル'）：手に入るまでは新しいスペシャルを選び、手に入ったらそれをメインにする */
+ // 50〜100階のボス戦を20回ずつ試して、はっきり差が出たキャラだけ、勝てるスペシャルを優先する
+-const BEST_SP={war:'sp_w2',mage:'sp_m3',priest:'sp_p1',ast:'sp_a1',gard:'sp_d1',wulf:'sp_u1',slime:'tf7'}
++const BEST_SP={gori:'sp_g2',gra:'sp_x3',far:'sp_f3',war:'sp_w2',mage:'sp_m3',priest:'sp_p1',ast:'sp_a1',gard:'sp_d1',wulf:'sp_u1',slime:'tf7'}
+ const spFS=()=>{try{const f=window.__fsim&&window.__fsp||(AI.on&&AI.P.bsp&&G&&BEST_SP[G.ch]);return f&&G&&SPOOL[G.ch]&&SPOOL[G.ch].includes(f)?f:null}catch(e){return null}};
+ {const _spa=spAct;spAct=function(root){spMainChk();{const FS=spFS();if(FS){if(!(FS in G.spl)){if(find(/^spPick\(\)/,root))return press(/^spPick\(\)/,root)}else{AI.spMain=FS;const eq=find(/^spEq\('/,root);if(eq){const nk=oc(eq).match(/spEq\('([^']+)'/)[1];if(nk===FS||G.spe!==FS)return(mark(eq,()=>eq.click()),true);return press(/^spDone\(\)/,root)}}}}const M=AI.spMain;if(M){
+@@ -5064,4 +5067,84 @@
+ {const _svs=spVal;spVal=function(k){let v=_svs(k);try{if(AI.on&&G&&k)v*=spSyn(k)}catch(e){}return v}}
+ AI.__syn=spSyn;
++// Conditional combat scoring on public information, after all existing filters.
++const defaultScore=scoreCard
++scoreCard=function(c,ctx){
++ const v=defaultScore(c,ctx),ch=G.ch
++ if(!['gori','gra','ast','slime','far'].includes(ch)||!B.e||G.floor<10)return v
++ const atk=ISATK(c),t=c.t,T=Math.max(.3,effCT(c))
++ const d=atk?dmgVs(c).thr:0
++ if(atk&&d>=B.e.hp)return Math.max(v,5000-T*20)
++ if(ch==='slime'&&t==='sptf'&&!G.tf)return 7000
++ if(!B.e.boss&&!B.e.mini)return v
++ const p=B.S.p,high=G.hp>=maxHP()*.65
++ if(ch==='gori'){
++  const power=B.gtn>0&&B.gtn%5===0
++  if(t==='spdop'){
++   if(power||B.dop&&B.dop.n>1)return -1000
++   return v<-2000?v:3500
++  }
++  if(atk&&B.dop)return v<-2000?v:v+d*2
++  if(atk&&power)return v<-2000?v:v+d
++ }
++ if(v<-2000)return v
++ if(ch==='gra'){
++  if(t==='sppd')return v+G.hp*(p.atkup?2:1)
++  if(t==='atkup'&&!p.atkup&&G.spe==='sp_x3')return v+G.hp*.75
++  if(atk&&p.atkup&&G.spe==='sp_x3'&&B.e.hp>G.hp)return v*.3
++ }
++ if(ch==='far'){
++  if(B.fen&&t==='spfr3')return v+d*1.8
++  if(B.fen&&atk)return v+d*.7
++  if(!B.fen&&t==='atkup'&&!p.atkup&&(B.bt||0)>=24)return v+100
++ }
++ if(ch==='slime'&&G.tf&&G.floor>=40){
++  if(atk)return v+d*(high?.8:.35)
++  if(high&&t==='heal')return Math.min(0,v)
++ }
++ if(ch==='ast'){
++  if(t==='mgup'&&!p.mgup&&G.mp>maxMP()*.3)return v+G.mp*.28
++  if(atk&&c.mg&&p.mgup&&G.mp>(c.mp||0))return v+d*.35
++ }
++ return v
++}
++
++// HPの少ないアステラはMPで防ぎきれない1割に備える。
++// ゴライナウォはつなぎ用の短い技と5手目の大技を両方残す。
++const priorWorth=cardWorth
++cardWorth=function(id,deck){
++ const v=priorWorth(id,deck),ch=G.ch,k=enhB(id)
++ if(ch==='gori'){
++  const d=deck||deckRates()
++  if(k==='a10'||k==='a1'){
++   const n=d.filter(x=>['a10','a1'].includes(enhB(x.k))).length
++   return v*(n<5?5:.4)
++  }
++  if(k==='a25'||k==='a24')return v*3.5
++ }
++ if((ch==='slime'||ch==='far')&&['a4','a5','a11','a16'].includes(k))return v*3
++ return v
++}
++const priorCombat=scoreCard
++scoreCard=function(c,ctx){
++ const s=priorCombat(c,ctx),ch=G.ch
++ if(!B.e.boss||s< -2000||s>=1000)return s
++ if(ch==='gori'){
++  const n=B.gtn%5,T=c.ct||0
++  if(c.t==='spdop')return -1000
++  if(ISATK(c)){
++   const d=dmgVs(c).thr
++   if(!n)return d*3+s*.05
++   if(T>2&&(!B.dop||T>=4))return s-300-T*50
++   if(T<=1.5)return s+140
++  }
++  if(n&&(c.t==='def'||c.t==='wall')&&T<=1.5)return s+120
++ }
++ if(ch==='gra'&&G.spe==='sp_x3'){
++  if(c.t==='def'||c.t==='wall')return s+(B.pB>G.hp?.1:.8)*mod(c)
++  if(c.t==='atkdown'&&!B.S.e.atkdown)return s+210
++ }
++ return s
++}
++
+ window.aiQuit=function(){if(!AI.on)return;try{if(OWN().runs||Object.keys(OWN().en||{}).length)aiShPush()}catch(e){}AI.on=0;if(AI.k&&AI.k<1)window.__spd=undefined;AI.k=1;AI.guard=Date.now()+4000;clearInterval(AI.t);
+  try{clearInterval(IV)}catch(e){}try{if(typeof B!='undefined'&&B){B.over=1;B.lock=1}}catch(e){}

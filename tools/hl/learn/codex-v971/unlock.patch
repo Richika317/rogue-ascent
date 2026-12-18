@@ -1,0 +1,62 @@
+--- a/index.html
++++ b/index.html
+@@ -4625,4 +4625,5 @@
+ const accC=k=>{
+  if(AI.P.acx&&G){
++  if(aiAllCards()&&G.ch==='ast'&&/^hp[2-5]?$/.test(k))return (ACC[k].c||1)+5
+   if(k==='tmx')return .1
+   if(k==='book')return G.floor<55?6:G.floor<85?3.5:1
+@@ -4795,6 +4796,7 @@
+ /* ---------- ショップ ---------- */
+ function shopAct(){const s=G.shop;if(!s||s.bye)return false;const hr=G.hp/maxHP();
+- if(s.ask){if(s.ask.t=='h'&&hr<.6)return press(/yes\(\)/,null,()=>yes());return press(/no\(\)/,null,()=>no())}
+- if(s.heal&&!s.heal.sold&&hr<.5&&G.gold>=s.heal.p){AI.shopAct++;return press(/ask\(\\?'h/,null,()=>ask('h',0))}
++ const refill=aiAllCards()&&G.ch==='ast'&&G.floor%10===0&&G.mp<maxMP()*.88
++ if(s.ask){if(s.ask.t=='h'&&(hr<.6||refill))return press(/yes\(\)/,null,()=>yes());return press(/no\(\)/,null,()=>no())}
++ if(s.heal&&!s.heal.sold&&(hr<.5||refill)&&G.gold>=s.heal.p){AI.shopAct++;return press(/ask\(\\?'h/,null,()=>ask('h',0))}
+  /* アクセサリー */
+  const ai=(s.accs||[]).map((a,i)=>({a,i,g:accGain(a.id)})).filter(x=>!x.a.sold&&G.gold>=x.a.p&&x.g>0).sort((x,y)=>y.g-x.g)[0];
+@@ -5024,5 +5026,5 @@
+ // 50〜100階のボス戦を20回ずつ試して、はっきり差が出たキャラだけ、勝てるスペシャルを優先する
+ const BEST_SP={war:'sp_w2',mage:'sp_m3',priest:'sp_p1',ast:'sp_a1',gard:'sp_d1',wulf:'sp_u1',slime:'tf7'}
+-const spFS=()=>{try{const f=window.__fsim&&window.__fsp||(AI.on&&AI.P.bsp&&G&&BEST_SP[G.ch]);return f&&G&&SPOOL[G.ch]&&SPOOL[G.ch].includes(f)?f:null}catch(e){return null}};
++const spFS=()=>{try{const f=window.__fsim&&window.__fsp||(AI.on&&AI.P.bsp&&G&&(G.ch==='gori'&&aiAllCards()?'sp_g2':BEST_SP[G.ch]));return f&&G&&SPOOL[G.ch]&&SPOOL[G.ch].includes(f)?f:null}catch(e){return null}};
+ {const _spa=spAct;spAct=function(root){spMainChk();{const FS=spFS();if(FS){if(!(FS in G.spl)){if(find(/^spPick\(\)/,root))return press(/^spPick\(\)/,root)}else{AI.spMain=FS;const eq=find(/^spEq\('/,root);if(eq){const nk=oc(eq).match(/spEq\('([^']+)'/)[1];if(nk===FS||G.spe!==FS)return(mark(eq,()=>eq.click()),true);return press(/^spDone\(\)/,root)}}}}const M=AI.spMain;if(M){
+  const up=els(root).filter(e=>/^spUp\('/.test(oc(e)));if(up.length){const b=up.find(e=>oc(e).includes("spUp('"+M+"'"));if(b){mark(b,()=>b.click());return true}}
+@@ -5064,4 +5066,36 @@
+ {const _svs=spVal;spVal=function(k){let v=_svs(k);try{if(AI.on&&G&&k)v*=spSyn(k)}catch(e){}return v}}
+ AI.__syn=spSyn;
++// ゴライナウォとアステラに限定。予測で倒せる時は残りMPより決着を優先。
++// v971の通常カード全50種が揃ったときだけ試す。未開放なら既存の判断を維持。
++function aiAllCards(){
++ if(!Array.isArray(SV.cd)||SV.cd.length<50)return false
++ return Object.keys(CARDS).every(k=>{
++  const c=CARDS[k]
++  return c.nr||SPC[k]||c.sp||c.bsp||c.t==='evade'||(c.tier||1)>=99||SV.cd.includes(k)
++ })
++}
++const normalBattleScore=scoreCard
++scoreCard=function(c,ctx){
++ const v=normalBattleScore(c,ctx)
++ if(!B.e||!['gori','ast'].includes(G.ch)||!aiAllCards())return v
++ if(G.ch==='gori'&&(B.e.boss||B.e.mini)&&G.floor>=10&&v>=-2000){
++  const power=B.gtn>0&&B.gtn%5===0
++  // 5手目の攻撃機会や、発動中の残り回数を再使用で捨てない。
++  if(c.t==='spdop')return power||(B.dop&&B.dop.n>1)?-1000:3500
++  if(ISATK(c)&&(B.dop||power)){
++   const d=dmgVs(c).thr
++   return d>=B.e.hp?5000-20*effCT(c):v+d*(B.dop?2:1)
++  }
++ }
++ if(G.ch==='ast'&&B.e.boss&&G.floor>=30&&v>-2000){
++  if(ISATK(c)&&dmgVs(c).thr>=B.e.hp)return v
++  // MPは防御にも使う。専用技があるときは全消費を控える。
++  if(c.id==='a17'&&G.spe==='sp_a1')return Math.min(v,-320)
++  if(c.t==='spms'&&G.mp>maxMP()*.65)return v+G.mp
++  if(c.t==='mgup'&&!B.S.p.mgup)return v+170
++ }
++ return v
++}
++
+ window.aiQuit=function(){if(!AI.on)return;try{if(OWN().runs||Object.keys(OWN().en||{}).length)aiShPush()}catch(e){}AI.on=0;if(AI.k&&AI.k<1)window.__spd=undefined;AI.k=1;AI.guard=Date.now()+4000;clearInterval(AI.t);
+  try{clearInterval(IV)}catch(e){}try{if(typeof B!='undefined'&&B){B.over=1;B.lock=1}}catch(e){}

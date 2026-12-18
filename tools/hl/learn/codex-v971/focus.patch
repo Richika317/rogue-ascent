@@ -1,0 +1,113 @@
+--- a/index.html
++++ b/index.html
+@@ -4625,4 +4625,5 @@
+ const accC=k=>{
+  if(AI.P.acx&&G){
++  if(G.ch==='ast'&&/^hp[2-5]?$/.test(k))return (ACC[k].c||1)+5
+   if(k==='tmx')return .1
+   if(k==='book')return G.floor<55?6:G.floor<85?3.5:1
+@@ -4795,6 +4796,7 @@
+ /* ---------- ショップ ---------- */
+ function shopAct(){const s=G.shop;if(!s||s.bye)return false;const hr=G.hp/maxHP();
+- if(s.ask){if(s.ask.t=='h'&&hr<.6)return press(/yes\(\)/,null,()=>yes());return press(/no\(\)/,null,()=>no())}
+- if(s.heal&&!s.heal.sold&&hr<.5&&G.gold>=s.heal.p){AI.shopAct++;return press(/ask\(\\?'h/,null,()=>ask('h',0))}
++ const refill=G.ch==='ast'&&G.floor%10===0&&G.mp<maxMP()*.88
++ if(s.ask){if(s.ask.t=='h'&&(hr<.6||refill))return press(/yes\(\)/,null,()=>yes());return press(/no\(\)/,null,()=>no())}
++ if(s.heal&&!s.heal.sold&&(hr<.5||refill)&&G.gold>=s.heal.p){AI.shopAct++;return press(/ask\(\\?'h/,null,()=>ask('h',0))}
+  /* アクセサリー */
+  const ai=(s.accs||[]).map((a,i)=>({a,i,g:accGain(a.id)})).filter(x=>!x.a.sold&&G.gold>=x.a.p&&x.g>0).sort((x,y)=>y.g-x.g)[0];
+@@ -4941,8 +4943,8 @@
+ function quota(){
+  const P=AI.P,ch=G.ch
+- if(ch=='gori')return{def:8}
++ if(ch=='gori')return{def:6}
+  const q={heal:P.qh,atkdown:P.qdn,buff:P.qb,def:P.qd}
+  if(ch=='ast'){q.heal=0;q.def=4}
+- if(ch=='gra')q.def=P.qd+2
++ if(ch=='gra'){q.def=5;q.heal=4;q.buff=2}
+  return q
+ }
+@@ -5023,5 +5025,5 @@
+ /* 高速シミュレーションでスペシャルを指定したとき（'キャラ|スペシャル'）：手に入るまでは新しいスペシャルを選び、手に入ったらそれをメインにする */
+ // 50〜100階のボス戦を20回ずつ試して、はっきり差が出たキャラだけ、勝てるスペシャルを優先する
+-const BEST_SP={war:'sp_w2',mage:'sp_m3',priest:'sp_p1',ast:'sp_a1',gard:'sp_d1',wulf:'sp_u1',slime:'tf7'}
++const BEST_SP={gori:'sp_g2',gra:'sp_x3',war:'sp_w2',mage:'sp_m3',priest:'sp_p1',ast:'sp_a1',gard:'sp_d1',wulf:'sp_u1',slime:'tf7'}
+ const spFS=()=>{try{const f=window.__fsim&&window.__fsp||(AI.on&&AI.P.bsp&&G&&BEST_SP[G.ch]);return f&&G&&SPOOL[G.ch]&&SPOOL[G.ch].includes(f)?f:null}catch(e){return null}};
+ {const _spa=spAct;spAct=function(root){spMainChk();{const FS=spFS();if(FS){if(!(FS in G.spl)){if(find(/^spPick\(\)/,root))return press(/^spPick\(\)/,root)}else{AI.spMain=FS;const eq=find(/^spEq\('/,root);if(eq){const nk=oc(eq).match(/spEq\('([^']+)'/)[1];if(nk===FS||G.spe!==FS)return(mark(eq,()=>eq.click()),true);return press(/^spDone\(\)/,root)}}}}const M=AI.spMain;if(M){
+@@ -5064,4 +5066,76 @@
+ {const _svs=spVal;spVal=function(k){let v=_svs(k);try{if(AI.on&&G&&k)v*=spSyn(k)}catch(e){}return v}}
+ AI.__syn=spSyn;
++// ゴライナウォは5手目の大技と、それまでに使う短い物理カードを両方確保する。
++const previousWorth=cardWorth
++cardWorth=function(id,deck){
++ const v=previousWorth(id,deck)
++ if(G.ch!=='gori')return v
++ const k=enhB(id)
++ if(k==='a10'||k==='a1'){
++  const n=(deck||deckRates()).filter(x=>['a10','a1'].includes(enhB(x.k))).length
++  return v*(n<5?5:.4)
++ }
++ return k==='a25'||k==='a24'?v*3.5:v
++}
++const previousScore=scoreCard
++scoreCard=function(c,ctx){
++ const v=previousScore(c,ctx),ch=G.ch
++ if(!['gori','ast','gra','far'].includes(ch)||!B.e)return v
++ const t=c.t,atk=ISATK(c)
++ if(ch==='ast'){
++  if(!B.e.boss||G.floor<30||v<=-2000)return v
++  if(atk&&dmgVs(c).thr>=B.e.hp)return v
++  // MPは防御にも使う。専用技があれば、メテオで全消費するのは倒し切れる場面だけ優先。
++  if(c.id==='a17'&&G.spe==='sp_a1')return Math.min(v,-320)
++  if(t==='spms'&&G.mp>maxMP()*.65)return v+G.mp
++  if(t==='mgup'&&!B.S.p.mgup)return v+170
++  return v
++ }
++ if(G.floor<10)return v
++ if(ch==='far'){
++  // 表示中の敵の2枚が重なる時だけ、激昂までの生存を優先。
++  if(!B.e.boss||G.floor<40||v< -2000)return v
++  if(B.S.p.para>0)return -100*effCT(c)
++  if(v>900)return v
++  const down=t==='atkdown'&&!B.S.e.atkdown
++  if(!down&&!['heal','def','wall'].includes(t))return v
++  const s=B.S.e,next=B.e.nq,wait=Math.max(0,B.ed-B.et)+(s.frz||0)
++  const now=s.para?0:intentDmg()
++  const risk=now+(s.para>=2||!next||!ISATK(next)?0:aV(next,0,true)*hitsE(next,false)*rageMul())
++  if(down&&risk>=maxHP()*.26&&wait<7)return Math.max(v,550+risk*.1)
++  if((t==='def'||t==='wall')&&now>B.pB&&wait<2&&B.intent.t!=='grv'&&!B.intent.pierce&&v>0)
++   return v+Math.min(mod(c),now-B.pB)*.8
++  if(t==='heal'&&G.hp<maxHP()*.85&&risk>G.hp*.75)return v+Math.min(maxHP()-G.hp,mod(c))*.9
++  return v
++ }
++ const d=atk?dmgVs(c).thr:0
++ if(atk&&d>=B.e.hp)return Math.max(v,5000-Math.max(.3,effCT(c))*20)
++ if(!B.e.boss&&!B.e.mini)return v
++ if(ch==='gra'){
++  if(v< -2000)return v
++  const p=B.S.p
++  if(t==='sppd')return v+G.hp*(p.atkup?2:1)
++  if(t==='atkup'&&!p.atkup&&G.spe==='sp_x3')return v+G.hp*.75
++  if(atk&&p.atkup&&G.spe==='sp_x3'&&B.e.hp>G.hp)return v*.3
++  return v
++ }
++ const power=B.gtn>0&&B.gtn%5===0
++ if(t==='spdop'){
++  if(power||B.dop&&B.dop.n>1)return -1000
++  return v< -2000?v:3500
++ }
++ if(v< -2000)return v
++ const s=atk?v+d*(B.dop?2:power?1:0):v
++ if(!B.e.boss||s>=1000)return s
++ const T=c.ct||0
++ if(atk){
++  if(power)return d*3+s*.05
++  if(T>2&&(!B.dop||T>=4))return s-300-T*50
++  if(T<=1.5)return s+140
++ }
++ if(!power&&(t==='def'||t==='wall')&&T<=1.5)return s+120
++ return s
++}
++
+ window.aiQuit=function(){if(!AI.on)return;try{if(OWN().runs||Object.keys(OWN().en||{}).length)aiShPush()}catch(e){}AI.on=0;if(AI.k&&AI.k<1)window.__spd=undefined;AI.k=1;AI.guard=Date.now()+4000;clearInterval(AI.t);
+  try{clearInterval(IV)}catch(e){}try{if(typeof B!='undefined'&&B){B.over=1;B.lock=1}}catch(e){}

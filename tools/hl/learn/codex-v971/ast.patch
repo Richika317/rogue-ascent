@@ -1,0 +1,38 @@
+--- a/index.html
++++ b/index.html
+@@ -4625,4 +4625,5 @@
+ const accC=k=>{
+  if(AI.P.acx&&G){
++  if(G.ch==='ast'&&/^hp[2-5]?$/.test(k))return (ACC[k].c||1)+5
+   if(k==='tmx')return .1
+   if(k==='book')return G.floor<55?6:G.floor<85?3.5:1
+@@ -4795,6 +4796,7 @@
+ /* ---------- ショップ ---------- */
+ function shopAct(){const s=G.shop;if(!s||s.bye)return false;const hr=G.hp/maxHP();
+- if(s.ask){if(s.ask.t=='h'&&hr<.6)return press(/yes\(\)/,null,()=>yes());return press(/no\(\)/,null,()=>no())}
+- if(s.heal&&!s.heal.sold&&hr<.5&&G.gold>=s.heal.p){AI.shopAct++;return press(/ask\(\\?'h/,null,()=>ask('h',0))}
++ const refill=G.ch==='ast'&&G.floor%10===0&&G.mp<maxMP()*.88
++ if(s.ask){if(s.ask.t=='h'&&(hr<.6||refill))return press(/yes\(\)/,null,()=>yes());return press(/no\(\)/,null,()=>no())}
++ if(s.heal&&!s.heal.sold&&(hr<.5||refill)&&G.gold>=s.heal.p){AI.shopAct++;return press(/ask\(\\?'h/,null,()=>ask('h',0))}
+  /* アクセサリー */
+  const ai=(s.accs||[]).map((a,i)=>({a,i,g:accGain(a.id)})).filter(x=>!x.a.sold&&G.gold>=x.a.p&&x.g>0).sort((x,y)=>y.g-x.g)[0];
+@@ -5064,4 +5066,19 @@
+ {const _svs=spVal;spVal=function(k){let v=_svs(k);try{if(AI.on&&G&&k)v*=spSyn(k)}catch(e){}return v}}
+ AI.__syn=spSyn;
++// アステラに限定。予測で倒せる時は残りMPより決着を優先。
++const normalBattleScore=scoreCard
++scoreCard=function(c,ctx){
++ const v=normalBattleScore(c,ctx)
++ if(!B.e)return v
++ if(G.ch==='ast'&&B.e.boss&&G.floor>=30&&v>-2000){
++  if(ISATK(c)&&dmgVs(c).thr>=B.e.hp)return v
++  // MPは防御にも使う。専用技があるときは全消費を控える。
++  if(c.id==='a17'&&G.spe==='sp_a1')return Math.min(v,-320)
++  if(c.t==='spms'&&G.mp>maxMP()*.65)return v+G.mp
++  if(c.t==='mgup'&&!B.S.p.mgup)return v+170
++ }
++ return v
++}
++
+ window.aiQuit=function(){if(!AI.on)return;try{if(OWN().runs||Object.keys(OWN().en||{}).length)aiShPush()}catch(e){}AI.on=0;if(AI.k&&AI.k<1)window.__spd=undefined;AI.k=1;AI.guard=Date.now()+4000;clearInterval(AI.t);
+  try{clearInterval(IV)}catch(e){}try{if(typeof B!='undefined'&&B){B.over=1;B.lock=1}}catch(e){}

@@ -1,0 +1,30 @@
+--- a/index.html
++++ b/index.html
+@@ -5023,5 +5023,5 @@
+ /* 高速シミュレーションでスペシャルを指定したとき（'キャラ|スペシャル'）：手に入るまでは新しいスペシャルを選び、手に入ったらそれをメインにする */
+ // 50〜100階のボス戦を20回ずつ試して、はっきり差が出たキャラだけ、勝てるスペシャルを優先する
+-const BEST_SP={war:'sp_w2',mage:'sp_m3',priest:'sp_p1',ast:'sp_a1',gard:'sp_d1',wulf:'sp_u1',slime:'tf7'}
++const BEST_SP={gori:'sp_g2',war:'sp_w2',mage:'sp_m3',priest:'sp_p1',ast:'sp_a1',gard:'sp_d1',wulf:'sp_u1',slime:'tf7'}
+ const spFS=()=>{try{const f=window.__fsim&&window.__fsp||(AI.on&&AI.P.bsp&&G&&BEST_SP[G.ch]);return f&&G&&SPOOL[G.ch]&&SPOOL[G.ch].includes(f)?f:null}catch(e){return null}};
+ {const _spa=spAct;spAct=function(root){spMainChk();{const FS=spFS();if(FS){if(!(FS in G.spl)){if(find(/^spPick\(\)/,root))return press(/^spPick\(\)/,root)}else{AI.spMain=FS;const eq=find(/^spEq\('/,root);if(eq){const nk=oc(eq).match(/spEq\('([^']+)'/)[1];if(nk===FS||G.spe!==FS)return(mark(eq,()=>eq.click()),true);return press(/^spDone\(\)/,root)}}}}const M=AI.spMain;if(M){
+@@ -5064,4 +5064,20 @@
+ {const _svs=spVal;spVal=function(k){let v=_svs(k);try{if(AI.on&&G&&k)v*=spSyn(k)}catch(e){}return v}}
+ AI.__syn=spSyn;
++const normalBattleScore=scoreCard
++scoreCard=function(c,ctx){
++ const v=normalBattleScore(c,ctx)
++ if(!B.e)return v
++ if(G.ch==='gori'&&(B.e.boss||B.e.mini)&&G.floor>=10&&v>=-2000){
++  const power=B.gtn>0&&B.gtn%5===0
++  // 5手目の攻撃機会や、発動中の残り回数を再使用で捨てない。
++  if(c.t==='spdop')return power||(B.dop&&B.dop.n>1)?-1000:3500
++  if(ISATK(c)&&(B.dop||power)){
++   const d=dmgVs(c).thr
++   return d>=B.e.hp?5000-20*effCT(c):v+d*(B.dop?2:1)
++  }
++ }
++ return v
++}
++
+ window.aiQuit=function(){if(!AI.on)return;try{if(OWN().runs||Object.keys(OWN().en||{}).length)aiShPush()}catch(e){}AI.on=0;if(AI.k&&AI.k<1)window.__spd=undefined;AI.k=1;AI.guard=Date.now()+4000;clearInterval(AI.t);
+  try{clearInterval(IV)}catch(e){}try{if(typeof B!='undefined'&&B){B.over=1;B.lock=1}}catch(e){}

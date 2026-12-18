@@ -1,0 +1,65 @@
+--- a/index.html
++++ b/index.html
+@@ -4944,5 +4944,7 @@
+  const q={heal:P.qh,atkdown:P.qdn,buff:P.qb,def:P.qd}
+  if(ch=='ast'){q.heal=0;q.def=4}
+- if(ch=='gra')q.def=P.qd+2
++ if(ch=='gra'){q.def=5;q.heal=4;q.buff=2}
++ if(ch=='slime'){q.heal=4;q.def=2}
++ if(ch=='far'){q.heal=4;q.buff=2}
+  return q
+ }
+@@ -5023,5 +5025,5 @@
+ /* 高速シミュレーションでスペシャルを指定したとき（'キャラ|スペシャル'）：手に入るまでは新しいスペシャルを選び、手に入ったらそれをメインにする */
+ // 50〜100階のボス戦を20回ずつ試して、はっきり差が出たキャラだけ、勝てるスペシャルを優先する
+-const BEST_SP={war:'sp_w2',mage:'sp_m3',priest:'sp_p1',ast:'sp_a1',gard:'sp_d1',wulf:'sp_u1',slime:'tf7'}
++const BEST_SP={gori:'sp_g2',gra:'sp_x3',far:'sp_f3',war:'sp_w2',mage:'sp_m3',priest:'sp_p1',ast:'sp_a1',gard:'sp_d1',wulf:'sp_u1',slime:'tf7'}
+ const spFS=()=>{try{const f=window.__fsim&&window.__fsp||(AI.on&&AI.P.bsp&&G&&BEST_SP[G.ch]);return f&&G&&SPOOL[G.ch]&&SPOOL[G.ch].includes(f)?f:null}catch(e){return null}};
+ {const _spa=spAct;spAct=function(root){spMainChk();{const FS=spFS();if(FS){if(!(FS in G.spl)){if(find(/^spPick\(\)/,root))return press(/^spPick\(\)/,root)}else{AI.spMain=FS;const eq=find(/^spEq\('/,root);if(eq){const nk=oc(eq).match(/spEq\('([^']+)'/)[1];if(nk===FS||G.spe!==FS)return(mark(eq,()=>eq.click()),true);return press(/^spDone\(\)/,root)}}}}const M=AI.spMain;if(M){
+@@ -5064,4 +5066,46 @@
+ {const _svs=spVal;spVal=function(k){let v=_svs(k);try{if(AI.on&&G&&k)v*=spSyn(k)}catch(e){}return v}}
+ AI.__syn=spSyn;
++// Conditional combat scoring on public information, after all existing filters.
++const defaultScore=scoreCard
++scoreCard=function(c,ctx){
++ const v=defaultScore(c,ctx),ch=G.ch
++ if(!['gori','gra','ast','slime','far'].includes(ch)||!B.e||G.floor<10)return v
++ const atk=ISATK(c),t=c.t,T=Math.max(.3,effCT(c))
++ const d=atk?dmgVs(c).thr:0
++ if(atk&&d>=B.e.hp)return Math.max(v,5000-T*20)
++ if(ch==='slime'&&t==='sptf'&&!G.tf)return 7000
++ if(!B.e.boss&&!B.e.mini)return v
++ const p=B.S.p,high=G.hp>=maxHP()*.65
++ if(ch==='gori'){
++  const power=B.gtn>0&&B.gtn%5===0
++  if(t==='spdop'){
++   if(power||B.dop&&B.dop.n>1)return -1000
++   return v<-2000?v:3500
++  }
++  if(atk&&B.dop)return v<-2000?v:v+d*2
++  if(atk&&power)return v<-2000?v:v+d
++ }
++ if(v<-2000)return v
++ if(ch==='gra'){
++  if(t==='sppd')return v+G.hp*(p.atkup?2:1)
++  if(t==='atkup'&&!p.atkup&&G.spe==='sp_x3')return v+G.hp*.75
++  if(atk&&p.atkup&&G.spe==='sp_x3'&&B.e.hp>G.hp)return v*.3
++ }
++ if(ch==='far'){
++  if(B.fen&&t==='spfr3')return v+d*1.8
++  if(B.fen&&atk)return v+d*.7
++  if(!B.fen&&t==='atkup'&&!p.atkup&&(B.bt||0)>=24)return v+100
++ }
++ if(ch==='slime'&&G.tf&&G.floor>=40){
++  if(atk)return v+d*(high?.8:.35)
++  if(high&&t==='heal')return Math.min(0,v)
++ }
++ if(ch==='ast'){
++  if(t==='mgup'&&!p.mgup&&G.mp>maxMP()*.3)return v+G.mp*.28
++  if(atk&&c.mg&&p.mgup&&G.mp>(c.mp||0))return v+d*.35
++ }
++ return v
++}
++
+ window.aiQuit=function(){if(!AI.on)return;try{if(OWN().runs||Object.keys(OWN().en||{}).length)aiShPush()}catch(e){}AI.on=0;if(AI.k&&AI.k<1)window.__spd=undefined;AI.k=1;AI.guard=Date.now()+4000;clearInterval(AI.t);
+  try{clearInterval(IV)}catch(e){}try{if(typeof B!='undefined'&&B){B.over=1;B.lock=1}}catch(e){}

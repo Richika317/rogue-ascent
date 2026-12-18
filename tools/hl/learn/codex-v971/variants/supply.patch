@@ -1,0 +1,27 @@
+--- a/index.html
++++ b/index.html
+@@ -4625,4 +4625,5 @@
+ const accC=k=>{
+  if(AI.P.acx&&G){
++  if(G.ch==='ast'&&/^hp[2-5]?$/.test(k))return (ACC[k].c||1)+5
+   if(k==='tmx')return .1
+   if(k==='book')return G.floor<55?6:G.floor<85?3.5:1
+@@ -4795,6 +4796,9 @@
+ /* ---------- ショップ ---------- */
+ function shopAct(){const s=G.shop;if(!s||s.bye)return false;const hr=G.hp/maxHP();
+- if(s.ask){if(s.ask.t=='h'&&hr<.6)return press(/yes\(\)/,null,()=>yes());return press(/no\(\)/,null,()=>no())}
+- if(s.heal&&!s.heal.sold&&hr<.5&&G.gold>=s.heal.p){AI.shopAct++;return press(/ask\(\\?'h/,null,()=>ask('h',0))}
++ // ボス階の半額回復。アステラはMPが防御にもなる。お金が足りない時は通常の買い物を続ける。
++ const supply=G.floor%10===0 && (hr<.88 || (G.ch==='ast' ? G.mp<maxMP()*.88 :
++  ['val','mage','priest','wulf'].includes(G.ch) && G.mp<maxMP()*.5 && G.floor>=40))
++ if(s.ask){if(s.ask.t=='h'&&(hr<.6||supply))return press(/yes\(\)/,null,()=>yes());return press(/no\(\)/,null,()=>no())}
++ if(s.heal&&!s.heal.sold&&(hr<.5||supply)&&G.gold>=s.heal.p){AI.shopAct++;return press(/ask\(\\?'h/,null,()=>ask('h',0))}
+  /* アクセサリー */
+  const ai=(s.accs||[]).map((a,i)=>({a,i,g:accGain(a.id)})).filter(x=>!x.a.sold&&G.gold>=x.a.p&&x.g>0).sort((x,y)=>y.g-x.g)[0];
+@@ -4969,5 +4973,5 @@
+  const eq=find(/^spEq\('/,root);if(eq){const cur=G.spe,nk=oc(eq).match(/spEq\('([^']+)'/)[1],sv=k=>k?spVal(k):-9;{const fs=window.__fsim&&window.__fsp;if(fs&&nk===fs)return(mark(eq,()=>eq.click()),true);if(fs&&cur===fs)return press(/^spDone\(\)/,root)}if(sv(nk)>sv(cur)*1.05)return(mark(eq,()=>eq.click()),true);return press(/^spDone\(\)/,root)}
+  return press(/^spDone\(\)/,root)||press(/./,root)}
+-function prayOfferAct(){const z=els().filter(e=>/^pz\(/.test(oc(e)));if(!z.length)return false;const P=window.PZ||[];let b=null,bw=-1;const d=deckRates(),avg=d.reduce((a,x)=>a+x.r,0)/Math.max(1,d.length);
++function prayOfferAct(){const z=els().filter(e=>/^pz\(/.test(oc(e)));if(!z.length)return false;const P=PZ||[];let b=null,bw=-1;const d=deckRates(),avg=d.reduce((a,x)=>a+x.r,0)/Math.max(1,d.length);
+  z.forEach(e=>{const i=+oc(e).match(/pz\((\d+)/)[1],it=P[i];if(!it)return;const w=it.t=='a'?accGain(it.id)*2+1:cardWorth(it.id,d)/Math.max(.1,avg)*2;if(w>bw){bw=w;b=e}});
+  if(b&&bw>1.6)return(mark(b,()=>b.click()),true);return press(/^nx\(\)/)}
