@@ -29,7 +29,6 @@ window.Stage=(()=>{
  add('デバッグ','Debug','调试','디버그')
  add('戻る','Back','返回','뒤로')
  add('閉じる','Close','关闭','닫기')
- add('次へ：ダンジョン選択','Select dungeon','选择迷宫','던전 선택')
  add('決定','Confirm','确定','확인')
  add('キャンセル','Cancel','取消','취소')
  add('名前を決めてください','Choose a name','请输入名字','이름을 정하세요')
@@ -149,8 +148,40 @@ window.Stage=(()=>{
  }
  if(lang)document.addEventListener('DOMContentLoaded',localize,{once:true})
 
+ // Translate parameterized text before token replacement can split a name or a sentence.
+ function specialSummary(name,average,count,clears){
+  if(!lang)return ''
+  const floor=Math.round(average*10)/10
+  const entry=alt(`Avg. F${floor} (${clears}/${count} cleared)|平均${floor}层（通关${clears}/${count}）|평균 ${floor}층 (클리어 ${clears}/${count})`)
+  return t(name)+' · '+entry
+ }
+ function dynamicLabel(s){
+  let m
+  if((m=s.match(/^(\d+)件（最新(\d+)件の範囲）$/)))return alt(`${m[1]} of the latest ${m[2]}|最近${m[2]}条中的${m[1]}条|최근 ${m[2]}건 중 ${m[1]}건`)
+  if((m=s.match(/^踏破ボーナス 奇跡の石 [＋+](\d+)$/)))return alt('Clear bonus · Gems|通关奖励 · 奇迹石|클리어 보너스 · 기적의 돌')+' +'+m[1]
+  if((m=s.match(/^最新(\d+)件（最大(\d+)件）$/)))return alt(`Latest ${m[1]} of ${m[2]}|最近${m[1]}条（上限${m[2]}）|최근 ${m[1]}건 (최대 ${m[2]}건)`)
+  if((m=s.match(/^(.+)専用・(\d+)階以降に出現$/)))return t(m[1])+' · '+alt(`Exclusive, F${m[2]}+|专属，第${m[2]}层起|전용, ${m[2]}층부터`)
+  if((m=s.match(/^(.+)のスキン　画像を押すと大きく表示$/)))return t(m[1])+' · '+alt('Tap a skin to enlarge|点击放大皮肤|스킨을 눌러 확대')
+  if((m=s.match(/^(.+)（水着）$/)))return t(m[1])+' · '+alt('Swimsuit|泳装|수영복')
+  if((m=s.match(/^レベルアップ：(.+)$/)))return alt('Level up|升级|레벨 업')+' · '+m[1]
+  if((m=s.match(/^（あと(\d+)）$/)))return alt(`(${m[1]} left)|（还需${m[1]}）|(${m[1]} 남음)`)
+  if((m=s.match(/^（(\d+)枚・数値はアクセサリー込み）$/)))return alt(`(${m[1]} cards, gear included)|（${m[1]}张，已计入饰品加成）|(${m[1]}장, 장비 효과 포함)`)
+  if((m=s.match(/^(?:強さ ×([\d.]+)　)?獲得経験値 (\d+)　獲得ゴールド (\d+)$/)))return (m[1]?alt('Power|强度|위력')+' ×'+m[1]+' · ':'')+'EXP +'+m[2]+' · '+m[3]+' G'
+  if((m=s.match(/^今のバージョン：(v\d+)$/)))return alt('Current|当前版本|현재 버전')+' '+m[1]
+  if((m=s.match(/^の「(.+)」でやられた$/)))return ' · '+t(m[1])
+  if((m=s.match(/^：(.+?) 平均([.\d]+)階（(\d+)回）/)))return ' · '+t(m[1])+' · '+alt(`Avg. F${m[2]} (${m[3]} runs)|平均${m[2]}层（${m[3]}次）|평균 ${m[2]}층 (${m[3]}회)`)
+  if(s.includes('最後のHP'))return s.replace('最後のHP',alt('Final HP|最终HP|최종 HP')).replace('／',' / ')
+  if(s.endsWith(' のプレイ記録'))return s.replace(' のプレイ記録',' · '+alt('Stats|统计|기록'))
+  if(s.includes('ミュート:'))return s.replace('ミュート',alt('Mute|静音|음소거'))
+  if(s.includes('キャッシュ:'))return s.replace('キャッシュ',alt('Cache|缓存|캐시'))
+  if((m=s.match(/^(\d+)種 \/ 敵(\d+)種$/)))return m[1]+' / '+m[2]+' '+t('敵')
+  if(s.match(/\(\d+文字\)$/))return s.replace('文字',alt(' chars|字|자'))
+  if(/^\d+(\.\d+)?:9（/.test(s))return s.replaceAll('（',' (').replaceAll('）',')').replaceAll('・',', ')
+ }
  function label(text){
   if(!lang)return text
+  const dynamic=dynamicLabel(text.trim())
+  if(dynamic)return text.replace(text.trim(),()=>dynamic)
   const key=text.trim().replace(/^[^\p{L}（「\d]+/u,'')
   if(dict.has(text.trim()))return text.replace(text.trim(),t(text.trim()))
   if(dict.has(key))return text.replace(key,t(key))
@@ -222,8 +253,14 @@ window.Stage=(()=>{
   const time=performance.now()
   base=now(time);wall=time;rate=next
   for(const a of document.getAnimations()){
-   if(tracked.has(a)||a.effect?.target?.closest('.arena,#cutin,#fx')){
-    tracked.add(a);a.updatePlaybackRate(next)
+   // These layers can be attached to body outside the arena, even when created at 1x.
+   const target=a.effect?.target
+   const immediate=a.id==='handFront'||target?.closest('.gaugeBreak,.hpTrail,.handFlight')
+   if(immediate||tracked.has(a)||target?.closest('.arena,#cutin,#fx')){
+    tracked.add(a)
+    // updatePlaybackRate queues the change until a later paint.
+    if(immediate)a.playbackRate=next
+    else a.updatePlaybackRate(next)
    }
   }
  }
@@ -252,5 +289,5 @@ window.Stage=(()=>{
   }
   return true
  }
- return {guide,span:(ms,min)=>Math.max(ms,min*rate),speed:()=>rate,dialogue,log,now,syncSpeed,screenTarget,leftHand,confirmSwap,skipIntro,quickDefeat,menu,options,impact,label,translate,enabled,t,save,lite,classic,locale:v=>{save('locale',v);location.reload()}}
+ return {guide,specialSummary,span:(ms,min)=>Math.max(ms,min*rate),speed:()=>rate,dialogue,log,now,syncSpeed,screenTarget,leftHand,confirmSwap,skipIntro,quickDefeat,menu,options,impact,label,translate,enabled,t,save,lite,classic,locale:v=>{save('locale',v);location.reload()}}
 })()

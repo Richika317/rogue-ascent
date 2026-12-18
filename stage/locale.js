@@ -411,3 +411,70 @@ window.stageText+=`
 
 window.stageText+='\n'+`CT短縮系の指輪は1個まで|Equip only one CT reduction ring|只能装备一枚缩短CT的戒指|CT 단축 반지는 하나만 착용 가능
 付け替えると今の指輪は失われます|Replacing the equipped ring will discard it|更换后会失去当前戒指|교체하면 현재 반지가 사라집니다`
+
+window.stageText+='\n'+`画面を横向きにして遊んでください|Rotate your device to landscape.|请横屏游玩。|기기를 가로로 돌려 주세요.
+全体|Overall|总计|전체
+最大ダメージ（1回の攻撃）|Highest damage in one attack|单次攻击最高伤害|한 번의 공격으로 준 최대 피해
+ボス討伐数|Bosses defeated|首领击败数|보스 처치 수
+最新|Latest|最新|최신
+キャラ|Hero|角色|캐릭터
+最高到達|Best floor|最高层|최고 층
+クリア率|Clear rate|通关率|클리어율
+平均到達|Avg. floor|平均层数|평균 층
+クリア率と平均到達は、最後まで終わった冒険から集計しています|Clear rate and average floor include finished runs only.|通关率和平均层数只统计已结束的冒险。|종료된 모험만 클리어율과 평균 층에 반영합니다.
+ランキングで他の人の履歴を開くと「💾 保存」できます|Open a ranked run to save it here.|打开排行榜上的记录即可保存。|순위표에서 다른 모험 기록을 열어 저장하세요.
+スペシャルなし|No special|无特殊卡|스페셜 없음
+お気に入りにする|Add to favorites|收藏|즐겨찾기 추가
+お気に入り中（押すと解除）|Remove favorite|取消收藏|즐겨찾기 해제
+選ぶ|Choose|选择|선택
+盾|Shield|护盾|보호막
++盾1|+1 shield|护盾+1|보호막 +1
+盾×|Shield ×|护盾×|보호막 ×
+物理攻撃とシールドのみ|Physical attacks and shields only|仅物理攻击和护盾|물리 공격과 보호막만
+連撃系の物理攻撃|Multi-hit physical attacks|多段物理攻击|물리 연타 공격
+物理攻撃と回復魔法|Physical attacks and healing spells|物理攻击和治疗魔法|물리 공격과 회복 마법
+指輪をもう1つ付けられる|Equip one more ring|额外装备一枚戒指|반지 하나 더 장착
+首飾りをもう1つ付けられる|Equip one more necklace|额外装备一条项链|목걸이 하나 더 장착
+性格|Personality|性格|성격
+基本クリティカル率：キャラ5%・敵10%|Base critical chance · Heroes 5%, enemies 10%|基础暴击率 · 角色5%，敌人10%|기본 치명타율 · 캐릭터 5%, 적 10%
+戦闘に勝つとMPが最大MPの25%回復（アステラは10%）|Victory restores 25% of max MP (10% for Astella).|胜利后恢复最大MP的25%（阿斯特拉为10%）。|승리 시 최대 MP의 25% 회복(아스텔라는 10%).
+防御（盾）は受けたダメージ分だけ減って持ち越す（雑魚敵の盾は攻撃を受けると消える。ボス・ユニークは持ち越す）|Shields lose the damage blocked. Remaining shield carries over except for ordinary enemies, who lose it on hit.|护盾按抵挡伤害减少并保留剩余值。普通敌人受击后护盾消失，首领与独特敌人保留。|보호막은 막은 피해만큼 줄고 남은 양은 유지됩니다. 일반 적만 피격 시 보호막이 사라집니다.
+スペシャルカード（ボス撃破で入手・強化　デッキに1枠だけ）|One special slot. Defeat bosses to obtain or upgrade specials.|特殊卡仅限一张，击败首领可获得或强化。|스페셜 슬롯 1개. 보스 처치로 획득 또는 강화.
+スペシャルカード（ボス撃破で入手　強化はできない　デッキに1枠だけ）|One special slot. Earned from bosses. Cannot be upgraded.|特殊卡仅限一张，击败首领获得，不可强化。|스페셜 슬롯 1개. 보스 처치로 획득. 강화 불가.
+ー 戦闘開始 ー|Battle start|战斗开始|전투 시작
+デバッグメニュー|Debug menu|调试菜单|디버그 메뉴
+概要|Overview|概览|개요
+演出|Effects|演出|연출
+アクセ|Gear|饰品|장비
+模擬戦|Practice|模拟战|모의전
+項目|Item|项目|항목
+値|Value|数值|값
+ゲーム|Game|游戏|게임
+確認中…|Checking…|检查中…|확인 중…
+画面|Screen|画面|화면
+向き|Orientation|方向|방향
+縦|Portrait|竖屏|세로
+横|Landscape|横屏|가로
+オンライン|Online|在线|온라인
+対応|Supported|支持|지원
+開く|Open|打开|열기
+操作|Actions|操作|조작
+石 +1000|Gems +1000|奇迹石 +1000|기적의 돌 +1000
+アクセ全解放|Unlock all gear|解锁全部饰品|장비 모두 해금
+v831より前の記録はありません|No records before v831.|没有v831之前的记录。|v831 이전 기록은 없습니다.
+を踏破した|cleared|已通关|클리어
+まで攻略した|completed|已通过|돌파
+踏破！|Cleared!|通关！|클리어!
+迷宮を踏破した！|Labyrinth cleared!|成功通关迷宫！|미궁 클리어!`
+
+window.stageText+='\n'+`累計人気|All-time likes|累计人气|누적 인기
+週間人気|Weekly likes|本周人气|주간 인기
+新着|Latest runs|最新记录|최신 기록
+到達階数|Top floors|最高层数|최고 층수
+クリアタイム|Clear time|通关时间|클리어 시간
+到達階が高い順 上位10件（クリア＞階数＞レベル）|Top 10 by clear, floor and level|前10名（通关、层数、等级）|클리어, 층수, 레벨 순 상위 10건
+クリアタイムが短い順 上位10件（踏破した記録のみ）|10 fastest completed runs|最快通关的10条记录|클리어 시간 상위 10건
+累計いいね数 上位10件|10 most liked runs of all time|累计点赞前10名|누적 좋아요 상위 10건
+直近7日のいいね数 上位10件|10 most liked runs in the last 7 days|最近7天点赞前10名|최근 7일 좋아요 상위 10건
+（送信待ち）|(Pending)|(待发送)|(전송 대기)
+踏破ボーナス|Clear bonus|通关奖励|클리어 보너스`
