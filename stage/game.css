@@ -335,7 +335,7 @@ body>.catTitle,.catastrophe>.catTitle{left:0;right:0;text-align:center;white-spa
  #ci.skills .line{padding:2% 0;font-size:5.3cqw;bottom:8%}
  #ci.reel .pose.now{max-width:126%;object-fit:contain;object-position:center top}
 }
-html body .arena .astrip>span>b:has(.waitClock){display:inline-flex;align-items:center;gap:.25em;white-space:nowrap;font-size:min(1em,3.3vw)}
+html body .arena .astrip .actionClock:has(.waitClock){display:inline-flex;align-items:center;flex-wrap:nowrap;gap:.25em;white-space:nowrap;line-height:1.18;font-size:min(1em,3.3vw)}
 html:not(:lang(ja)) .sbub,html:not(:lang(ja)) .pbub,html:not(:lang(ja)) .dtext{overflow-wrap:anywhere;line-height:1.25}
 #enh .engr.dim .enc.sel .enw::after{opacity:0}
 #enh .engr.dim .enc.sel .card2{outline:4px solid #ffdc73;box-shadow:0 0 14px #ffd45c}

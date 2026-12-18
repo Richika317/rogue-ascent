@@ -321,11 +321,6 @@ window.stageText+='\n'+`攻撃|Attack|攻击|공격
 連撃|Combo|连击|연타
 剣士|Swordsman|剑士|검사
 防御魔法|Ward|防御魔法|방어 마법
-雷鳴の迷宮|Thunder Labyrinth|雷鸣迷宫|천둥의 미궁
-深淵の迷宮|Abyssal Labyrinth|深渊迷宫|심연의 미궁
-始まりの迷宮|First Labyrinth|初始迷宫|시작의 미궁
-翠緑の迷宮|Emerald Labyrinth|翠绿迷宫|비취의 미궁
-紅蓮の迷宮|Flame Labyrinth|红莲迷宫|홍련의 미궁
 特殊|Special|特殊|특수
 スペシャル|Special|特殊技|스페셜
 装備|Gear|装备|장비
@@ -390,8 +385,6 @@ window.stageText+='\n'+`攻撃|Attack|攻击|공격
 カード交換|Swap cards|换牌|카드 교체`
 window.stageText+='\n'+`が現れた|appeared|出现了|등장
 後|In|剩余|남음
-蒼氷の迷宮|Ice Labyrinth|冰之迷宫|얼음 미궁
-黄昏の迷宮|Twilight Labyrinth|黄昏迷宫|황혼의 미궁
 は毒になった|poisoned|中毒|중독
 を毒にした|poisoned|中毒|중독
 は麻痺した|paralyzed|麻痹|마비
