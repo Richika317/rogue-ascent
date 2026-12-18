@@ -1,0 +1,10 @@
+{
+  "version": "v973",
+  "lang": "en",
+  "heroes": 12,
+  "notes": 112,
+  "expected": 112,
+  "loss": false,
+  "oldwin": true,
+  "failures": []
+}

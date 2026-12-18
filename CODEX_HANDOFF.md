@@ -1,6 +1,27 @@
-# Claude Code 向け引き継ぎ（2026-12-17）
+# メニーフェイツ 実装と検証の記録
 
-公開版は v960。直前の公開版は v959（a288341）。「更新」と言われるまで次の変更を公開しない。
+現状と次の作業は [HANDOFF.md](HANDOFF.md) を参照。以下は各版の実装時点の記録。
+
+## v973
+
+[修正と検証の記録](docs/verification/v973/README.md)
+
+- `index.html` の `revertFallenSlime` が `hit` と `poisonTick` の致死判定を共有。`shownChance` と `stRoll` は `unresistedChance` を使う。
+- `win` の最終形態撃破で `G.finalCleared` が確定。`personalRun` で記録対象を限定し、過去のレコードは `historyWon`、`normalizeHistory`、`repairRunHistory` で検証。100件より前の累計を捨てずに識別できた誤りを1回だけ補正する。
+- 翻訳は `stage/locale.js`、`stage/game.js` と新規の `stage/profile.js`、`stage/patch-notes.js`。新しい公開版では日本語の PN と他言語の要約をセットで更新。読み込み用 URL の版番号も確認。
+- `stage/game.js` の `syncSpeed` で破片、残像、配布・退場中のカードは `playbackRate` を直接変更する。非同期の `updatePlaybackRate` に戻すと変更直後に古い速度が残る。
+- `tools/web/v973.spec.js` で履歴・毒・首飾り・言語・速度変更・旧迷宮番号を確認。旧版との同一条件の比較では、通常敵 9,900 件、ユニーク 1,800 件、ボス 10 体、実際の生成 600 件の数値とデッキ等が一致。ドロップ 22,600 回で敵デッキ外のカードなし。
+
+```sh
+cd tools/web
+npm ci --ignore-scripts
+npm run check
+npx playwright install chromium
+npx playwright test v973.spec.js
+npx playwright test
+```
+
+手元の Chromium を使う場合は `CHROME_PATH` に実行ファイルのパスを指定できる。
 
 ## v960（v960で公開）
 
