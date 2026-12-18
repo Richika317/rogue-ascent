@@ -1,0 +1,64 @@
+Web 版　検査項目と再テストの記録
+
+Playwright の異なる55項目が再テストを含めて合格。修正作業中の通し実行は53件中52件合格で、4倍から8倍に変えたときに退場中のカードに4倍が残りました。更新対象にカードの飛行レイヤーを加え、実際に動いている途中の速度を調べる試験と旧迷宮番号の試験を追加しました。配布・ゲージ・退場の2件を各3回再試験して6件合格。公開コミットで狭い画面と速度切替、今回追加した8件を再実行して10件合格。下記は項目別の結果です。
+
+npm run check 完了。既存の到達不能コード警告が5件あります。
+英語、簡体字中国語、韓国語で各84件のログと履歴・固有能力・更新履歴・ボス図鑑・みんなの履歴の縦横画面を確認。日本語の検出は英語・韓国語でかなと漢字、中国語でかなを対象とし、訳の自然さや全会話を保証するものではありません。
+公開ページを Chromium で開き、v973 の英語表示で全12人の紹介と112件の更新履歴データが読み込まれることを確認。検査結果は smoke.json に保存。
+本番の履歴への投稿と iPhone 実機は未検証です。
+
+✓ accessibility.spec.js:4:3 › title 390
+✓ accessibility.spec.js:4:3 › title 844
+✓ stage.spec.js:2:1 › Card registry, rendering and character introductions
+✓ stage.spec.js:45:1 › Cinema plays without changing the game save
+✓ stage.spec.js:55:1 › All composited film strips decode and the previous effect remains selectable
+✓ stage.spec.js:85:1 › Opening requires three rapid taps and reveals the title
+✓ stage.spec.js:99:1 › Impact audio starts on the painted contact frames at both speeds
+✓ stage.spec.js:130:1 › Support effects use the caster and transformation switches at the flash
+✓ stage.spec.js:159:1 › Final boss impacts and actual status changes
+✓ stage.spec.js:188:1 › Opening hands its final logo to the title before the name prompt
+✓ stage.spec.js:203:1 › Boss and copied skills show their names and portraits, then clear on replay
+✓ stage.spec.js:220:1 › Front and back casts stay on axis and resolve once at contact
+✓ stage.spec.js:255:1 › Battle hand, enemy exit and damage fragments in both orientations
+✓ stage.spec.js:303:1 › Prayer and inn settle once on completion or skip
+✓ stage.spec.js:345:1 › HP trail keeps its clock across redraws and restarts on consecutive hits
+✓ stage.spec.js:373:1 › Each combo hit breaks its own HP range, then one trail slides
+✓ stage.spec.js:410:1 › Lethal combo leads to one boss or final-form defeat and one victory
+✓ stage.spec.js:450:1 › Debug previews return without starting or changing an adventure
+✓ stage.spec.js:487:1 › Combo contacts survive dropped frames at 1x and 4x without pitch changes
+✓ stage.spec.js:536:1 › Boss control grace lasts two actions and Death Penalty heals immediately
+✓ ui.spec.js:16:1 › Settings, fast back and compact gallery
+✓ ui.spec.js:39:1 › Repeat upgrades without dialogs and optionally confirm swaps
+✓ ui.spec.js:74:1 › Valkyria plays support effects, skip preference is per hero
+✓ ui.spec.js:88:1 › Ratio changes, rotation, and recovery in the margin
+✓ ui.spec.js:117:1 › The combat clock stays together and the fatal card fits on narrow screens
+✓ ui.spec.js:147:1 › Description preferences, combat values, landscape shuffle and equipment
+✓ ui.spec.js:230:1 › Language and hand settings, localized boss lines and action logs
+✓ ui.spec.js:248:1 › Prayer and chest return to the same floor without a second blackout
+✓ ui.spec.js:267:1 › Device settings, store rotation, upgrade preview and landscape discard
+✓ ui.spec.js:308:1 › Wolf form, enemy specials, hand penalty and buff lock
+✓ ui.spec.js:343:1 › Skeleton King heals below half only once across forms and does not revive
+✓ ui.spec.js:373:1 › Reapplication logs match immunity, boss passives and resistance equipment
+✓ ui.spec.js:426:1 › Wulfia alternates five normal and five wolf turns
+✓ ui.spec.js:443:1 › Special previews, CT, boss passives and magic wake-up
+✓ ui.spec.js:478:1 › Boss decks and drops follow the actual encounter
+✓ ui.spec.js:502:1 › Attack down expires before the second forecast, including identical cards
+✓ ui.spec.js:538:1 › Valkyria Ring only improves player hits and Haste never delays Swift Strike
+✓ ui.spec.js:569:1 › CT rings share a single slot, including old saves and direct swaps
+✓ ui.spec.js:602:1 › Golem specials resolve once on hit and never damage on miss
+✓ ui.spec.js:626:1 › Late boss decks, Shadow Bind cooldown and final boss criticals
+✓ ui.spec.js:667:1 › Only sleep, freeze and paralysis prevent dodging on both sides
+✓ ui.spec.js:707:1 › Sleep ends by the sixth action for both sides
+✓ ui.spec.js:744:1 › Constant cooldown cuts stop at 0.3s while chance effects and short cards keep theirs
+✓ ui.spec.js:783:1 › The multiplier badge matches the real power of prayer cards
+✓ ui.spec.js:813:1 › Defense up, counter and boss passives follow the v967 rules
+✓ ui.spec.js:858:1 › Graziel starts with 30% of HP as shield and adds a fifth of it to single hits
+✓ v973.spec.js:17:1 › Final form victory is required for personal history and public rankings
+✓ v973.spec.js:38:1 › Losing on floor 100 records 99. Replays, tests and autoplay cannot post
+✓ v973.spec.js:53:1 › Contradictory old wins are repaired once, keeping favorites and older totals
+✓ v973.spec.js:63:1 › Poison breaks the borrowed form before resurrection. A normal slime still takes lethal poison
+✓ v973.spec.js:81:1 › All status necklaces halve the actual clamped chance including vulnerabilities
+✓ v973.spec.js:104:1 › Localized profiles, notes, history, and the single labyrinth work in both orientations
+✓ v973.spec.js:154:1 › Old labyrinth indices never change enemy decks, HP or rewards
+✓ ui.spec.js:203:1 › Battle speed drives hand and gauge effects, with an in-place boss defeat
+✓ v973.spec.js:132:1 › Changing speed retimes already visible HP shards, trail and cards before the next paint

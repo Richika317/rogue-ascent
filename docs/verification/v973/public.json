@@ -1,0 +1,72 @@
+[
+  {
+    "url": "https://richika317.github.io/rogue-ascent/",
+    "file": "index.html",
+    "sha256": "a31ff2ed50560a13354f2d6ac8fe298e9f543b29cac8b021e2aa850d66ad5d17",
+    "received": "a31ff2ed50560a13354f2d6ac8fe298e9f543b29cac8b021e2aa850d66ad5d17",
+    "match": true
+  },
+  {
+    "url": "https://richika317.github.io/rogue-ascent/?v=973",
+    "file": "index.html",
+    "sha256": "a31ff2ed50560a13354f2d6ac8fe298e9f543b29cac8b021e2aa850d66ad5d17",
+    "received": "a31ff2ed50560a13354f2d6ac8fe298e9f543b29cac8b021e2aa850d66ad5d17",
+    "match": true
+  },
+  {
+    "url": "https://richika317.github.io/rogue-ascent/stage/game.css?v=973",
+    "file": "stage/game.css",
+    "sha256": "78fca361eb90b9012902075d7b005524699b1b686f56ebed2473320e6241aaca",
+    "received": "78fca361eb90b9012902075d7b005524699b1b686f56ebed2473320e6241aaca",
+    "match": true
+  },
+  {
+    "url": "https://richika317.github.io/rogue-ascent/stage/locale.js?v=973",
+    "file": "stage/locale.js",
+    "sha256": "fbf255769719cfdb9ab17e62dcca2dc9579b50ffafcb2ac3e28819875f165c55",
+    "received": "fbf255769719cfdb9ab17e62dcca2dc9579b50ffafcb2ac3e28819875f165c55",
+    "match": true
+  },
+  {
+    "url": "https://richika317.github.io/rogue-ascent/stage/encounters.js?v=973",
+    "file": "stage/encounters.js",
+    "sha256": "7870f836bd54e0084633a724a73c49edf5af863c437c803cb17b3461700d619b",
+    "received": "7870f836bd54e0084633a724a73c49edf5af863c437c803cb17b3461700d619b",
+    "match": true
+  },
+  {
+    "url": "https://richika317.github.io/rogue-ascent/stage/supplement.js?v=973",
+    "file": "stage/supplement.js",
+    "sha256": "d917864186324782b9a87816beea42921714cd76204a4eac50fdee2393d271d5",
+    "received": "d917864186324782b9a87816beea42921714cd76204a4eac50fdee2393d271d5",
+    "match": true
+  },
+  {
+    "url": "https://richika317.github.io/rogue-ascent/stage/game.js?v=973",
+    "file": "stage/game.js",
+    "sha256": "05446b744f0310fa30d59c3f56e114a6ab656de6ee6a8977d41a870ac7e9f6c1",
+    "received": "05446b744f0310fa30d59c3f56e114a6ab656de6ee6a8977d41a870ac7e9f6c1",
+    "match": true
+  },
+  {
+    "url": "https://richika317.github.io/rogue-ascent/stage/profile.js?v=973",
+    "file": "stage/profile.js",
+    "sha256": "7f9d306d7c1f57f7d7b88b01f34f670819114dfaad83334a3390c30fbdee311c",
+    "received": "7f9d306d7c1f57f7d7b88b01f34f670819114dfaad83334a3390c30fbdee311c",
+    "match": true
+  },
+  {
+    "url": "https://richika317.github.io/rogue-ascent/stage/patch-notes.js?v=973",
+    "file": "stage/patch-notes.js",
+    "sha256": "e6c35109b063f1c8f6a6b8828b14d47632f86e448c40426c5fbe2ec32da46478",
+    "received": "e6c35109b063f1c8f6a6b8828b14d47632f86e448c40426c5fbe2ec32da46478",
+    "match": true
+  },
+  {
+    "url": "https://richika317.github.io/rogue-ascent/stage/details.js?v=973",
+    "file": "stage/details.js",
+    "sha256": "e2e653148643d6fa1f236c9990d63544d594082d47cac4490a3d7c0445339fa3",
+    "received": "e2e653148643d6fa1f236c9990d63544d594082d47cac4490a3d7c0445339fa3",
+    "match": true
+  }
+]
