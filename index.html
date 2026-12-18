@@ -4489,7 +4489,7 @@ const _sT=showTitle;showTitle=function(){const r=_sT.apply(this,arguments);try{i
 
 /* ===== AIオートプレイ（観戦モード：報酬・記録は残らない） ===== */
 (function(){
-const AI=window.AI={P:Object.assign({kD:1,kH:1.3,inc:.35,rate:1,strip:.75,sh:.8,def:.55,heal:.8,nh:4,nd:6,ns:.6,acc:1,buf:1,nb:2,enr:1,cz:1,quo:1,qh:6,qdn:3,qb:1,qd:2,qu:.45,qw:2,mpv:.5,ovh:.35,edu:1,czf:40,pot:.85,slow:.65,acx:1,sltf:1,pri:1,bsp:1,tune:1,ul:2,hp:1,pzf:1,core:.65,wall:1,hlr:700,rep:1.08,ged:11},window.AIQ||{}),on:0,guard:0,t:null,busy:0,nextAt:0,done:0,shopF:-1,shopAct:0,stuckAt:0,lastSig:''};
+const AI=window.AI={P:Object.assign({kD:1,kH:1.3,inc:.35,rate:1,strip:.75,sh:.8,def:.55,heal:.8,nh:4,nd:6,ns:.6,acc:1,buf:1,nb:2,enr:1,cz:1,quo:1,qh:6,qdn:3,qb:1,qd:2,qu:.45,qw:2,mpv:.5,ovh:.35,edu:1,czf:40,pot:.85,slow:.65,acx:1,sltf:1,pri:1,bsp:1,tune:1,ul:2,hp:1,pzf:1,core:.65,wall:1,hlr:700,ggv:1500,rep:1.08,ged:11},window.AIQ||{}),on:0,guard:0,t:null,busy:0,nextAt:0,done:0,shopF:-1,shopAct:0,stuckAt:0,lastSig:''};
 const LSOK=/^hs_(vol|mute|ar|ai|ai_sh|aispd|fit|simbest|simrp)$/;
 const _si=Storage.prototype.setItem,_ri=Storage.prototype.removeItem;
 const G_ON=()=>AI.on||Date.now()<AI.guard;
@@ -5123,6 +5123,28 @@ function aiAllCards(){
  if(!AI.P.wall||G.ch!=='gra'||(c.t!=='def'&&c.t!=='wall')||v<-400||!G.spl||G.spl.sp_x2==null)return v
  const more=mod(c)*2*spE('sp_x2'),left=B.e.hp+(B.e.boss&&G.floor>=80&&!/最終/.test(B.e.n)?B.e.max:0)
  return v+Math.min(more,left*.3)*AI.P.wall*ctx.wD
+}}
+// グラジエル：グラビティは盾で防げず、盾も割合で削られる。見えたら先に回復し、耐えられるHPになったら盾を貼る
+function graGravity(){
+ const mx=maxHP(),hits=[B.intent,B.e.nq].filter(c=>c&&c.t==='grv')
+ if(!hits.length)return null
+ const dmg=Math.ceil(mx*Math.max(...hits.map(c=>c.v))/100)
+ return{end:!!B.intent?.we,dmg,safe:Math.min(mx,dmg+mx*.2)}
+}
+{const _gg=scoreCard;scoreCard=function(c,ctx){
+ const v=_gg(c,ctx)
+ if(!AI.P.ggv||!B.e||G.ch!=='gra'||(ISATK(c)&&dmgVs(c).thr>=B.e.hp))return v
+ const g=graGravity()
+ // ワールドエンドは敵のカード20〜25枚ごと。近づいたら、詠唱中の回復に使うMPを残す
+ if(!g&&B.e.weC>=14&&c.mp>0&&G.hp>maxHP()*.5&&G.mp-c.mp<maxMP()*.95&&v>-2000)return v-1500
+ if(!g||G.hp>=g.safe)return v
+ const heals=k=>k.t==='heal'&&k.mp<=G.mp||k.t==='heal'&&!k.mp
+ if(c.t==='heal')return v>-2000?v+AI.P.ggv+Math.min(mod(c),g.safe-G.hp)*ctx.wH:v
+ if(!g.end||G.hp>g.dmg)return v
+ // ワールドエンドの詠唱中（20秒）：倒される HP で手札に回復がなければ、引き直して探す
+ if(!(B.hand||[]).some(id=>heals(mk(id)))&&G.deck.some(id=>heals(mk(id))))return Math.min(v,-400)
+ // 行動するたびにHPとMPが戻る。耐えられるHPになるまでは、すぐ終わるカードで行動回数を増やす
+ return v>-2000?(c.mp>0?-600:0)-effCT(c)*100:v
 }}
 const normalBattleScore=scoreCard
 scoreCard=function(c,ctx){
