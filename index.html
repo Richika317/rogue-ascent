@@ -1324,8 +1324,8 @@ html.vport .arena:not(.dlgA) .aenemy.bossE img{max-width:calc(130*var(--vw))!imp
 html.vport .arena:not(.dlgA) .aenemy.bossE img{width:calc(150*var(--vw))!important;max-width:none!important;max-height:none!important;height:auto!important}
 html.vport.vwide .arena:not(.dlgA) .aenemy.bossE img{width:calc(120*var(--vw))!important}
 html.vport .arena:not(.dlgA) .aenemy.bossE:has(img){bottom:calc(100% - 58%)!important}
-html.vport:not(.vwide) .arena:not(.dlgA) .aenemy:has(img):not(.bossE) img{height:calc(54*var(--vh)*var(--sc,1))!important;max-height:calc(60*var(--vh))!important}
-html.vport.vwide .arena:not(.dlgA) .aenemy:has(img):not(.bossE) img{height:calc(27*var(--vh)*var(--sc,1))!important;max-height:calc(32*var(--vh))!important}
+/* 縦画面の敵の大きさ：横画面と同じ比率で強さ（--sc）を反映する。以前は上限ですぐ頭打ちになり、弱い敵も強い敵と同じ大きさだった */html.vport:not(.vwide) .arena:not(.dlgA) .aenemy:has(img):not(.bossE) img{height:min(calc(38.4*var(--vh)*var(--sc,1)),calc((44.4 + (var(--sc,1) - 1)*13.2)*var(--vh)))!important;max-height:calc(60*var(--vh))!important}
+html.vport.vwide .arena:not(.dlgA) .aenemy:has(img):not(.bossE) img{height:min(calc(22*var(--vh)*var(--sc,1)),calc((25.5 + (var(--sc,1) - 1)*7.6)*var(--vh)))!important;max-height:calc(36*var(--vh))!important}
 
 
 @keyframes dlgFw{from{transform:translateX(var(--fx0,0)) scale(.93);filter:brightness(.55)}to{transform:translateX(var(--fx1,0)) scale(1.07);filter:brightness(1.12)}}
@@ -5404,7 +5404,8 @@ function chGD(k){const g=CHGR[k],d=CHDF[k];if(!g&&!d)return'';return`<span class
 /* ===== パッチノート（タイトルの設定の右） ===== */
 const PN=[["v977","2026/12/19",[
  "自分が麻痺・氷・睡眠になっている間、敵は同じ状態異常のカードを使わなくなりました。",
- "スマホで、画面の大きさがずれて下が切れることがあったのを修正しました。"
+ "スマホで、画面の大きさがずれて下が切れることがあったのを修正しました。",
+ "縦画面で、弱い敵まで強い敵と同じくらい大きく表示されていたのを修正しました。敵の大きさは横画面と同じ比率になります。"
 ]],["v975","2026/12/19",[
  "演出を連打でスキップした直後に、次の画面のボタンを押してしまうことがあったのを修正しました。",
  "スマホでほかのアプリに移って戻ったあと、音が出なくなることがあったのを修正しました。",
