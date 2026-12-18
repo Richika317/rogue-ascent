@@ -159,7 +159,7 @@ window.Refuge=(()=>{
   tip.textContent=Stage.t('タップでスキップ')
   if(host.id==='pry'||host.classList.contains('innFilm'))host.append(tip)
   const timer=setTimeout(complete,duration+1200)
-  if(inn)host.addEventListener('click',complete)
+  if(inn)host.addEventListener('click',()=>{complete();window.tapGuard?.(700)})
   raf=requestAnimationFrame(tick)
   return stop
  }

@@ -336,6 +336,8 @@ test('Prayer and inn settle once on completion or skip',async({page})=>{
   },skip)
   await expect(page.locator('.restGains strong')).toHaveText(['+24','+5'])
   expect(await page.evaluate(()=>innFull())).toBe(true)
+  // Taps right after a skip are ignored on purpose (stage/comeback.js).
+  await page.waitForTimeout(800)
   await page.locator('#innb').click()
   await page.waitForFunction(()=>mode==='field'&&!document.querySelector('.refuge'))
  }

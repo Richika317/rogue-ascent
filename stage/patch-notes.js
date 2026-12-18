@@ -3,7 +3,10 @@ window.MFPatch=(()=>{
  const lang=['ja','en','zh','ko'].indexOf(document.documentElement.lang)
  if(lang<1)return ()=>null
  const updates=new Map()
- const rows=`973|Slime now reverts with full HP and MP if poison breaks a transformation.|史莱姆变身中因中毒耗尽HP时，会恢复原形并回满HP和MP。|슬라임이 변신 중 독으로 HP를 잃고 쓰러지면 원래 모습으로 돌아와 HP와 MP를 모두 회복합니다.
+ const rows=`975|Rapid taps that skip a scene no longer press buttons on the next screen.|连点跳过演出后，不会再误触下一画面的按钮。|연타로 연출을 건너뛴 뒤 다음 화면의 버튼이 눌리지 않도록 했습니다.
+975|Fixed missing sound after returning from another app.|修正切换到其他应用后返回时没有声音的问题。|다른 앱에서 돌아온 뒤 소리가 나지 않던 문제를 수정했습니다.
+975|Fixed Mirei’s shop portrait sometimes being shifted and cut off.|修正商店中米蕾的立绘偶尔偏移并被截断的问题。|상점에서 미레이의 그림이 밀려 잘리던 문제를 수정했습니다.
+973|Slime now reverts with full HP and MP if poison breaks a transformation.|史莱姆变身中因中毒耗尽HP时，会恢复原形并回满HP和MP。|슬라임이 변신 중 독으로 HP를 잃고 쓰러지면 원래 모습으로 돌아와 HP와 MP를 모두 회복합니다.
 973|Necklaces halve status chances after hero modifiers.|抗性项链在角色修正后将异常概率减半。|저항 목걸이는 캐릭터 보정 후의 상태 이상 확률을 절반으로 줄입니다.
 973|A clear requires defeating the final form on floor 100.|击败100层首领的最终形态才算通关。|100층 보스의 최종 형태를 쓰러뜨려야 클리어로 기록됩니다.
 973|Fixed gauge fragments on speed changes and improved translations. Removed unused dungeon options.|修正切换速度时的血条碎片，完善翻译，移除未使用的迷宫选项。|속도 변경 시 게이지 파편과 번역을 수정하고 사용하지 않는 미궁 선택지를 삭제했습니다.

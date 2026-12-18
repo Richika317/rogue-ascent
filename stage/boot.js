@@ -67,7 +67,7 @@ window.playOpening=function(preview=false){
   speaker.onclick=ev=>{ev.stopPropagation();clip.muted=!clip.muted;icon();clip.play().catch(stop)}
   panel.onclick=()=>{
    const now=performance.now();taps.push(now)
-   if(taps.length>=3&&now-taps[taps.length-3]<=1000)stop()
+   if(taps.length>=3&&now-taps[taps.length-3]<=1000){stop();window.tapGuard?.(700)}
   }
   clip.play().catch(()=>{if(!ended){clip.muted=true;icon();clip.play().catch(stop)}})
  })

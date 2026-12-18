@@ -1,0 +1,82 @@
+// Guards against two phone-only surprises: stray taps after a skipped scene,
+// and an audio context that the OS silenced while the game was in the background.
+;(()=>{
+ const now=()=>performance.now()
+
+ // ---- Stray taps -------------------------------------------------------
+ // After a skip, ignore touches until the player stops hammering the screen.
+ const QUIET=420,LIMIT=2200
+ const taps=[]
+ let until=0,limit=0
+ function tapGuard(ms=550){
+  if(window.__fsim||window.AI?.on)return
+  const t=now()
+  if(t>=until)limit=t+LIMIT
+  until=Math.max(until,Math.min(limit,t+ms))
+ }
+ const hammering=()=>taps.length>=3&&now()-taps[taps.length-3]<1100&&now()-taps[taps.length-1]<600
+ // An "up" only disappears together with its own "down", so long presses never stick.
+ const pair={pointerup:'pointerdown',mouseup:'mousedown',touchend:'touchstart'},held={}
+ function swallow(e){
+  if(!e.isTrusted)return
+  const t=now(),down=pair[e.type],press=e.type==='pointerdown'
+  if(press){taps.push(t);if(taps.length>6)taps.shift()}
+  if(down){if(!held[down])return;held[down]=false}
+  else if(e.type!=='click')held[e.type]=t<until
+  if(!down&&t>=until)return
+  if(press)until=Math.max(until,Math.min(limit,t+QUIET))
+  e.stopImmediatePropagation()
+  if(e.cancelable&&e.type!=='touchstart')e.preventDefault()
+ }
+ for(const k of ['pointerdown','mousedown','touchstart','pointerup','mouseup','touchend','click'])
+  window.addEventListener(k,swallow,{capture:true,passive:false})
+ window.tapGuard=tapGuard
+ // A scene that arrives in the middle of a burst of taps gets the same pause.
+ const change=setMode
+ setMode=function(next){
+  const moved=mode!==next
+  const r=change.apply(this,arguments)
+  if(moved&&hammering())tapGuard()
+  return r
+ }
+
+ // ---- Sound after returning -------------------------------------------
+ // iOS parks the context as "interrupted", and it can stay silent even when it
+ // later claims to be running. Compare its clock with real time to find out.
+ let left=null,broken=false
+ const leave=()=>{if(AC&&!left)left={ctx:AC,audio:AC.currentTime,wall:Date.now(),state:AC.state}}
+ const watch=ctx=>{
+  if(!ctx||ctx._watched)return
+  ctx._watched=1
+  ctx.addEventListener?.('statechange',()=>{if(ctx===AC&&ctx.state==='interrupted')broken=true})
+ }
+ function back(){
+  watch(AC)
+  if(!left)return
+  const away=(Date.now()-left.wall)/1000,heard=AC?AC.currentTime-left.audio:0
+  if(AC===left.ctx&&left.state==='running'&&away>1&&heard<away*.6)broken=true
+  if(AC?.state==='interrupted')broken=true
+  left=null
+  try{if(AC&&AC.state!=='running'&&AC.state!=='closed')AC.resume()?.catch?.(()=>{})}catch{}
+ }
+ // Browsers only let a new context start from a real touch.
+ function revive(){
+  watch(AC)
+  if(!broken||window.__fsim)return
+  broken=false
+  const old=AC
+  try{ciBgmStop(0)}catch{}
+  for(const s of [FS,AMB?.s]){if(s){s.onended=null;try{s.stop()}catch{}}}
+  FS=null;FK=null;FGN=null;AMB=null;AC=null
+  try{old?.close?.()?.catch?.(()=>{})}catch{}
+  ac();watch(AC)
+  if(!document.getElementById('ci'))syncBGM()
+ }
+ document.addEventListener('visibilitychange',()=>document.hidden?leave():back())
+ window.addEventListener('pagehide',leave)
+ window.addEventListener('pageshow',back)
+ window.addEventListener('focus',back)
+ for(const k of ['touchend','click','keydown'])
+  window.addEventListener(k,e=>{if(e.isTrusted)revive()},{capture:true,passive:true})
+ window.SoundReturn={leave,back,revive,state:()=>({broken,away:!!left})}
+})()

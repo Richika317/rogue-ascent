@@ -223,7 +223,7 @@ window.stageIntro=function(k=S.ch,exitPreview){
   if(ev.target.closest('button')||stopped)return
   const now=performance.now();hits.push(now)
   while(now-hits[0]>1000)hits.shift()
-  if(hits.length>=3)end(true)
+  if(hits.length>=3){end(true);window.tapGuard?.()}
  })
  shot(0,tr(captions[k],caption,caption,caption));ciBgm(music)
  if(Stage.enabled())CardFX.prepare(pool[0])
