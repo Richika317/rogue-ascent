@@ -1,0 +1,2 @@
+const fs=require('fs');const R=process.argv.slice(2).flatMap(f=>{try{return JSON.parse(fs.readFileSync(f))}catch(e){return[]}});const T={};for(const r of R){const o=T[r.tag]=T[r.tag]||{n:0,f:0,w:0,c:{}};const w=r.r.filter(x=>x.w).length;o.n+=r.r.length;o.w+=w;o.f+=r.r.reduce((a,x)=>a+(x.w?110:x.f),0);o.c[r.ch]=w}
+Object.entries(T).sort((a,b)=>b[1].f/b[1].n-a[1].f/a[1].n).forEach(([k,o])=>console.log(k.padEnd(6),(o.f/o.n).toFixed(1),o.w+'/'+o.n,JSON.stringify(o.c)))
