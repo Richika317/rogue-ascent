@@ -5,36 +5,38 @@
  const st=()=>{try{hstInit()}catch(e){}return ST()}
  const H=3600
  const FIX=[
-  ['clr1','はじめての踏破','100階を1回踏破する',t=>sum(t.cw)>=1],
-  ['clr10','踏破の常連','100階を10回踏破する',t=>sum(t.cw)>=10],
-  ['clr30','迷宮の覇者','100階を30回踏破する',t=>sum(t.cw)>=30],
-  ['allch','万の運命を越えし者','12人全員で100階を踏破する',t=>Object.keys(CH).every(k=>N((t.cw||{})[k])>0)],
-  ['spd60','疾風の踏破者','1時間以内に踏破する',t=>N(t.best)>0&&N(t.best)<=H],
-  ['spd40','迅雷の踏破者','40分以内に踏破する',t=>N(t.best)>0&&N(t.best)<=40*60],
-  ['dmg1k','一撃必殺','1回の攻撃で1000ダメージを与える',t=>N(t.md)>=1000],
-  ['dmg5k','破壊の化身','1回の攻撃で5000ダメージを与える',t=>N(t.md)>=5000],
-  ['boss50','ボスハンター','ボスを合計50回倒す',t=>sum(t.bk)>=50],
-  ['uniq10','ユニーク狩り','ユニークを合計10回倒す',t=>N(t.mk)>=10],
-  ['run100','不屈の冒険者','冒険を100回終える',t=>sum(t.cr)>=100],
-  ['pt10','冒険好き','合計10時間遊ぶ',t=>N(t.pt)>=10*H],
-  ['pt50','迷宮の住人','合計50時間遊ぶ',t=>N(t.pt)>=50*H],
-  ['inn50','宿の常連','宿に50回泊まる',t=>N((t.fc||{}).i)>=50],
-  ['pray50','祈りの人','50回祈る',t=>N((t.fc||{}).p)>=50],
-  ['chest50','宝箱ハンター','宝箱を50回開ける',t=>N((t.fc||{}).c)>=50]
+  ['clr1',2,'はじめての踏破','100階を1回踏破する',t=>sum(t.cw)>=1],
+  ['clr10',3,'踏破の常連','100階を10回踏破する',t=>sum(t.cw)>=10],
+  ['clr30',5,'迷宮の覇者','100階を30回踏破する',t=>sum(t.cw)>=30],
+  ['allch',6,'万の運命を越えし者','12人全員で100階を踏破する',t=>Object.keys(CH).every(k=>N((t.cw||{})[k])>0)],
+  ['spd60',3,'疾風の踏破者','1時間以内に踏破する',t=>N(t.best)>0&&N(t.best)<=H],
+  ['spd40',4,'迅雷の踏破者','40分以内に踏破する',t=>N(t.best)>0&&N(t.best)<=40*60],
+  ['dmg1k',2,'一撃必殺','1回の攻撃で1000ダメージを与える',t=>N(t.md)>=1000],
+  ['dmg5k',4,'破壊の化身','1回の攻撃で5000ダメージを与える',t=>N(t.md)>=5000],
+  ['boss50',2,'ボスハンター','ボスを合計50回倒す',t=>sum(t.bk)>=50],
+  ['uniq10',1,'ユニーク狩り','ユニークを合計10回倒す',t=>N(t.mk)>=10],
+  ['run100',2,'不屈の冒険者','冒険を100回終える',t=>sum(t.cr)>=100],
+  ['pt10',1,'冒険好き','合計10時間遊ぶ',t=>N(t.pt)>=10*H],
+  ['pt50',3,'迷宮の住人','合計50時間遊ぶ',t=>N(t.pt)>=50*H],
+  ['inn50',1,'宿の常連','宿に50回泊まる',t=>N((t.fc||{}).i)>=50],
+  ['pray50',1,'祈りの人','50回祈る',t=>N((t.fc||{}).p)>=50],
+  ['chest50',1,'宝箱ハンター','宝箱を50回開ける',t=>N((t.fc||{}).c)>=50]
  ]
- const list=()=>FIX.map(([id,n,d,ok])=>({id,n,d,ok})).concat(Object.keys(CH).filter(k=>CH[k]&&CH[k].n).map(k=>({id:'ch_'+k,n:CH[k].n+'の使い手',d:CH[k].n+'で100階を踏破する',ok:t=>N((t.cw||{})[k])>0})))
+ const list=()=>FIX.map(([id,r,n,d,ok])=>({id,r,n,d,ok})).concat(Object.keys(CH).filter(k=>CH[k]&&CH[k].n).map(k=>({id:'ch_'+k,r:2,n:CH[k].n+'の使い手',d:CH[k].n+'で100階を踏破する',ok:t=>N((t.cw||{})[k])>0})))
  const byId=id=>list().find(x=>x.id==id)
  const name=id=>{const x=id&&byId(String(id));return x?x.n:''}
+ const RK=['','bronze','silver','gold','amethyst','platinum','diamond'],RN=['','銅','銀','金','アメジスト','プラチナ','ダイヤ']
+ const rk=id=>{const x=id&&byId(String(id));return x?RK[x.r]||'bronze':''}
  const cur=()=>{const t=st(),x=byId(t.ttl);if(!x)return'';try{return x.ok(t)?x.id:''}catch(e){return''}}
- window.TTL={list,name,cur}
- window.ttlTag=id=>{const n=name(id);return n?` <small class=ttlTag translate=no>〔${eh(n)}〕</small>`:''}
+ window.TTL={list,name,cur,rk}
+ window.ttlTag=id=>{const n=name(id);return n?` <small class="ttlTag t-${rk(id)}" translate=no>${eh(n)}</small>`:''}
  window.ttlSet=id=>{const t=st();t.ttl=id||'';try{save()}catch(e){}try{onPlayer()}catch(e){}const o=document.getElementById('stv');if(o)statView()}
  window.ttlSec=()=>{const t=st(),L=list(),c=cur(),open=L.filter(x=>{try{return x.ok(t)}catch(e){return 0}})
   // 言葉の途中で折り返さない：区切りの位置だけで折り返す
   const wb=s=>eh(s).replace(/(の|で|を|に|以内に)(?=[^<])/g,'$1<wbr>')
   const btn=x=>{const ok=open.includes(x),on=x.id==c
-   return `<button class="ttlB${on?' on':''}${ok?'':' lock'}" ${ok?`onclick="ttlSet('${x.id}')"`:'disabled'} title="${eh(x.d)}"><b>${ok?'':'🔒 '}${wb(x.n)}</b><small>${wb(x.d)}</small></button>`}
-  return `<div class="panel ttlP" style="text-align:left;margin:6px 0"><h3 class=k style="margin:0 0 4px">🏅 称号 <small>（${open.length}/${L.length} 開放）</small></h3><div style="margin-bottom:6px">いまの称号：<b style="color:#ffd84a">${c?eh(name(c)):'なし'}</b>${c?` <button onclick="ttlSet('')">外す</button>`:''}<br><small style="color:var(--mu)">選んだ称号は、みんなの履歴で名前の右に表示されます</small></div><div class=ttlG>${L.map(btn).join('')}</div></div>`}
+   return `<button class="ttlB t-${RK[x.r]}${on?' on':''}${ok?'':' lock'}" ${ok?`onclick="ttlSet('${x.id}')"`:'disabled'} title="${eh(RN[x.r]+'：'+x.d)}"><b>${ok?'':'🔒 '}${wb(x.n)}</b><small>${wb(x.d)}</small></button>`}
+  return `<div class="panel ttlP" style="text-align:left;margin:6px 0"><h3 class=k style="margin:0 0 4px">🏅 称号 <small>（${open.length}/${L.length} 開放）</small></h3><div style="margin-bottom:6px">いまの称号：${c?ttlTag(c):'<b>なし</b>'}${c?` <button onclick="ttlSet('')">外す</button>`:''}<br><small style="color:var(--mu)">選んだ称号は、みんなの履歴で名前の右に表示されます</small></div><div class=ttlG>${[...L].sort((a,b)=>a.r-b.r).map(btn).join('')}</div></div>`}
  // みんなの履歴：名前の右に称号（その人のプレイ記録に入っている称号。自分の分は今の称号）
  const _on=onlName
  onlName=function(r){let id=''
@@ -59,8 +61,23 @@
 .ttlG{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:6px}
 .ttlB{word-break:keep-all;overflow-wrap:normal;display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:2px;padding:6px 8px;min-height:0;line-height:1.25}
 .ttlB small{color:var(--mu);font-size:11px;font-weight:400}
-.ttlB.on{outline:2px solid #ffd84a;background:rgba(255,216,74,.16)}
-.ttlB.lock{opacity:.5}
-.ttlTag{color:#ffd84a;font-weight:700;white-space:nowrap}`
+.ttlB{position:relative;overflow:hidden;border-radius:9px!important;border:1px solid var(--tb,#888)!important;background:var(--tg)!important;color:var(--tc)!important;box-shadow:var(--tx,none),inset 0 1px 0 rgba(255,255,255,.35)!important}
+.ttlB small{color:var(--tc)!important;opacity:.78}
+.ttlB.on{outline:3px solid #fff;outline-offset:1px}
+.ttlB b,.ttlB small,.ttlTag{-webkit-text-stroke:0!important;text-shadow:none!important;paint-order:normal!important}
+.ttlB.on::after{content:'装備中';position:absolute;right:4px;bottom:3px;font-size:10px;font-weight:900;padding:0 4px;border-radius:4px;background:rgba(0,0,0,.55);color:#fff}
+.ttlB.lock{filter:grayscale(.85) brightness(.55);opacity:.75}
+.ttlTag{display:inline-block;vertical-align:middle;margin-left:4px;padding:1px 7px;border-radius:6px;font-size:11px;font-weight:900;line-height:1.5;white-space:nowrap;border:1px solid var(--tb);background:var(--tg);color:var(--tc);box-shadow:var(--tx,none),inset 0 1px 0 rgba(255,255,255,.35);position:relative;overflow:hidden;}
+.t-bronze{--tb:#d79a66;--tc:#fff2e4;--tg:linear-gradient(135deg,#6e3f1f,#b8794a 45%,#7a4724)}
+.t-silver{--tb:#c9d0d8;--tc:#1d232b;--tg:linear-gradient(135deg,#737b86,#c9d0d8 45%,#858e99)}
+.t-gold{--tb:#fff1a8;--tc:#3a2600;--tg:linear-gradient(135deg,#a8780e,#ffe27a 45%,#c9950f);--tx:0 0 6px rgba(255,210,80,.55)}
+.t-amethyst{--tb:#e2c4ff;--tc:#fff;--tg:linear-gradient(135deg,#3f1670,#a56bf5 45%,#5a2399);--tx:0 0 8px rgba(176,110,255,.7)}
+.t-platinum{--tb:#fff;--tc:#13314a;--tg:linear-gradient(135deg,#bfe3ff,#ffffff 38%,#e3f3ff 55%,#a9d4f5);--tx:0 0 0 1px #7fc4f2,0 0 12px rgba(150,215,255,.95)}
+.t-diamond{--tb:#fff;--tc:#0f1e33;--tg:linear-gradient(120deg,#9ff3ff,#ffffff 20%,#ffc6f3 40%,#c7d5ff 60%,#fff7c2 80%,#9ff3ff);--tx:0 0 12px rgba(160,240,255,.9),0 0 22px rgba(255,170,240,.5);background-size:300% 100%!important;animation:ttlIri 4s linear infinite}
+.t-platinum::before,.t-diamond::before{content:'';position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.85),transparent);transform:skewX(-20deg);animation:ttlShine 2.6s ease-in-out infinite;pointer-events:none}
+.t-diamond::before{animation-duration:1.8s}
+.ttlB.lock::before{display:none}.ttlB.lock{animation:none}
+@keyframes ttlShine{0%{left:-60%}60%,100%{left:130%}}
+@keyframes ttlIri{to{background-position:300% 0}}`
  document.head.appendChild(css)
 })();
