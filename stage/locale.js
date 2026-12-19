@@ -502,6 +502,20 @@ window.stageText+='\n'+`累計人気|All-time likes|累计人气|누적 인기
 星砕き|Starbreaker|碎星者|별 부수기
 ラスボス|Final Boss|最终首领|라스트 보스
 まぬけ|Butterfingers|冒失鬼|얼간이
+幸運|Lucky|幸运|행운
+見切り|Untouchable|看破|간파
+足がしびれて…|My Legs Went Numb…|脚麻了…|다리가 저려서…
+あと5分だけ…|Just Five More Minutes…|再睡五分钟…|5분만 더…
+冷え冷えで草|Frozen LOL|冻成冰棍了草|꽁꽁 얼어서 ㅋㅋ
+大凶|Worst Luck|大凶|대흉
+カンスト|Level Capped|满级|만렙
+連撃・連続魔法の指輪の追撃を10回連続で出す|Chain 10 follow-ups in a row with a chain ring|用连击・连续魔法戒指连续追击10次|연격・연속마법 반지로 추격 10회 연속
+敵の攻撃を3回連続で回避する|Dodge 3 enemy attacks in a row|连续3次闪避敌人的攻击|적의 공격을 3회 연속 회피
+1回の戦闘で3回麻痺する|Get paralyzed 3 times in one battle|一场战斗中麻痹3次|한 전투에서 마비 3회
+1回の戦闘で3回眠る|Fall asleep 3 times in one battle|一场战斗中睡眠3次|한 전투에서 수면 3회
+1回の戦闘で3回氷結する|Get frozen 3 times in one battle|一场战斗中冰冻3次|한 전투에서 빙결 3회
+HPが満タンの状態から、敵のクリティカル1発で倒れる|Fall to one enemy critical hit from full HP|满血被敌人一次暴击击倒|HP가 가득 찬 상태에서 적의 치명타 한 방에 쓰러지기
+レベル99になる|Reach level 99|达到99级|레벨 99 달성
 手札をうっかり合計10枚使う|Accidentally use 10 cards in total|累计不小心使用手牌10张|실수로 손패를 총 10장 사용
 狂乱を制す者|Master of Frenzy|制伏狂乱者|광란을 다스리는 자
 ボスを合計500回倒す|Defeat bosses 500 times in total|累计击败首领500次|보스를 총 500회 격파

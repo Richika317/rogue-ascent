@@ -52,6 +52,13 @@
   ['pray50',1,'祈りの人','50回祈る',t=>pk(t,'p')>=50],
   ['chest50',1,'宝箱ハンター','宝箱を50回開ける',t=>pk(t,'c')>=50],
   ['oops10',1,'まぬけ','手札をうっかり合計10枚使う',t=>N(t.oops)>=10],
+  ['luck',7,'幸運','連撃・連続魔法の指輪の追撃を10回連続で出す',t=>!!(t.ach||{}).luck],
+  ['dodge3',3,'見切り','敵の攻撃を3回連続で回避する',t=>!!(t.ach||{}).dodge3],
+  ['para3',2,'足がしびれて…','1回の戦闘で3回麻痺する',t=>!!(t.ach||{}).para3],
+  ['slp3',2,'あと5分だけ…','1回の戦闘で3回眠る',t=>!!(t.ach||{}).slp3],
+  ['frz3',2,'冷え冷えで草','1回の戦闘で3回氷結する',t=>!!(t.ach||{}).frz3],
+  ['daikyo',5,'大凶','HPが満タンの状態から、敵のクリティカル1発で倒れる',t=>!!(t.ach||{}).daikyo],
+  ['lv99',10,'カンスト','レベル99になる',t=>N(t.mlv)>=99],
   ['gold10k',4,'大富豪','所持金10000G以上で冒険を終える',t=>N(t.mg)>=10000],
   ['boss500',8,'覇王討伐者','ボスを合計500回倒す',t=>sum(t.bk)>=500],
   ['uniq100',8,'異形の覇者','ユニークを合計100回倒す',t=>N(t.mk)>=100],
@@ -80,7 +87,18 @@
  let LC=null
  const list=()=>LC||(LC=FIX.map(([id,r,n,d,ok])=>({id,r,n,d,ok})).concat(gen()))
  // 新しく数える記録：戦闘の勝利数、勝ったときの激昂の倍率の最大、冒険を終えたときの所持金の最大
- try{const _w=win;win=function(){try{if(B&&B.e&&G&&!G.sim&&!window.TUT){const t=ST();t.kc=N(t.kc)+1;const m=typeof enrMul=='function'?enrMul():1;if(m>N(t.enx))t.enx=+m.toFixed(2)}}catch(e){}return _w.apply(this,arguments)}}catch(e){}
+ try{const _w=win;win=function(){try{if(B&&B.e&&G&&!G.sim&&!window.TUT){const t=ST();t.kc=N(t.kc)+1;const m=typeof enrMul=='function'?enrMul():1;if(m>N(t.enx))t.enx=+m.toFixed(2)}}catch(e){}const r=_w.apply(this,arguments);try{if(G&&!G.sim&&!window.TUT){const t=ST();if(N(G.lv)>N(t.mlv))t.mlv=N(G.lv)}}catch(e){}return r}}catch(e){}
+ // 1回の行動ごとの記録：連続回避・1戦闘の状態異常の回数・大凶（v982 から数える）
+ try{const _a=act;act=function(c,P){
+  let pre=null;try{if(B&&B.S&&G&&!G.sim&&!window.TUT&&!P){const p=B.S.p||{};pre={hp:G.hp,full:G.hp>=maxHP(),pa:p.para>0,fz:p.frz>0,sl:!!p.slp};B.ecr=0}}catch(e){}
+  const r=_a.apply(this,arguments)
+  try{if(pre){const t=ST(),a=t.ach=t.ach||{},p=B.S.p||{},cc=B.__cc=B.__cc||{pa:0,fz:0,sl:0}
+   if(c&&ATK.includes(c.t)){B.__dst=B.evd?(B.__dst||0)+1:0;if(B.__dst>=3)a.dodge3=1}
+   if(!pre.pa&&p.para>0&&++cc.pa>=3)a.para3=1
+   if(!pre.fz&&p.frz>0&&++cc.fz>=3)a.frz3=1
+   if(!pre.sl&&p.slp&&++cc.sl>=3)a.slp3=1
+   if(pre.full&&B.ecr&&G.hp<=0)a.daikyo=1}}catch(e){}
+  return r}}catch(e){}
  try{const _r=recStat;recStat=function(){try{if(G&&!G.sim&&!window.TUT){const t=ST();if(N(G.gold)>N(t.mg))t.mg=N(G.gold)}}catch(e){}return _r.apply(this,arguments)}}catch(e){}
  const wb=s=>eh(s).replace(/(の|で|を|に|以内に)(?=[^<])/g,'$1<wbr>')
  const byId=id=>list().find(x=>x.id==id)
