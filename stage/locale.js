@@ -506,7 +506,7 @@ window.stageText+='\n'+`累計人気|All-time likes|累计人气|누적 인기
 村人|Villager|村民|마을 사람
 僕悪いスライムじゃないよ|I'm Not a Bad Slime|我不是坏史莱姆哦|난 나쁜 슬라임이 아니야
 スライムでゴーレムに負ける|Lose to the Golem as Slime|用史莱姆输给魔像|슬라임으로 골렘에게 패배
-ショップで何も買わずに店を出て、もう一度入らずに次の階へ進む|Leave a shop without buying and move on without going back|在商店什么都没买就离开，且不再进店直接前往下一层|상점에서 아무것도 사지 않고 나가 다시 들어가지 않고 다음 층으로 가기
+ショップで何も買わずに次の階へ進む|Move to the next floor without buying anything at the shop|在商店什么都没买就前往下一层|상점에서 아무것도 사지 않고 다음 층으로 가기
 1階で負ける|Lose on floor 1|在第1层失败|1층에서 패배
 幸運|Lucky|幸运|행운
 見切り|Untouchable|看破|간파
