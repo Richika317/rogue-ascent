@@ -66,11 +66,13 @@
  // キャラごと（使い手・達人・極み）とボスごと（討伐・天敵）
  // [名前の後ろ, 踏破回数, 格, id の番号]（v982 で達人 5→3回、マスター 20→10回にしたが、付けている人のために id は ch5_・ch20_ のまま。英雄は v982 で追加）
  const CHT=[['の使い手',1,2,1],['の達人',3,4,5],['の英雄',5,5,'h5'],['マスター',10,6,20]]
+ // マスター（10回踏破）の称号はキャラの特徴に合わせた名前（ユーザーの指示）
+ const MST={war:'紅刃の剣聖',mage:'星詠みの大魔導',priest:'慈光の聖女',rogue:'疾影の毒牙',val:'不滅の戦乙女',gra:'不落の聖盾',ast:'蒼魔の守護星',gard:'銀刃の執事長',wulf:'月狂の銀狼姫',slime:'千変万化の覇者',gori:'五の理の覇者',far:'怒涛の鉄槌'}
  const gen=()=>{const L=[]
-  Object.keys(CH).filter(k=>CH[k]&&CH[k].n).forEach(k=>CHT.forEach(([s,n,r,q])=>L.push({id:'ch'+q+'_'+k,r,n:CH[k].n+s,d:`${CH[k].n}で100階を${n}回踏破する`,ok:t=>N((t.cw||{})[k])>=n})))
+  Object.keys(CH).filter(k=>CH[k]&&CH[k].n).forEach(k=>CHT.forEach(([s,n,r,q])=>L.push({id:'ch'+q+'_'+k,r,n:(q==20&&MST[k])||CH[k].n+s,d:`${CH[k].n}で100階を${n}回踏破する`,ok:t=>N((t.cw||{})[k])>=n})))
   Object.keys(BHP).forEach((b,i)=>{const r=i<3?1:i<6?2:i<9?3:4
    L.push({id:'bk1_'+i,r,n:b+'討伐',d:`${b}を倒す`,ok:t=>N((t.bk||{})[b])>=1})
-   L.push({id:'bk10_'+i,r:r+3,n:b+'の天敵',d:`${b}を10回倒す`,ok:t=>N((t.bk||{})[b])>=10})})
+   L.push({id:'bk10_'+i,r:r+3,n:b=='迷宮の主'?'ラスボス':b+'の天敵',d:`${b}を10回倒す`,ok:t=>N((t.bk||{})[b])>=10})})
   return L}
  let LC=null
  const list=()=>LC||(LC=FIX.map(([id,r,n,d,ok])=>({id,r,n,d,ok})).concat(gen()))

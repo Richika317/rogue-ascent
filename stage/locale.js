@@ -500,6 +500,7 @@ window.stageText+='\n'+`累計人気|All-time likes|累计人气|누적 인기
 十王の天敵|Bane of the Ten Kings|十王天敌|열 왕의 천적
 十二の運命を継ぐ者|Heir of Twelve Fates|继承十二命运者|열두 운명을 잇는 자
 星砕き|Starbreaker|碎星者|별 부수기
+ラスボス|Final Boss|最终首领|라스트 보스
 狂乱を制す者|Master of Frenzy|制伏狂乱者|광란을 다스리는 자
 ボスを合計500回倒す|Defeat bosses 500 times in total|累计击败首领500次|보스를 총 500회 격파
 ユニークを合計100回倒す|Defeat uniques 100 times in total|累计击败稀有敌人100次|유니크를 총 100회 격파
