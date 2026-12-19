@@ -16,8 +16,8 @@
   ['clr100',10,'ローグアセント','100階を100回踏破する',t=>cl(t)>=100],
   ['allch',9,'万の運命を越えし者','12人全員で100階を踏破する',t=>Object.keys(CH).every(k=>N((t.cw||{})[k])>=1)],
   ['allch5',10,'メニーフェイツ','12人全員で100階を5回ずつ踏破する',t=>Object.keys(CH).every(k=>N((t.cw||{})[k])>=5)],
-  ['spd90',3,'駆け足の踏破者','1時間以内に踏破する',fast(60)],
-  ['spd60',5,'疾風の踏破者','50分以内に踏破する',fast(50)],
+  ['spd90',3,'駆け足の踏破者','1時間30分以内に踏破する',fast(90)],
+  ['spd60',5,'疾風の踏破者','1時間以内に踏破する',fast(60)],
   ['spd40',7,'迅雷の踏破者','50分以内に踏破する',fast(50)],
   ['spd30',9,'神速の踏破者','40分以内に踏破する',fast(40)],
   ['spd25',10,'タイムリーヴァー','30分以内に踏破する',fast(30)],
@@ -59,6 +59,8 @@
   ['frz3',2,'冷え冷えで草','1回の戦闘で3回氷結する',t=>!!(t.ach||{}).frz3],
   ['daikyo',5,'大凶','HPが満タンの状態から、敵のクリティカル1発で倒れる',t=>!!(t.ach||{}).daikyo],
   ['lv99',10,'カンスト','レベル50になる',t=>N(t.mlv)>=50],
+  ['meiwaku',1,'迷惑客','ショップで一度も買わずに店を出る',t=>!!(t.ach||{}).meiwaku],
+  ['vill',1,'村人','1階で負ける',t=>!!(t.ach||{}).vill],
   ['gold10k',4,'大富豪','所持金10000G以上で冒険を終える',t=>N(t.mg)>=10000],
   ['boss500',8,'覇王討伐者','ボスを合計500回倒す',t=>sum(t.bk)>=500],
   ['uniq100',8,'異形の覇者','ユニークを合計100回倒す',t=>N(t.mk)>=100],
@@ -99,7 +101,10 @@
    if(!pre.sl&&p.slp&&++cc.sl>=3)a.slp3=1
    if(pre.full&&B.ecr&&G.hp<=0)a.daikyo=1}}catch(e){}
   return r}}catch(e){}
- try{const _r=recStat;recStat=function(){try{if(G&&!G.sim&&!window.TUT){const t=ST();if(N(G.gold)>N(t.mg))t.mg=N(G.gold)}}catch(e){}return _r.apply(this,arguments)}}catch(e){}
+ try{const _r=recStat;recStat=function(win){try{if(G&&!G.sim&&!window.TUT){const t=ST();if(N(G.gold)>N(t.mg))t.mg=N(G.gold);if(!win&&N(G.floor)<=1){t.ach=t.ach||{};t.ach.vill=1}}}catch(e){}return _r.apply(this,arguments)}}catch(e){}
+ // ショップ：買ったかどうか（カード・回復・アクセサリー）と、買わずに出たか
+ try{const _y=yes;yes=function(){const g0=G&&G.gold;const r=_y.apply(this,arguments);try{if(G&&G.shop&&N(G.gold)<N(g0))G.shop.__bought=1}catch(e){}return r}}catch(e){}
+ try{const _l=leaveShop;leaveShop=function(){try{if(G&&G.shop&&!G.shop.bye&&!G.shop.__bought&&!G.sim&&!window.TUT){const t=ST();t.ach=t.ach||{};t.ach.meiwaku=1}}catch(e){}return _l.apply(this,arguments)}}catch(e){}
  const wb=s=>eh(s).replace(/(の|で|を|に|以内に)(?=[^<])/g,'$1<wbr>')
  const byId=id=>list().find(x=>x.id==id)
  const name=id=>{const x=id&&byId(String(id));return x?x.n:''}

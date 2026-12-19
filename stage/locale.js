@@ -502,6 +502,10 @@ window.stageText+='\n'+`累計人気|All-time likes|累计人气|누적 인기
 星砕き|Starbreaker|碎星者|별 부수기
 ラスボス|Final Boss|最终首领|라스트 보스
 まぬけ|Butterfingers|冒失鬼|얼간이
+迷惑客|Window Shopper|麻烦顾客|민폐 손님
+村人|Villager|村民|마을 사람
+ショップで一度も買わずに店を出る|Leave a shop without buying anything|在商店一次都没买就离开|상점에서 아무것도 사지 않고 나가기
+1階で負ける|Lose on floor 1|在第1层失败|1층에서 패배
 幸運|Lucky|幸运|행운
 見切り|Untouchable|看破|간파
 足がしびれて…|My Legs Went Numb…|脚麻了…|다리가 저려서…
