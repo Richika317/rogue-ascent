@@ -2,17 +2,17 @@
 
 ## 現在の状態
 
-- 公開中のゲームは [v982](https://richika317.github.io/rogue-ascent/?v=982)（2026/12/19、ユーザーの「更新」の指示で公開）。v981 からの変更は下の v982（称号149種類、スクロール位置の保持、奇跡の石ショップの特殊タブ）。新しい変更は最新の main を基準にする。未公開の変更は `claude/v983-hide-test-runs`（下の v983）。
+- 公開中のゲームは [v983](https://richika317.github.io/rogue-ascent/?v=983)（2026/12/19、ユーザーの「更新」の指示で公開）。v982 からの変更は下の v983（テストの記録を出さない・自動操作のブラウザから送らない）。新しい変更は最新の main を基準にする。未公開の変更はなし。
 - `feature/ai-learning` は main に統合済み。`tools/hl/learn` に学習データと測定ツールがある（`v973-trial` は見送った自動プレイ案で、公開版 v973 とは別）。
 - [v973 の検証結果](docs/verification/v973/README.md) と [実装履歴](CODEX_HANDOFF.md) を GitHub に保存。引き継ぎ設定だけの変更ではゲームの版は変えない。
 
-## v983（未公開）：テストの記録をみんなの履歴から消す
+## v983 で公開：テストの記録をみんなの履歴から消す
 
 ユーザーの報告：みんなの履歴のクリアタイムに「Test」という名前の踏破が6件（12/19 10:12・10:34・10:51・15:25・15:49・15:57）。
 
 - 調べた結果（共有サーバーの一覧 `EXT_URL?a=list&col=runs` をクラウドのブラウザで読んだ）：6件とも名前 Test・剣士 Lv21・最初のデッキ・クリア時間 7秒・3335G・ボスの記録は100階だけ・uid が毎回ちがう。100階に飛ばして勝たせる自動テストが、通信を止めずに本番へ送ったもの。リポジトリの `tools/web` のテストは https を止め、service worker も止めているので、送ったのはリポジトリの外の検証用スクリプト（Codex などの別の作業）と推定。Claude の作業場所からは script.google.com へつながらない（403）。
 - `index.html`：`onBadRun()` で、上の6件の id と、10分未満の踏破（`win=1` かつ `ct<600`）を `ON.runs` から外す。`onPost` と `onPlayer` は `navigator.webdriver`（Playwright などの自動操作）なら送らない。
-- サーバーのプログラムの写しを [tools/server/Code.gs](tools/server/README.md) に置いた（ユーザーが貼ったもの）。管理用の `deleteRuns()`（エディタで実行、上の6件と同じ人の players・replays を消す）と、`doPost` で10分未満の踏破を受け付けない処理を追加。ユーザーが Apps Script に貼って実行するまで、サーバーには反映されていない。モックで削除の動きを確認。
+- サーバーのプログラムの写しを [tools/server/Code.gs](tools/server/README.md) に置いた（ユーザーが貼ったもの）。管理用の `deleteRuns()`（エディタで実行、上の6件と同じ人の players・replays を消す）と、`doPost` で10分未満の踏破を受け付けない処理を追加。ユーザーが Apps Script に貼って `deleteRuns`・`deleteTestPlayers` を実行し、サーバーから Test の runs 6件と players 約200件が消えたことを一覧で確認。続けてユーザーが「新しいバージョン」でデプロイ（10分未満の踏破を断る処理が有効、送信での動作は未確認）。
 - 確認：`onBadRun` の判定（6件の id・7秒の踏破は除外、44分の踏破・1階の負けは残す）、エラー0。
 
 ## v982 で公開：称号を付けても上に戻らない、称号149種類、特殊タブ
