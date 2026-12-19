@@ -25,7 +25,7 @@
   ['dmg1k',3,'一撃必殺','1回の攻撃で1000ダメージを与える',t=>N(t.md)>=1000],
   ['dmg5k',5,'破壊の化身','1回の攻撃で5000ダメージを与える',t=>N(t.md)>=5000],
   ['dmg10k',7,'万撃','1回の攻撃で10000ダメージを与える',t=>N(t.md)>=10000],
-  ['dmg30k',9,'天地崩壊','1回の攻撃で30000ダメージを与える',t=>N(t.md)>=30000],
+  ['dmg30k',8,'天地崩壊','1回の攻撃で30000ダメージを与える',t=>N(t.md)>=30000],
   ['enr2',3,'激昂を越えて','激昂の倍率×2以上の敵に勝つ',t=>N(t.enx)>=2],
   ['enr3',5,'怒りを鎮める者','激昂の倍率×3以上の敵に勝つ',t=>N(t.enx)>=3],
   ['enr5',8,'激昂の征服者','激昂の倍率×5以上の敵に勝つ',t=>N(t.enx)>=5],
@@ -76,7 +76,7 @@
  window.ttlTag=id=>{const n=name(id);return n?` <small class="ttlTag t-${rk(id)}" data-t="${eh(String(id))}" translate=no>${eh(n)}</small>`:''}
  window.ttlSet=id=>{const t=st();t.ttl=id||'';try{save()}catch(e){}try{onPlayer()}catch(e){}const o=document.getElementById('stv');if(o)statView()}
  let VF='all'
- window.ttlView=v=>{VF=v;const o=document.getElementById('stv');const sc=o&&o.querySelector('.panel.win')?.scrollTop;statView();const p=document.querySelector('#stv .panel.win');if(p&&sc)p.scrollTop=sc}
+ window.ttlView=v=>{VF=v;statView()}
  window.ttlSec=()=>{const t=st(),L=list(),c=cur(),open=L.filter(x=>{try{return x.ok(t)}catch(e){return 0}}),vis=x=>VF=='all'||(VF=='open')==open.includes(x)
   // 言葉の途中で折り返さない：区切りの位置だけで折り返す
   const btn=x=>{const ok=open.includes(x),on=x.id==c
@@ -92,12 +92,17 @@
   return i<0?h+ttlTag(id):h.slice(0,i+7)+ttlTag(id)+h.slice(i+7)}
  // プレイ記録：画面の横幅いっぱいに、欄を並べて表示。自分の記録では称号の欄を先頭に
  const _sv=statView
- statView=function(src,nm){_sv.apply(this,arguments)
+ statView=function(src,nm){
+  // 描き直しても、見ていた位置（スクロール）を保つ（称号を付けたときに上へ戻らないように）
+  const o0=document.getElementById('stv'),p0=o0&&o0.querySelector('.panel.win'),sc=p0?p0.scrollTop:0
+  _sv.apply(this,arguments)
   const o=document.getElementById('stv'),p=o&&o.querySelector('.panel.win');if(!p)return
+  if(sc)requestAnimationFrame(()=>{p.scrollTop=sc})
   p.classList.add('stvWide')
   const secs=[...p.children].filter(e=>e.classList&&e.classList.contains('panel'))
   if(secs.length){const g=document.createElement('div');g.className='stvGrid';secs[0].before(g);secs.forEach(e=>g.appendChild(e))
-   if(!src){const w=document.createElement('div');w.innerHTML=ttlSec();p.insertBefore(w.firstChild,g)}}}
+   if(!src){const w=document.createElement('div');w.innerHTML=ttlSec();p.insertBefore(w.firstChild,g)}}
+  if(sc)p.scrollTop=sc}
 
  // 称号の詳細：みんなの履歴の小さな称号にマウスを乗せる（スマホは長押し）と、カードと同じように詳細を出す（プレイ記録の一覧は条件が書いてあるので出さない）
  const tipHide=()=>{const d=document.getElementById('ttip');if(d)d.remove()}
