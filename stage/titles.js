@@ -59,7 +59,7 @@
   ['frz3',2,'冷え冷えで草','1回の戦闘で3回氷結する',t=>!!(t.ach||{}).frz3],
   ['daikyo',5,'大凶','HPが満タンの状態から、敵のクリティカル1発で倒れる',t=>!!(t.ach||{}).daikyo],
   ['lv99',10,'カンスト','レベル50になる',t=>N(t.mlv)>=50],
-  ['meiwaku',1,'迷惑客','ショップで一度も買わずに店を出る',t=>!!(t.ach||{}).meiwaku],
+  ['meiwaku',1,'迷惑客','ショップで何も買わずに店を出て、もう一度入らずに次の階へ進む',t=>!!(t.ach||{}).meiwaku],
   ['vill',1,'村人','1階で負ける',t=>!!(t.ach||{}).vill],
   ['gold10k',4,'大富豪','所持金10000G以上で冒険を終える',t=>N(t.mg)>=10000],
   ['boss500',8,'覇王討伐者','ボスを合計500回倒す',t=>sum(t.bk)>=500],
@@ -104,7 +104,10 @@
  try{const _r=recStat;recStat=function(win){try{if(G&&!G.sim&&!window.TUT){const t=ST();if(N(G.gold)>N(t.mg))t.mg=N(G.gold);if(!win&&N(G.floor)<=1){t.ach=t.ach||{};t.ach.vill=1}}}catch(e){}return _r.apply(this,arguments)}}catch(e){}
  // ショップ：買ったかどうか（カード・回復・アクセサリー）と、買わずに出たか
  try{const _y=yes;yes=function(){const g0=G&&G.gold;const r=_y.apply(this,arguments);try{if(G&&G.shop&&N(G.gold)<N(g0))G.shop.__bought=1}catch(e){}return r}}catch(e){}
- try{const _l=leaveShop;leaveShop=function(){try{if(G&&G.shop&&!G.shop.bye&&!G.shop.__bought&&!G.sim&&!window.TUT){const t=ST();t.ach=t.ach||{};t.ach.meiwaku=1}}catch(e){}return _l.apply(this,arguments)}}catch(e){}
+ // 迷惑客：何も買わずに店を出て、もう一度入らずに次の階へ進んだら
+ try{const _l=leaveShop;leaveShop=function(){try{if(G&&G.shop&&!G.shop.bye&&!G.sim&&!window.TUT)G.__mw=G.shop.__bought?0:N(G.floor)}catch(e){}return _l.apply(this,arguments)}}catch(e){}
+ try{const _s=shopS;shopS=function(){try{if(G&&G.__mw&&G.shop&&!G.shop.bye)G.__mw=0}catch(e){}return _s.apply(this,arguments)}}catch(e){}
+ try{const _f=floor;floor=function(){try{if(G&&G.__mw&&N(G.floor)>G.__mw){if(!G.sim&&!window.TUT){const t=ST();t.ach=t.ach||{};t.ach.meiwaku=1}G.__mw=0}}catch(e){}return _f.apply(this,arguments)}}catch(e){}
  const wb=s=>eh(s).replace(/(の|で|を|に|以内に)(?=[^<])/g,'$1<wbr>')
  const byId=id=>list().find(x=>x.id==id)
  const name=id=>{const x=id&&byId(String(id));return x?x.n:''}
