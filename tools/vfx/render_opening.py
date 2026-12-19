@@ -33,9 +33,9 @@ track+=[('se_slash',D(6)+.85,.7,.8,0),('se_crit',D(6)+.9,.7,.8,0),('se_bolt',D(7
 track+=[('se_grv2',D(9),.5,1.5,0),('se_brk',D(9)+.2,.6,.6,0),('se_roar',D(10),.8,2,0),('se_brk',D(10),.6,.6,0)]+[(('se_heal2' if i==2 else 'se_slash'),D(11)+i*BAR/2+(.0 if i==2 else .18),.65,.6,0) for i in range(4)]
 track+=[('se_cutin2',D(13)+i*BAR,.4,.6,0) for i in range(4)]+[(('se_heal2' if i==3 else 'se_crit'),D(13)+i*BAR+.62,.6,.7,0) for i in range(4)]
 track+=[('se_pray2',D(17),.5,1.3,0),('se_bup',D(18)+.4,.5,1,0)]
-track+=[('se_cutin2',D(19),.5,2,0),('se_lvup',D(19)+.2,.5,2,0),('title',D(19)+.1,.5,30-D(19),0)]
-WH=[D(2),D(3),D(4),D(5),D(6),D(7),D(8),D(13),D(14),D(15),D(16)]
-track+=[('se_whiff2',c-.12,.55,.26,0) for c in WH]+[('se_cutin2',.05,.35,1.3,0),('se_whiff2',D(1)-.1,.5,.26,0)]
+track+=[('title',D(19)+.1,.4,30-D(19),0)]  # the logo comes in quietly
+WH=[D(2),D(6),D(13)]  # whooshes only where a section starts
+track+=[('se_whiff2',c-.12,.55,.26,0) for c in WH]+[('se_cutin2',.05,.35,1.3,0)]
 # Sounds named "cdf:<name>" come from Conte de Fees (https://conte-de-fees.com, commercial use OK, no credit needed).
 # Its terms forbid redistributing the sound files, so they are cached outside the repo and only mixed into the video.
 import os,urllib.request
