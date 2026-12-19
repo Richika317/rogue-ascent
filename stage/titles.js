@@ -7,7 +7,8 @@
  const M=60,cl=t=>sum(t.cw),bs=t=>N(t.best),fast=m=>t=>bs(t)>0&&bs(t)<=m*M
  const pk=(t,k)=>N((t.fc||{})[k])
  // [id, 格(1銅〜10オリハルコン), 名前, 条件, 判定]
- const FIX=[
+ const _chU=()=>typeof SV=='undefined'?0:Object.keys(CH).filter(k=>CH[k].c&&(SV.ch||[]).includes(k)).length;
+const FIX=[
   ['clr1',2,'はじめての踏破','100階を1回踏破する',t=>cl(t)>=1],
   ['clr5',3,'踏破の心得','100階を5回踏破する',t=>cl(t)>=5],
   ['clr10',4,'踏破の常連','100階を10回踏破する',t=>cl(t)>=10],
@@ -60,6 +61,9 @@
   ['daikyo',5,'大凶','HPが満タンの状態から、敵のクリティカル1発で倒れる',t=>!!(t.ach||{}).daikyo],
   ['lv99',10,'カンスト','レベル50になる',t=>N(t.mlv)>=50],
   ['meiwaku',1,'迷惑客','ショップで何も買わずに次の階へ進む',t=>!!(t.ach||{}).meiwaku],
+  ['tut',1,'旅の始まり','チュートリアルをクリアする',t=>!!(typeof SV!='undefined'&&SV.tutDone)],
+  ['chu5',2,'頼れる仲間たち','奇跡の石でキャラを5人開放する',t=>_chU()>=5],
+  ['chu10',3,'大所帯','奇跡の石でキャラを10人開放する',t=>_chU()>=10],
   ['vill',1,'村人','1階で負ける',t=>!!(t.ach||{}).vill],
   ['lordl',4,'登頂失敗','迷宮の主に負ける',t=>!!(t.ach||{}).lordl],
   ['uqlose',1,'想定外','ユニークに負ける',t=>!!(t.ach||{}).uqlose],

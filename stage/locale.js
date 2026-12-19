@@ -503,6 +503,12 @@ window.stageText+='\n'+`累計人気|All-time likes|累计人气|누적 인기
 ラスボス|Final Boss|最终首领|라스트 보스
 まぬけ|Butterfingers|冒失鬼|얼간이
 迷惑客|Window Shopper|麻烦顾客|민폐 손님
+旅の始まり|Journey Begins|旅程的开始|여정의 시작
+チュートリアルをクリアする|Clear the tutorial|完成教程|튜토리얼을 클리어하기
+頼れる仲間たち|Trusted Companions|可靠的伙伴|믿음직한 동료들
+奇跡の石でキャラを5人開放する|Unlock 5 characters with Miracle Stones|用奇迹之石解锁5名角色|기적의 돌로 캐릭터 5명 개방
+大所帯|Full House|大家庭|대가족
+奇跡の石でキャラを10人開放する|Unlock 10 characters with Miracle Stones|用奇迹之石解锁10名角色|기적의 돌로 캐릭터 10명 개방
 村人|Villager|村民|마을 사람
 登頂失敗|Failed at the Summit|登顶失败|등정 실패
 想定外|Unexpected|意料之外|예상 밖
