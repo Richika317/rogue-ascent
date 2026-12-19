@@ -51,9 +51,11 @@ def src(n):
  if not f.exists():f.write_bytes(base64.b64decode(Path('audio/'+n+'.js').read_text().split('"')[1]))
  return f
 cmd=['ffmpeg','-loglevel','error','-y','-i',str(tmp/'v.mp4')];fl=[]
+SPEED={'se_whiff2':1.6}  # play these faster (and higher)
 for i,(n,at,vol,dur,off) in enumerate(track,1):
  cmd+=['-i',str(src(n))]
  fade=min(.6,dur*.3) if n in('battle','title') else dur*.2
- fl.append(f'[{i}:a]aresample=44100,atrim=start={off}:duration={dur},asetpts=PTS-STARTPTS,afade=t=out:st={dur-fade}:d={fade},volume={vol},adelay={int(at*1000)}:all=1[a{i}]')
+ sp=SPEED.get(n,1);rate=f'asetrate={int(44100*sp)},' if sp!=1 else ''
+ fl.append(f'[{i}:a]aresample=44100,{rate}aresample=44100,atrim=start={off}:duration={dur},asetpts=PTS-STARTPTS,afade=t=out:st={dur-fade}:d={fade},volume={vol},adelay={int(at*1000)}:all=1[a{i}]')
 fl.append(''.join('[a%d]'%(i+1) for i in range(len(track)))+f'amix=inputs={len(track)}:normalize=0,alimiter=limit=0.91,apad=whole_dur=30[out]')
 subprocess.run(cmd+['-filter_complex',';'.join(fl),'-map','0:v','-map','[out]','-t','30','-c:v','copy','-c:a','aac','-b:a','160k','-movflags','+faststart','stage/opening.mp4'],check=True)
