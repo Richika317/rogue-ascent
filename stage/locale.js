@@ -515,7 +515,7 @@ window.stageText+='\n'+`累計人気|All-time likes|累计人气|누적 인기
 1回の戦闘で3回眠る|Fall asleep 3 times in one battle|一场战斗中睡眠3次|한 전투에서 수면 3회
 1回の戦闘で3回氷結する|Get frozen 3 times in one battle|一场战斗中冰冻3次|한 전투에서 빙결 3회
 HPが満タンの状態から、敵のクリティカル1発で倒れる|Fall to one enemy critical hit from full HP|满血被敌人一次暴击击倒|HP가 가득 찬 상태에서 적의 치명타 한 방에 쓰러지기
-レベル99になる|Reach level 99|达到99级|레벨 99 달성
+レベル50になる|Reach level 50|达到50级|레벨 50 달성
 手札をうっかり合計10枚使う|Accidentally use 10 cards in total|累计不小心使用手牌10张|실수로 손패를 총 10장 사용
 狂乱を制す者|Master of Frenzy|制伏狂乱者|광란을 다스리는 자
 ボスを合計500回倒す|Defeat bosses 500 times in total|累计击败首领500次|보스를 총 500회 격파
