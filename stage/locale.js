@@ -491,6 +491,10 @@ window.stageText+='\n'+`累計人気|All-time likes|累计人气|누적 인기
 宿の常連|Inn Regular|旅店常客|여관 단골
 祈りの人|Devout|祈祷之人|기도하는 자
 宝箱ハンター|Chest Hunter|宝箱猎人|보물상자 헌터
+神速の踏破者|Godspeed Runner|神速通关者|신속의 답파자
+伝説の踏破者|Legendary Climber|传说通关者|전설의 답파자
+30分以内に踏破する|Clear within 30 minutes|30分钟内通关|30분 이내에 클리어
+100階を100回踏破する|Clear floor 100 a hundred times|通关100层100次|100층을 100회 클리어
 100階を1回踏破する|Clear floor 100 once|通关100层1次|100층을 1회 클리어
 100階を10回踏破する|Clear floor 100 ten times|通关100层10次|100층을 10회 클리어
 100階を30回踏破する|Clear floor 100 thirty times|通关100层30次|100층을 30회 클리어

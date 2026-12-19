@@ -6,18 +6,20 @@
  const H=3600
  const FIX=[
   ['clr1',2,'はじめての踏破','100階を1回踏破する',t=>sum(t.cw)>=1],
-  ['clr10',3,'踏破の常連','100階を10回踏破する',t=>sum(t.cw)>=10],
-  ['clr30',5,'迷宮の覇者','100階を30回踏破する',t=>sum(t.cw)>=30],
-  ['allch',6,'万の運命を越えし者','12人全員で100階を踏破する',t=>Object.keys(CH).every(k=>N((t.cw||{})[k])>0)],
-  ['spd60',3,'疾風の踏破者','1時間以内に踏破する',t=>N(t.best)>0&&N(t.best)<=H],
-  ['spd40',4,'迅雷の踏破者','40分以内に踏破する',t=>N(t.best)>0&&N(t.best)<=40*60],
-  ['dmg1k',2,'一撃必殺','1回の攻撃で1000ダメージを与える',t=>N(t.md)>=1000],
-  ['dmg5k',4,'破壊の化身','1回の攻撃で5000ダメージを与える',t=>N(t.md)>=5000],
-  ['boss50',2,'ボスハンター','ボスを合計50回倒す',t=>sum(t.bk)>=50],
-  ['uniq10',1,'ユニーク狩り','ユニークを合計10回倒す',t=>N(t.mk)>=10],
+  ['clr10',4,'踏破の常連','100階を10回踏破する',t=>sum(t.cw)>=10],
+  ['clr30',8,'迷宮の覇者','100階を30回踏破する',t=>sum(t.cw)>=30],
+  ['allch',9,'万の運命を越えし者','12人全員で100階を踏破する',t=>Object.keys(CH).every(k=>N((t.cw||{})[k])>0)],
+  ['spd60',5,'疾風の踏破者','1時間以内に踏破する',t=>N(t.best)>0&&N(t.best)<=H],
+  ['spd40',7,'迅雷の踏破者','40分以内に踏破する',t=>N(t.best)>0&&N(t.best)<=40*60],
+  ['spd30',9,'神速の踏破者','30分以内に踏破する',t=>N(t.best)>0&&N(t.best)<=30*60],
+  ['clr100',10,'伝説の踏破者','100階を100回踏破する',t=>sum(t.cw)>=100],
+  ['dmg1k',3,'一撃必殺','1回の攻撃で1000ダメージを与える',t=>N(t.md)>=1000],
+  ['dmg5k',6,'破壊の化身','1回の攻撃で5000ダメージを与える',t=>N(t.md)>=5000],
+  ['boss50',3,'ボスハンター','ボスを合計50回倒す',t=>sum(t.bk)>=50],
+  ['uniq10',2,'ユニーク狩り','ユニークを合計10回倒す',t=>N(t.mk)>=10],
   ['run100',2,'不屈の冒険者','冒険を100回終える',t=>sum(t.cr)>=100],
   ['pt10',1,'冒険好き','合計10時間遊ぶ',t=>N(t.pt)>=10*H],
-  ['pt50',3,'迷宮の住人','合計50時間遊ぶ',t=>N(t.pt)>=50*H],
+  ['pt50',4,'迷宮の住人','合計50時間遊ぶ',t=>N(t.pt)>=50*H],
   ['inn50',1,'宿の常連','宿に50回泊まる',t=>N((t.fc||{}).i)>=50],
   ['pray50',1,'祈りの人','50回祈る',t=>N((t.fc||{}).p)>=50],
   ['chest50',1,'宝箱ハンター','宝箱を50回開ける',t=>N((t.fc||{}).c)>=50]
@@ -25,7 +27,7 @@
  const list=()=>FIX.map(([id,r,n,d,ok])=>({id,r,n,d,ok})).concat(Object.keys(CH).filter(k=>CH[k]&&CH[k].n).map(k=>({id:'ch_'+k,r:2,n:CH[k].n+'の使い手',d:CH[k].n+'で100階を踏破する',ok:t=>N((t.cw||{})[k])>0})))
  const byId=id=>list().find(x=>x.id==id)
  const name=id=>{const x=id&&byId(String(id));return x?x.n:''}
- const RK=['','bronze','silver','gold','amethyst','platinum','diamond'],RN=['','銅','銀','金','アメジスト','プラチナ','ダイヤ']
+ const RK=['','bronze','silver','gold','jade','sapphire','ruby','amethyst','platinum','diamond','orichalcum'],RN=['','銅','銀','金','翡翠','サファイア','ルビー','アメジスト','プラチナ','ダイヤ','オリハルコン']
  const rk=id=>{const x=id&&byId(String(id));return x?RK[x.r]||'bronze':''}
  const cur=()=>{const t=st(),x=byId(t.ttl);if(!x)return'';try{return x.ok(t)?x.id:''}catch(e){return''}}
  window.TTL={list,name,cur,rk}
@@ -71,12 +73,20 @@
 .t-bronze{--tb:#d79a66;--tc:#fff2e4;--tg:linear-gradient(135deg,#6e3f1f,#b8794a 45%,#7a4724)}
 .t-silver{--tb:#c9d0d8;--tc:#1d232b;--tg:linear-gradient(135deg,#737b86,#c9d0d8 45%,#858e99)}
 .t-gold{--tb:#fff1a8;--tc:#3a2600;--tg:linear-gradient(135deg,#a8780e,#ffe27a 45%,#c9950f);--tx:0 0 6px rgba(255,210,80,.55)}
+.t-jade{--tb:#9ff0c4;--tc:#fff;--tg:linear-gradient(135deg,#0f5a3a,#3fbf82 45%,#167048);--tx:0 0 7px rgba(80,220,150,.6)}
+.t-sapphire{--tb:#9fd0ff;--tc:#fff;--tg:linear-gradient(135deg,#0b2f78,#3d8cff 45%,#123f9a);--tx:0 0 8px rgba(70,150,255,.7)}
+.t-ruby{--tb:#ffb3c0;--tc:#fff;--tg:linear-gradient(135deg,#6e0a1e,#ff3d5e 45%,#8f1029);--tx:0 0 9px rgba(255,60,95,.75);animation:ttlPulse 2.4s ease-in-out infinite}
+.t-orichalcum{--tb:#fff2b0;--tc:#3a1a00;--tg:linear-gradient(120deg,#ffcf4a,#ff8a3d 15%,#ff5fa2 30%,#b77bff 45%,#5fd4ff 60%,#7dffb0 75%,#ffe36b 90%,#ffcf4a);--tx:0 0 10px rgba(255,200,90,.95),0 0 22px rgba(255,120,200,.6),0 0 34px rgba(120,200,255,.45);background-size:400% 100%!important;animation:ttlIri 3s linear infinite,ttlPulse 1.6s ease-in-out infinite;font-weight:900}
+.t-orichalcum::after{content:'✦';position:absolute;right:3px;top:0;font-size:10px;color:#fff;text-shadow:0 0 6px #fff;animation:ttlTw 1.2s ease-in-out infinite;pointer-events:none}
+.ttlB.on.t-orichalcum::after{content:'装備中';font-size:10px;top:auto;text-shadow:none;animation:none}
 .t-amethyst{--tb:#e2c4ff;--tc:#fff;--tg:linear-gradient(135deg,#3f1670,#a56bf5 45%,#5a2399);--tx:0 0 8px rgba(176,110,255,.7)}
 .t-platinum{--tb:#fff;--tc:#13314a;--tg:linear-gradient(135deg,#bfe3ff,#ffffff 38%,#e3f3ff 55%,#a9d4f5);--tx:0 0 0 1px #7fc4f2,0 0 12px rgba(150,215,255,.95)}
 .t-diamond{--tb:#fff;--tc:#0f1e33;--tg:linear-gradient(120deg,#9ff3ff,#ffffff 20%,#ffc6f3 40%,#c7d5ff 60%,#fff7c2 80%,#9ff3ff);--tx:0 0 12px rgba(160,240,255,.9),0 0 22px rgba(255,170,240,.5);background-size:300% 100%!important;animation:ttlIri 4s linear infinite}
-.t-platinum::before,.t-diamond::before{content:'';position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.85),transparent);transform:skewX(-20deg);animation:ttlShine 2.6s ease-in-out infinite;pointer-events:none}
+.t-platinum::before,.t-diamond::before,.t-orichalcum::before{content:'';position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.85),transparent);transform:skewX(-20deg);animation:ttlShine 2.6s ease-in-out infinite;pointer-events:none}
 .t-diamond::before{animation-duration:1.8s}
-.ttlB.lock::before{display:none}.ttlB.lock{animation:none}
+.ttlB.lock::before,.ttlB.lock::after{display:none}.ttlB.lock{animation:none}
+@keyframes ttlPulse{50%{filter:brightness(1.18)}}
+@keyframes ttlTw{50%{opacity:.2;transform:scale(.6)}}
 @keyframes ttlShine{0%{left:-60%}60%,100%{left:130%}}
 @keyframes ttlIri{to{background-position:300% 0}}`
  document.head.appendChild(css)
