@@ -4,7 +4,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <script src="config.js"></script>
 <script src="services.js"></script>
-<script defer src="stage/usability.js?v=948"></script><script defer src="stage/comeback.js?v=977"></script><script defer src="stage/titles.js?v=982ze"></script><link rel="stylesheet" href="stage/game.css?v=975"><script src="stage/locale.js?v=982c"></script><script src="stage/encounters.js?v=973"></script><script src="stage/supplement.js?v=973"></script><script src="stage/game.js?v=973"></script><script src="stage/profile.js?v=973"></script><script src="stage/patch-notes.js?v=975"></script><script src="stage/details.js?v=973"></script><script src="stage/boot.js?v=975"></script><script src="stage/intro.js?v=975"></script><script src="stage/cards.js?v=960"></script><script src="stage/refuge.js?v=975"></script><script src="stage/hand.js?v=948"></script><script src="stage/gauges.js?v=948"></script><script src="stage/defeat.js?v=948"></script><script src="stage/debug.js?v=948"></script>
+<script defer src="stage/usability.js?v=948"></script><script defer src="stage/comeback.js?v=977"></script><script defer src="stage/titles.js?v=982ze"></script><link rel="stylesheet" href="stage/game.css?v=975"><script src="stage/locale.js?v=982c"></script><script src="stage/encounters.js?v=973"></script><script src="stage/supplement.js?v=973"></script><script src="stage/game.js?v=973"></script><script src="stage/profile.js?v=973"></script><script src="stage/patch-notes.js?v=975"></script><script src="stage/details.js?v=973"></script><script src="stage/boot.js?v=975"></script><script src="stage/intro.js?v=975"></script><script src="stage/cards.js?v=986"></script><script src="stage/refuge.js?v=975"></script><script src="stage/hand.js?v=948"></script><script src="stage/gauges.js?v=948"></script><script src="stage/defeat.js?v=948"></script><script src="stage/debug.js?v=948"></script>
 <meta name="theme-color" content="#0f1722">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1655,6 +1655,8 @@ html.vport .rwwin>.rwtop{align-self:stretch;width:100%}
 .ccbig{position:fixed;z-index:60;transform:translate(-50%,-50%);font-weight:900;font-size:clamp(22px,calc(6*var(--vh)),44px);white-space:normal;width:max-content;max-width:94%;text-align:center;line-height:1.2;pointer-events:none;text-shadow:0 0 3px #000,0 0 3px #000,0 2px 8px rgba(0,0,0,.8),0 0 18px currentColor;animation:ccbig 1.6s ease-out forwards}
 @keyframes ccbig{0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}15%{opacity:1;transform:translate(-50%,-50%) scale(1.25)}28%{transform:translate(-50%,-50%) scale(1)}75%{opacity:1}100%{opacity:0;transform:translate(-50%,-70%) scale(1)}}
 
+/* 使えないスペシャル（光る演出の filter が暗転を上書きしていた）も、最初から暗くする */
+.card2.spg.nomp{animation:none!important;filter:grayscale(.85) brightness(.6)!important}
 /* MPが足りないカードは、マウスを乗せても明るくしない */
 html .hand .card2.nomp:hover,html .card2.nomp[tabindex]:hover,html .arena .hand .card2.nomp:hover{filter:grayscale(.85) brightness(.6)!important;cursor:not-allowed}
 
@@ -2182,22 +2184,22 @@ const formHP=name=>BFX[name];
 const bossTotHP=(fz,d,one,raw)=>{const i=Math.max(0,Math.min(9,Math.round(fz/10)-1)),n=BOSS[i][0];if(!raw&&BFX[n]){const L=formHP(n);return one?L[0]:L.reduce((a,b)=>a+b,0)}const fr=BF[n],sm=!fr||fr.length<2?1:fr.length>2?3.7:2.5,hx=Math.round(BHPT[i]/sm),hy=Math.round(hx*BHPM(fz,n)),fs=fr?fr.length:1;if(one)return hy;let t=hy;for(let k=1;k<fs;k++)t+=Math.round(hy*FHM(n,k,fs));return t};
 /* ユニークは同一フィールドの通常敵平均の4.5倍、次ボス初形態が上限 */
 const miniHP=f=>uniqueHealth(f,G.d,G.loc)
-// 各ボスの通常枠は各10枚。専用技3枚と重力2枚は別枠。
+// 各ボスの通常枠は10枚前後（v986 から闇の騎士・雷獣は11枚、迷宮の主は13枚）。「id+数字」は強化（★）。専用技3枚と重力2枚は別枠。
 const firstBossDecks={
  'ゴーレム':'a2 a2 a2 a3 a3 d1 d1 a1 du1 a1',
  'オークキング':'a1 a2 a2 a3 a8 a8 a12 a10 ap1 d1',
  '炎竜':'a4 a4 a4 a11 a11 a11 a7 h1 d2 mu1',
  '骸骨王':'a7 a7 a7 a10 a11 a6 po1 sl1 d2 h1',
- '闇の騎士':'po2 a6 a3 a3 a2 a7 a12 d2 d1 ap1',
- '氷の女王':'fz1 a16 a16 a2 a6 a3 dn1 d2 w1 h1',
- '雷獣':'pa1 a5 a5 a1 a10 a10 a13 a24 ap1 d1',
- '堕天使長':'a10 a11 a5 a24 a6 a1 dn1 po1 h1 d1',
- '魔王の影':'a10 a4 a11 a9 a16 a25 a5 dn1 d1 h1',
- '迷宮の主':'a25 a24 a10 a11 a9 a6 d1 d1 h1 du2'
+ '闇の騎士':'po2 a6 a25 a25 a10 a7 a12 d2 d1 ap1 dn1',
+ '氷の女王':'fz1 a16 a16 a10 a6 dn1+3 dn1 d2 w1 h1',
+ '雷獣':'pa1 a5 a5 a1 a10 a10 a13 a24 ap1 d1 dn1+2',
+ '堕天使長':'a10 a11 a5 a24 a6 a16 dn1 po2+3 h1 d1',
+ '魔王の影':'po2+3 a4 a11 a9 a16 a25 a5 dn1+3 d1 h1',
+ '迷宮の主':'a25 c1 po2+3 a9 a6 d1 d1 h1 du2 pa1 fz1 sl1 dn1+3'
 };
 function mkEnemy(boss,mini){const f0=G.floor,m=boss?1.3:G.loc.m;
  const[n,e,sc]=mini?(()=>{const q=pick(MINI.filter(x=>x[3]==G.loc.n));return[q[0],q[1],q[2]]})():boss?BOSS[f0/10-1]:monPick(G.loc.en,f0),pf=monP(n),f=boss||mini?f0:fEff(n,f0),s=(1+f*.045)*m,mt=Math.max(mini?2:1,1+(f>=30?1:0)+(f>=65?1:0)),forced=boss&&fixedCards[n],preset=boss&&firstBossDecks[n]?.split(" "),w=preset||royalPool(n,mt).filter(id=>id!==forced);
- const k=boss?1+((1+(f+1)*.045)*m-1)*.5*1.3:1+(s-1)*.5,stI=boss?[]:shuf([3,4,5,6,7,8,9]).slice(0,3),deck=Array.from({length:10},(_,qi)=>{const id=preset?preset[qi]:forced&&!qi?forced:pick(w),sj=stI.indexOf(qi),fid=forced&&!qi?forced+"+3":sj>=0?id+'+'+(sj+1):id;const _c={...mk(fid,k,1),mp:MG.includes(id)?Math.ceil((MPC[id]||0)*1.5):(MPC[id]||0)};return _c}),hp=Math.round((18*s+f*2)*(boss?2.5:1)*pf[0]);
+ const k=boss?1+((1+(f+1)*.045)*m-1)*.5*1.3:1+(s-1)*.5,stI=boss?[]:shuf([3,4,5,6,7,8,9]).slice(0,3),deck=Array.from({length:preset?preset.length:10},(_,qi)=>{const id0=preset?preset[qi]:forced&&!qi?forced:pick(w),id=String(id0).split('+')[0],sj=stI.indexOf(qi),fid=forced&&!qi?forced+"+3":sj>=0?id+'+'+(sj+1):id0;const _c={...mk(fid,k,1),...(id==='dn1'&&preset&&/\+\d/.test(id0)?{m:MTB.dn1[Math.min(3,+String(id0).split('+')[1]||0)]}:{}),mp:MG.includes(id)?Math.ceil((MPC[id]||0)*1.5):(MPC[id]||0)};return _c}),hp=Math.round((18*s+f*2)*(boss?2.5:1)*pf[0]);
  const mp=ENEMY_MP_MULTIPLIER*Math.round(emp(f,boss)*pf[1]*k);{const df=(boss||mini)?BKN(f0,G.d,G.loc)/k:1;if(df!=1)deck.forEach(c=>{if(c.v)c.v=Math.max(1,Math.round(c.v*df))});deck.forEach(c=>{c.fm=Math.round(k*df*100)})}if(boss)deck.push(bspCard(f/10-1,k));else if(mini)deck.push(bspCard(MSP[n],1+(k-1)*.6));if(boss||mini)for(const i of royalIDs[n])deck.push(bspCard(i,mini?1+(k-1)*.6:k));{const ef=f,el=[8,25,45,65,85].map((x,i)=>ef>=x?i+1:0).filter(Boolean),gp=pf[1]>=1.5?.8:pf[1]>=1?.4:pf[1]>=.7?.15:.05;/* ボスはデッキ10枚とは別に、グラビティを必ず2枚持つ（迷宮の主は1枚がⅤ） */if(boss){const L=el.length?el:[1],g=[0,1].map(()=>gcard(Math.random()<.5?L[L.length-1]:pick(L)));if(n=='迷宮の主')g[0]=gcard(5);deck.push(...g)}else if(mini){/* ユニークはデッキ10枚とは別に、グラビティを必ず1枚持つ */const L=el.length?el:[1];deck.push(gcard(Math.random()<.5?L[L.length-1]:pick(L)))}else if(el.length&&Math.random()<gp){const lv=Math.random()<.5?el[el.length-1]:pick(el);deck[1]=gcard(lv)}}const szf=boss||mini?1:monSz(n);const fm=boss?BF[n]:null,hf=bossHF(n),hpx=boss&&BHP[n]?(()=>{const fr=BF[n],sm=!fr||fr.length<2?1:fr.length>2?3.7:2.5;return Math.round(BHPT[Math.max(0,Math.min(9,Math.round(f0/10)-1))]/sm)})():Math.round((f0>50?1.2:1)*(boss?1.3:1)*(boss&&BHP[n]?bossHP0(n,G.d):Math.max(1,Math.round(hp*hf*(mini?MHPf(f0)*1.5:1)*(boss?2:1)*Math.min(.9,.5+.4*(Math.max(1,f0)-1)/49)))));const hpy=boss?(BFX[n]?formHP(n)[0]:Math.round(hpx*BHPM(f0,n))):mini?miniHP(f0):hpx;return{mini:mini?1:0,n:n+(boss?'【ボス】':mini?'【ユニーク】':''),bn:n,e:fm?'img:'+fm[0][0]:e,sc:fm?fm[0][1]:(sc||1)*szf,hp:hpy,max:hpy,hp0:hpy,mp0:mp,deck,deck0:deck,s,boss,mp,mpm:mp,spn:0,forms:fm&&fm.length>1?fm:null,fi:0}}
 const BSPC=[
  {handLoss:1,n:'オーバーナックル',e:'🪨',v:50,fixed:1,hits:1,acc:30,ct:5,d:'渾身の拳'},
@@ -2210,7 +2212,7 @@ const BSPC=[
  {n:'堕天の審判',e:'🪽',v:16,hits:3,st:'poison',p:100,pw:6,ct:6,d:'闇と光の裁き　100%で毒を与える'},
  {n:'深淵の侵食',e:'🌑',v:24,drain:1,st:'atkdown',p:100,ct:7,d:'深淵が体を蝕み、攻撃力を下げて生気を吸う'},
  {handLoss:2,n:'大地崩壊',e:'👁️',v:44,pierce:1,mp:25,ct:8,d:'大地を崩す迷宮の主の奥義　防御を無視する'}];
-const bspTx=(c,v)=>{const s=[];if(c.handLoss)s.push('次の手札−'+c.handLoss+'（1ターン）');if(c.blk)s.push('盾＋'+c.blk);if(c.desc)s.push(c.desc);s.push(`${c.mg?'魔法':'物理'}${v}ダメージ${c.hits>1?'×'+c.hits+'回':''}`);if(c.pierce)s.push('防御を無視する');if(c.drain)s.push('与えたダメージの半分を回復する');const st=c.st,p=c.p||0;if(st=='poison')s.push(`${p}%で毒にする（毒${c.pw||0}）`);else if(st=='atkdown')s.push(`相手の攻撃力を${Math.max(3,Math.round(v*.4))}下げる（3回行動するまで）`);else if(st=='para')s.push(`${p}%で麻痺させる`);else if(st=='freeze')s.push(`${p}%で凍らせる`);else if(st=='sleep')s.push(`${p}%で眠らせる`);if(c.acc)s.push(`命中率 ${c.acc}%`);if(c.mp)s.push(`消費MP ${c.mp}`);s.push(`CT ${c.ct}秒`);return s};
+const bspTx=(c,v)=>{const s=[];if(c.handLoss)s.push('次の手札−'+c.handLoss+'（1ターン）');if(c.blk)s.push('盾＋'+c.blk);if(c.desc)s.push(c.desc);s.push(`${c.mg?'魔法':'物理'}${v}ダメージ${c.hits>1?'×'+c.hits+'回':''}`);if(c.pierce)s.push('防御を無視する');if(c.drain)s.push('与えたダメージの半分を回復する');const st=c.st,p=c.p||0;if(st=='poison')s.push(`${p}%で毒にする（毒${c.pw||0}）`);else if(st=='atkdown')s.push(`相手の攻撃力を${Math.max(3,Math.round(v*.4))}下げる（2回行動するまで）`);else if(st=='para')s.push(`${p}%で麻痺させる`);else if(st=='freeze')s.push(`${p}%で凍らせる`);else if(st=='sleep')s.push(`${p}%で眠らせる`);if(c.acc)s.push(`命中率 ${c.acc}%`);if(c.mp)s.push(`消費MP ${c.mp}`);s.push(`CT ${c.ct}秒`);return s};
 const bspCard=(i,k)=>{const b=BSPC[i];return{eC:1,fm:Math.abs(k-1)>.005?+(+k).toFixed(2):0,id:'bsp'+i,fid:'bsp'+i,n:b.n,handLoss:b.handLoss||0,blk:b.armor?Math.round(b.v*k*.45):0,bn:b.owner|| (i<10?BOSS[i][0]:(MINI[i-10]?MINI[i-10][0]:'')),t:'bsp',bsp:1,e:b.e,v:b.fixed?b.v:Math.max(1,Math.round(b.v*k)),acc:b.acc||0,p:b.p||0,pw:b.pw?Math.max(1,Math.round(b.pw*k)):0,hits:b.hits||1,pierce:b.pierce||0,drain:b.drain||0,mg:b.mg||0,st:b.st||'',mp:b.mp||0,ct:b.ct,m:0,enh:0,desc:b.d}};
 const MINX={
 'グランドホーン':[3.8,.8,{n:'ホーンチャージ',e:'🦌',v:22,st:'atkdown',p:60,ct:5,d:'巨大な角での突進　60%で相手の攻撃力を下げる'}],
@@ -2282,7 +2284,9 @@ for(const [owner,arts] of Object.entries(royalArts)){
 const shadowBind=c=>c?.bsp&&c.n==='影縫い'
 const noEnemyCrit=c=>c.bsp&&(c.n==='大地崩壊'||c.n==='終焉の城塞')
 function enemyDraw(E){
- const c={...pickI00(E)}
+ let c={...pickI00(E)}
+ /* ボスは毒のあいだ、回復のカードが少しだけ出やすい（v986） */
+ if(E.boss&&typeof B!='undefined'&&B&&B.e===E&&B.S?.e?.poison>0&&!c.bsp&&c.t!=='grv'&&c.t!=='heal'&&c.t!=='wend'&&Math.random()<.04){const hs=E.deck.filter(x=>x.t==='heal'&&!x.bsp);if(hs.length)c={...pick(hs)}}
  if(E.bn==='魔王の影')E.shadowLock=!!shadowBind(c)
  if(c.t==='grv')E.gcd=4
  E.buffLock??={}
@@ -2398,7 +2402,7 @@ const pickI0=enemyDraw;
 const pickI00=E=>{if(E.gcd>0)E.gcd--;if(E.boss&&(E.bn||String(E.n||'')).indexOf('迷宮の主')>=0){if(E.weN==null){E.weC=0;E.weN=20+Math.floor(Math.random()*6)}E.weC++;if(E.weC>=E.weN){E.weC=0;E.weN=20+Math.floor(Math.random()*6);return WEND()}}const specials=E.deck.filter(c=>c.bsp&&!(E.shadowLock&&shadowBind(c))&&(!c.mp||c.mp<=E.mp)),bs=specials.length?pick(specials):null;if(bs&&(!bs.mp||bs.mp<=E.mp)){const hr=(E.boss||E.mini)&&E.max?E.hp/E.max:1,hm=hr<=.2?1.5:hr<.5?1.3:1;if(E.spn>=7||Math.random()<(E.forms?(E.forms.length>2?[.08,.12,.18]:[.10,.14])[E.fi||0]:.12)*hm){E.spn=0;E.ds=0;E.ld=0;return{...bs}}E.spn=(E.spn||0)+1}const DF=['def','wall','heal'];let ok=E.deck.filter(c=>!c.bsp&&!E.buffLock?.[c.t==='wall'?'defup':c.t]&&c.t!='evade'&&!(c.t=='grv'&&E.gcd>0)&&(!c.mp||E.boss||E.mini||c.mp<=E.mp)&&!(c.id=='a17'&&(E.mp||0)<10)&&!(c.t=='sbk'&&!((B&&B.e===E?B.eB:0)>=8)));{const es=B&&B.e===E&&B.S&&B.S.e;if(es){const a=ok.filter(c=>!((c.t=='atkup'&&es.atkup)||(c.t=='mgup'&&es.mgup)||(c.t=='defup'&&es.defup)));if(a.length)ok=a}}{const a=ok.filter(c=>!eCCdup(c));if(a.length)ok=a}if((E.ds||0)>=2){const a=ok.filter(c=>!DF.includes(c.t));if(a.length)ok=a}if(E.ld){const a=ok.filter(c=>c.t!='def'&&c.t!='wall');if(a.length)ok=a}if(ok.length){const q=pick(ok);E.ds=DF.includes(q.t)?(E.ds||0)+1:0;E.ld=(q.t=='def'||q.t=='wall')?1:0;return q}const b=mk('a1',1+(E.s-1)*.5*(E.boss?1.3:1),1);return{...b,mp:0}};
 /* プレイヤーがすでに麻痺・氷・睡眠なら、同じ状態異常のカードは引かない（重ならないため）。予告済みのカードも引き直す */
 const eCCdup=c=>{const k={para:'para',freeze:'frz',sleep:'slp'}[c&&c.t],p=typeof B!='undefined'&&B&&B.S&&B.S.p;return!!(k&&p&&(k=='slp'?p.slp:p[k]>0))};
-const pickI=E=>{let cur=E.nq||pickI0(E);if(eCCdup(cur))cur=pickI0(E);E.nq=pickI0(E);return cur};
+const pickI=E=>{let cur=E.nq||pickI0(E);if(eCCdup(cur))cur=pickI0(E);E.nq=pickI0(E);/* ボスはカウンターが次の次に来たら、そのあと7回はカウンターを引かない（v986） */if(E.boss&&E.nq&&E.nq.t==='ctr'){E.buffLock??={};E.buffLock.ctr=7}return cur};
 function fight(boss){const E=mkEnemy(boss);B={e:E,pB:A('guard')?8:0,eB:0,log:`${E.n}が現れた！`,busy:0,over:0};turn();dark();SE.appear();setMode(boss?'boss':'battle');needB('victory');smp('slash');smp('dodge');smp('fire');['patk','pierce','ice','icem','cast','bolt','bup','bdn','hurt','crit','dodge2','def2','heal2','app','lose2','lvup','no2','cnt','buy2','shf','grv2','drn','timeup2','door2','chest2','shopin','spsel','item2','pray2','hpup2','rest2','cutin2','whiff2','brk','evup','psn','btn','slp','coin2'].forEach(smp);B.busy=1;setTimeout(()=>{if(B)B.busy=0},900)}
 function turn(){B.hand=dealHand();B.intent=pickI(B.e);B.busy=0;bt()}
 function bt(){const E=B.e;ui(hud()+`<div class=panel><div style="text-align:center"><div style="font-size:64px;line-height:1.2">${E.e}</div><b class=k>${E.n}</b><div class="bar e"><i style="width:${E.hp/E.max*100}%"></i></div><small>HP ${E.hp}/${E.max}${B.eB?`　🛡${B.eB}`:''}</small></div>
@@ -2892,7 +2896,7 @@ function play(c,P){/* トリプルラッシュ・シールドバッシュ：HP�
     }else if(so==='atkdown'){
      if(!P&&A('nd'))r+='　攻撃ダウンを無効化した！'
      else{
-      tg.atkdown={v:Math.max(3,Math.round(c.v*.4)),n:3}
+      tg.atkdown={v:Math.max(3,Math.round(c.v*.4)),n:2}
       r+=P?`　${tn}の攻撃ダウン！`:'　攻撃力を下げられた！'
      }
     }else if(!rolledControl&&!(tg.para>0||tg.frz>0||tg.slp)){
@@ -2924,7 +2928,7 @@ function play(c,P){/* トリプルラッシュ・シールドバッシュ：HP�
  else if(c.t=='mbar'){if(P&&B){B.mbar=5+(c.enh||0)}else if(B){B.embar=5}r=P?`マジックバリア！（${5+(c.enh||0)}ターンの間、魔法で与えたダメージの1/3の防御を得る）`:'マジックバリア！（5回の行動の間、魔法で与えたダメージの1/3の防御を得る）';if(P)setTimeout(()=>popN('p','🛡 マジックバリア','#c9a0ff',0,1),250)}  else if(c.t=='mgup'){me.mgup={m:c.m,n:2};r=`魔力アップ！（魔法攻撃×${c.m}・2回まで）`}
  else if(c.t=='defup'){me.defup={v:Math.max(c.v,me.defup?me.defup.v:0),n:3};r='防御アップ！（3回攻撃を受けるまで）'}
  else if(c.t=='atkdown'&&!P&&A('nd')){B.fz=1;r='攻撃ダウンを無効化した！'}
- else if(c.t=='atkdown'){tg.atkdown={v:c.v,m:c.m||0,n:3};r=`${tn}の攻撃ダウン！（3回行動するまで）`}
+ else if(c.t=='atkdown'){tg.atkdown={v:c.v,m:c.m||0,n:2};r=`${tn}の攻撃ダウン！（2回行動するまで）`}
  else if(c.id=='iga'){me.evade={p:100,n:2,inv:1};r='無敵！（2回攻撃を受けるまで）'}
  else if(c.t=='evade'){if(me.evade)me.evade.n=3;else me.evade={p:c.p,n:3};r=`回避率${c.p}%！（3回攻撃まで）`}
  return`${nm}の「${c.n}」→ ${r}`}
@@ -2950,8 +2954,8 @@ function nextForm(){const E=B.e;B.over=1;B.lock=1;clearInterval(IV);
  const w=document.createElement('div');w.className='formfx';
  w.innerHTML=`<div class=ffo style="left:${cx}px;top:${cy}px;width:${sz}px;height:${sz}px"></div><div class=fff></div><div class=ffr style="left:${cx}px;top:${cy}px;width:${sz*.5}px;height:${sz*.5}px"></div><div class=ffr style="left:${cx}px;top:${cy}px;width:${sz*.5}px;height:${sz*.5}px;animation-delay:1.3s"></div>`+Array.from({length:30},(_,i)=>{const a=i/30*Math.PI*2+Math.random()*.3,d=sz*(.6+Math.random()*.9);return`<span class=ffp style="left:${cx}px;top:${cy}px;--dx:${Math.cos(a)*d}px;--dy:${Math.sin(a)*d}px;animation-delay:${1.15+Math.random()*.15}s"></span>`}).join('');
  document.body.appendChild(w);if(el)el.classList.add('ffg');try{SE.heal()}catch(e){}
- setTimeout(()=>{if(!B||B.e!==E)return;const fi=++E.fi,f=E.forms[fi];E.e='img:'+f[0];E.sc=f[1];E.n='【ボス】'+E.bn+'（'+FN[fi]+'）';
-  E.max=BFX[E.bn]&&BFX[E.bn][fi]?formHP(E.bn)[fi]:Math.round(E.hp0*FHM(E.bn,fi,E.forms.length));E.hp=E.max;E.mpm=Math.round(E.mp0*(1+.3*fi));E.mp=E.mpm;
+ setTimeout(()=>{if(!B||B.e!==E)return;const fi=++E.fi,f=E.forms[fi];E.e='img:'+f[0];E.sc=f[1];E.n=(E.tn||'【ボス】'+E.bn)+'（'+FN[fi]+'）';
+  E.max=BFX[E.bn]&&BFX[E.bn][fi]?Math.round(formHP(E.bn)[fi]*(E.trh||1)):Math.round(E.hp0*FHM(E.bn,fi,E.forms.length));E.hp=E.max;E.mpm=Math.round(E.mp0*(1+.3*fi));E.mp=E.mpm;
   E.deck=E.deck0.map(c=>({...c}));{const pz=B.S.e.poison||0;B.S.e=nS();B.S.e.poison=Math.floor(pz/2)}B.dead=0;
   // 形態移行で予告が破棄されたら、実際の直前の行動を基準にする。
   if(E.bn==='魔王の影')E.shadowLock=!!E.lastShadow
@@ -3512,7 +3516,7 @@ function cdesc0(c,v){const t=c.t,s=[];
  else if(t=='sleep')s.push('35%の確率で相手を眠らせる　眠っている間は毎ターンHPが1%回復するが、受けるダメージは2倍になる　攻撃されると起き、カードを選ぶときにも30%で起きる（5回続けて起きられなければ次で必ず起きる）');
  else if(t=='atkup')s.push(c.m?`自分が物理攻撃を2回するまで、物理攻撃のダメージが${c.m}倍になる　魔法攻撃には効かない　重ねがけはできず、もう一度使うと2回に戻る`:`自分が物理攻撃を2回するまで、物理攻撃が+${v}される　魔法攻撃には効かない　重ねがけはできず、もう一度使うと2回に戻る`);
  else if(t=='mbar')s.push(`${5+(c.enh||0)}ターンの間、魔法で与えたダメージの3分の1の防御を得る　強化するたび1ターンずつ伸びる`);  else if(t=='mgup')s.push(`自分が魔法攻撃を2回するまで、魔法攻撃のダメージが${c.m}倍になる　物理攻撃には効かない　重ねがけはできず、もう一度使うと2回に戻る`);
- else if(t=='atkdown')s.push(c.m?`相手が3回行動するまで、相手の攻撃のダメージが${c.m}倍になる　重ねがけはできず、もう一度使うと3回に戻る`:`相手が3回行動するまで、相手の攻撃が-${v}される　重ねがけはできず、もう一度使うと3回に戻る`);
+ else if(t=='atkdown')s.push(c.m?`相手が2回行動するまで、相手の攻撃のダメージが${c.m}倍になる　重ねがけはできず、もう一度使うと2回に戻る`:`相手が2回行動するまで、相手の攻撃が-${v}される　重ねがけはできず、もう一度使うと2回に戻る`);
  else if(t=='defup')s.push(`3回攻撃を受けるまで、受けるダメージが毎回${v}減る　重ねがけはできず、もう一度使うと3回に戻る`);
  else if(t=='evade'&&c.id=='iga')s.push('攻撃を2回受けるまで、すべてのダメージを無効にする（無敵）');else if(t=='evade')s.push(`3回の攻撃を、${c.p}%の確率で回避する`);
  if(c.mp)s.push(`消費MP ${c.mp}`);s.push(c.chg?`詠唱${c.chg[0]}秒　発動後CT ${c.chg[1]}秒`:`CT ${c.ct}秒`);return s}
@@ -4000,9 +4004,39 @@ function simGo(i,n){const x=hx(i);if(!x||!CH[x.ch])return;SIM={i,n};const dk=(x.
 function simTm(){try{if(typeof B=='undefined'||!B)return'';const g=Math.round(B.bt||0),r=Math.max(0,Math.round((Date.now()-(B.rt0||Date.now()))/1000)),f=n=>Math.floor(n/60)+':'+String(n%60).padStart(2,'0');return`<p style="font-size:1.25em">⏱ 戦闘タイム <b>${f(g)}</b>　<small>（実時間 ${f(r)}）</small></p>`}catch(e){return''}}
 function simEnd(w){setMode(w?'victory':'none');const x=hx(SIM&&SIM.i)||{};
  ui(`<div class=ttl data-bg=title><h2 class=k>${w?'🏆 模擬戦闘　勝利！':'💀 模擬戦闘　敗北…'}</h2><p>${BOSS[SIM.n-1][0]}（${SIM.n*10}階）</p>${simTm()}<p><small>冒険の記録・報酬には影響しません</small></p><button class=pri onclick="simGo('${SIM.i}',${SIM.n})">もう一度戦う</button><br><button onclick="simBoss('${SIM.i}')">ボスを選び直す</button><br><button onclick=showTitle()>タイトルへ</button></div>`)}
-{const _wm=win;win=function(){try{bossStat()}catch(e){}try{if(G&&!window.TUT){/* 戦闘に勝つとMP回復：アステラは最大MPの10%、ほかのキャラは25% */const n=Math.min(Math.max(1,Math.round(maxMP()*(G.ch=='ast'?.1:.25))),maxMP()-G.mp);if(n>0){G.mp+=n;popN('p','MP +'+n,'#7fb4ff',0,1)}}}catch(e){}return _wm.apply(this,arguments)}}
+{const _wm=win;win=function(){try{bossStat()}catch(e){}try{if(G&&!window.TUT){/* 戦闘に勝つとMP回復：アステラは最大MPの10%、ほかのキャラは15%（v986 で25%→15%） */const n=Math.min(Math.max(1,Math.round(maxMP()*(G.ch=='ast'?.1:.15))),maxMP()-G.mp);if(n>0){G.mp+=n;popN('p','MP +'+n,'#7fb4ff',0,1)}}}catch(e){}return _wm.apply(this,arguments)}}
 {const _wg=win;win=function(){try{if(G&&G.ch=='gori'&&G.hp>0){const n=Math.min(Math.max(1,Math.round(maxHP()*.05)),Math.max(0,capHP()-G.hp));if(n>0){G.hp+=n;try{popN('p','HP +'+n,'#7fe39a',0,1)}catch(e){}}}}catch(e){}return _wg.apply(this,arguments)}}
 {const _w=win,_l2=lose;win=function(){if(G&&G.sim){if(B&&B.abort)return;clearInterval(IV);return simEnd(1)}return _w.apply(this,arguments)};lose=function(){if(G&&G.sim){if(B&&B.abort)return;clearInterval(IV);return simEnd(0)}return _l2.apply(this,arguments)}}
+
+/* 試練（v986）：100階を踏破すると開放。100階を踏破した履歴のキャラで挑むボス戦。
+   ボスは10体（難しい順）。初めて勝つと、そのボスに決まった隠しキャラ（準備中）と次のボスが開放される。
+   ボスはまだ仮：もとのボス（BOSS[k]）のデッキと絵を使い、強さを100階相当×(1+0.05×k)に上げる。名前・絵・デッキはこれから作る。 */
+const TRIALS=['第一の試練','第二の試練','第三の試練','第四の試練','第五の試練','第六の試練','第七の試練','第八の試練','第九の試練','最後の試練'].map((n,k)=>({n,b:k,hid:'隠しキャラ'+(k+1)}));
+const trSV=()=>{SV.trial=SV.trial||{c:[]};SV.trial.c=SV.trial.c||[];return SV.trial};
+const trOpen=()=>{try{return !!(SV.clr||(SV.hist||[]).some(historyWon))}catch(e){return false}};
+const trWins=()=>(SV.hist||[]).map((x,i)=>[x,i]).filter(([x])=>historyWon(x)&&CH[x.ch]);
+const trUnl=k=>k===0||!!trSV().c[k-1];
+const bImg=b=>`images/enemies/${b[1].slice(4)}${b[1].includes('.')?'':'.png'}`;
+function trialScr(){if(!trOpen())return showTitle();setMode('title');const t=trSV();
+ ui(`<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><h2 class=k style="margin:0">🔥 試練</h2><small>100階を踏破したキャラで挑むボス戦　初めて勝つと隠しキャラと次の試練が開放されます</small><span style="flex:1"></span><button onclick=showTitle()>戻る</button></div>
+ <div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:8px;overflow:auto;max-height:calc(78*var(--vh));padding-bottom:6px">${TRIALS.map((tr,k)=>{const b=BOSS[tr.b],ok=trUnl(k),cl=!!t.c[k];return`<button class=fcard ${ok?`onclick="trialPick(${k})"`:'disabled'} style="height:auto;width:100%;max-height:none;${ok?'':'opacity:.45;filter:grayscale(1)'}" title="${ok?tr.n:'前の試練に勝つと開放'}"><span class=bcard><i><img src="${bImg(b)}" alt="" draggable=false style="${ok?'':'filter:brightness(.25)'}"><b>${ok?tr.n:'？？？'}</b></i></span><span class=dg style="bottom:auto;top:4px">${cl?'✔ 突破':ok?'挑戦できる':'🔒'}</span></button>`}).join('')}</div>`)}
+function trialPick(k){if(!trUnl(k))return trialScr();const tr=TRIALS[k],L=trWins(),y=(document.querySelector('.panel.win')||{}).scrollTop||0;setMode('title');
+ ui(`<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><h2 class=k style="margin:0">🔥 ${tr.n}</h2><small>挑むキャラを選ぶ（100階を踏破した履歴だけ）　報酬：初めて勝つと「${trSV().c[k]?tr.hid+'（開放済み）':'？？？'}」</small><span style="flex:1"></span><button onclick=trialScr()>戻る</button></div>
+ <div class="panel win" style="max-height:calc(70*var(--vh));overflow:auto;margin-top:6px">${L.length?L.map(([x,i])=>`<div class=row style="gap:8px"><span onclick="trialHist(${k},${i})" style="display:flex;align-items:center;gap:8px;min-width:0;flex:1;cursor:pointer"><span style="width:44px;height:44px;flex:0 0 44px;border-radius:50%;overflow:hidden">${cp(x.ch,'fc','ci2')}</span><span style="min-width:0"><b>${CH[x.ch].n}</b> Lv${x.lv}　<small style="white-space:nowrap">👑 踏破　${hDate(x.t)}${x.ct?'　'+fmtT(x.ct):''}</small></span></span><button class=pri style="padding:3px 12px;white-space:nowrap" onclick="trialGo(${k},${i})">このキャラで挑む</button></div>`).join(''):'<p>100階を踏破した履歴がありません</p>'}</div>`);
+ const w=document.querySelector('.panel.win');if(w)w.scrollTop=y}
+function trialHist(k,i){const x=(SV.hist||[])[i];if(!x)return;histDtX(x,'trialPick('+k+')',`<div class=panel style="text-align:center"><button class=pri onclick="trialGo(${k},${i})">このキャラで挑む</button></div>`)}
+function trialGo(k,i){const x=(SV.hist||[])[i];if(!x||!historyWon(x)||!trUnl(k)||!CH[x.ch])return;SIM={i:String(i),n:TRIALS[k].b+1,tr:k};const dk=(x.deck||[]).filter(c=>CARDS[String(c).split('+')[0]]);
+ G={inv:[],ch:x.ch,d:0,floor:(TRIALS[k].b+1)*10,lv:x.lv,exp:0,gold:0,bonus:0,deck:dk,spl:{...(x.spl||{})},spe:x.spe||null,acc:[...(x.acc||[null,null,null,null])],sim:1,trial:k+1};restoreRings();
+ if(G.spe&&G.spl[G.spe]==null)G.spl[G.spe]=0;const mh=maxHP();G.bonus=Math.max(0,(x.hp||mh)-mh);G.hp=maxHP();G.mp=maxMP();G.loc=LOCS[0];G.lock=0;
+ fadeTo?fadeTo(()=>fight(1,0)):fight(1,0)}
+/* 試練のボスの強さ：カードの威力は100階相当×(1+0.05×k)、HPは100階のボス相当×(1+0.05×k) */
+const trKK=f=>1+((1+(f+1)*.045)*1.3-1)*.5*1.3;
+{const _me=mkEnemy;mkEnemy=function(boss,mini){const E=_me.apply(this,arguments);try{if(boss&&G&&G.trial){const k=G.trial-1,tr=TRIALS[k],D=1+.05*k,r=trKK(100)/trKK(G.floor)*D,h=BHPT[9]/BHPT[tr.b]*D;
+  E.deck.forEach(c=>{if(c.t!=='grv'&&c.v)c.v=Math.max(1,Math.round(c.v*r));if(c.fm)c.fm=Math.round(c.fm*r)});E.deck0=E.deck;
+  E.trh=h;E.hp0=Math.round(E.hp0*h);E.hp=E.max=Math.round(E.hp*h);E.mp=E.mpm=E.mp0=Math.round(E.mp*D);E.tn='【試練】'+tr.n;E.n=E.tn}}catch(e){}return E}}
+{const _se=simEnd;simEnd=function(w){if(!(G&&G.trial))return _se.apply(this,arguments);const k=G.trial-1,tr=TRIALS[k],t=trSV(),first=w&&!t.c[k];if(first){t.c[k]=1;save()}setMode(w?'victory':'none');
+ ui(`<div class=ttl data-bg=title><h2 class=k>${w?'🏆 試練　突破！':'💀 試練　敗北…'}</h2><p>${tr.n}</p>${simTm()}${first?`<p style="color:var(--am)">🔓 ${tr.hid}（準備中）を開放しました${k<TRIALS.length-1?'<br>🔓 '+TRIALS[k+1].n+'に挑めるようになりました':''}</p>`:''}<button class=pri onclick="trialGo(${k},${SIM.i})">もう一度挑む</button><br><button onclick="trialPick(${k})">キャラを選び直す</button><br><button onclick=trialScr()>試練の一覧へ</button><br><button onclick=showTitle()>タイトルへ</button></div>`)}}
+{const _st=showTitle;showTitle=function(){const r=_st.apply(this,arguments);try{if(trOpen()&&!document.querySelector('.trialBtn')){const b=document.querySelector('.ttlw button[onclick="simScr()"]');if(b)b.insertAdjacentHTML('beforebegin','<button class=trialBtn onclick=trialScr()>🔥 試練</button> ')}}catch(e){}return r}}
 
 /* セーブの書き出し・読み込み（別の端末・別のページへ移す用） */
 /* 音量・ミュート・画面比・画面を広げる設定は、PC用とスマホ用を別々に持つ（タッチ画面ならスマホ） */

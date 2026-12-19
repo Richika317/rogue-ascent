@@ -554,7 +554,7 @@ const buffs={
  sp_a2:['mgup','#f6a6ff','MP 消費 0','MP cost 0','MP 消耗 0','MP 소모 0'],
  sp_a3:['atkup','#ffdc88','次の物理 ↑・CT 1秒','Next ATK ↑ · CT 1s','下次物攻 ↑ · CT 1秒','다음 물리 ↑ · CT 1초'],
  sp_d3:['atkup mgup regen','#92ffc8','物理・魔法・回復 ↑','ATK · Magic · Heal ↑','物攻 · 魔攻 · 治疗 ↑','물리 · 마법 · 회복 ↑'],
- sp_u3:['regen','#eab0ff','回復 ↑・長いCT → 1秒','Heal ↑ · CT ≥5s → 1s','治疗 ↑ · CT ≥5秒 → 1秒','회복 ↑ · CT ≥5초 → 1초']
+ sp_u3:['regen','#eab0ff','回復 ↑・長いCT → 3秒','Heal ↑ · CT ≥5s → 3s','治疗 ↑ · CT ≥5秒 → 3秒','회복 ↑ · CT ≥5초 → 3초']
 }
 const morph=id=>/^tf[0-8]$/.test(id)||id==='sp_u1'
 const formSrc=id=>id==='sp_u1'?'images/chars/wulfiaw_st.png':'images/enemies/'+BI[id]
