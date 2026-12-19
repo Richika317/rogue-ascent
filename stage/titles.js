@@ -61,6 +61,7 @@
   ['lv99',10,'カンスト','レベル50になる',t=>N(t.mlv)>=50],
   ['meiwaku',1,'迷惑客','ショップで何も買わずに店を出て、もう一度入らずに次の階へ進む',t=>!!(t.ach||{}).meiwaku],
   ['vill',1,'村人','1階で負ける',t=>!!(t.ach||{}).vill],
+  ['slgol',2,'僕悪いスライムじゃないよ','スライムでゴーレムに負ける',t=>!!(t.ach||{}).slgol],
   ['gold10k',4,'大富豪','所持金10000G以上で冒険を終える',t=>N(t.mg)>=10000],
   ['boss500',8,'覇王討伐者','ボスを合計500回倒す',t=>sum(t.bk)>=500],
   ['uniq100',8,'異形の覇者','ユニークを合計100回倒す',t=>N(t.mk)>=100],
@@ -101,7 +102,7 @@
    if(!pre.sl&&p.slp&&++cc.sl>=3)a.slp3=1
    if(pre.full&&B.ecr&&G.hp<=0)a.daikyo=1}}catch(e){}
   return r}}catch(e){}
- try{const _r=recStat;recStat=function(win){try{if(G&&!G.sim&&!window.TUT){const t=ST();if(N(G.gold)>N(t.mg))t.mg=N(G.gold);if(!win&&N(G.floor)<=1){t.ach=t.ach||{};t.ach.vill=1}}}catch(e){}return _r.apply(this,arguments)}}catch(e){}
+ try{const _r=recStat;recStat=function(win){try{if(G&&!G.sim&&!window.TUT){const t=ST();if(N(G.gold)>N(t.mg))t.mg=N(G.gold);if(!win&&N(G.floor)<=1){t.ach=t.ach||{};t.ach.vill=1}if(!win&&G.ch=='slime'&&B&&B.e&&(B.e.bn||B.e.n)=='ゴーレム'){t.ach=t.ach||{};t.ach.slgol=1}}}catch(e){}return _r.apply(this,arguments)}}catch(e){}
  // ショップ：買ったかどうか（カード・回復・アクセサリー）と、買わずに出たか
  try{const _y=yes;yes=function(){const g0=G&&G.gold;const r=_y.apply(this,arguments);try{if(G&&G.shop&&N(G.gold)<N(g0))G.shop.__bought=1}catch(e){}return r}}catch(e){}
  // 迷惑客：何も買わずに店を出て、もう一度入らずに次の階へ進んだら
