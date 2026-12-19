@@ -597,6 +597,7 @@ HPが満タンの状態から、敵のクリティカル1発で倒れる|Fall to
 神速の踏破者|Godspeed Runner|神速通关者|신속의 답파자
 ローグアセント|Rogue Ascent|Rogue Ascent|로그 어센트
 30分以内に踏破する|Clear within 30 minutes|30分钟内通关|30분 이내에 클리어
+45分以内に踏破する|Clear within 45 minutes|45分钟内通关|45분 이내에 클리어
 100階を100回踏破する|Clear floor 100 a hundred times|通关100层100次|100층을 100회 클리어
 100階を1回踏破する|Clear floor 100 once|通关100层1次|100층을 1회 클리어
 100階を10回踏破する|Clear floor 100 ten times|通关100层10次|100층을 10회 클리어
