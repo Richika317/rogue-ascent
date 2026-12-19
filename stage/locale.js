@@ -503,6 +503,8 @@ window.stageText+='\n'+`累計人気|All-time likes|累计人气|누적 인기
 ラスボス|Final Boss|最终首领|라스트 보스
 まぬけ|Butterfingers|冒失鬼|얼간이
 迷惑客|Window Shopper|麻烦顾客|민폐 손님
+百裂|Hundred Strikes|百裂|백열
+1回の攻撃で100ヒット以上（指輪の追撃も含む）|100+ hits in one attack (ring follow-ups included)|一次攻击命中100次以上（含戒指追击）|한 번의 공격으로 100히트 이상 (반지 추격 포함)
 旅の始まり|Journey Begins|旅程的开始|여정의 시작
 チュートリアルをクリアする|Clear the tutorial|完成教程|튜토리얼을 클리어하기
 頼れる仲間たち|Trusted Companions|可靠的伙伴|믿음직한 동료들

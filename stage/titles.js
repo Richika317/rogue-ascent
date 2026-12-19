@@ -61,6 +61,7 @@ const FIX=[
   ['daikyo',5,'大凶','HPが満タンの状態から、敵のクリティカル1発で倒れる',t=>!!(t.ach||{}).daikyo],
   ['lv99',10,'カンスト','レベル50になる',t=>N(t.mlv)>=50],
   ['meiwaku',1,'迷惑客','ショップで何も買わずに次の階へ進む',t=>!!(t.ach||{}).meiwaku],
+  ['hit100',7,'百裂','1回の攻撃で100ヒット以上（指輪の追撃も含む）',t=>!!(t.ach||{}).hit100],
   ['tut',1,'旅の始まり','チュートリアルをクリアする',t=>!!(typeof SV!='undefined'&&SV.tutDone)],
   ['chu5',2,'頼れる仲間たち','キャラを5人開放する（最初の2人を含む）',t=>_chU()>=5],
   ['chu10',3,'大所帯','キャラを10人開放する（最初の2人を含む）',t=>_chU()>=10],
@@ -112,6 +113,9 @@ const FIX=[
    if(!pre.sl&&p.slp&&++cc.sl>=3)a.slp3=1
    if(pre.full&&B.ecr&&G.hp<=0)a.daikyo=1}}catch(e){}
   return r}}catch(e){}
+ // 百裂：プレイヤーの1回の行動（指輪の追撃も含む）で敵に100回以上ヒット（v982 から）
+ try{const _h=hit;hit=function(toE){try{if(toE&&B&&B.__hc!=null)B.__hc++}catch(e){}return _h.apply(this,arguments)}}catch(e){}
+ try{const _a2=act;act=function(c,P){const on=P&&B&&G&&!G.sim&&!window.TUT;if(on)B.__hc=0;try{return _a2.apply(this,arguments)}finally{try{if(on){if(B.__hc>=100){const t=ST();(t.ach=t.ach||{}).hit100=1}B.__hc=null}}catch(e){}}}}catch(e){}
  try{const _r=recStat;recStat=function(win){try{if(G&&!G.sim&&!window.TUT){const t=ST();if(N(G.gold)>N(t.mg))t.mg=N(G.gold);if(!win&&N(G.floor)<=1){t.ach=t.ach||{};t.ach.vill=1}if(!win&&G.ch=='slime'&&B&&B.e&&(B.e.bn||B.e.n)=='ゴーレム'){t.ach=t.ach||{};t.ach.slgol=1}if(!win&&B&&B.e&&(B.e.bn||B.e.n)=='迷宮の主'){t.ach=t.ach||{};t.ach.lordl=1}if(!win&&B&&B.e&&!B.e.boss){t.ach=t.ach||{};if(B.e.mini)t.ach.uqlose=1;else t.ach.mobl=1}if(!win&&B&&B.e&&BHP[B.e.bn||B.e.n]){t.ach=t.ach||{};const bl=t.ach.bl=t.ach.bl||{};bl[B.e.bn||B.e.n]=1}}}catch(e){}return _r.apply(this,arguments)}}catch(e){}
  // ショップ：買ったかどうか（カード・回復・アクセサリー）と、買わずに出たか
  try{const _y=yes;yes=function(){const g0=G&&G.gold;const r=_y.apply(this,arguments);try{if(G&&G.shop&&N(G.gold)<N(g0))G.shop.__bought=1}catch(e){}return r}}catch(e){}
