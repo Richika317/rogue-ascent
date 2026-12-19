@@ -470,6 +470,8 @@ v831より前の記録はありません|No records before v831.|没有v831之�
 window.stageText+='\n'+`累計人気|All-time likes|累计人气|누적 인기
 週間人気|Weekly likes|本周人气|주간 인기
 新着|Latest runs|最新记录|최신 기록
+クリア時間|Clear time|通关时间|클리어 시간
+プレイ時間|Play time|游戏时间|플레이 시간
 到達階数|Top floors|最高层数|최고 층수
 クリアタイム|Clear time|通关时间|클리어 시간
 到達階が高い順 上位10件（クリア＞階数＞レベル）|Top 10 by clear, floor and level|前10名（通关、层数、等级）|클리어, 층수, 레벨 순 상위 10건
