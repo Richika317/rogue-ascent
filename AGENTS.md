@@ -8,6 +8,10 @@ Codex と Claude Code は GitHub の `Richika317/rogue-ascent` で作業を引�
 2. [HANDOFF.md](HANDOFF.md) が現在の申し送り。ゲームの開発ルールは [CLAUDE.md](CLAUDE.md)、詳しい実装履歴は [CODEX_HANDOFF.md](CODEX_HANDOFF.md) を読む。手元が古ければ GitHub の該当ブランチのファイルを優先する。通信できない場合は手元の記録を読み、未照合と明記する。
 3. 公開版と作業中の版を区別する。未統合の差分とテスト結果を確認し、ユーザーの最新の指示に関係するところから再開する。別の人や AI の作業を上書きしない。検証用の案を勝手に公開しない。
 
+## ブラウザで検証するとき
+
+- 本番の共有サーバー（`config.js` の `EXT_URL`、script.google.com）へ記録を送らない。Playwright などでは `page.route('https://**',r=>r.abort())` と `serviceWorkers:'block'` で外への通信を止める（`tools/web` のテストと同じ）。v983 からはゲーム側でも `navigator.webdriver` のときは送らないが、それに頼らない。
+
 ## 変更や調査を終えるとき
 
 - 引き継ぎを頼まれるのを待たず、その作業ブランチの `HANDOFF.md` を更新する。公開版と根拠のコミット、未公開のブランチと変更、決定事項、テスト結果・未検証の範囲、次の作業を短く残す。変更のない閲覧だけなら更新不要。
