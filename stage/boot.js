@@ -11,14 +11,12 @@ window.playOpening=function(preview=false){
   tip.textContent=({ja:'3回タップでスキップ',zh:'连点3次跳过',ko:'세 번 탭하여 건너뛰기'})[lang]||'Tap 3 times to skip'
   const speaker=document.createElement('button')
   speaker.setAttribute('aria-label','Sound')
-  clip.src='stage/opening.mp4?v=934';clip.playsInline=true;clip.muted=!preview||mute
+  clip.src='stage/opening.mp4?v=986';clip.playsInline=true;clip.muted=!preview||mute
   clip.volume=Math.min(1,typeof VOL!=='undefined'?VOL.bgm:.5)
   panel.append(clip,speaker,tip);document.body.append(panel)
   // Follow the subject of each shot when cropping a wide master for phones.
   // Blend into the full logo framing over the last title shot.
-  const shots=[[0,18,25],[3,12,12],[3.9,12,76],[4.5,76,76],[5.3,76,55],[6,55,16],
-   [6.8,50,57],[10.5,73,36],[11.55,36,15],[12,15,80],[13.3,80,70],
-   [14.9,17,26],[17.5,50,50],[21.7,84,22],[22.65,22,12],[24.3,28,56],[25.65,44,79],[27.55,50,50]]
+  const shots=[[0,50,50],[3.91,74,74],[4.337,26,26],[4.763,74,74],[5.189,26,26],[5.615,74,74],[6.04,26,26],[6.466,74,74],[6.893,26,26],[7.319,74,74],[7.745,26,26],[8.171,74,74],[8.597,26,26],[9.023,25,45],[10.3,35,45],[10.941,35,55],[11.579,38,38],[12.219,42,42],[12.857,50,50],[15.412,27,27],[16.052,73,73],[16.691,27,27],[17.329,73,73],[17.969,33,33],[18.269,35,45],[18.608,67,67],[18.908,35,45],[19.247,33,33],[19.547,35,45],[19.886,67,67],[20.186,35,45],[20.525,33,33],[20.825,35,45],[21.164,67,67],[21.464,35,45],[21.803,33,33],[22.103,35,45],[22.442,67,67],[22.742,35,45],[23.081,50,50]]
   const focus=()=>{
    if(!panel.isConnected||ended)return
    const t=clip.currentTime
@@ -28,10 +26,10 @@ window.playOpening=function(preview=false){
    const u=Math.min(1,(t-start)/((shots[i+1]?.[0]||30)-start))
    const width=panel.clientWidth,height=panel.clientHeight
    const crop=width/height<16/9
-   const scale=crop&&t<27.55?1.092:1
+   const scale=crop&&t<25.637?1.092:1
    clip.style.transform='scale('+scale+')'
    clip.style.objectPosition=(crop?a+(b-a)*u*u*(3-2*u):50)+'% 50%'
-   panel.classList.toggle('logoFrame',t>=27.55)
+   panel.classList.toggle('logoFrame',t>=25.637)
    if(!clip.paused)frame=requestAnimationFrame(focus)
   }
   let frame
