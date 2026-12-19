@@ -471,6 +471,42 @@ window.stageText+='\n'+`累計人気|All-time likes|累计人气|누적 인기
 週間人気|Weekly likes|本周人气|주간 인기
 新着|Latest runs|最新记录|최신 기록
 クリア時間|Clear time|通关时间|클리어 시간
+🏅 称号|🏅 Titles|🏅 称号|🏅 칭호
+いまの称号：|Current title:|当前称号：|현재 칭호:
+外す|Remove|取下|해제
+選んだ称号は、みんなの履歴で名前の右に表示されます|Your title appears next to your name in Everyone's Runs|所选称号会显示在大家的记录中名字的右边|선택한 칭호는 모두의 기록에서 이름 오른쪽에 표시됩니다
+はじめての踏破|First Clear|首次通关|첫 클리어
+踏破の常連|Seasoned Climber|通关常客|클리어 단골
+迷宮の覇者|Labyrinth Conqueror|迷宫霸主|미궁의 패자
+万の運命を越えし者|Beyond Many Fates|超越万般命运者|만 가지 운명을 넘은 자
+疾風の踏破者|Gale Runner|疾风通关者|질풍의 답파자
+迅雷の踏破者|Thunder Runner|迅雷通关者|신뢰의 답파자
+一撃必殺|One-Hit Wonder|一击必杀|일격필살
+破壊の化身|Avatar of Ruin|破坏的化身|파괴의 화신
+ボスハンター|Boss Hunter|首领猎人|보스 헌터
+ユニーク狩り|Unique Hunter|稀有猎手|유니크 사냥꾼
+不屈の冒険者|Unyielding Adventurer|不屈的冒险者|불굴의 모험가
+冒険好き|Adventure Lover|冒险爱好者|모험을 좋아하는 자
+迷宮の住人|Labyrinth Dweller|迷宫居民|미궁의 주민
+宿の常連|Inn Regular|旅店常客|여관 단골
+祈りの人|Devout|祈祷之人|기도하는 자
+宝箱ハンター|Chest Hunter|宝箱猎人|보물상자 헌터
+100階を1回踏破する|Clear floor 100 once|通关100层1次|100층을 1회 클리어
+100階を10回踏破する|Clear floor 100 ten times|通关100层10次|100층을 10회 클리어
+100階を30回踏破する|Clear floor 100 thirty times|通关100层30次|100층을 30회 클리어
+12人全員で100階を踏破する|Clear floor 100 with all 12 characters|用全部12人通关100层|12명 모두로 100층 클리어
+1時間以内に踏破する|Clear within 1 hour|1小时内通关|1시간 이내에 클리어
+40分以内に踏破する|Clear within 40 minutes|40分钟内通关|40분 이내에 클리어
+1回の攻撃で1000ダメージを与える|Deal 1000 damage in one attack|一次攻击造成1000伤害|한 번의 공격으로 1000 대미지
+1回の攻撃で5000ダメージを与える|Deal 5000 damage in one attack|一次攻击造成5000伤害|한 번의 공격으로 5000 대미지
+ボスを合計50回倒す|Defeat bosses 50 times in total|累计击败首领50次|보스를 총 50회 격파
+ユニークを合計10回倒す|Defeat uniques 10 times in total|累计击败稀有敌人10次|유니크를 총 10회 격파
+冒険を100回終える|Finish 100 adventures|完成100次冒险|모험을 100회 마치기
+合計10時間遊ぶ|Play 10 hours in total|累计游玩10小时|총 10시간 플레이
+合計50時間遊ぶ|Play 50 hours in total|累计游玩50小时|총 50시간 플레이
+宿に50回泊まる|Stay at an inn 50 times|在旅店住宿50次|여관에 50회 묵기
+50回祈る|Pray 50 times|祈祷50次|50회 기도하기
+宝箱を50回開ける|Open 50 chests|打开宝箱50次|보물상자 50회 열기
 プレイ時間|Play time|游戏时间|플레이 시간
 到達階数|Top floors|最高层数|최고 층수
 クリアタイム|Clear time|通关时间|클리어 시간
