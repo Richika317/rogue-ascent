@@ -506,7 +506,7 @@ window.stageText+='\n'+`累計人気|All-time likes|累计人气|누적 인기
 戦闘に合計10000回勝つ|Win 10000 battles|累计战斗胜利10000次|전투에서 총 10000회 승리
 冒険を500回終える|Finish 500 adventures|完成500次冒险|모험을 500회 마치기
 合計200時間遊ぶ|Play 200 hours in total|累计游玩200小时|총 200시간 플레이
-所持金30000G以上で冒険を終える|Finish an adventure with 30000G or more|持有30000G以上结束冒险|소지금 30000G 이상으로 모험 종료
+所持金100000G以上で冒険を終える|Finish an adventure with 100000G or more|持有100000G以上结束冒险|소지금 100000G 이상으로 모험 종료
 10体すべてのボスを10回ずつ倒す|Defeat each of the 10 bosses 10 times|10个首领各击败10次|보스 10체를 각각 10회 격파
 12人全員で100階を3回ずつ踏破する|Clear floor 100 three times with each of the 12|12人各通关100层3次|12명 모두로 100층을 3회씩 클리어
 1回の攻撃で50000ダメージを与える|Deal 50000 damage in one attack|一次攻击造成50000伤害|한 번의 공격으로 50000 대미지
