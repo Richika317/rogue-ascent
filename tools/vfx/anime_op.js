@@ -1,36 +1,28 @@
-// Anime-style opening (v986). 30 s, 24 fps, 960x540. Runs on stage/?export with cinema.js helpers.
+// Opening (v986, cinematic). 30 s, 24 fps, 960x540. Runs on stage/?export with cinema.js helpers.
 // Cuts land on the downbeats of audio/battle (188 BPM, one bar = 1.278 s) started at 1.0 s.
+// Style: thin serif type revealed by masks, blurred backdrops, light leaks, thin gold rules. No outlines, no speed lines.
 const BAR=1.278,D=n=>1.3545+BAR*n
 const HEROES=[
- ['astral','アストラル','ASTRAL','Warrior','#ffb15d','astral'],
- ['elfin','エルフィン','ELFIN','Mage','#af91ff','bolt'],
- ['iya','イーヤ','IYA','Priest','#92f4cd','heal'],
- ['zev','ゼヴ','ZEV','Rogue','#acf26a','sp_r2'],
- ['val','ヴァルキュリア','VALKYRIA','Valkyrie','#ffe99b','va2'],
- ['gra','グラジエル','GRAZIEL','Paladin','#6ddfff','sp_x2'],
- ['ast','アステラ','ASTELLA','Magical girl','#ff93d4','sp_a1'],
- ['gard','ガルド','GARD','Butler','#c0daff','sp_d2'],
- ['wulfia','ウルフィア','WULFIA','Noble','#fc779f','sp_u2'],
- ['slime','スライム','SLIME','Monster','#80eaff','tf2'],
- ['gori','ゴライナウォ','GORAINAWO','Performer','#ffd764','sp_g3'],
- ['fari','ファリシオ','FARISIO','Mechanic','#ff9059','a24']]
-const SPECIALS=[['astral','アストインパクト'],['elfin','エクスライトニング'],['zev','ヴェノムエッジ'],['val','ヴァルハラ'],['gra','グラジエルバッシュ'],['ast','スターライト'],['wulfia','ウルフィアルカーネイジ'],['fari','バシア']]
-const more={tower:'bg/title.jpg',dungeon:'bg/dungeon.jpg',meadow:'bg/meadow.jpg',temple:'bg/temple.jpg',sky2:'bg/sky.jpg',
- wolf:'enemies/f_wolf.png',gob:'enemies/g_goblin.png',boar:'enemies/g_boar.png',cardA:'cards/attack.png',cardM:'cards/magic.png',cardH:'cards/heal.png'}
-for(const [k] of HEROES)for(const p of ['st','an','bu','fc'])more[k+'_'+p]='chars/'+k+'_'+p+'.png'
-more.B_golem='bg/golem.jpg';more.S_golem='enemies/boss_golem.png'
+ ['astral','アストラル','ASTRAL','WARRIOR','#ffb15d','astral','guild'],
+ ['zev','ゼヴ','ZEV','ROGUE','#acf26a','sp_r2','town'],
+ ['elfin','エルフィン','ELFIN','MAGE','#af91ff','bolt','night'],
+ ['iya','イーヤ','IYA','PRIEST','#92f4cd','sp_p2','temple']]
+const SPECIALS=[['astral','アストインパクト'],['zev','ベノムスラッシュ'],['elfin','超神聖雷撃エクスライトニング'],['iya','オートフェニックス']]
+const more={tower:'bg/title.jpg',dungeon:'bg/dungeon.jpg',meadow:'bg/meadow.jpg',temple:'bg/temple.jpg',sky2:'bg/sky.jpg',guild:'bg/guild.jpg',town:'bg/town.jpg',sea:'bg/sea.jpg',
+ B_golem:'bg/golem.jpg',S_golem:'enemies/boss_golem.png',wolf:'enemies/f_wolf.png',gob:'enemies/g_goblin.png',cardA:'cards/attack.png',ast_st:'chars/ast_st.png'}
+for(const [k] of HEROES)for(const p of ['st','an','bu'])more[k+'_'+p]='chars/'+k+'_'+p+'.png'
 for(const h of HEROES)more['FX_'+h[5]]='../stage/vfx/'+h[5]+'.webp'
-more.FX_fire='../stage/vfx/fire.webp';more.FX_blade='../stage/vfx/blade.webp';more.FX_world='../stage/vfx/world_end.webp'
+more.FX_fire='../stage/vfx/fire.webp';more.FX_heal='../stage/vfx/heal.webp';more.FX_blade='../stage/vfx/blade.webp'
 window.loaded=Promise.all(Object.entries(more).map(async([k,u])=>{const i=new Image;i.src='../images/'+u;try{await i.decode();art[k]=i}catch(e){console.log('missing',u)}}))
 
-const R=(i)=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)}
-const on2=t=>Math.floor(t*12)/12           // anime "on twos"
-const back=x=>{x=clamp(x);const c=2.2;return 1+(c+1)*(x-1)**3+c*(x-1)**2}
+const R=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)}
+const SERIF='"Noto Serif CJK JP"',SANS='"Noto Sans CJK JP"'
+const inout=x=>{x=clamp(x);return x<.5?4*x*x*x:1-(-2*x+2)**3/2}
 function sheet(id,u,x,y,w,ang=0,alpha=1){
  const im=art['FX_'+id];if(!im||u<0||u>=1)return
- const cols=5,rows=6,fw=im.width/cols,fh=im.height/rows,f=Math.min(29,Math.floor(u*30))
- ctx.save();ctx.globalCompositeOperation='screen';ctx.globalAlpha=alpha*.9;ctx.translate(x,y);ctx.rotate(ang)
- ctx.drawImage(im,f%cols*fw,Math.floor(f/cols)*fh,fw,fh,-w/2,-w*fh/fw/2,w,w*fh/fw);ctx.restore()
+ const fw=im.width/5,fh=im.height/6,f=Math.min(29,Math.floor(u*30))
+ ctx.save();ctx.globalCompositeOperation='screen';ctx.globalAlpha=alpha*.85;ctx.translate(x,y);ctx.rotate(ang)
+ ctx.drawImage(im,f%5*fw,Math.floor(f/5)*fh,fw,fh,-w/2,-w*fh/fw/2,w,w*fh/fw);ctx.restore()
 }
 function pic(id,x,y,h,a=1,r=0,flip=false,filter=''){
  const im=art[id];if(!im)return;const w=h*im.width/im.height
@@ -41,172 +33,158 @@ function cover(id,z=1,ox=0,oy=0,filter=''){
  const im=art[id];if(!im)return;const s=Math.max(960/im.width,540/im.height)*z
  ctx.save();if(filter)ctx.filter=filter;ctx.drawImage(im,480-im.width*s/2+ox,270-im.height*s/2+oy,im.width*s,im.height*s);ctx.restore()
 }
-// 集中線: radial speed lines, redrawn every other frame
-function focusLines(t,cx=480,cy=270,color='#fff',n=90,inner=170,a=.85){
- const k=Math.floor(t*12);ctx.save();ctx.translate(cx,cy);ctx.fillStyle=color;ctx.globalAlpha=a
- for(let i=0;i<n;i++){const ang=(i+R(i+k*7))*Math.PI*2/n,w=.004+R(i*3+k)*.014,r0=inner+R(i*5+k)*140
-  ctx.beginPath();ctx.moveTo(Math.cos(ang)*r0,Math.sin(ang)*r0);ctx.lineTo(Math.cos(ang-w)*900,Math.sin(ang-w)*900);ctx.lineTo(Math.cos(ang+w)*900,Math.sin(ang+w)*900);ctx.fill()}
+function vignette(a=.75){const g=ctx.createRadialGradient(480,270,180,480,270,620);g.addColorStop(0,'#00000000');g.addColorStop(1,'#000000');fill(g,a)}
+function leak(t,x,y,r,color,a=.5){
+ ctx.save();ctx.globalCompositeOperation='screen';const g=ctx.createRadialGradient(x,y,0,x,y,r)
+ g.addColorStop(0,color);g.addColorStop(1,'#00000000');ctx.globalAlpha=clamp(a);ctx.fillStyle=g;ctx.fillRect(0,0,960,540);ctx.restore()
+}
+function tone(color,a){ctx.save();ctx.globalCompositeOperation='color';fill(color,a);ctx.restore()}
+function dust(t,n=70,color='#ffe6b0',seed=0,a=.6){
+ ctx.save();ctx.globalCompositeOperation='screen'
+ for(let i=0;i<n;i++){const x=(R(i+seed)*1000+t*(8+R(i)*30))%1000-20,y=(R(i+seed+1)*580-t*(6+R(i+2)*22)+5800)%580-20,s=.6+R(i+4)*2.2
+  ctx.globalAlpha=a*(.3+.7*(.5+.5*Math.sin(t*1.7+i)));ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,s,0,7);ctx.fill()}
  ctx.restore()
 }
-function streaks(t,dir=1,color='#fff',n=40,a=.7,vertical=false){
- ctx.save();ctx.globalAlpha=a;ctx.fillStyle=color
- for(let i=0;i<n;i++){const L=120+R(i)*420,sp=2600+R(i+9)*2200,p=((R(i+3)*1800+t*sp)%1800)-400
-  const q=R(i+17)*(vertical?960:540),th=1+R(i+5)*3
-  if(vertical)ctx.fillRect(q,dir>0?p:540-p,th,L);else ctx.fillRect(dir>0?p:960-p,q,L,th)}
- ctx.restore()
+function rule(x,y,w,u,color=gold,th=1){if(u>0)fill(color,.9,x,y,w*inout(u),th)}
+// text revealed by a sliding mask (no outlines)
+function type(s,x,y,size,u,{font=SERIF,color=white,align='left',sp=0,weight=700}={}){
+ if(u<=0)return;ctx.save();ctx.font=weight+' '+size+'px '+font;ctx.textAlign=align;ctx.textBaseline='middle'
+ if(ctx.letterSpacing!==undefined)ctx.letterSpacing=sp+'px'
+ const w=ctx.measureText(s).width+sp,x0=align==='center'?x-w/2:align==='right'?x-w:x,p=inout(u*1.6)
+ ctx.beginPath();ctx.rect(x0-4,y-size,w*p+8,size*2);ctx.clip()
+ ctx.shadowColor='#000a';ctx.shadowBlur=10;ctx.fillStyle=color;ctx.globalAlpha=clamp(u*3);ctx.translate(0,(1-p)*size*.25);ctx.fillText(s,x,y);ctx.restore()
 }
-function halftone(color,a=.25,s=14,ox=0){
- ctx.save();ctx.globalAlpha=a;ctx.fillStyle=color
- for(let y=0;y<560;y+=s)for(let x=-s;x<980;x+=s){const r=s*.42*(x/960);ctx.beginPath();ctx.arc(x+((y/s)%2)*s/2+ox%s,y,Math.max(0,r),0,7);ctx.fill()}
- ctx.restore()
+function vtype(s,x,y,size,u,color=white){
+ if(u<=0)return;ctx.save();ctx.font='700 '+size+'px '+SERIF;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=color;ctx.shadowColor='#000a';ctx.shadowBlur=10
+ ;[...s].forEach((ch,i)=>{const q=clamp(u*4-i*.35);ctx.globalAlpha=q;ctx.fillText(ch,x,y+i*size*1.08+(1-q)*10)});ctx.restore()
 }
-function shake(t,amp=14,dur=.35){if(t>=0&&t<dur){const k=1-t/dur;ctx.translate(amp*k*(R(Math.floor(t*48))-.5)*2,amp*k*(R(Math.floor(t*48)+5)-.5)*2)}}
-function flash(t,color='#fff',dur=.12){if(t>=0&&t<dur)fill(color,1-t/dur)}
-function slam(s,x,y,size,u,color=white,stroke='#120818',font='Noto Sans CJK JP',skew=-.18,align='center',max=900){
- if(u<0)return;const k=1+1.4*(1-back(u*4.5))
- ctx.save();ctx.translate(x,y);ctx.transform(1,0,skew,1,0,0);ctx.scale(k,k);ctx.globalAlpha=clamp(u*8)
- ctx.font='900 '+size+'px "'+font+'"';ctx.textAlign=align;ctx.textBaseline='middle';ctx.lineJoin='round'
- ctx.lineWidth=size*.16;ctx.strokeStyle=stroke;ctx.strokeText(s,0,0,max);ctx.fillStyle=color;ctx.fillText(s,0,0,max);ctx.restore()
-}
-function caption(s,x,y,size,color=gold,a=1,align='left',sp=4){
- ctx.save();ctx.globalAlpha=clamp(a);ctx.font='700 '+size+'px "Noto Sans CJK JP"';ctx.textAlign=align;ctx.textBaseline='middle'
- if(ctx.letterSpacing!==undefined)ctx.letterSpacing=sp+'px';ctx.shadowColor='#000';ctx.shadowBlur=8;ctx.fillStyle=color;ctx.fillText(s,x,y);ctx.restore()
-}
-function impact(t,id,x,y,h,inv,flip){ // impact frame: flat black/white silhouette with lines
- fill(inv?'#fff':'#000');focusLines(t,x,y,inv?'#000':'#fff',70,120,1)
- pic(id,x,y,h,1,0,flip,inv?'brightness(0)':'brightness(0) invert(1)')
-}
-function ring(u,x,y,r,color=gold,w=6){if(u<0||u>1)return;ctx.save();ctx.globalAlpha=1-u;ctx.strokeStyle=color;ctx.lineWidth=w*(1-u)+1;ctx.beginPath();ctx.arc(x,y,r*ease(u),0,7);ctx.stroke();ctx.restore()}
-function sparks(t,n=60,color=gold,seed=0){
- ctx.save();ctx.globalCompositeOperation='lighter'
- for(let i=0;i<n;i++){const x=(R(i+seed)*1100+t*(40+R(i)*160))%1100-70,y=560-((R(i+seed+1)*600+t*(60+R(i+2)*220))%620),s=1+R(i+4)*3
-  ctx.globalAlpha=.4+.5*Math.sin(t*6+i);ctx.fillStyle=color;ctx.fillRect(x,y,s,s)}
- ctx.restore()
-}
-function stones(t){if(t<0||t>1.2)return;for(let i=0;i<40;i++){const x=R(i)*960,y=520-(R(i+1)*300+140)*t+330*t*t;ctx.save();ctx.translate(x,y);ctx.rotate(t*i);ctx.fillStyle=['#231d27','#8a706e','#4a3f49'][i%3];const r=3+i%13;ctx.beginPath();ctx.moveTo(-r,r);ctx.lineTo(-r*.45,-r*.76);ctx.lineTo(r*.92,-r*.2);ctx.lineTo(r*.5,r);ctx.fill();ctx.restore()}}
-function bars(h=34){fill('#000',1,0,0,960,h);fill('#000',1,0,540-h,960,h)}
-function grade(color,a,mode='soft-light'){ctx.save();ctx.globalCompositeOperation=mode;fill(color,a);ctx.restore()}
+function dip(u,color='#fff',dur=.1,a=.55){if(u>=0&&u<dur)fill(color,a*(1-u/dur))}
+function black(u,dur=.2){if(u>=0&&u<dur)fill('#000',1-u/dur)}
+function bars(h=40){fill('#000',1,0,0,960,h);fill('#000',1,0,540-h,960,h)}
+function grain(t){ctx.save();ctx.globalAlpha=.05;const f=Math.floor(t*24);for(let i=0;i<260;i++){ctx.fillStyle=R(i+f*3)>.5?'#fff':'#000';ctx.fillRect(R(i*7+f)*960,R(i*13+f)*540,2,2)}ctx.restore()}
 
 function anime(t){
  ctx.resetTransform();ctx.filter='none';fill('#000');ctx.save()
- // ---- 0: cold open
+ // ---- 0: prologue
  if(t<D(0)){
-  const u=t
-  fill('#05030c');focusLines(t,480,270,'#2a1f48',60,200,.6)
-  const p=ease(u*1.4);ctx.save();ctx.translate(480,270);ctx.rotate((1-p)*6);ctx.scale(.2+p*.8,.2+p*.8)
-  ctx.shadowColor=gold;ctx.shadowBlur=40;pic('cardA',0,0,260);ctx.restore()
-  sparks(t,40)
-  caption('ROGUE  ASCENT',480,440,16,gold,u*2-.4,'center',10)
-  flash(u-1.2,'#fff',.2)
+  const u=t;fill('#04050b');leak(t,480,300,380*inout(u)+1,'#3a2a14',.9);dust(t,50,'#ffdca0',1,.7)
+  ctx.save();ctx.translate(480,262);ctx.rotate(.04-.04*inout(u));pic('cardA',0,0,170+30*u,inout(u*1.2)*.95,0,false,'saturate(.6) brightness(.9)');ctx.restore()
+  type('A  STORY  OF  MANY  FATES',480,430,13,u-.3,{font:SANS,color:gold,align:'center',sp:6,weight:400})
+  black(u,.5)
  }
  // ---- 1: the tower
  else if(t<D(2)){
   const u=t-D(0)
   if(u<BAR){
-   cover('tower',1.5,0,-160+u*260,'saturate(1.2)');streaks(t,1,'#ffe9b0',50,.5,true);fill('#0b0420',.25)
-   pic('astral_an',480+Math.sin(on2(u)*3)*6,700-ease(u*1.3)*330,420,1,0,false,'brightness(.15)')
-   slam('百の階層',480,230,92,u-.12,white);caption('ONE HUNDRED FLOORS',480,300,18,gold,(u-.3)*3,'center',8)
-  }else{
-   const v=u-BAR;shake(v,16)
-   cover('dungeon',1.25+v*.1);grade('#ff6a2a',.35,'overlay');focusLines(t,520,260,'#fff',80,180,.75)
-   pic('astral_an',430+on2(v)*60,300,500+on2(v)*60,1,-.1)
-   sheet('blade',v*1.2,560,250,900,-.4)
-   slam('千の運命',480,445,84,v-.05,'#ffe08a');flash(v,'#fff',.15)
-  }
- }
- // ---- 2: roll call
- else if(t<D(6)){
-  const L=(D(6)-D(2))/12,i=Math.min(11,Math.floor((t-D(2))/L)),u=t-D(2)-i*L,[k,jp,en,cl,col]=HEROES[i],side=i%2
-  fill(col);halftone('#ffffff',.22,14,t*80)
-  ctx.save();ctx.beginPath();if(side){ctx.moveTo(0,0);ctx.lineTo(560,0);ctx.lineTo(400,540);ctx.lineTo(0,540)}else{ctx.moveTo(960,0);ctx.lineTo(400,0);ctx.lineTo(560,540);ctx.lineTo(960,540)}ctx.clip()
-  fill('#0d0a1c');streaks(t,side?1:-1,col,26,.55);ctx.restore()
-  const p=back(on2(u)*3.2),cx=side?250:710
-  pic(k+'_st',cx+(side?-1:1)*(1-p)*500,300+(1-p)*30,560+u*40)
-  slam(jp,side?720:250,250,jp.length>5?58:74,u-.03,white,'#0d0a1c')
-  caption(en,side?720:250,322,22,'#0d0a1c',(u-.08)*6,'center',10)
-  caption(String(i+1).padStart(2,'0')+' / 12   '+cl.toUpperCase(),side?720:250,360,13,'#0d0a1c',(u-.1)*6,'center',4)
-  flash(u,'#fff',.06)
- }
- // ---- 3: action montage
- else if(t<D(9)){
-  const u=t-D(6)
-  if(u<BAR){ // dash across the meadow
-   cover('meadow',1.3,-on2(u)*160,0,'blur(2px) saturate(1.3)');streaks(t,-1,'#fff',55,.6)
-   pic('wolf',760-on2(u)*40,330+Math.sin(u*20)*6,230,1,0,true)
-   pic('astral_an',220+on2(u)*170,310,430,1,-.08)
-   if(u>.85){impact(u,'astral_an',480,280,460,(Math.floor(u*24)%2)==0)}
-  }else if(u<2*BAR){ // magic + rogue
-   const v=u-BAR;shake(v,10)
-   if(v<.64){cover('meadow',1.15+v*.1);grade('#7b3cff',.4,'overlay');pic('gob',700,330,240);pic('elfin_an',260,300,470);sheet('bolt',v*1.5,660,260,820);sheet('fire',v*1.3-.1,690,300,760)}
-   else{const w=v-.64;cover('meadow',1.4,-w*80,0,'blur(3px)');focusLines(t,600,280,'#fff',70,150,.6);pic('boar',650,320,230,1-clamp((w-.25)*4),w*2,true);pic('zev_an',300+on2(w)*240,300,440,1,-.15);sheet('sp_r2',w*1.6,600,280,760)}
-   flash(v,'#fff',.08);flash(v-.64,'#fff',.08)
-  }else{ // shield and claws
-   const v=u-2*BAR;shake(v-.64,14)
-   if(v<.64){cover('temple',1.2);grade('#3ad0ff',.35,'overlay');sheet('sp_x2',v*1.5,600,280,760);pic('gra_an',360,300,480);slam('守る！',760,140,56,v-.15,'#bff3ff')}
-   else{const w=v-.64;fill('#18040c');focusLines(t,480,270,'#fc779f',90,160,.7);sheet('sp_u2',w*1.6,600,270,820);pic('wulfia_an',380,290,500+w*80);flash(w,'#ff4d7a',.1)}
-  }
- }
- // ---- 4: the first boss only (no spoilers past floor 10)
- else if(t<D(13)){
-  const u=t-D(9)
-  if(u<2*BAR){ // the golem rises
-   shake(u-.2,16,.5);shake(u-BAR,20,.5)
-   cover('B_golem',1.5-ease(u*.5)*.35,0,60-ease(u*.6)*60,'brightness(.55)');grade('#ff5a2a',.3,'overlay')
-   pic('S_golem',480,640-ease(u*.9)*370,470+u*40)
-   stones(u-.2);stones(u-BAR)
-   if(u>BAR){focusLines(t,480,250,'#000',70,240,.5);slam('ゴーレム',480,450,78,u-BAR,'#fff','#2a0a00');caption('FLOOR 10  ―  FIRST GUARDIAN',480,500,14,'#ffb48a',(u-BAR-.2)*4,'center',6)}
-   flash(u,'#000',.3)
-  }else{ // heroes charge in
-   const v=u-2*BAR,i=Math.min(3,Math.floor(v/(BAR/2))),w=v-i*BAR/2,k=['astral','elfin','iya','zev'][i]
-   shake(w,12,.25);cover('B_golem',1.3,(i%2?-1:1)*on2(w)*80,0,'blur(2px) brightness(.7)');streaks(t,i%2?1:-1,'#fff',45,.6)
-   pic('S_golem',i%2?260:700,260,380,1,0,false,'brightness(.8)')
-   pic(k+'_an',(i%2?700:260)+(i%2?-1:1)*on2(w)*90,300,470,1,(i%2?.08:-.08))
-   sheet(['blade','bolt','heal','sp_r2'][i],w*1.8,i%2?300:660,260,620)
-   flash(w,'#fff',.07)
-  }
- }
- // ---- 5: special cut-ins
- else if(t<D(17)){
-  const L=BAR/2,u=t-D(13),i=Math.min(7,Math.floor(u/L)),v=u-i*L,[k,move]=SPECIALS[i],h=HEROES.find(x=>x[0]===k),col=h[4]
-  if(v<.3){
-   fill('#0b0718');ctx.save();ctx.beginPath();ctx.moveTo(0,120);ctx.lineTo(960,60);ctx.lineTo(960,420);ctx.lineTo(0,480);ctx.closePath();ctx.clip()
-   fill(col);halftone('#fff',.3,12,t*200);streaks(t,i%2?1:-1,'#fff',30,.6)
-   pic(k+'_bu',(i%2?640:320)+(i%2?1:-1)*(1-ease(v*5))*400,300,560,1,0,i%2==1)
-   ctx.restore();ctx.save();ctx.rotate(-.06);fill('#fff',1,-20,110,1000,4);fill('#fff',1,-20,470,1000,4);ctx.restore()
-   slam(move,i%2?250:710,290,44,v-.04,'#fff','#0b0718',undefined,-.15,'center',420)
-   caption('S P E C I A L',i%2?250:710,240,14,'#0b0718',v*8,'center',6)
-  }else{
-   const w=v-.3;shake(w,18,.3);cover('B_golem',1.2,0,0,'brightness(.5)');grade(col,.35,'overlay')
-   pic('S_golem',680,260,330,1,0,false,'brightness(.75)')
-   sheet(h[5],w*2.2,640,260,820);pic(k+'_an',250+on2(w)*80,300,470,1,0,false)
-   flash(w,'#fff',.1)
-  }
- }
- // ---- 6: climax
- else if(t<D(19)){
-  const u=t-D(17)
-  if(u<BAR){
-   cover('tower',1.1+u*.15,0,0,'brightness(.35)');grade('#5d00ff',.35,'overlay')
-   focusLines(t,480,150,'#cdb6ff',80,180,.35)
-   const row=['astral','elfin','iya','zev','val','gra','ast','gard','wulfia','slime','gori','fari']
-   row.forEach((k,j)=>{const x=60+j*76+(j%2?10:-10),d=Math.abs(j-5.5);pic(k+'_st',x,420+d*6-ease(u*1.5)*20,300-d*8,1,0,false,'brightness('+(.25+ease(u)*.75)+')')})
-   slam('いざ、頂へ',480,120,64,u-.6,'#fff','#12002a')
+   cover('tower',1.25-u*.06,0,-40+u*50,'brightness(.55) saturate(.8)');tone('#1b2550',.35);leak(t,820,80,420,'#ffcf8a',.45);vignette(.8);dust(t,60)
+   vtype('百の階層',760,150,38,u-.05,white);fill(gold,.8,718,140,1,190*inout(u*1.5))
+   type('ONE HUNDRED FLOORS',200,372,12,u-.35,{font:SANS,color:gold,sp:5,weight:400});rule(200,392,140,u-.4)
   }else{
    const v=u-BAR
-   if(v<.5){const f=Math.floor(v*16)%3;if(f==0)impact(v,'astral_an',360,280,520,false);else if(f==1)impact(v,'S_golem',560,240,420,true);else{fill('#fff');focusLines(t,480,270,'#000',90,60,1)}}
-   else{const w=v-.5;shake(w,20,.5);fill('#fff');cover('B_golem',1.3,0,0,'brightness(1.4) saturate(.3)');sheet('astral',w*1.4,480,270,1300);fill('#fff',ease((w-.3)*1.8))}
+   cover('dungeon',1.1+v*.05,-v*20,0,'blur(4px) brightness(.45)');tone('#3a1d10',.3)
+   pic('astral_st',300-v*10,300,520+v*20,inout(v*3))
+   leak(t,620,200,460,'#ffb066',.55);vignette(.7);dust(t,50,'#ffd8a8',2)
+   vtype('千の運命',760,150,38,v-.05,white);fill(gold,.8,718,140,1,190*inout(v*1.5))
+   type('A THOUSAND FATES',700,372,12,v-.35,{font:SANS,color:gold,sp:5,weight:400,align:'right'});rule(560,392,140,v-.4)
+   dip(v,'#fff',.08,.35)
   }
+ }
+ // ---- 2: roll call, one hero per bar
+ else if(t<D(6)){
+  const i=Math.min(3,Math.floor((t-D(2))/BAR)),u=t-D(2)-i*BAR,h=HEROES[i],right=i%2==1,hx=right?660:300,tx=right?120:840,al=right?'left':'right'
+  cover(h[6],1.15+u*.05,(right?1:-1)*u*16,0,'blur(5px) brightness(.4) saturate(.75)');tone(h[4],.14)
+  leak(t,hx,110,360,h[4],.3);vignette(.65)
+  const p=inout(u*1.8);pic(h[0]+'_st',hx+(right?1:-1)*(1-p)*50,300,520+u*14,p)
+  fill(gold,.75,right?tx-24:tx+24,200,1,170*inout(u*1.6))
+  type(String(i+1).padStart(2,'0')+'  —  '+h[3],tx,230,12,u*1.2,{font:SANS,color:h[4],sp:5,weight:400,align:al})
+  type(h[1],tx,282,40,u*1.2-.12,{align:al,sp:4});type(h[2],tx,326,12,u*1.2-.25,{font:SANS,color:'#ffffffaa',sp:8,weight:400,align:al})
+  dip(u,'#fff',.07,.3)
+ }
+ // ---- 3: action
+ else if(t<D(9)){
+  const u=t-D(6)
+  if(u<BAR){
+   cover('meadow',1.2,-u*70,0,'brightness(.75) saturate(.9)');tone('#203a50',.15)
+   pic('wolf',770-u*30,350,210,1,0,true,'brightness(.8)');pic('astral_an',230+inout(u)*150,300,450)
+   if(u>.7)sheet('blade',(u-.7)*1.6,560,290,700,-.3)
+   leak(t,900,60,420,'#fff1c4',.4);vignette(.6)
+  }else if(u<2*BAR){
+   const v=u-BAR,first=v<BAR/2,w=first?v:v-BAR/2
+   if(first){cover('meadow',1.3,-w*40,0,'blur(3px) brightness(.55)');tone('#2a1b55',.3);pic('gob',700,340,230,1,0,false,'brightness(.75)');pic('elfin_an',260,300,470);sheet('bolt',w*1.6,650,270,760)}
+   else{cover('town',1.3,w*40,0,'blur(3px) brightness(.5)');tone('#173018',.25);pic('zev_an',360+inout(w*2)*120,300,470);sheet('sp_r2',w*1.6,640,280,700)}
+   vignette(.6);dip(w,'#fff',.07,.3)
+  }else{
+   const v=u-2*BAR,first=v<BAR/2,w=first?v:v-BAR/2
+   if(first){cover('temple',1.2+w*.05,0,0,'brightness(.55)');tone('#0f3a30',.3);sheet('heal',w*1.5,560,270,700);pic('iya_an',360,300,480);leak(t,620,120,380,'#b8ffe6',.35);vignette(.65);dip(w,'#fff',.07,.3)}
+   else{ // a glimpse of someone new: Astella, in shadow only
+    cover('night',1.3+w*.1,0,0,'brightness(.3) saturate(.6)');tone('#2a1030',.35);leak(t,600,90,300,'#ff93d4',.18)
+    const a=clamp(w*5)*clamp((BAR/2-w)*6)
+    ctx.save();ctx.shadowColor='#ff93d4';ctx.shadowBlur=18;pic('ast_st',600+w*14,300,470,a,0,false,'brightness(0)');ctx.restore()
+    vignette(.85);type('? ? ?',300,300,14,(w-.12)*3,{font:SANS,color:'#ff93d4aa',sp:10,weight:400})
+   }
+  }
+ }
+ // ---- 4: the first guardian (no spoilers past floor 10)
+ else if(t<D(13)){
+  const u=t-D(9)
+  if(u<2*BAR){
+   cover('B_golem',1.35-inout(u*.4)*.2,0,40-u*20,'brightness(.45) saturate(.75)');tone('#2a1a10',.3)
+   pic('S_golem',480,560-inout(u*.7)*290,460+u*30,1,0,false,'brightness(.85)')
+   leak(t,480,40,360,'#ffb070',.35);vignette(.85);dust(t,90,'#c9b8a8',5,.7)
+   if(u>BAR*.9){type('ゴーレム',480,440,34,(u-BAR*.9)*.9,{align:'center',sp:8});rule(400,466,160,(u-BAR)*.9);type('FLOOR 10  —  THE FIRST GUARDIAN',480,486,10,(u-BAR*1.1)*.9,{font:SANS,color:gold,align:'center',sp:5,weight:400})}
+   black(u,.4)
+  }else{
+   const v=u-2*BAR,i=Math.min(3,Math.floor(v/(BAR/2))),w=v-i*BAR/2,k=['astral','elfin','iya','zev'][i],L=i%2
+   cover('B_golem',1.25,(L?-1:1)*w*40,0,'blur(3px) brightness(.5)');tone('#2a1a10',.25)
+   pic('S_golem',L?250:710,270,380,1,0,false,'brightness(.7)')
+   sheet(['blade','bolt','heal','sp_r2'][i],w*1.8,L?280:680,260,600)
+   pic(k+'_an',(L?720:250)+(L?-1:1)*inout(w*2)*60,300,470)
+   vignette(.65);dip(w,'#fff',.07,.3)
+  }
+ }
+ // ---- 5: specials, cinematic band, one per bar
+ else if(t<D(17)){
+  const u=t-D(13),i=Math.min(3,Math.floor(u/BAR)),v=u-i*BAR,[k,move]=SPECIALS[i],h=HEROES.find(x=>x[0]===k),col=h[4],right=i%2==1
+  if(v<.62){
+   cover('B_golem',1.2,0,0,'blur(5px) brightness(.3)');tone(col,.15)
+   ctx.save();ctx.beginPath();ctx.rect(0,150,960,240);ctx.clip()
+   fill('#05060c',.55,0,150,960,240);pic(k+'_bu',(right?700:260)+(right?1:-1)*(1-inout(v*2.5))*60,330,520,inout(v*2.5),0,right)
+   ctx.restore();rule(0,150,960,v*2.5,col,1);rule(0,389,960,v*2.5,col,1)
+   const x=right?60:900,al=right?'left':'right'
+   type('SPECIAL',x,220,11,v*3,{font:SANS,color:col,sp:8,weight:400,align:al})
+   type(move,x,264,move.length>10?24:32,v*3-.2,{align:al,sp:2});type(h[2],x,304,10,v*3-.4,{font:SANS,color:'#ffffffaa',sp:6,weight:400,align:al})
+   vignette(.55)
+  }else{
+   const w=v-.62;cover('B_golem',1.25+w*.1,0,0,'brightness(.45)');tone(col,.2)
+   pic('S_golem',right?300:660,260,360,1,0,false,'brightness(.7)')
+   sheet(h[5],w*1.6,right?300:660,260,820)
+   pic(k+'_an',(right?700:260)+(right?-1:1)*inout(w*2)*40,300,470)
+   vignette(.6);dip(w,'#fff',.08,.35)
+  }
+  dip(v,'#fff',.06,.25)
+ }
+ // ---- 6: all twelve, backlit
+ else if(t<D(19)){
+  const u=t-D(17)
+  cover('tower',1.15+u*.04,0,-20,'brightness(.5) saturate(.7)');tone('#1c2346',.3)
+  const glow=inout((u-.3)/1.8);leak(t,480,200,520*glow+120,'#fff3d0',.4+.5*glow)
+  const row=['elfin','astral','zev','iya']
+  row.forEach((k,j)=>{const x=210+j*180,d=Math.abs(j-1.5);pic(k+'_st',x,400+d*8,360-d*16,1,0,false,'brightness('+(.15+.55*inout(u*.6))+')')})
+  vignette(.7);dust(t,80)
+  type('その先へ',480,110,30,u-.4,{align:'center',sp:10});type('BEYOND THE HUNDREDTH FLOOR',480,148,10,u-.6,{font:SANS,color:gold,align:'center',sp:6,weight:400})
+  fill('#fff',inout((u-2.1)*2.5))
  }
  // ---- 7: title
  else{
   const u=t-D(19)
-  cover('tower',1.25-ease(u*.4)*.2,0,0,'brightness(.6)');fill('#06030f',.35);sparks(t,90,gold,7)
-  ring(u*1.3-.15,480,250,700,gold,10);ring(u*1.1-.3,480,250,560,'#fff',5)
-  const s=u<.2?0:1+.7*(1-back((u-.2)*3.2));if(s>0){shake(u-.2,12,.3);ctx.save();ctx.translate(480,250);ctx.scale(s,s);ctx.shadowColor='#ffcf73';ctx.shadowBlur=30;pic('logo',0,0,Math.min(330,860*art.logo.height/art.logo.width));ctx.restore()}
-  caption('百の階層、千の運命',480,410,22,'#fff3d6',(u-1)*2,'center',8);caption('M A N Y    F A T E S',480,450,16,gold,(u-1.3)*2,'center',6)
-  fill('#fff',1-u*2.2)
+  cover('tower',1.18-inout(u*.25)*.12,0,0,'brightness(.55)');tone('#141a3a',.2);fill('#05040c',.3);vignette(.8);dust(t,90,gold,7,.7)
+  const p=inout((u-.15)*1.1),lh=Math.min(320,860*art.logo.height/art.logo.width)
+  ctx.save();ctx.translate(480,248);ctx.scale(1.06-.06*p,1.06-.06*p);ctx.globalAlpha=p;ctx.shadowColor='#ffcf7366';ctx.shadowBlur=30;pic('logo',0,0,lh);ctx.restore()
+  const sx=-300+inout((u-1)*.9)*1500;ctx.save();ctx.globalCompositeOperation='screen';const g=ctx.createLinearGradient(sx-80,0,sx+80,0);g.addColorStop(0,'#fff0');g.addColorStop(.5,'#fff7');g.addColorStop(1,'#fff0');ctx.fillStyle=g;ctx.fillRect(140,160,680,180);ctx.restore()
+  rule(380,398,200,(u-1.2)*.8);type('百の階層、千の運命',480,424,15,(u-1.3)*.8,{align:'center',sp:8,color:'#f5e6c8'})
+  fill('#fff',1-u*1.8)
  }
- ctx.restore();ctx.filter='none'
- if(t<D(19))bars(24)
+ ctx.restore();ctx.filter='none';grain(t)
+ if(t<D(19))bars(38)
 }
 window.anime=anime
