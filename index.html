@@ -4004,7 +4004,7 @@ function simGo(i,n){const x=hx(i);if(!x||!CH[x.ch])return;SIM={i,n};const dk=(x.
 function simTm(){try{if(typeof B=='undefined'||!B)return'';const g=Math.round(B.bt||0),r=Math.max(0,Math.round((Date.now()-(B.rt0||Date.now()))/1000)),f=n=>Math.floor(n/60)+':'+String(n%60).padStart(2,'0');return`<p style="font-size:1.25em">⏱ 戦闘タイム <b>${f(g)}</b>　<small>（実時間 ${f(r)}）</small></p>`}catch(e){return''}}
 function simEnd(w){setMode(w?'victory':'none');const x=hx(SIM&&SIM.i)||{};
  ui(`<div class=ttl data-bg=title><h2 class=k>${w?'🏆 模擬戦闘　勝利！':'💀 模擬戦闘　敗北…'}</h2><p>${BOSS[SIM.n-1][0]}（${SIM.n*10}階）</p>${simTm()}<p><small>冒険の記録・報酬には影響しません</small></p><button class=pri onclick="simGo('${SIM.i}',${SIM.n})">もう一度戦う</button><br><button onclick="simBoss('${SIM.i}')">ボスを選び直す</button><br><button onclick=showTitle()>タイトルへ</button></div>`)}
-{const _wm=win;win=function(){try{bossStat()}catch(e){}try{if(G&&!window.TUT){/* 戦闘に勝つとMP回復：アステラは最大MPの10%、ほかのキャラは20%（v986 で25%→20%） */const n=Math.min(Math.max(1,Math.round(maxMP()*(G.ch=='ast'?.1:.2))),maxMP()-G.mp);if(n>0){G.mp+=n;popN('p','MP +'+n,'#7fb4ff',0,1)}}}catch(e){}return _wm.apply(this,arguments)}}
+{const _wm=win;win=function(){try{bossStat()}catch(e){}try{if(G&&!window.TUT){/* 戦闘に勝つとMP回復：アステラは最大MPの10%、ほかのキャラは15%（v986 で25%→15%） */const n=Math.min(Math.max(1,Math.round(maxMP()*(G.ch=='ast'?.1:.15))),maxMP()-G.mp);if(n>0){G.mp+=n;popN('p','MP +'+n,'#7fb4ff',0,1)}}}catch(e){}return _wm.apply(this,arguments)}}
 {const _wg=win;win=function(){try{if(G&&G.ch=='gori'&&G.hp>0){const n=Math.min(Math.max(1,Math.round(maxHP()*.05)),Math.max(0,capHP()-G.hp));if(n>0){G.hp+=n;try{popN('p','HP +'+n,'#7fe39a',0,1)}catch(e){}}}}catch(e){}return _wg.apply(this,arguments)}}
 {const _w=win,_l2=lose;win=function(){if(G&&G.sim){if(B&&B.abort)return;clearInterval(IV);return simEnd(1)}return _w.apply(this,arguments)};lose=function(){if(G&&G.sim){if(B&&B.abort)return;clearInterval(IV);return simEnd(0)}return _l2.apply(this,arguments)}}
 
@@ -5499,7 +5499,7 @@ function chGD(k){const g=CHGR[k],d=CHDF[k];if(!g&&!d)return'';return`<span class
 const PN=[["v986","2026/12/20",[
  "「試練」を追加しました。100階を踏破すると開放され、100階を踏破した履歴のキャラで10体のボスに順番に挑めます。初めて勝つと次の試練と隠しキャラ（準備中）が開放されます（ボスは仮で、これから作り直します）。",
  "使えないカード（MPが足りない・ウルフィアの変身中しか使えないスペシャルなど）は、マウスを乗せる前から暗く表示するようにしました。",
- "戦闘に勝ったときのMP回復を最大MPの25%から20%にしました（アステラは10%のまま）。",
+ "戦闘に勝ったときのMP回復を最大MPの25%から15%にしました（アステラは10%のまま）。",
  "攻撃ダウンの効果を、相手の行動3回分から2回分にしました（使った直後の相手のカードと、その次のカードだけに効きます）。",
  "ボスのデッキを変えました。氷の女王：重撃→ラッシュ、大断ち→攻撃ダウン★3。闇の騎士：大断ち→天地両断、重撃→ラッシュ、攻撃ダウンを追加。堕天使長：一閃→氷塊、毒→猛毒★3。魔王の影：ラッシュ→猛毒★3、攻撃ダウン→★3。迷宮の主：ラッシュ→猛毒★3、轟断→カウンター、火炎を外し、麻痺・氷結・睡眠・攻撃ダウン★3を追加。雷獣：攻撃ダウン★2を追加。",
  "ボスは、カウンターが次の次に来たら、そのあと7回はカウンターを使わないようにしました。毒にかかっているボスは、回復のカードを少しだけ使いやすくなります。"
