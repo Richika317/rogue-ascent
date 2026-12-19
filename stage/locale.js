@@ -491,6 +491,26 @@ window.stageText+='\n'+`累計人気|All-time likes|累计人气|누적 인기
 宿の常連|Inn Regular|旅店常客|여관 단골
 祈りの人|Devout|祈祷之人|기도하는 자
 宝箱ハンター|Chest Hunter|宝箱猎人|보물상자 헌터
+覇王討伐者|Overlord Slayer|霸王讨伐者|패왕 토벌자
+異形の覇者|Lord of Uniques|异形霸者|이형의 패자
+万夫不当|Unstoppable|万夫不当|만부부당
+永遠の旅人|Eternal Wanderer|永远的旅人|영원한 여행자
+迷宮と共に在る者|One with the Labyrinth|与迷宫同在者|미궁과 함께하는 자
+黄金郷の主|Lord of El Dorado|黄金乡之主|황금향의 주인
+十王の天敵|Bane of the Ten Kings|十王天敌|열 왕의 천적
+十二の運命を継ぐ者|Heir of Twelve Fates|继承十二命运者|열두 운명을 잇는 자
+星砕き|Starbreaker|碎星者|별 부수기
+狂乱を制す者|Master of Frenzy|制伏狂乱者|광란을 다스리는 자
+ボスを合計500回倒す|Defeat bosses 500 times in total|累计击败首领500次|보스를 총 500회 격파
+ユニークを合計100回倒す|Defeat uniques 100 times in total|累计击败稀有敌人100次|유니크를 총 100회 격파
+戦闘に合計10000回勝つ|Win 10000 battles|累计战斗胜利10000次|전투에서 총 10000회 승리
+冒険を500回終える|Finish 500 adventures|完成500次冒险|모험을 500회 마치기
+合計200時間遊ぶ|Play 200 hours in total|累计游玩200小时|총 200시간 플레이
+所持金30000G以上で冒険を終える|Finish an adventure with 30000G or more|持有30000G以上结束冒险|소지금 30000G 이상으로 모험 종료
+10体すべてのボスを10回ずつ倒す|Defeat each of the 10 bosses 10 times|10个首领各击败10次|보스 10체를 각각 10회 격파
+12人全員で100階を3回ずつ踏破する|Clear floor 100 three times with each of the 12|12人各通关100层3次|12명 모두로 100층을 3회씩 클리어
+1回の攻撃で50000ダメージを与える|Deal 50000 damage in one attack|一次攻击造成50000伤害|한 번의 공격으로 50000 대미지
+激昂の倍率×7以上の敵に勝つ|Beat an enemy at rage ×7 or more|击败激昂倍率×7以上的敌人|격앙 배율 ×7 이상의 적에게 승리
 踏破の心得|Clear Adept|通关心得|클리어 숙련자
 迷宮の支配者|Labyrinth Ruler|迷宫支配者|미궁의 지배자
 運命を統べる者|Ruler of Fate|统御命运者|운명을 다스리는 자
