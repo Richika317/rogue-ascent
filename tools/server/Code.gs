@@ -153,3 +153,23 @@ function deleteRuns() {
   } finally { try { lock.releaseLock(); } catch (x) {} }
   Logger.log(n + ' 行を消しました');
 }
+
+// 管理用：名前が NAME のプレイヤー情報（players）をまとめて消す。エディタで deleteTestPlayers を選んで「実行」。
+// 自動テストが作った「Test」のプレイヤーが数百件あったため（2026/12/19）。
+function deleteTestPlayers() {
+  var NAME = 'Test';
+  var lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  var n = 0;
+  try {
+    var s = sheet_(), last = s.getLastRow();
+    if (last < 2) return;
+    var vals = s.getRange(2, 1, last - 1, 3 + CHUNKS).getValues();
+    for (var i = vals.length - 1; i >= 0; i--) {
+      if (vals[i][1] !== 'players') continue;
+      var d = null; try { d = JSON.parse(join_(vals[i])); } catch (x) {}
+      if (d && d.name === NAME) { s.deleteRow(i + 2); n++; }
+    }
+  } finally { try { lock.releaseLock(); } catch (x) {} }
+  Logger.log(n + ' 件のプレイヤーを消しました');
+}
