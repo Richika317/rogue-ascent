@@ -54,7 +54,7 @@
   ['gold10k',4,'大富豪','所持金10000G以上で冒険を終える',t=>N(t.mg)>=10000]
  ]
  // キャラごと（使い手・達人・極み）とボスごと（討伐・天敵）
- const CHT=[['の使い手',1,2],['の達人',5,4],['の極み',20,7]]
+ const CHT=[['の使い手',1,2],['の達人',5,4],['マスター',20,7]]
  const gen=()=>{const L=[]
   Object.keys(CH).filter(k=>CH[k]&&CH[k].n).forEach(k=>CHT.forEach(([s,n,r])=>L.push({id:'ch'+n+'_'+k,r,n:CH[k].n+s,d:`${CH[k].n}で100階を${n}回踏破する`,ok:t=>N((t.cw||{})[k])>=n})))
   Object.keys(BHP).forEach((b,i)=>{const r=i<3?1:i<6?2:i<9?3:4
