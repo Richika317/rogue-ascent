@@ -30,7 +30,7 @@ track+=[('se_cutin2',.05,.4,1.3,0),('se_whiff2',1.18,.6,.3,0),('se_slash',D(1),.
 track+=[('se_whiff2',D(2)+i*BAR,.5,.26,0) for i in range(4)]
 track+=[('se_slash',D(6)+.85,.7,.8,0),('se_crit',D(6)+.9,.7,.8,0),('se_bolt',D(7),.6,1,0),('se_fire',D(7)+.1,.5,1,0),('se_slash',D(7)+.64,.7,.8,0),
         ('se_heal2',D(8),.6,.8,0),('se_dodge2',D(8)+.64,.4,.6,0)]
-track+=[('se_grv2',D(9),.5,1.5,0),('se_brk',D(9)+.2,.6,.6,0),('se_roar',D(10),.8,2,0),('se_brk',D(10),.6,.6,0)]+[('se_slash',D(11)+i*BAR/2,.65,.6,0) for i in range(4)]
+track+=[('se_grv2',D(9),.5,1.5,0),('se_brk',D(9)+.2,.6,.6,0),('se_roar',D(10),.8,2,0),('se_brk',D(10),.6,.6,0)]+[(('se_heal2' if i==2 else 'se_slash'),D(11)+i*BAR/2+(.0 if i==2 else .18),.65,.6,0) for i in range(4)]
 track+=[('se_cutin2',D(13)+i*BAR,.4,.6,0) for i in range(4)]+[('se_crit',D(13)+i*BAR+.62,.6,.7,0) for i in range(4)]
 track+=[('se_pray2',D(17),.5,1.3,0),('se_brk',D(18),.7,.6,0),('se_crit',D(18)+.5,.9,1,0),('se_fire',D(18)+.5,.6,1.2,0)]
 track+=[('se_cutin2',D(19),.6,2,0),('se_lvup',D(19)+.2,.6,2,0),('title',D(19)+.1,.5,30-D(19),0)]

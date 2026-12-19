@@ -12,7 +12,7 @@ const HEROES=[
  ['iya','イーヤ','IYA','PRIEST','#92f4cd','sp_p2','temple',.42,.15]]
 const SPECIALS=[['astral','アストインパクト'],['zev','ベノムスラッシュ'],['elfin','超神聖雷撃エクスライトニング'],['iya','オートフェニックス']]
 const more={tower:'bg/title.jpg',dungeon:'bg/dungeon.jpg',meadow:'bg/meadow.jpg',temple:'bg/temple.jpg',guild:'bg/guild.jpg',town:'bg/town.jpg',
- B_golem:'bg/golem.jpg',S_golem:'enemies/boss_golem.png',wolf:'enemies/f_wolf.png',gob:'enemies/g_goblin.png',cardA:'cards/attack.png',ast_st:'chars/ast_st.png'}
+ B_golem:'bg/golem.jpg',S_golem:'enemies/boss_golem.png',wolf:'enemies/f_wolf.png',gob:'enemies/g_goblin.png',cardA:'cards/attack.png'}
 for(const [k] of HEROES)for(const p of ['st','an','bu'])more[k+'_'+p]='chars/'+k+'_'+p+'.png'
 for(const h of HEROES)more['FX_'+h[5]]='../stage/vfx/'+h[5]+'.webp'
 more.FX_blade='../stage/vfx/blade.webp';more.FX_heal='../stage/vfx/heal.webp'
@@ -142,10 +142,10 @@ function scene(t){
   const v=t-D(8),first=v<BAR/2,w=first?v:v-BAR/2
   ctx.save()
   if(first){cam(1.05+.12*w,480,280,.03-.06*w);cover('temple',1.2,0,0,'brightness(.55)');tone('#0f3a30',.3);leak(480,60,420,'#b8ffe6',.45);sheet('heal',w*1.5,470,280,640);pic('iya_an',470,300,480);ctx.restore();vignette(.65)}
-  else{
-   cam(1.15+.25*inout(w*1.6),600,230,0);cover('night',1.3,0,0,'brightness(.28) saturate(.6)');tone('#2a1030',.35);leak(600,60,320,'#ff93d4',.2)
-   const a=clamp(w*5)*clamp((BAR/2-w)*6);ctx.save();ctx.shadowColor='#ff93d4';ctx.shadowBlur=18;pic('ast_st',600,300,470,a,0,false,'brightness(0)');ctx.restore()
-   ctx.restore();vignette(.85);type('? ? ?',300,300,14,(w-.12)*3,{font:SANS,color:'#ff93d4aa',sp:10,weight:400})
+  else{ // the four set off toward the gate, small against the dungeon
+   cam(1.1+.15*inout(w*1.6),480,300,0);cover('dungeon',1.25,-w*30,0,'brightness(.42)');tone('#20180e',.3);leak(480,200,360,'#ffcf8a',.5)
+   ;[['elfin',380],['astral',450],['zev',520],['iya',590]].forEach(([k,x],j)=>pic(k+'_st',x+w*20,360,200,1,0,false,'brightness(.35)'))
+   ctx.restore();vignette(.75);dust(t,50,'#ffd8a8',4,.5)
   }
  }
  // ---- 4a: the first guardian — tilt up from the ground, its eyes light up (no title card)
@@ -153,14 +153,18 @@ function scene(t){
   const u=t-D(9),q=inout(u/(2*BAR))
   ctx.save();cam(1.9-.75*q,480,520-300*q,.02*Math.sin(u*1.5))
   cover('B_golem',1.25,0,0,'brightness(.42) saturate(.75)');tone('#2a1a10',.3)
-  const rise=outq((u-.2)*.9);pic('S_golem',480,600-260*rise,480,1,0,false,'brightness(.82)')
-  if(u>BAR*1.2){const e=clamp((u-BAR*1.2)*3)*(.75+.25*Math.sin(u*20));leak(446,262-260*rise+260,40,'#ffe08a',e);leak(514,262-260*rise+260,40,'#ffe08a',e)}
+  const rise=outq((u-.2)*.9),GY=600-260*rise,GH=480,GW=GH*art.S_golem.width/art.S_golem.height;pic('S_golem',480,GY,GH,1,0,false,'brightness(.82)')
+  if(u>BAR*1.2){const e=clamp((u-BAR*1.2)*3)*(.75+.25*Math.sin(u*20));for(const ex of [.435,.49])leak(480+(ex-.5)*GW,GY+(.285-.5)*GH,26,'#ffe08a',e)}
   ctx.restore();leak(480,0,380,'#ffb070',.3);vignette(.85);dust(t,90,'#c9b8a8',5,.7,u*20)
   black(u,.4)
  }
  // ---- 4b: four strikes, each from a new angle, with a zoom punch on contact
  else if(t<D(13)){
   const v=t-D(11),i=Math.min(3,Math.floor(v/(BAR/2))),w0=v-i*BAR/2,w=slow(w0,.18,.18),k=['astral','elfin','iya','zev'][i],L=i%2
+  if(k==='iya'){ // support, not an attack: Iya raises her staff, light falls on Astral
+   ctx.save();cam(1.08+.1*w0,480,280,.02);cover('B_golem',1.3,0,0,'blur(5px) brightness(.4)');tone('#0f3a30',.3)
+   pic('astral_st',650,320,420,1,0,false,'brightness(.85)');leak(650,120,300,'#b8ffe6',.6);sheet('heal',w0*1.6,650,260,560)
+   pic('iya_st',290,300,470);ctx.restore();vignette(.65);return}
   ctx.save();cam((1.1+.12*w)*punch(w0,.18,.12),L?560:400,280,(L?1:-1)*.06)
   cover('B_golem',1.25,(L?-1:1)*w*70,0,'blur(3px) brightness(.5)');tone('#2a1a10',.25)
   pic('S_golem',L?250:710,270,390,1,0,false,'brightness(.72)')
