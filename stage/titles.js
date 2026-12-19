@@ -64,9 +64,10 @@
   ['enr7',9,'狂乱を制す者','激昂の倍率×7以上の敵に勝つ',t=>N(t.enx)>=7]
  ]
  // キャラごと（使い手・達人・極み）とボスごと（討伐・天敵）
- const CHT=[['の使い手',1,2],['の達人',5,4],['マスター',20,7]]
+ // [名前の後ろ, 踏破回数, 格, id の番号]（マスターは v982 で 20回→10回にしたが、付けている人のために id は ch20_ のまま）
+ const CHT=[['の使い手',1,2,1],['の達人',5,4,5],['マスター',10,6,20]]
  const gen=()=>{const L=[]
-  Object.keys(CH).filter(k=>CH[k]&&CH[k].n).forEach(k=>CHT.forEach(([s,n,r])=>L.push({id:'ch'+n+'_'+k,r,n:CH[k].n+s,d:`${CH[k].n}で100階を${n}回踏破する`,ok:t=>N((t.cw||{})[k])>=n})))
+  Object.keys(CH).filter(k=>CH[k]&&CH[k].n).forEach(k=>CHT.forEach(([s,n,r,q])=>L.push({id:'ch'+q+'_'+k,r,n:CH[k].n+s,d:`${CH[k].n}で100階を${n}回踏破する`,ok:t=>N((t.cw||{})[k])>=n})))
   Object.keys(BHP).forEach((b,i)=>{const r=i<3?1:i<6?2:i<9?3:4
    L.push({id:'bk1_'+i,r,n:b+'討伐',d:`${b}を倒す`,ok:t=>N((t.bk||{})[b])>=1})
    L.push({id:'bk10_'+i,r:r+3,n:b+'の天敵',d:`${b}を10回倒す`,ok:t=>N((t.bk||{})[b])>=10})})
