@@ -179,6 +179,7 @@ window.mfSupplement={
 "HPとMPが全回復したよ！":["HP and MP have recovered!", "惠普和议员都恢复了!", "HP와 MP는 복구!"],
 "更新する？":["What's New?", "纽是什么?", "새로운 기능"],
 "上限（3回）":["Maximum (3 times)", "最大( 3次)", "최대 (3회)"],
+"上限（5回）":["Limit (5 times)", "上限（5次）", "최대 (5회)"],
 "通る。それだけだ":["I'm going to. That's it", "我会的,就这样", "나는 갈거야. 그게 다"],
 "よかろう。言葉は不要だ":["No words are required", "不需要单词", "단어가 필요"],
 "盾の騎士か。ならば、我が剣を耐えてみよ":["The Knight of the Shield? If you are, you should bear our sword", "盾牌骑士,如果你是的话,你应该带着我们的剑", "방패의 기사? 당신이 있다면, 당신은 우리의 칼을 품어야"],
