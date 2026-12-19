@@ -32,11 +32,10 @@ track+=[('se_slash',D(6)+.85,.7,.8,0),('se_crit',D(6)+.9,.7,.8,0),('se_bolt',D(7
         ('se_heal2',D(8),.6,.8,0),('se_dodge2',D(8)+.64,.4,.6,0)]
 track+=[('se_grv2',D(9),.5,1.5,0),('se_brk',D(9)+.2,.6,.6,0),('se_roar',D(10),.8,2,0),('se_brk',D(10),.6,.6,0)]+[(('se_heal2' if i==2 else 'se_slash'),D(11)+i*BAR/2+(.0 if i==2 else .18),.65,.6,0) for i in range(4)]
 track+=[('se_cutin2',D(13)+i*BAR,.4,.6,0) for i in range(4)]+[(('se_heal2' if i==3 else 'se_crit'),D(13)+i*BAR+.62,.6,.7,0) for i in range(4)]
-track+=[('se_pray2',D(17),.5,1.3,0),('cdf:narration_topic_14',D(18)+.4,.7,.68,0)]
-track+=[('cdf:main_heading_15',D(19)+.12,.9,.86,0),('se_cutin2',D(19),.35,2,0),('title',D(19)+.1,.5,30-D(19),0)]
+track+=[('se_pray2',D(17),.5,1.3,0),('se_bup',D(18)+.4,.5,1,0)]
+track+=[('se_cutin2',D(19),.5,2,0),('se_lvup',D(19)+.2,.5,2,0),('title',D(19)+.1,.5,30-D(19),0)]
 WH=[D(2),D(3),D(4),D(5),D(6),D(7),D(8),D(13),D(14),D(15),D(16)]
-track+=[(('cdf:scene_cut_18' if i%2==0 else 'cdf:scene_cut_23'),c-.2,.75,.55,0) for i,c in enumerate(WH)]
-track+=[('cdf:narration_topic_19',D(0)-.05,.8,.71,0),('cdf:scene_cut_16',D(1)-.12,.6,.34,0),('cdf:flashback_20',.05,.5,1.23,0),('cdf:scene_cut_19',D(17)-.15,.6,.39,0)]
+track+=[('se_whiff2',c-.12,.55,.26,0) for c in WH]+[('se_cutin2',.05,.35,1.3,0),('se_whiff2',D(1)-.1,.5,.26,0)]
 # Sounds named "cdf:<name>" come from Conte de Fees (https://conte-de-fees.com, commercial use OK, no credit needed).
 # Its terms forbid redistributing the sound files, so they are cached outside the repo and only mixed into the video.
 import os,urllib.request
