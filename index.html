@@ -4320,23 +4320,33 @@ async function rpZ(o){const s=JSON.stringify(o);if(!window.CompressionStream)ret
 async function rpU(d){if(d.j)return JSON.parse(d.j);const bin=atob(d.z),u=new Uint8Array(bin.length);for(let i=0;i<u.length;i++)u[i]=bin.charCodeAt(i);return JSON.parse(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).text())}
 async function rpPost(id,t){rpLoad();const db=await onInit();for(let k=0;k<RPM.length;k++){const F=RPM[k];let o={g:F.g,ss:F.ss},z=await rpZ(o);while((z.z||z.j).length>250000&&o.ss.length>20){o={g:F.g,ss:o.ss.filter((x,i,a)=>i%2==0||i==a.length-1)};z=await rpZ(o)}if((z.z||z.j).length>250000)continue;const S=z.z||z.j,kz=z.z?'z':'j',CS=40000;if(S.length<=CS){await db.doc('replays/'+id+'_'+k).set({t,ch:F.ch,f:F.f,...z})}else{const n=Math.ceil(S.length/CS);for(let i=0;i<n;i++)await db.doc('replays/'+id+'_'+k+'_'+i).set({s:S.slice(i*CS,(i+1)*CS)});await db.doc('replays/'+id+'_'+k).set({t,ch:F.ch,f:F.f,cn:n,kz})}}}
 /* ===== リプレイの送信待ち（v985） =====
- 冒険が終わったリプレイを圧縮して localStorage の hs_rpq に入れ、1つずつ送る。送れた所まで覚えるので、
- 途中でアプリを閉じても次に開いたときに続きから送る。新しい冒険を始めても消さない。 */
-function rpQ(){try{return JSON.parse(localStorage.getItem('hs_rpq')||'[]')}catch(e){return[]}}
-function rpQSave(q){try{let t=JSON.stringify(q);while(t.length>1.6e6&&q.length>1){q.shift();t=JSON.stringify(q)}localStorage.setItem('hs_rpq',t)}catch(e){try{q.shift();localStorage.setItem('hs_rpq',JSON.stringify(q))}catch(e2){}}}
-async function rpEnq(t,frames){try{if(!t||!frames||!frames.length)return;const q=rpQ();if(q.some(x=>x.t==t))return;const fr=[];for(let k=0;k<frames.length;k++){const F=frames[k];let o={g:F.g,ss:F.ss},z=await rpZ(o);while((z.z||z.j).length>250000&&o.ss.length>20){o={g:F.g,ss:o.ss.filter((x,i,a)=>i%2==0||i==a.length-1)};z=await rpZ(o)}if((z.z||z.j).length>250000)continue;fr.push({k,ch:F.ch,f:F.f,kz:z.z?'z':'j',S:z.z||z.j})}if(!fr.length)return;const q2=rpQ().filter(x=>x.t!=t);q2.push({t,fr,dn:[]});rpQSave(q2)}catch(e){}}
-async function rpFlushQ(){if(window.__rpfl)return;window.__rpfl=1;try{let q=rpQ();if(!q.length)return;if(navigator.webdriver||window.TUT||SV.share===false||!SV.name)return;const db=await onInit();if(!db||!ON.canW||!ON.suid)return;
- for(const e of q.slice()){const r=(SV.hist||[]).find(x=>x&&x.t==e.t);if(!r||r.rpst){q=rpQ().filter(x=>x.t!=e.t);rpQSave(q);continue}if(!r.pst)continue;const id=r.t.toString(36)+'_'+ON.suid,CS=40000;
-  for(const F of e.fr){const key=String(F.k);if(e.dn.includes(key))continue;const S=F.S;if(S.length<=CS){await db.doc('replays/'+id+'_'+F.k).set({t:r.t,ch:F.ch,f:F.f,[F.kz]:S})}else{const n=Math.ceil(S.length/CS);e.pi=e.pi||{};for(let i=+(e.pi[key]||0);i<n;i++){await db.doc('replays/'+id+'_'+F.k+'_'+i).set({s:S.slice(i*CS,(i+1)*CS)});e.pi[key]=i+1;rpQSave(rpQ().map(x=>x.t==e.t?e:x))}await db.doc('replays/'+id+'_'+F.k).set({t:r.t,ch:F.ch,f:F.f,cn:n,kz:F.kz})}e.dn.push(key);rpQSave(rpQ().map(x=>x.t==e.t?e:x))}
-  /* 届いたか読み直して確かめる。届いていなければ次の機会にやり直す（5回まで） */
-  let miss=[];for(const F of e.fr){try{const n=F.S.length>CS?Math.ceil(F.S.length/CS):0,ps=['replays/'+id+'_'+F.k];for(let i=0;i<n;i++)ps.push('replays/'+id+'_'+F.k+'_'+i);for(const pp of ps){const g=await db.doc(pp).get();if(!g||!g.exists){miss.push(String(F.k));break}}}catch(x){miss=null;break}}if(miss===null)continue;if(miss.length){e.dn=e.dn.filter(k=>!miss.includes(k));e.pi={};e.tr=(e.tr||0)+1;rpQSave(e.tr>5?rpQ().filter(x=>x.t!=e.t):rpQ().map(x=>x.t==e.t?e:x));continue}
-  r.rpst=1;save();try{const {pst:_p,rpst:_r,...r0}=r;await db.doc('runs/'+id).set({...normalizeHistory(r0),uid:ON.suid,name:SV.name,rpOk:1})}catch(x){}rpQSave(rpQ().filter(x=>x.t!=e.t))}
+ 冒険が終わったリプレイを圧縮して送信待ちに入れ、1つずつ送る。送れた所まで覚えるので、途中でアプリを閉じても
+ 次に開いたときに続きから送る。新しい冒険を始めても消さない。
+ 中身（重い）は hs_rpqd_<t>、進み具合（軽い）は hs_rpq に分けて保存し、送るたびに書くのは軽いほうだけ。
+ 戦闘中は10秒に1かたまりだけ送り、画面が止まらないようにする。 */
+function rpQ(){try{const q=JSON.parse(localStorage.getItem('hs_rpq')||'[]');return Array.isArray(q)?q:[]}catch(e){return[]}}
+function rpQSave(q){try{localStorage.setItem('hs_rpq',JSON.stringify(q))}catch(e){}}
+function rpQDel(t){try{localStorage.removeItem('hs_rpqd_'+t)}catch(e){}rpQSave(rpQ().filter(x=>x.t!=t))}
+function rpQSet(e){rpQSave(rpQ().map(x=>x.t==e.t?e:x))}
+async function rpEnq(t,frames){try{if(!t||!frames||!frames.length)return;if(rpQ().some(x=>x.t==t))return;const fr=[];for(let k=0;k<frames.length;k++){const F=frames[k];let o={g:F.g,ss:F.ss},z=await rpZ(o);while((z.z||z.j).length>250000&&o.ss.length>20){o={g:F.g,ss:o.ss.filter((x,i,a)=>i%2==0||i==a.length-1)};z=await rpZ(o)}if((z.z||z.j).length>250000)continue;fr.push({k,ch:F.ch,f:F.f,kz:z.z?'z':'j',S:z.z||z.j})}if(!fr.length)return;const js=JSON.stringify(fr);
+ let q=rpQ().filter(x=>x.t!=t);let tot=q.reduce((a,x)=>a+(x.sz||0),0)+js.length;while(q.length&&tot>1.6e6){const o=q.shift();tot-=o.sz||0;try{localStorage.removeItem('hs_rpqd_'+o.t)}catch(e){}}
+ try{localStorage.setItem('hs_rpqd_'+t,js)}catch(e){return}q.push({t,sz:js.length,dn:[],pi:{}});rpQSave(q)}catch(e){}}
+const rpBusy=()=>{try{return !!(B&&!B.over)}catch(e){return false}};
+async function rpFlushQ(){if(window.__rpfl)return;window.__rpfl=1;try{if(!rpQ().length)return;if(navigator.webdriver||window.TUT||SV.share===false||!SV.name)return;const db=await onInit();if(!db||!ON.canW||!ON.suid)return;const CS=40000;
+ for(const e0 of rpQ()){let e=e0;const r=(SV.hist||[]).find(x=>x&&x.t==e.t);if(!r||r.rpst){rpQDel(e.t);continue}if(!r.pst)continue;let fr;try{fr=JSON.parse(localStorage.getItem('hs_rpqd_'+e.t)||'null')}catch(x){fr=null}if(!fr){rpQDel(e.t);continue}const id=r.t.toString(36)+'_'+ON.suid;e.pi=e.pi||{};
+  for(const F of fr){const key=String(F.k);if(e.dn.includes(key))continue;const S=F.S,n=S.length>CS?Math.ceil(S.length/CS):0;
+   for(let i=+(e.pi[key]||0);i<n;i++){await db.doc('replays/'+id+'_'+F.k+'_'+i).set({s:S.slice(i*CS,(i+1)*CS)});e.pi[key]=i+1;rpQSet(e);if(rpBusy())return}
+   await db.doc('replays/'+id+'_'+F.k).set(n?{t:r.t,ch:F.ch,f:F.f,cn:n,kz:F.kz}:{t:r.t,ch:F.ch,f:F.f,[F.kz]:S});e.dn.push(key);rpQSet(e);if(rpBusy())return}
+  /* 届いたか読み直して確かめる。届いていなければ次の機会にやり直す（5回まで）。戦闘中は後回し */
+  if(rpBusy())return;let miss=[];for(const F of fr){try{const n=F.S.length>CS?Math.ceil(F.S.length/CS):0,ps=['replays/'+id+'_'+F.k];for(let i=0;i<n;i++)ps.push('replays/'+id+'_'+F.k+'_'+i);for(const pp of ps){const g=await db.doc(pp).get();if(!g||!g.exists){miss.push(String(F.k));break}}}catch(x){miss=null;break}}if(miss===null)continue;
+  if(miss.length){e.dn=e.dn.filter(k=>!miss.includes(k));for(const k of miss)delete e.pi[k];e.tr=(e.tr||0)+1;if(e.tr>5)rpQDel(e.t);else rpQSet(e);continue}
+  r.rpst=1;save();try{const {pst:_p,rpst:_r,...r0}=r;await db.doc('runs/'+id).set({...normalizeHistory(r0),uid:ON.suid,name:SV.name,rpOk:1})}catch(x){}rpQDel(e.t)}
  }catch(e){}finally{window.__rpfl=0}}
-/* 開いたとき・戻ったとき・閉じるとき（送れる所まで）に送信待ちを送る */
+/* 開いたとき・戻ったとき・閉じるとき（送れる所まで）に送る。ふだんは20秒ごと、戦闘中は10秒ごとに1かたまり */
 document.addEventListener('visibilitychange',()=>{try{if(rpQ().length)rpFlushQ()}catch(e){}});
 window.addEventListener('pagehide',()=>{try{if(rpQ().length)rpFlushQ()}catch(e){}});
 setTimeout(()=>{try{if(rpQ().length)rpFlushQ()}catch(e){}},8000);
-setInterval(()=>{try{if(rpQ().length&&!(B&&!B.over))rpFlushQ()}catch(e){}},60000);
+{let n=0;setInterval(()=>{try{n++;if(!rpQ().length)return;if(rpBusy()?true:n%2==0)rpFlushQ()}catch(e){}},10000)}
 function rpMeta(){rpLoad();return RPM.map(F=>({f:F.f,n:F.n}))}
 {const _f=fight;fight=function(){const r=_f.apply(this,arguments);try{if(!window.RPV&&B&&!B.over&&!(G&&G.sim)){const o=document.createElement('div');o.id='fbn';o.innerHTML='<b>'+'ー 戦闘開始 ー'+'</b>';document.body.appendChild(o);setTimeout(()=>o.remove(),1550)}}catch(e){}return r}}
 const RP={},RP_OK_T=1797690000000;/* v984 より前の記録は印がないので、ボタンは出したまま */
