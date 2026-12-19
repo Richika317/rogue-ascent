@@ -4,7 +4,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <script src="config.js"></script>
 <script src="services.js"></script>
-<script defer src="stage/usability.js?v=948"></script><script defer src="stage/comeback.js?v=977"></script><script defer src="stage/titles.js?v=982k"></script><link rel="stylesheet" href="stage/game.css?v=975"><script src="stage/locale.js?v=973"></script><script src="stage/encounters.js?v=973"></script><script src="stage/supplement.js?v=973"></script><script src="stage/game.js?v=973"></script><script src="stage/profile.js?v=973"></script><script src="stage/patch-notes.js?v=975"></script><script src="stage/details.js?v=973"></script><script src="stage/boot.js?v=975"></script><script src="stage/intro.js?v=975"></script><script src="stage/cards.js?v=960"></script><script src="stage/refuge.js?v=975"></script><script src="stage/hand.js?v=948"></script><script src="stage/gauges.js?v=948"></script><script src="stage/defeat.js?v=948"></script><script src="stage/debug.js?v=948"></script>
+<script defer src="stage/usability.js?v=948"></script><script defer src="stage/comeback.js?v=977"></script><script defer src="stage/titles.js?v=982l"></script><link rel="stylesheet" href="stage/game.css?v=975"><script src="stage/locale.js?v=973"></script><script src="stage/encounters.js?v=973"></script><script src="stage/supplement.js?v=973"></script><script src="stage/game.js?v=973"></script><script src="stage/profile.js?v=973"></script><script src="stage/patch-notes.js?v=975"></script><script src="stage/details.js?v=973"></script><script src="stage/boot.js?v=975"></script><script src="stage/intro.js?v=975"></script><script src="stage/cards.js?v=960"></script><script src="stage/refuge.js?v=975"></script><script src="stage/hand.js?v=948"></script><script src="stage/gauges.js?v=948"></script><script src="stage/defeat.js?v=948"></script><script src="stage/debug.js?v=948"></script>
 <meta name="theme-color" content="#0f1722">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -5285,7 +5285,7 @@ function fLock(c){try{return !!(G&&G.ch=='far'&&c&&/^sp_f[123]$/.test(c.id)&&!(t
 /* 戦闘開始から30秒で激昂 */
 {const _tk=tick;tick=function(){const r=_tk.apply(this,arguments);try{if(B&&!B.over&&G&&G.ch=='far'&&!B.fen&&(B.bt||0)>=30){B.fen=1;B.log2=B.log;B.log='ファリシオが激昂した！物理攻撃の威力×1.5、スペシャルが使えるようになった';popN('p','激昂！','#ff5a3a',0,1);try{scrShake(8,300)}catch(e){}try{SE.crit&&SE.crit()}catch(e){}bt()}}catch(e){}return r}}
 /* ターン開始時30%で、手札のカードを勝手に使う */
-{const _ts=turnStart;turnStart=function(){const r=_ts.apply(this,arguments);try{if(G&&B&&B.hand&&!B.over&&!window.TUT&&Math.random()<(G.ch=='far'?.1:0)+(A('fari')?.1:0)){const h=B.hand;setTimeout(()=>{try{if(!B||B.over||B.hand!==h||B.lock||B.anim||(B.S&&B.S.p&&B.S.p.frz>0))return;const ok=B.hand.map((id,i)=>[mk(id),i]).filter(([q])=>q.mp<=G.mp&&!fLock(q));if(!ok.length)return;const i=ok[Math.floor(Math.random()*ok.length)][1];popN('p','うっかり！','#ffd24a',0,1);tap(i)}catch(e){}},450)}}catch(e){}return r}}
+{const _ts=turnStart;turnStart=function(){const r=_ts.apply(this,arguments);try{if(G&&B&&B.hand&&!B.over&&!window.TUT&&Math.random()<(G.ch=='far'?.1:0)+(A('fari')?.1:0)){const h=B.hand;setTimeout(()=>{try{if(!B||B.over||B.hand!==h||B.lock||B.anim||(B.S&&B.S.p&&B.S.p.frz>0))return;const ok=B.hand.map((id,i)=>[mk(id),i]).filter(([q])=>q.mp<=G.mp&&!fLock(q));if(!ok.length)return;const i=ok[Math.floor(Math.random()*ok.length)][1];popN('p','うっかり！','#ffd24a',0,1);try{if(!G.sim&&!window.TUT){const t=ST();t.oops=(+t.oops||0)+1}}catch(e){}tap(i)}catch(e){}},450)}}catch(e){}return r}}
 /* ショップ：アクセサリーの値段2倍／20%でうっかり2倍払い */
 function farOops(spent){try{if(!(G&&G.ch=='far')||spent<=0||Math.random()>=.2)return;const ex=Math.min(spent,G.gold);if(ex<=0)return;G.gold-=ex;try{persist()}catch(e){}setTimeout(()=>{try{toast('うっかり同じ額をもう一度払ってしまった…（-'+ex+'G）',1)}catch(e){}},60)}catch(e){}}
 {const _ss=shopS;shopS=function(){try{if(G&&G.ch=='far'&&G.shop){const s=G.shop;(s.accs||[]).forEach(a=>{if(a&&!a.fx2){a.p=a.p*2;a.fx2=1}});if(s.flg!=null&&G.gold<s.flg)farOops(s.flg-G.gold);s.flg=G.gold}}catch(e){}return _ss.apply(this,arguments)}}
@@ -5409,6 +5409,7 @@ const PN=[["v982","2026/12/19",[
  "いちばん上のキャラごとの称号は、条件を20回踏破から10回踏破に、プレートをアメジストからルビーにしました。",
  "称号を22種類追加しました（プラチナ7種類、ダイヤ3種類、キャラごとの5回踏破・サファイアの称号12種類）。",
  "キャラごとの2段目の称号の条件を、5回踏破から3回踏破にしました。",
+ "称号「まぬけ」を追加しました（手札をうっかり合計10枚使う）。",
  "称号の名前を変えました：迷宮の主の天敵→ラスボス、運命を統べる者→メニーフェイツ、伝説の踏破者→ローグアセント、時を置き去る者→タイムリーヴァー、憤怒をも喰らう者→エンレイジド。"
 ]],["v981","2026/12/19",[
  "称号を100種類追加しました。条件を満たすと開放され、プレイ記録の画面で選べます。選んだ称号は、みんなの履歴で名前の右に表示されます。",
