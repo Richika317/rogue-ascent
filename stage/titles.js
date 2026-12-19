@@ -62,6 +62,8 @@
   ['meiwaku',1,'迷惑客','ショップで何も買わずに次の階へ進む',t=>!!(t.ach||{}).meiwaku],
   ['vill',1,'村人','1階で負ける',t=>!!(t.ach||{}).vill],
   ['lordl',4,'登頂失敗','迷宮の主に負ける',t=>!!(t.ach||{}).lordl],
+  ['uqlose',1,'想定外','ユニークに負ける',t=>!!(t.ach||{}).uqlose],
+  ['mobl',1,'慢心','ボスでもユニークでもない敵に負ける',t=>!!(t.ach||{}).mobl],
   ['slgol',2,'僕悪いスライムじゃないよ','スライムでゴーレムに負ける',t=>!!(t.ach||{}).slgol],
   ['gold10k',4,'大富豪','所持金10000G以上で冒険を終える',t=>N(t.mg)>=10000],
   ['boss500',8,'覇王討伐者','ボスを合計500回倒す',t=>sum(t.bk)>=500],
@@ -88,7 +90,7 @@
    L.push({id:'bk1_'+i,r,n:b+'討伐',d:`${b}を倒す`,ok:t=>N((t.bk||{})[b])>=1})
    L.push({id:'bk10_'+i,r:r+3,n:b=='迷宮の主'?'ラスボス':b+'の天敵',d:`${b}を10回倒す`,ok:t=>N((t.bk||{})[b])>=10})})
   // ボスに負けると開放（ユーザーの指示。迷宮の主は FIX の「登頂失敗」）
-  const BL={'ゴーレム':'ぺしゃんこ','オークキング':'今日のごちそう','炎竜':'丸焦げ','骸骨王':'骨抜き','闇の騎士':'決闘','氷の女王':'氷漬け','雷獣':'電気ショック','堕天使長':'爆睡','魔王の影':'ノーガード'}
+  const BL={'ゴーレム':'ぺしゃんこ','オークキング':'今日のごちそう','炎竜':'丸焦げ','骸骨王':'骨抜き','闇の騎士':'敗北者','氷の女王':'氷漬け','雷獣':'電気ショック','堕天使長':'爆睡','魔王の影':'ノーガード'}
   Object.keys(BHP).forEach((b,i)=>{if(BL[b])L.push({id:'bl_'+i,r:i<3?1:i<6?2:3,n:BL[b],d:`${b}に負ける`,ok:t=>!!((t.ach||{}).bl||{})[b]})})
   return L}
  let LC=null
@@ -106,7 +108,7 @@
    if(!pre.sl&&p.slp&&++cc.sl>=3)a.slp3=1
    if(pre.full&&B.ecr&&G.hp<=0)a.daikyo=1}}catch(e){}
   return r}}catch(e){}
- try{const _r=recStat;recStat=function(win){try{if(G&&!G.sim&&!window.TUT){const t=ST();if(N(G.gold)>N(t.mg))t.mg=N(G.gold);if(!win&&N(G.floor)<=1){t.ach=t.ach||{};t.ach.vill=1}if(!win&&G.ch=='slime'&&B&&B.e&&(B.e.bn||B.e.n)=='ゴーレム'){t.ach=t.ach||{};t.ach.slgol=1}if(!win&&B&&B.e&&(B.e.bn||B.e.n)=='迷宮の主'){t.ach=t.ach||{};t.ach.lordl=1}if(!win&&B&&B.e&&BHP[B.e.bn||B.e.n]){t.ach=t.ach||{};const bl=t.ach.bl=t.ach.bl||{};bl[B.e.bn||B.e.n]=1}}}catch(e){}return _r.apply(this,arguments)}}catch(e){}
+ try{const _r=recStat;recStat=function(win){try{if(G&&!G.sim&&!window.TUT){const t=ST();if(N(G.gold)>N(t.mg))t.mg=N(G.gold);if(!win&&N(G.floor)<=1){t.ach=t.ach||{};t.ach.vill=1}if(!win&&G.ch=='slime'&&B&&B.e&&(B.e.bn||B.e.n)=='ゴーレム'){t.ach=t.ach||{};t.ach.slgol=1}if(!win&&B&&B.e&&(B.e.bn||B.e.n)=='迷宮の主'){t.ach=t.ach||{};t.ach.lordl=1}if(!win&&B&&B.e&&!B.e.boss){t.ach=t.ach||{};if(B.e.mini)t.ach.uqlose=1;else t.ach.mobl=1}if(!win&&B&&B.e&&BHP[B.e.bn||B.e.n]){t.ach=t.ach||{};const bl=t.ach.bl=t.ach.bl||{};bl[B.e.bn||B.e.n]=1}}}catch(e){}return _r.apply(this,arguments)}}catch(e){}
  // ショップ：買ったかどうか（カード・回復・アクセサリー）と、買わずに出たか
  try{const _y=yes;yes=function(){const g0=G&&G.gold;const r=_y.apply(this,arguments);try{if(G&&G.shop&&N(G.gold)<N(g0))G.shop.__bought=1}catch(e){}return r}}catch(e){}
  // 迷惑客：その階のショップで何も買わずに次の階へ進んだら（入り直しても、買わなければ開放）

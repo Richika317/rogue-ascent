@@ -505,11 +505,15 @@ window.stageText+='\n'+`累計人気|All-time likes|累计人气|누적 인기
 迷惑客|Window Shopper|麻烦顾客|민폐 손님
 村人|Villager|村民|마을 사람
 登頂失敗|Failed at the Summit|登顶失败|등정 실패
+想定外|Unexpected|意料之外|예상 밖
+慢心|Overconfident|轻敌|방심
+ユニークに負ける|Lose to a unique|输给稀有敌人|유니크에게 패배
+ボスでもユニークでもない敵に負ける|Lose to a regular enemy|输给普通敌人|일반 적에게 패배
 ぺしゃんこ|Flattened|被压扁|납작
 今日のごちそう|Today's Feast|今天的大餐|오늘의 만찬
 丸焦げ|Burnt to a Crisp|烤焦了|새까맣게 탐
 骨抜き|Boneless|骨头都软了|뼈가 빠짐
-決闘|The Duel|决斗|결투
+敗北者|Loser|败北者|패배자
 氷漬け|Frozen Solid|冻成冰块|얼음 속에 갇힘
 電気ショック|Electric Shock|电击|전기 충격
 爆睡|Out Cold|睡死了|꿀잠
