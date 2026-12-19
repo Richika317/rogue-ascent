@@ -491,6 +491,72 @@ window.stageText+='\n'+`累計人気|All-time likes|累计人气|누적 인기
 宿の常連|Inn Regular|旅店常客|여관 단골
 祈りの人|Devout|祈祷之人|기도하는 자
 宝箱ハンター|Chest Hunter|宝箱猎人|보물상자 헌터
+踏破の心得|Clear Adept|通关心得|클리어 숙련자
+迷宮の支配者|Labyrinth Ruler|迷宫支配者|미궁의 지배자
+運命を統べる者|Ruler of Fate|统御命运者|운명을 다스리는 자
+駆け足の踏破者|Brisk Runner|快步通关者|빠른 답파자
+時を置き去る者|Outrunner of Time|甩开时间者|시간을 앞지르는 자
+強打|Heavy Hitter|强击|강타
+万撃|Ten-Thousand Strike|万击|만격
+天地崩壊|Cataclysm|天崩地裂|천지붕괴
+激昂を越えて|Beyond Rage|超越激昂|격앙을 넘어
+怒りを鎮める者|Rage Tamer|平息怒火者|분노를 잠재우는 자
+激昂の征服者|Rage Conqueror|激昂征服者|격앙의 정복자
+憤怒をも喰らう者|Devourer of Fury|吞噬愤怒者|분노마저 삼키는 자
+ボス討伐隊|Boss Squad|首领讨伐队|보스 토벌대
+王殺し|Kingslayer|弑王者|왕 살해자
+十王を討つ者|Slayer of Ten Kings|讨伐十王者|열 왕을 벤 자
+ユニークとの遭遇|Unique Encounter|遭遇稀有|유니크와의 조우
+異形の天敵|Bane of Uniques|异形天敌|이형의 천적
+駆け出しの戦士|Rookie Fighter|新手战士|신참 전사
+百戦錬磨|Battle-Hardened|百战磨炼|백전연마
+千軍万馬|Veteran of Legions|千军万马|천군만마
+旅立ち|Departure|启程|출발
+冒険者|Adventurer|冒险者|모험가
+終わらない旅|Endless Journey|无尽旅途|끝나지 않는 여행
+迷宮の新顔|New Face|迷宫新面孔|미궁의 새얼굴
+迷宮に生きる者|Labyrinth Lifer|活在迷宫者|미궁에 사는 자
+大富豪|Tycoon|大富豪|대부호
+100階を5回踏破する|Clear floor 100 five times|通关100层5次|100층을 5회 클리어
+100階を50回踏破する|Clear floor 100 fifty times|通关100层50次|100층을 50회 클리어
+12人全員で100階を5回ずつ踏破する|Clear floor 100 five times with each of the 12|12人各通关100层5次|12명 모두로 100층을 5회씩 클리어
+1時間30分以内に踏破する|Clear within 1 hour 30 minutes|1小时30分内通关|1시간 30분 이내에 클리어
+25分以内に踏破する|Clear within 25 minutes|25分钟内通关|25분 이내에 클리어
+1回の攻撃で500ダメージを与える|Deal 500 damage in one attack|一次攻击造成500伤害|한 번의 공격으로 500 대미지
+1回の攻撃で10000ダメージを与える|Deal 10000 damage in one attack|一次攻击造成10000伤害|한 번의 공격으로 10000 대미지
+1回の攻撃で30000ダメージを与える|Deal 30000 damage in one attack|一次攻击造成30000伤害|한 번의 공격으로 30000 대미지
+激昂の倍率×2以上の敵に勝つ|Beat an enemy at rage ×2 or more|击败激昂倍率×2以上的敌人|격앙 배율 ×2 이상의 적에게 승리
+激昂の倍率×3以上の敵に勝つ|Beat an enemy at rage ×3 or more|击败激昂倍率×3以上的敌人|격앙 배율 ×3 이상의 적에게 승리
+激昂の倍率×5以上の敵に勝つ|Beat an enemy at rage ×5 or more|击败激昂倍率×5以上的敌人|격앙 배율 ×5 이상의 적에게 승리
+激昂の倍率×10以上の敵に勝つ|Beat an enemy at rage ×10 or more|击败激昂倍率×10以上的敌人|격앙 배율 ×10 이상의 적에게 승리
+ボスを合計10回倒す|Defeat bosses 10 times in total|累计击败首领10次|보스를 총 10회 격파
+ボスを合計200回倒す|Defeat bosses 200 times in total|累计击败首领200次|보스를 총 200회 격파
+10体すべてのボスを倒す|Defeat all 10 bosses|击败全部10个首领|보스 10체를 모두 격파
+ユニークを1回倒す|Defeat a unique|击败稀有敌人1次|유니크를 1회 격파
+ユニークを合計50回倒す|Defeat uniques 50 times in total|累计击败稀有敌人50次|유니크를 총 50회 격파
+戦闘に合計100回勝つ|Win 100 battles|累计战斗胜利100次|전투에서 총 100회 승리
+戦闘に合計1000回勝つ|Win 1000 battles|累计战斗胜利1000次|전투에서 총 1000회 승리
+戦闘に合計5000回勝つ|Win 5000 battles|累计战斗胜利5000次|전투에서 총 5000회 승리
+冒険を10回終える|Finish 10 adventures|完成10次冒险|모험을 10회 마치기
+冒険を50回終える|Finish 50 adventures|完成50次冒险|모험을 50회 마치기
+冒険を300回終える|Finish 300 adventures|完成300次冒险|모험을 300회 마치기
+合計1時間遊ぶ|Play 1 hour in total|累计游玩1小时|총 1시간 플레이
+合計100時間遊ぶ|Play 100 hours in total|累计游玩100小时|총 100시간 플레이
+所持金10000G以上で冒険を終える|Finish an adventure with 10000G or more|持有10000G以上结束冒险|소지금 10000G 이상으로 모험 종료
+銅|Bronze|铜|동
+銀|Silver|银|은
+金|Gold|金|금
+翡翠|Jade|翡翠|비취
+サファイア|Sapphire|蓝宝石|사파이어
+ルビー|Ruby|红宝石|루비
+アメジスト|Amethyst|紫水晶|자수정
+プラチナ|Platinum|铂金|플래티넘
+ダイヤ|Diamond|钻石|다이아
+オリハルコン|Orichalcum|奥利哈钢|오리하르콘
+開放済み|Unlocked|已解锁|해금됨
+未開放|Locked|未解锁|미해금
+✓ 開放済み|✓ Unlocked|✓ 已解锁|✓ 해금됨
+🔒 未開放|🔒 Locked|🔒 未解锁|🔒 미해금
 神速の踏破者|Godspeed Runner|神速通关者|신속의 답파자
 伝説の踏破者|Legendary Climber|传说通关者|전설의 답파자
 30分以内に踏破する|Clear within 30 minutes|30分钟内通关|30분 이내에 클리어

@@ -4,7 +4,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <script src="config.js"></script>
 <script src="services.js"></script>
-<script defer src="stage/usability.js?v=948"></script><script defer src="stage/comeback.js?v=977"></script><script defer src="stage/titles.js?v=981"></script><link rel="stylesheet" href="stage/game.css?v=975"><script src="stage/locale.js?v=973"></script><script src="stage/encounters.js?v=973"></script><script src="stage/supplement.js?v=973"></script><script src="stage/game.js?v=973"></script><script src="stage/profile.js?v=973"></script><script src="stage/patch-notes.js?v=975"></script><script src="stage/details.js?v=973"></script><script src="stage/boot.js?v=975"></script><script src="stage/intro.js?v=975"></script><script src="stage/cards.js?v=960"></script><script src="stage/refuge.js?v=975"></script><script src="stage/hand.js?v=948"></script><script src="stage/gauges.js?v=948"></script><script src="stage/defeat.js?v=948"></script><script src="stage/debug.js?v=948"></script>
+<script defer src="stage/usability.js?v=948"></script><script defer src="stage/comeback.js?v=977"></script><script defer src="stage/titles.js?v=981b"></script><link rel="stylesheet" href="stage/game.css?v=975"><script src="stage/locale.js?v=973"></script><script src="stage/encounters.js?v=973"></script><script src="stage/supplement.js?v=973"></script><script src="stage/game.js?v=973"></script><script src="stage/profile.js?v=973"></script><script src="stage/patch-notes.js?v=975"></script><script src="stage/details.js?v=973"></script><script src="stage/boot.js?v=975"></script><script src="stage/intro.js?v=975"></script><script src="stage/cards.js?v=960"></script><script src="stage/refuge.js?v=975"></script><script src="stage/hand.js?v=948"></script><script src="stage/gauges.js?v=948"></script><script src="stage/defeat.js?v=948"></script><script src="stage/debug.js?v=948"></script>
 <meta name="theme-color" content="#0f1722">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -5403,8 +5403,9 @@ const GRC={'早熟':'#ff6b6b','普通':'#f2f4f8','晩成':'#6fb2ff','大器晩�
 function chGD(k){const g=CHGR[k],d=CHDF[k];if(!g&&!d)return'';return`<span class=chgd>${g?`<span>成長：<b style="color:${GRC[g]||'#fff'}">${g}</b></span>`:''}${d?`<span>難しさ <b class=chdst>${'★'.repeat(d)}<i>${'★'.repeat(5-d)}</i></b></span>`:''}</span>`}
 /* ===== パッチノート（タイトルの設定の右） ===== */
 const PN=[["v981","2026/12/19",[
- "称号を追加しました。条件を満たすと開放され、プレイ記録の画面で選べます。選んだ称号は、みんなの履歴で名前の右に表示されます。",
+ "称号を100種類追加しました。条件を満たすと開放され、プレイ記録の画面で選べます。選んだ称号は、みんなの履歴で名前の右に表示されます。",
  "称号は難しさに合わせて、銅・銀・金・翡翠・サファイア・ルビー・アメジスト・プラチナ・ダイヤ・オリハルコンの10種類のプレートで表示されます。",
+ "称号にマウスを乗せる（スマホは長押し）と、条件などの詳細が出ます。",
  "プレイ記録の画面を、画面の横幅いっぱいに広げて見やすくしました。"
 ]],["v980","2026/12/19",[
  "ショップは道にランダムで出なくなり、ボスの階（10階ごと）にだけ出るようになりました。",
