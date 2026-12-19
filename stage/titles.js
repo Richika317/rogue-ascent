@@ -80,7 +80,7 @@
  window.ttlSec=()=>{const t=st(),L=list(),c=cur(),open=L.filter(x=>{try{return x.ok(t)}catch(e){return 0}}),vis=x=>VF=='all'||(VF=='open')==open.includes(x)
   // 言葉の途中で折り返さない：区切りの位置だけで折り返す
   const btn=x=>{const ok=open.includes(x),on=x.id==c
-   return `<button data-t="${x.id}" class="ttlB t-${RK[x.r]}${on?' on':''}${ok?'':' lock'}" ${ok?`onclick="ttlSet('${x.id}')"`:'aria-disabled=true'}><b>${ok?'':'🔒 '}${wb(x.n)}</b><small>${wb(x.d)}</small></button>`}
+   return `<button class="ttlB t-${RK[x.r]}${on?' on':''}${ok?'':' lock'}" ${ok?`onclick="ttlSet('${x.id}')"`:'aria-disabled=true'}><b>${ok?'':'🔒 '}${wb(x.n)}</b><small>${wb(x.d)}</small></button>`}
   return `<div class="panel ttlP" style="text-align:left;margin:6px 0"><h3 class=k style="margin:0 0 4px">🏅 称号 <small>（${open.length}/${L.length} 開放）</small></h3><div style="margin-bottom:6px">いまの称号：${c?ttlTag(c):'<b>なし</b>'}${c?` <button onclick="ttlSet('')">外す</button>`:''}<br><small style="color:var(--mu)">選んだ称号は、みんなの履歴で名前の右に表示されます</small></div><div class=ttlF>${[['all','すべて'],['open','開放済み'],['lock','未開放']].map(([k,n])=>`<button class="${VF==k?'on':''}" onclick="ttlView('${k}')">${n}</button>`).join('')}</div>${RK.slice(1).map((k,i)=>{const g=L.filter(x=>x.r==i+1);if(!g.length)return'';const n=g.filter(x=>open.includes(x)).length,v=g.filter(vis);return`<div class=ttlH><span class="ttlTag t-${k}">${RN[i+1]}</span> <small>${n}/${g.length}</small></div>${v.length?`<div class=ttlG>${v.map(btn).join('')}</div>`:''}`}).join('')}</div>`}
  // みんなの履歴：名前の右に称号（その人のプレイ記録に入っている称号。自分の分は今の称号）
  const _on=onlName
@@ -99,16 +99,16 @@
   if(secs.length){const g=document.createElement('div');g.className='stvGrid';secs[0].before(g);secs.forEach(e=>g.appendChild(e))
    if(!src){const w=document.createElement('div');w.innerHTML=ttlSec();p.insertBefore(w.firstChild,g)}}}
 
- // 称号の詳細：マウスを乗せる（スマホは長押し）と、カードと同じように詳細を出す
+ // 称号の詳細：みんなの履歴の小さな称号にマウスを乗せる（スマホは長押し）と、カードと同じように詳細を出す（プレイ記録の一覧は条件が書いてあるので出さない）
  const tipHide=()=>{const d=document.getElementById('ttip');if(d)d.remove()}
  const tipShow=(el,x,y)=>{const x0=byId(el.dataset.t);if(!x0)return;tipHide();let ok=0;try{ok=!!x0.ok(st())}catch(e){}
   const mine=!!el.closest('#stv'),d=document.createElement('div');d.id='ttip'
   d.innerHTML=`<div class="ttlTag t-${RK[x0.r]}" style="margin:0;font-size:15px;padding:3px 10px">${eh(x0.n)}</div><div class=ttipR>${RN[x0.r]}のプレート</div><div class=ttipC>条件：${wb(x0.d)}</div>${mine?`<div class=ttipS style="color:${ok?'#7dffb0':'#ff9b9b'}">${ok?'✓ 開放済み':'🔒 未開放'}</div>`:''}`
   document.body.appendChild(d);const r=d.getBoundingClientRect(),W=innerWidth,H=innerHeight
   let l=x+14,t=y+14;if(l+r.width>W-6)l=Math.max(6,x-r.width-14);if(t+r.height>H-6)t=Math.max(6,y-r.height-14);d.style.left=l+'px';d.style.top=t+'px'}
- document.addEventListener('mouseover',e=>{const el=e.target.closest&&e.target.closest('[data-t].ttlB,[data-t].ttlTag');if(el&&!el.closest('#ttip'))tipShow(el,e.clientX,e.clientY);else if(!el)tipHide()},true)
- document.addEventListener('mousemove',e=>{const d=document.getElementById('ttip');if(!d)return;const el=e.target.closest&&e.target.closest('[data-t].ttlB,[data-t].ttlTag');if(!el)return tipHide();const r=d.getBoundingClientRect();let l=e.clientX+14,t=e.clientY+14;if(l+r.width>innerWidth-6)l=Math.max(6,e.clientX-r.width-14);if(t+r.height>innerHeight-6)t=Math.max(6,e.clientY-r.height-14);d.style.left=l+'px';d.style.top=t+'px'},true)
- let lp=0;document.addEventListener('touchstart',e=>{const el=e.target.closest&&e.target.closest('[data-t].ttlB,[data-t].ttlTag');clearTimeout(lp);if(!el)return tipHide();const p=e.touches[0];lp=setTimeout(()=>tipShow(el,p.clientX,p.clientY-60),420)},{passive:true,capture:true})
+ document.addEventListener('mouseover',e=>{const el=e.target.closest&&e.target.closest('[data-t].ttlTag');if(el&&!el.closest('#ttip,#stv'))tipShow(el,e.clientX,e.clientY);else if(!el)tipHide()},true)
+ document.addEventListener('mousemove',e=>{const d=document.getElementById('ttip');if(!d)return;const el=e.target.closest&&e.target.closest('[data-t].ttlTag');if(!el||el.closest('#stv'))return tipHide();const r=d.getBoundingClientRect();let l=e.clientX+14,t=e.clientY+14;if(l+r.width>innerWidth-6)l=Math.max(6,e.clientX-r.width-14);if(t+r.height>innerHeight-6)t=Math.max(6,e.clientY-r.height-14);d.style.left=l+'px';d.style.top=t+'px'},true)
+ let lp=0;document.addEventListener('touchstart',e=>{const el=e.target.closest&&e.target.closest('[data-t].ttlTag');clearTimeout(lp);if(!el||el.closest('#stv'))return tipHide();const p=e.touches[0];lp=setTimeout(()=>tipShow(el,p.clientX,p.clientY-60),420)},{passive:true,capture:true})
  document.addEventListener('touchend',()=>{clearTimeout(lp)},{passive:true,capture:true})
  document.addEventListener('touchmove',()=>{clearTimeout(lp)},{passive:true,capture:true})
  const css=document.createElement('style')
