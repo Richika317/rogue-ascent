@@ -514,16 +514,16 @@ window.stageText+='\n'+`累計人気|All-time likes|累计人气|누적 인기
 激昂の倍率×7以上の敵に勝つ|Beat an enemy at rage ×7 or more|击败激昂倍率×7以上的敌人|격앙 배율 ×7 이상의 적에게 승리
 踏破の心得|Clear Adept|通关心得|클리어 숙련자
 迷宮の支配者|Labyrinth Ruler|迷宫支配者|미궁의 지배자
-運命を統べる者|Ruler of Fate|统御命运者|운명을 다스리는 자
+メニーフェイツ|Many Fates|Many Fates|메니 페이츠
 駆け足の踏破者|Brisk Runner|快步通关者|빠른 답파자
-時を置き去る者|Outrunner of Time|甩开时间者|시간을 앞지르는 자
+タイムリーヴァー|Time Reaver|Time Reaver|타임 리버
 強打|Heavy Hitter|强击|강타
 万撃|Ten-Thousand Strike|万击|만격
 天地崩壊|Cataclysm|天崩地裂|천지붕괴
 激昂を越えて|Beyond Rage|超越激昂|격앙을 넘어
 怒りを鎮める者|Rage Tamer|平息怒火者|분노를 잠재우는 자
 激昂の征服者|Rage Conqueror|激昂征服者|격앙의 정복자
-憤怒をも喰らう者|Devourer of Fury|吞噬愤怒者|분노마저 삼키는 자
+エンレイジド|Enraged|Enraged|인레이지드
 ボス討伐隊|Boss Squad|首领讨伐队|보스 토벌대
 王殺し|Kingslayer|弑王者|왕 살해자
 十王を討つ者|Slayer of Ten Kings|讨伐十王者|열 왕을 벤 자
@@ -579,7 +579,7 @@ window.stageText+='\n'+`累計人気|All-time likes|累计人气|누적 인기
 ✓ 開放済み|✓ Unlocked|✓ 已解锁|✓ 해금됨
 🔒 未開放|🔒 Locked|🔒 未解锁|🔒 미해금
 神速の踏破者|Godspeed Runner|神速通关者|신속의 답파자
-伝説の踏破者|Legendary Climber|传说通关者|전설의 답파자
+ローグアセント|Rogue Ascent|Rogue Ascent|로그 어센트
 30分以内に踏破する|Clear within 30 minutes|30分钟内通关|30분 이내에 클리어
 100階を100回踏破する|Clear floor 100 a hundred times|通关100层100次|100층을 100회 클리어
 100階を1回踏破する|Clear floor 100 once|通关100层1次|100층을 1회 클리어
