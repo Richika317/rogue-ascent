@@ -505,6 +505,15 @@ window.stageText+='\n'+`累計人気|All-time likes|累计人气|누적 인기
 迷惑客|Window Shopper|麻烦顾客|민폐 손님
 村人|Villager|村民|마을 사람
 登頂失敗|Failed at the Summit|登顶失败|등정 실패
+ぺしゃんこ|Flattened|被压扁|납작
+今日のごちそう|Today's Feast|今天的大餐|오늘의 만찬
+丸焦げ|Burnt to a Crisp|烤焦了|새까맣게 탐
+骨抜き|Boneless|骨头都软了|뼈가 빠짐
+決闘|The Duel|决斗|결투
+氷漬け|Frozen Solid|冻成冰块|얼음 속에 갇힘
+電気ショック|Electric Shock|电击|전기 충격
+爆睡|Out Cold|睡死了|꿀잠
+ノーガード|No Guard|毫无防备|노가드
 迷宮の主に負ける|Lose to the Labyrinth Lord|输给迷宫之主|미궁의 주인에게 패배
 僕悪いスライムじゃないよ|I'm Not a Bad Slime|我不是坏史莱姆哦|난 나쁜 슬라임이 아니야
 スライムでゴーレムに負ける|Lose to the Golem as Slime|用史莱姆输给魔像|슬라임으로 골렘에게 패배
