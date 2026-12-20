@@ -3,7 +3,8 @@ window.MFPatch=(()=>{
  const lang=['ja','en','zh','ko'].indexOf(document.documentElement.lang)
  if(lang<1)return ()=>null
  const updates=new Map()
- const rows=`975|Rapid taps that skip a scene no longer press buttons on the next screen.|连点跳过演出后，不会再误触下一画面的按钮。|연타로 연출을 건너뛴 뒤 다음 화면의 버튼이 눌리지 않도록 했습니다.
+ const rows=`988|Changed the title for clearing floor 100 with all 12 heroes from Diamond to Platinum.|将全12名角色通关100层的称号从钻石调整为白金。|12명 전원으로 100층을 돌파하는 칭호의 등급을 다이아몬드에서 플래티넘으로 변경했습니다.
+975|Rapid taps that skip a scene no longer press buttons on the next screen.|连点跳过演出后，不会再误触下一画面的按钮。|연타로 연출을 건너뛴 뒤 다음 화면의 버튼이 눌리지 않도록 했습니다.
 975|Fixed missing sound after returning from another app.|修正切换到其他应用后返回时没有声音的问题。|다른 앱에서 돌아온 뒤 소리가 나지 않던 문제를 수정했습니다.
 975|Fixed Mirei’s shop portrait sometimes being shifted and cut off.|修正商店中米蕾的立绘偶尔偏移并被截断的问题。|상점에서 미레이의 그림이 밀려 잘리던 문제를 수정했습니다.
 973|Slime now reverts with full HP and MP if poison breaks a transformation.|史莱姆变身中因中毒耗尽HP时，会恢复原形并回满HP和MP。|슬라임이 변신 중 독으로 HP를 잃고 쓰러지면 원래 모습으로 돌아와 HP와 MP를 모두 회복합니다.
