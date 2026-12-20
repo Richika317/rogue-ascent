@@ -78,14 +78,14 @@ const lmLock=c=>{const id=String(c&&c.id||'').split('+')[0];return id=='lm1'||(i
 /* ---------- カードの効果 ---------- */
 const NPLAY={
  spnd(c){const l=Math.min(5,spLv('sp_y1')),pc=[50,60,70,80,90,100][l],t=hit(true,Math.round(maxHP()*pc/100),0,0);return`${t}ダメージ`+absGive(t*absRing())},
- spss(c){const l=Math.min(5,spLv('sp_y2')),x=[2,2.2,2.4,2.6,2.8,3][l],cost=Math.floor(G.hp/2);G.hp-=cost;if(cost>0)popN('p','-'+cost,'#ff6a8a',0,1);const t=cost>0?hit(true,Math.round(cost*x),0,0):0;return`HPを${cost}消費して${t}ダメージ`},
+ spss(c){const l=Math.min(5,spLv('sp_y2')),x=[2,2.2,2.4,2.6,2.8,3][l],cost=Math.floor(Math.min(G.hp,maxHP())/2);/* オーバーヒールは消費の計算に入れない（v997） */G.hp-=cost;if(cost>0)popN('p','-'+cost,'#ff6a8a',0,1);const t=cost>0?hit(true,Math.round(cost*x),0,0):0;return`HPを${cost}消費して${t}ダメージ`},
  spbg(c){B.grail=1;setTimeout(()=>{try{popN('e','🍷 次のカードを不発に','#ff6a8a',0,1)}catch(e){}},200);return'相手が次に使うカードを不発にする'},
  bdef(c){B.pB=(B.pB||0)+100;B.eB=(B.eB||0)+100;return'自分と相手に盾+100'},
  lupx(c){if(!(typeof wfOn=='function'&&wfOn()))return'変身していないので効果がなかった';B.wext=(B.wext||0)+2;setTimeout(()=>{try{popN('p','🌕 変身+2ターン','#ffd27a',0,1)}catch(e){}},200);return'変身しているターンが2ターン伸びた'},
  fmoon(c){return'何も起こらなかった'},
  bmaj(c){const e=B.S.e,was=e.frz>0;let r='';
   if(Math.random()<.5){r=applyControl(e,'freeze',10,B.e.n+'を凍らせた！',()=>{})||'凍らせた！'}else r='凍らせられなかった';
-  if(was){const d=Math.max(1,Math.round(B.e.hp*.1));damageEnemy(d);try{popN('e',''+d,'#ff4a6a',d)}catch(e){}r+=`　HPを${d}奪った`+absGive(d*absRing())}
+  if(was){const d=Math.max(1,Math.round(B.e.hp*.05));damageEnemy(d);try{popN('e',''+d,'#ff4a6a',d)}catch(e){}r+=`　HPを${d}奪った`+absGive(d*absRing())}
   return r}};
 {const _pl=play;play=function(c,P){if(P&&B&&G&&!c.nodec&&NPLAY[c.t])return NPLAY[c.t](c);return _pl.apply(this,arguments)}}
 
@@ -119,12 +119,12 @@ function grailEat(c,_a){
 const lvTx=(id,a)=>a[Math.min(5,spLv(id))];
 const NDESC={
  spnd:c=>[`自分の最大HPの${lvTx('sp_y1',[50,60,70,80,90,100])}%を威力にして攻撃し、与えたダメージ分のHPを吸収する（あふれた分はオーバーヒール）　CT5秒　強化するたび最大HPの60・70・80・90・100%になる`],
- spss:c=>[`オーバーヒールを含む今のHPの半分を消費し、消費した分の${lvTx('sp_y2',[2,2.2,2.4,2.6,2.8,3])}倍のダメージを与える　CT3秒　強化するたび2.2・2.4・2.6・2.8・3倍になる`],
+ spss:c=>[`今のHP（オーバーヒールは含まない）の半分を消費し、消費した分の${lvTx('sp_y2',[2,2.2,2.4,2.6,2.8,3])}倍のダメージを与える　CT3秒　強化するたび2.2・2.4・2.6・2.8・3倍になる`],
  spbg:c=>[`相手が次に使うカードを必ず不発にする　MPを使うカードならその分MPを回復／物理攻撃ならその威力のダメージを与えて吸収／回復ならその分HPを回復／デバフなら2倍の長さで相手にかける／バフなら2倍の長さで自分にかける／グラビティならその%分HPを回復（あふれた分はオーバーヒール）　CT${10-Math.min(5,spLv('sp_y3'))}秒　強化するたびCTが9・8・7・6・5秒になる`],
  bdef:c=>['自分と相手に盾を100ずつ張る　CT5秒　ガルドの専用カード（未熟な執事を最大まで強化すると変化）'],
  fmoon:c=>['使えないカード（手札に来ても暗いまま）　ウルフィアの専用カード　最大まで強化するとルプス・エクステンドに変化する'],
  lupx:c=>['変身しているときだけ使える（変身していないときは手札に出ない）　変身しているターンが2ターン伸びる　CT3秒　ウルフィアの専用カード'],
- bmaj:c=>['50%で相手を凍らせる　相手が凍っているときに使うと、もう一度50%で凍らせたうえ、相手の今のHPの10%を減らして吸収する（あふれた分はオーバーヒール）　CT2秒　ノクティリアの専用カード（かみつくを最大まで強化すると変化）']};
+ bmaj:c=>['50%で相手を凍らせる　相手が凍っているときに使うと、もう一度50%で凍らせたうえ、相手の今のHPの5%を減らして吸収する（あふれた分はオーバーヒール）　CT2秒　ノクティリアの専用カード（かみつくを最大まで強化すると変化）']};
 const OTX={bt1:'ガルドの専用カード　最大まで強化するとコンプリート・バトラー（自分と相手に盾100）に変化する',bi1:'ノクティリアの専用カード　最大まで強化するとマジェスティ・ドレインに変化する'};
 {const _cd=cdesc0;cdesc0=function(c,v){const f=c&&NDESC[c.t];if(f)return(SPC[String(c.id||'').split('+')[0]]?['スペシャル：デッキに1枠だけ入る特別なカード']:[]).concat(f(c));const r=_cd.apply(this,arguments);try{const o=c&&OTX[String(c.id||'').split('+')[0]];if(o&&Array.isArray(r))r.push(o)}catch(e){}return r}}
 })();
