@@ -18,6 +18,7 @@ window.MFProfile=(()=>{
  ['Overhealing','溢出治疗','초과 회복'],
  ['Her smile puts everyone at ease. She has a mischievous streak, too.','笑容让人安心，偶尔也会调皮。','미소로 모두를 편하게 해 주며 장난기도 있다.'],
  ['Healing and magic ×1.2, physical power ×0.8. Recover half the usual MP on casting turns.','治疗和魔法威力×1.2，物理威力×0.8。施法时仍恢复平时一半的MP。','회복·마법 위력 ×1.2, 물리 위력 ×0.8. 마법을 써도 평소의 절반만큼 MP 회복.'],
+ ['Counter damage ×1.3.','反击伤害×1.3。','반격 피해 ×1.3.'],
  ['In battle, half of excess healing raises HP up to 2× max. Overhealing doubles spell power for the next turn.','战斗中溢出治疗按一半计入HP，上限为最大HP的2倍。溢出后下一回合魔法威力×2。','전투 중 초과 회복량의 절반을 최대 HP의 2배까지 저장. 초과 회복 직후 한 턴 동안 마법 위력 ×2.']
  ],
  rogue:[
@@ -38,6 +39,7 @@ window.MFProfile=(()=>{
  ['Shield power','护盾反击','보호막 강화'],
  ['A quiet paladin with an unbreakable resolve to protect allies.','沉默寡言的圣骑士，始终坚定地守护同伴。','말수는 적지만 동료를 결코 저버리지 않는 성기사.'],
  ['Start with a shield for 30% of current HP. Add 20% of your shield to single physical hits. Heal 2% max HP per turn while shielded.','开战获得当前HP 30%的护盾。单次物理攻击附加护盾值的20%。有盾时每回合恢复最大HP的2%。','전투 시작 시 현재 HP의 30%만큼 보호막. 단발 물리에 보호막의 20% 추가. 보호막 유지 시 턴마다 최대 HP의 2% 회복.'],
+ ['Counter damage ×1.5.','反击伤害×1.5。','반격 피해 ×1.5.'],
  ['Piercing damage taken −30%. MP costs ×1.2. Healing from cards and gear is halved. Status risk +10 points.','受到贯穿伤害−30%，MP消耗×1.2。卡牌与装备治疗减半，异常概率+10个百分点。','받는 관통 피해 −30%, MP 소모 ×1.2. 카드와 장비 회복량 절반. 상태 이상 확률 +10%p.']
  ],
  ast:[
@@ -63,6 +65,13 @@ window.MFProfile=(()=>{
  ['Defeat a boss to copy it. Transform cards cannot be upgraded. They have 0 CT and always appear in the opening hand.','击败首领可获得对应变身卡。不可强化，CT为0，必定出现在起手。','보스 처치 시 해당 변신 카드 획득. 강화 불가, CT 0, 첫 손패에 반드시 등장.'],
  ['Transform to refill boss HP and MP. Use 10 boss cards (no Gravity) at this floor’s power plus 10 random cards from your deck.','变身时回满首领HP和MP。使用按当前层强度计算的10张首领卡（无重力）和随机10张自己的卡。','변신 시 보스 HP·MP 완전 회복. 현재 층 위력의 보스 카드 10장(중력 제외)과 내 덱의 무작위 10장 사용.'],
  ['At 0 HP, revert and restore all HP and MP. After battle, revert with remaining HP and MP up to normal limits. On victory, heal 50% of max HP.','HP归零时解除变身并回满HP与MP。战斗结束恢复原形，保留剩余HP和MP至自身上限。胜利后恢复最大HP的50%。','HP가 0이면 원래 모습으로 돌아와 HP·MP 완전 회복. 전투 후 원래 한도 내에서 남은 HP·MP 유지. 승리 시 최대 HP의 50% 회복.']
+ ],
+ noct:[
+ ['Blood absorption','吸血','흡혈'],
+ ['A capricious vampire searching for delicious blood.','寻找美味血液的任性吸血鬼。','맛있는 피를 찾아다니는 변덕스러운 흡혈귀.'],
+ ['Drain cards heal ×4, including shield damage, with CT −0.8s. Physical attacks absorb 25% of damage.','吸血卡恢复量×4，盾牌吸收的伤害也计算，CT−0.8秒。物理攻击吸收伤害的25%。','흡혈 카드 회복 ×4, 보호막 피해 포함, CT−0.8초. 물리 공격 피해의 25% 흡수.'],
+ ['Absorption can overheal by up to max HP, and restores MP equal to 25% of absorbed HP. Magic damage ×1.2; freeze chance ×1.5 against bosses and uniques.','吸血溢出量上限为最大HP，恢复吸收HP的25%为MP。魔法伤害×1.2，首领和独特敌人的冰结概率×1.5。','흡혈 초과 회복 상한은 최대 HP와 동일하며, 흡수 HP의 25%만큼 MP 회복. 마법 피해 ×1.2, 보스·유니크 빙결 확률 ×1.5.'],
+ ['Initial HP 40, MP 60. Level up: HP +2, MP +6.','初始HP 40、MP 60。升级HP+2、MP+6。','초기 HP 40, MP 60. 레벨 업 HP +2, MP +6.']
  ],
  gori:[
  ['Every fifth turn','每五回合爆发','5턴마다 폭발'],

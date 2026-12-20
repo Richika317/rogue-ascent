@@ -3,7 +3,10 @@ window.MFPatch=(()=>{
  const lang=['ja','en','zh','ko'].indexOf(document.documentElement.lang)
  if(lang<1)return ()=>null
  const updates=new Map()
- const rows=`999|Temporarily skip character introductions and go directly to floor selection.|暂时跳过角色介绍，直接进入楼层选择。|캐릭터 소개를 일시적으로 건너뛰고 바로 층 선택 화면으로 이동합니다.
+ const rows=`1000|Fixed counter resolution, battle results, logs and physical attack effects.|修复反击结算、战斗结果、日志和物理攻击特效。|반격 처리, 전투 결과, 로그 및 물리 공격 효과를 수정했습니다.
+1000|Adjusted Noctilia, Graziel, Iya and Magic Barrier.|调整诺克蒂莉亚、格拉杰尔、伊娅及魔法屏障。|녹틸리아, 그라지엘, 이야 및 마법 장벽을 조정했습니다.
+1000|Fixed overheal display and hand reduction after shuffling; temporarily hid Trials.|修复溢出治疗显示及洗牌后手牌减少效果；暂时隐藏试炼。|초과 회복 표시와 셔플 후 손패 감소를 수정하고 시련을 일시적으로 숨겼습니다.
+999|Temporarily skip character introductions and go directly to floor selection.|暂时跳过角色介绍，直接进入楼层选择。|캐릭터 소개를 일시적으로 건너뛰고 바로 층 선택 화면으로 이동합니다.
 998|Adjusted battle and circular character portrait framing.|调整了战斗头像与圆形角色头像的位置。|전투 및 원형 캐릭터 얼굴 아이콘 위치를 조정했습니다.
 998|Wulfia's normal and transformed forms can now be viewed in the character library.|现在可以在角色图鉴切换乌尔菲娅的普通形态与变身形态。|캐릭터 도감에서 울피아의 일반 형태와 변신 형태를 볼 수 있습니다.
 998|Added Noctilia’s swimsuit skin (10 Miracle Stones).|新增诺克蒂莉亚泳装皮肤（10奇迹之石）。|녹틸리아의 수영복 스킨(기적의 돌 10)을 추가했습니다.

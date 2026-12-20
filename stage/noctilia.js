@@ -1,9 +1,9 @@
 /* ===== 新キャラ：ノクティリア（吸血鬼）と、v993 で足した指輪・専用カード ===== */
 (()=>{
 /* ---------- ノクティリア本体 ---------- */
-HPM.noct=4;MPB.noct=60;MPG.noct=6;
-CH.noct={n:'ノクティリア',cl:'吸血鬼',hp:30,deck:dk({a7:7,d1:3,h2:3,a11:3,a16:4}),d:'吸血型 HP30 MP60（レベルアップでHP+4・MP+6）',c:4,st:'noct_st',bu:'noct_bu',fc:'noct_fc',fch:'noct_fc2'};
-ABL.noct='吸血のカードと回復魔法の効果が2倍になる　物理攻撃はすべて与えたダメージの4分の1を吸収する　吸収してあふれた分はオーバーヒールになる（上限は最大HPの半分）　吸収したHPの4分の1のMPも回復する　魔法のCTが1秒短くなる　ボス・ユニークとの戦いでは氷結のカードの成功率が2倍になる　レベルアップでHP+4・MP+6';
+HPM.noct=2;MPB.noct=60;MPG.noct=6;
+CH.noct={n:'ノクティリア',cl:'吸血鬼',hp:40,deck:dk({a7:7,d1:3,h2:3,a11:3,a16:4}),d:'吸血型 HP40 MP60（レベルアップでHP+2・MP+6）',c:4,st:'noct_st',bu:'noct_bu',fc:'noct_fc',fch:'noct_fc2'};
+ABL.noct='吸血のカードの効果が4倍になる　吸血のカードは盾で削った分も吸収し、CTが0.8秒短くなる　物理攻撃はすべて与えたダメージの4分の1を吸収する　吸収してあふれた分はオーバーヒールになる（上限は最大HPと同じ量）　吸収したHPの4分の1のMPも回復する　魔法攻撃の威力が1.2倍になる　ボス・ユニークとの戦いでは氷結のカードの成功率が1.5倍になる　レベルアップでHP+2・MP+6';
 CH.noct.d+='　固有：'+ABL.noct;
 CHCAT.noct='モンスター';CHGR.noct='普通';CHDF.noct=3;
 /* v998: keep character order consistent in all listings. */
@@ -14,7 +14,7 @@ PLN.noct={idle:['血の味がする品はないのかえ','ふむ、どれも気
 DLN.noct=['わらわが…ここで…','もっと…血が…欲しかった…','つまらぬ…幕引きじゃ…'];
 PARSAY.noct={s:['か、体が…しびれて動かぬ…'],e:['ふう、ようやく動けるわ']};
 FRZSAY.noct={s:['さ、寒い…わらわを凍らせるとは…'],e:['ふん、溶けたぞ']};
-SHH.noct={phys:['牙を立てるのに良さそうじゃ','くるしゅうない、もらっておこう'],magic:['魔法も悪くないのう','わらわの手にかかれば造作もない'],heal:['血の巡りが良くなりそうじゃ','癒しは倍にして使うぞ'],status:['凍らせて、ゆっくりいただくとしよう','ふむ、面白い術じゃ'],support:['あると便利じゃな','気分次第で使ってやろう'],ring:['美しい指輪じゃ','わらわに似合うかのう'],neck:['首元は大事じゃからのう','血の色の宝石はないのかえ'],enh:['もっと強くするのじゃ','くるしゅうない、鍛えるがよい'],rest:['少し休むとしよう','夜はまだ長いぞ']};
+SHH.noct={phys:['牙を立てるのに良さそうじゃ','くるしゅうない、もらっておこう'],magic:['魔法も悪くないのう','わらわの手にかかれば造作もない'],heal:['血の巡りが良くなりそうじゃ','血の巡りを整えるぞ'],status:['凍らせて、ゆっくりいただくとしよう','ふむ、面白い術じゃ'],support:['あると便利じゃな','気分次第で使ってやろう'],ring:['美しい指輪じゃ','わらわに似合うかのう'],neck:['首元は大事じゃからのう','血の色の宝石はないのかえ'],enh:['もっと強くするのじゃ','くるしゅうない、鍛えるがよい'],rest:['少し休むとしよう','夜はまだ長いぞ']};
 CI.noct={bg:'town',f:[[.5,.12],[.3,.3],[.6,.5]],jo:'noct_lg',an:'noct_an',o:'50% 12%',a:'<span style="white-space:nowrap">わらわはノクティリア</span>　<span style="white-space:nowrap">美味しい血を欲しておる</span>',b:'くるしゅうない、かかってまいれ！'};
 CAMS.noct=[[0,[.5,.12],2.4,0,'s',0,0],[400,[.5,.12],2.3,2200,'io',0,0],[2700,[.3,.3],2.5,1700,'io',0,0],[4400,[.6,.5],2.4,1000,'io',0,0],[5000,[.5,.5],1.3,600,'io',0,0]];CSE.noct=[[2700,'whiff']];
 
@@ -45,7 +45,7 @@ Object.assign(ACC,{
 /* ---------- 吸収とオーバーヒール ---------- */
 const NC=()=>!!(G&&G.ch=='noct');
 const absRing=()=>A('nocr')?(NC()?3:2):1;
-/* プレイヤーが吸収で a 回復。ノクティリアはあふれた分がオーバーヒール（最大HPの1.5倍まで）、吸収した4分の1のMPも回復 */
+/* プレイヤーが吸収で a 回復。ノクティリアはあふれた分がオーバーヒール（最大HPの2倍まで）、吸収した4分の1のMPも回復 */
 function absGive(a,mp){
  a=Math.max(0,Math.round(a));if(!a)return'';
  if(!NC()){hl(true,a);return`（吸収${a}）`}
@@ -53,20 +53,21 @@ function absGive(a,mp){
  let m=0;if(mp!==0){m=Math.max(0,Math.min(Math.floor(a/4),maxMP()-G.mp));if(m>0){G.mp+=m;setTimeout(()=>{try{popN('p','MP+'+m,'#6fb4ff',0,1)}catch(e){}},200)}}
  return`（吸収${a}${G.hp>maxHP()?'・オーバーヒール'+(G.hp-maxHP()):''}${m?'・MP+'+m:''}）`}
 window.absGive=absGive;
-window.absorbFx=function(P,c,t,div){
+window.absorbFx=function(P,c,t,div,shield=0){
+ if(P&&NC()&&div&&(c.t=='drain'||c.drain))t+=Math.max(0,shield);
  let phys=0;if(P&&NC()&&!div&&!c.mg&&!SPC[String(c.id||'').split('+')[0]]&&ATK.includes(c.t)&&c.t!='spice'){div=4;phys=1}
  if(!div||!(t>0))return'';
  let a=Math.ceil(t/div);
  if(!P){hl(false,a);return'（吸収）'}
- if(NC()&&!phys)a*=2;/* 2倍は吸血のカードだけ（物理攻撃の吸収は1/4のまま、v995） */
+ if(NC()&&!phys)a*=4;/* 吸血カードだけ4倍、物理攻撃の吸収は1/4のまま */
  return absGive(a*absRing())};
 
-/* 魔法のCTが1秒短い／ブラッド・グレイルは強化でCT-1秒ずつ */
-const nocCT=(c,p)=>{if(!c||c.chg)return p;let q=p;if(NC()&&c.mg)q-=1;if(String(c.id||'').split('+')[0]=='sp_y3')q-=spLv('sp_y3');return q<p?Math.max(Math.min(CT_MIN,c.ct||0),+q.toFixed(2)):p};
+/* 吸血CT-0.8秒／ブラッド・グレイル強化でCT-1秒ずつ */
+const nocCT=(c,p)=>{if(!c||c.chg)return p;let q=p;if(NC()&&(c.t=='drain'||c.drain))q-=.8;if(String(c.id||'').split('+')[0]=='sp_y3')q-=spLv('sp_y3');return q<p?Math.max(Math.min(CT_MIN,c.ct||0),+q.toFixed(2)):p};
 {const _ec=effCT;effCT=function(c){return nocCT(c,_ec.apply(this,arguments))}}
 
-/* ボス戦では氷結のカードの成功率が2倍 */
-{const _u=unresistedChance;unresistedChance=function(c,P){if(P&&NC()&&c&&c.t=='freeze'&&typeof B!='undefined'&&B&&B.e&&(B.e.boss||B.e.mini))return Math.min(100,Math.max(0,statusChance(c,P)*2));return _u.apply(this,arguments)}}
+/* ボス戦では氷結のカードの成功率が1.5倍 */
+{const _u=unresistedChance;unresistedChance=function(c,P){if(P&&NC()&&c&&c.t=='freeze'&&typeof B!='undefined'&&B&&B.e&&(B.e.boss||B.e.mini))return Math.min(100,Math.max(0,statusChance(c,P)*1.5));return _u.apply(this,arguments)}}
 
 /* ---------- 使えないカード・変身中だけのカード ---------- */
 const lmLock=c=>{const id=String(c&&c.id||'').split('+')[0];return id=='lm1'||(id=='lm2'&&!(typeof wfOn=='function'&&wfOn()))};
@@ -80,7 +81,7 @@ const lmLock=c=>{const id=String(c&&c.id||'').split('+')[0];return id=='lm1'||(i
 /* ---------- カードの効果 ---------- */
 const NPLAY={
  spnd(c){const l=Math.min(5,spLv('sp_y1')),pc=[50,60,70,80,90,100][l],t=hit(true,Math.round(maxHP()*pc/100),0,0);return`${t}ダメージ`+absGive(t*absRing())},
- spss(c){const l=Math.min(5,spLv('sp_y2')),x=[2,2.2,2.4,2.6,2.8,3][l],cost=Math.floor(Math.min(G.hp,maxHP())/2);/* オーバーヒールは消費の計算に入れない（v997） */G.hp-=cost;if(cost>0)popN('p','-'+cost,'#ff6a8a',0,1);const t=cost>0?hit(true,Math.round(cost*x),0,0):0;return`HPを${cost}消費して${t}ダメージ`},
+ spss(c){const l=Math.min(5,spLv('sp_y2')),x=[2,2.2,2.4,2.6,2.8,3][l],cost=Math.floor(G.hp/2);/* オーバーヒール込みの現在HP */G.hp-=cost;if(cost>0)popN('p','-'+cost,'#ff6a8a',0,1);const t=cost>0?hit(true,Math.round(cost*x),0,0):0;return`HPを${cost}消費して${t}ダメージ`},
  spbg(c){B.grail=1;setTimeout(()=>{try{popN('e','🍷 次のカードを不発に','#ff6a8a',0,1)}catch(e){}},200);return'相手が次に使うカードを不発にする'},
  bdef(c){B.pB=(B.pB||0)+100;B.eB=(B.eB||0)+100;return'自分と相手に盾+100'},
  lupx(c){if(!(typeof wfOn=='function'&&wfOn()))return'変身していないので効果がなかった';B.wext=(B.wext||0)+2;setTimeout(()=>{try{popN('p','🌕 変身+2ターン','#ffd27a',0,1)}catch(e){}},200);return'変身しているターンが2ターン伸びた'},
@@ -121,7 +122,7 @@ function grailEat(c,_a){
 const lvTx=(id,a)=>a[Math.min(5,spLv(id))];
 const NDESC={
  spnd:c=>[`自分の最大HPの${lvTx('sp_y1',[50,60,70,80,90,100])}%を威力にして攻撃し、与えたダメージ分のHPを吸収する（あふれた分はオーバーヒール）　CT5秒　強化するたび最大HPの60・70・80・90・100%になる`],
- spss:c=>[`今のHP（オーバーヒールは含まない）の半分を消費し、消費した分の${lvTx('sp_y2',[2,2.2,2.4,2.6,2.8,3])}倍のダメージを与える　CT3秒　強化するたび2.2・2.4・2.6・2.8・3倍になる`],
+ spss:c=>[`今のHP（オーバーヒールを含む）の半分を消費し、消費した分の${lvTx('sp_y2',[2,2.2,2.4,2.6,2.8,3])}倍のダメージを与える　CT3秒　強化するたび2.2・2.4・2.6・2.8・3倍になる`],
  spbg:c=>[`相手が次に使うカードを必ず不発にする　MPを使うカードならその分MPを回復／物理攻撃ならその威力のダメージを与えて吸収／回復ならその分HPを回復／デバフなら2倍の長さで相手にかける／バフなら2倍の長さで自分にかける／グラビティならその%分HPを回復（あふれた分はオーバーヒール）　CT${10-Math.min(5,spLv('sp_y3'))}秒　強化するたびCTが9・8・7・6・5秒になる`],
  bdef:c=>['自分と相手に盾を100ずつ張る　CT5秒　ガルドの専用カード（未熟な執事を最大まで強化すると変化）'],
  fmoon:c=>['使えないカード（手札に来ても暗いまま）　ウルフィアの専用カード　最大まで強化するとルプス・エクステンドに変化する'],

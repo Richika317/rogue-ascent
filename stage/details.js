@@ -52,7 +52,7 @@ window.MFDetails=(()=>{
     hit(c.mg,type==='multi'?mhN(c):1)
     if(type==='multi')add('各攻撃の命中 @0%|@0% accuracy per hit|每击命中 @0%|타격당 명중 @0%',Math.round(100*mhP(c,0)))
     if(type==='pierce')add(pierce)
-    if(type==='drain')add('与ダメージの25%を回復（切り上げ）|Heal 25% of damage, rounded up|恢复伤害量的25%，向上取整|피해의 25% 회복 (올림)')
+    if(type==='drain'){if(!enemy&&G?.ch==='noct')add('盾で受けた分を含むダメージの25%（切り上げ）×4を吸収・CT−0.8秒|Absorb 4× rounded-up 25% of damage including shield damage; CT −0.8s|吸收含护盾伤害的25%（向上取整）×4，CT−0.8秒|보호막 피해 포함 피해의 25%(올림)×4 흡수, CT−0.8초');else add('与ダメージの25%を回復（切り上げ）|Heal 25% of damage, rounded up|恢复伤害量的25%，向上取整|피해의 25% 회복 (올림)')}
     if(SPH[id]){
      const [kind,p]=SPH[id]
      add('ダメージ時 @0 · @1|On damage @0 · @1|造成伤害时 @0 · @1|피해 시 @0 · @1',tr(names[kind]),chance(kind,p,/^gl/.test(id)))
@@ -75,7 +75,7 @@ window.MFDetails=(()=>{
    case 'ctr':
     add('3ターン後、受けたダメージ×@0を返す|After 3 turns, return damage taken ×@0|3回合后返还期间所受伤害×@0|3턴 후 그동안 받은 피해 ×@0 반격',c.m||1)
     add('盾の分も含む。魔法は半分、毒は対象外|Includes blocked damage. Half for magic. No poison.|含护盾吸收量，魔法减半，毒无效|보호막 포함. 마법은 절반, 독 제외')
-    add('再使用で3ターンに戻る|Reuse resets to 3 turns, keeping stored damage|再次使用重置为3回合，保留累计伤害|다시 사용하면 3턴으로 초기화, 누적 피해 유지')
+    add('CT0の物理反撃。攻撃アップが適用される|Zero-CT physical counter; attack buffs apply|CT0物理反击，受攻击增益影响|CT0 물리 반격, 공격 버프 적용');add('再使用で3ターンに戻る|Reuse resets to 3 turns, keeping stored damage|再次使用重置为3回合，保留累计伤害|다시 사용하면 3턴으로 초기화, 누적 피해 유지')
     break
    case 'spmnt':
     add('次の自分のターンまで被ダメージ×@0で反撃|Counter ×@0 until your next turn|下回合前反击所受伤害×@0|내 다음 턴까지 받은 피해 ×@0 반격',5+level)
@@ -107,7 +107,7 @@ window.MFDetails=(()=>{
     add('次の@0攻撃2回 ×@1|Next 2 @0 attacks ×@1|下2次@0攻击 ×@1|다음 @0 공격 2회 ×@1',t(type==='atkup'?'物理':'魔法'),c.m);break
    case 'atkdown':add('敵の攻撃 ×@0（3行動。防御・回復も数える）|Attack ×@0 for 3 actions, including guard and heal|敌方攻击 ×@0，持续3次行动，含防御和回复|적 공격 ×@0, 방어와 회복 포함 3회 행동',c.m);break
    case 'defup':add('被ダメージ −@0（3回）。重ならない|Take @0 less for 3 attacks. Does not stack.|3次受击减伤@0。不可叠加|3회 피해 −@0. 중첩 불가',v);break
-   case 'mbar':add('@0ターン、魔法ダメージの1/3を盾に変換|Gain ⅓ of magic damage as shield for @0 turns|@0回合内，魔法伤害的1/3转为护盾|@0턴 동안 마법 피해의 1/3을 보호막으로 획득',enemy?5:5+level);break
+   case 'mbar':add('@0ターン、魔法ダメージの1/3を盾に変換|Gain ⅓ of magic damage as shield for @0 turns|@0回合内，魔法伤害的1/3转为护盾|@0턴 동안 마법 피해의 1/3을 보호막으로 획득',3);add('強化ごとに消費MP−15|MP cost −15 per upgrade|每次强化消耗MP−15|강화마다 MP 소모 −15');break
    case 'spimp':hit();add('HP 25%以下で威力×2|×2 at ≤25% HP|HP≤25%时×2|HP 25% 이하 ×2');break
    case 'sptrip':hit(false,3);add('HP半分以下で威力×1.5|×1.5 at ≤50% HP|HP≤50%时×1.5|HP 50% 이하 ×1.5');break
    case 'spsb':case 'sprsh':
