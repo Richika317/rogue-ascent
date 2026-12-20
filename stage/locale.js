@@ -500,7 +500,7 @@ window.stageText+='\n'+`累計人気|All-time likes|累计人气|누적 인기
 迷宮と共に在る者|One with the Labyrinth|与迷宫同在者|미궁과 함께하는 자
 黄金郷の主|Lord of El Dorado|黄金乡之主|황금향의 주인
 十王の天敵|Bane of the Ten Kings|十王天敌|열 왕의 천적
-十二の運命を継ぐ者|Heir of Twelve Fates|继承十二命运者|열두 운명을 잇는 자
+十の運命を継ぐ者|Heir of Ten Fates|继承十命运者|열 운명을 잇는 자
 星砕き|Starbreaker|碎星者|별 부수기
 ラスボス|Final Boss|最终首领|라스트 보스
 まぬけ|Butterfingers|冒失鬼|얼간이
@@ -556,7 +556,7 @@ HPが満タンの状態から、敵のクリティカル1発で倒れる|Fall to
 合計200時間遊ぶ|Play 200 hours in total|累计游玩200小时|총 200시간 플레이
 所持金100000G以上で冒険を終える|Finish an adventure with 100000G or more|持有100000G以上结束冒险|소지금 100000G 이상으로 모험 종료
 10体すべてのボスを10回ずつ倒す|Defeat each of the 10 bosses 10 times|10个首领各击败10次|보스 10체를 각각 10회 격파
-12人全員で100階を3回ずつ踏破する|Clear floor 100 three times with each of the 12|12人各通关100层3次|12명 모두로 100층을 3회씩 클리어
+10人のキャラで100階を3回ずつ踏破する|Clear floor 100 three times each with 10 characters|用10名角色各通关100层3次|10명의 캐릭터로 100층을 3회씩 클리어
 1回の攻撃で50000ダメージを与える|Deal 50000 damage in one attack|一次攻击造成50000伤害|한 번의 공격으로 50000 대미지
 激昂の倍率×7以上の敵に勝つ|Beat an enemy at rage ×7 or more|击败激昂倍率×7以上的敌人|격앙 배율 ×7 이상의 적에게 승리
 踏破の心得|Clear Adept|通关心得|클리어 숙련자
@@ -588,7 +588,7 @@ HPが満タンの状態から、敵のクリティカル1発で倒れる|Fall to
 大富豪|Tycoon|大富豪|대부호
 100階を5回踏破する|Clear floor 100 five times|通关100层5次|100층을 5회 클리어
 100階を50回踏破する|Clear floor 100 fifty times|通关100层50次|100층을 50회 클리어
-12人全員で100階を5回ずつ踏破する|Clear floor 100 five times with each of the 12|12人各通关100层5次|12명 모두로 100층을 5회씩 클리어
+10人のキャラで100階を5回ずつ踏破する|Clear floor 100 five times each with 10 characters|用10名角色各通关100层5次|10명의 캐릭터로 100층을 5회씩 클리어
 1時間30分以内に踏破する|Clear within 1 hour 30 minutes|1小时30分内通关|1시간 30분 이내에 클리어
 25分以内に踏破する|Clear within 25 minutes|25分钟内通关|25분 이내에 클리어
 1回の攻撃で500ダメージを与える|Deal 500 damage in one attack|一次攻击造成500伤害|한 번의 공격으로 500 대미지
@@ -636,7 +636,7 @@ HPが満タンの状態から、敵のクリティカル1発で倒れる|Fall to
 100階を1回踏破する|Clear floor 100 once|通关100层1次|100층을 1회 클리어
 100階を10回踏破する|Clear floor 100 ten times|通关100层10次|100층을 10회 클리어
 100階を30回踏破する|Clear floor 100 thirty times|通关100层30次|100층을 30회 클리어
-12人全員で100階を踏破する|Clear floor 100 with all 12 characters|用全部12人通关100层|12명 모두로 100층 클리어
+10人のキャラで100階を踏破する|Clear floor 100 with 10 characters|用10名角色通关100层|10명의 캐릭터로 100층 클리어
 1時間以内に踏破する|Clear within 1 hour|1小时内通关|1시간 이내에 클리어
 40分以内に踏破する|Clear within 40 minutes|40分钟内通关|40분 이내에 클리어
 1回の攻撃で1000ダメージを与える|Deal 1000 damage in one attack|一次攻击造成1000伤害|한 번의 공격으로 1000 대미지
