@@ -3,7 +3,8 @@ window.MFPatch=(()=>{
  const lang=['ja','en','zh','ko'].indexOf(document.documentElement.lang)
  if(lang<1)return ()=>null
  const updates=new Map()
- const rows=`992|Updated the artwork of Astral (normal outfit and skin).|更新了阿斯特拉尔的插画（普通服装与皮肤）。|아스트랄의 일러스트를 교체했습니다 (일반 의상과 스킨).
+ const rows=`993|Updated the swimsuit artwork, expressions, portraits and cut-ins of seven characters (Wulfia: normal form only).|更新了7名角色的泳装立绘、表情差分、头像与特写（乌尔菲娅仅普通形态）。|7명의 수영복 스킨 일러스트, 표정, 얼굴 아이콘 및 컷인을 교체했습니다 (울피아는 일반 형태만).
+992|Updated the artwork of Astral (normal outfit and skin).|更新了阿斯特拉尔的插画（普通服装与皮肤）。|아스트랄의 일러스트를 교체했습니다 (일반 의상과 스킨).
 992|Updated the artwork of Elfin (normal outfit).|更新了艾尔芬的插画（普通服装）。|엘핀의 일러스트를 교체했습니다 (일반 의상).
 992|Updated the artwork of Iya (normal outfit and skin).|更新了伊娅的插画（普通服装与皮肤）。|이야의 일러스트를 교체했습니다 (일반 의상과 스킨).
 992|Updated the artwork of Zev (normal outfit).|更新了泽芙的插画（普通服装）。|제브의 일러스트를 교체했습니다 (일반 의상).
