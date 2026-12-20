@@ -6,6 +6,11 @@
 - `feature/ai-learning` は main に統合済み。`tools/hl/learn` に学習データと測定ツールがある（`v973-trial` は見送った自動プレイ案で、公開版 v973 とは別）。
 - [v973 の検証結果](docs/verification/v973/README.md) と [実装履歴](CODEX_HANDOFF.md) を GitHub に保存。引き継ぎ設定だけの変更ではゲームの版は変えない。
 
+## 未公開：v991（ブランチ `claude/v991-astral-art`）
+
+- ユーザーの指示「キャラの画像入替」（アストラルの新しい絵8枚）：通常の服 → `astral_st`（普通）・`astral_an`（怒り）・`astral_dmg`（傷）・`astral_lg`（笑顔）、スキン（水着風）→ `astral_s_st`・`astral_s_an`・`astral_s_dmg`（破れ・涙）・`astral_s_lg`。1024×1536 を 667×1000 に縮小（普通の服の1枚は1528の高さなので上に8px足して足元をそろえた）。顔 `*_fc`（普通）・`*_fc2`（傷の絵から）と胸から上 `*_bu` は新しい絵から頭の位置を求めて切り出し。`ASSET_H` の14個のハッシュ（md5先頭8文字）を更新。GVER v991、パッチノート1行。
+- 確認：戦闘画面を縦375×667・横667×375で表示、読み込みエラー0。顔の切り出しは目視で確認。公開は「更新」待ち。
+
 ## v990 公開（ブランチ `claude/v990-tapguard`、17:45 の「更新」で公開）
 
 - ユーザーの指示「タイトル以外、連打の対策のやつをオンオフできるように設定に」：設定の「操作」に「👆 連打の対策：オン／オフ」（`SV.tg`、既定オン、`tgL`・`tgTog`）。オフのときは `stage/comeback.js` の `swallow` がタップを止めない。タイトル画面（`mode==='title'`）ではオフでも有効。設定画面は `stage/usability.js` が組み直すので、そこで「操作」の欄へ移す。訳は `stage/locale.js`。GVER v990、パッチノート1行。`comeback.js`・`usability.js`・`locale.js` を `?v=990`。
