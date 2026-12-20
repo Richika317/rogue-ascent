@@ -2,9 +2,14 @@
 
 ## 現在の状態
 
-- 公開版は [v994](https://richika317.github.io/rogue-ascent/?v=994)（2026/12/20、ユーザーの「更新」で `claude/v994-noctilia` を main へ反映。ノクティリア・専用カード・指輪・称号）。その前の v993（水着スキン、Codex）と v992（キャラの絵、Claude）も公開済み。新しい変更は最新の main を基準にする。モルヴェンの試作は `claude/morven-draft` に残す。
+- 公開版は [v995](https://richika317.github.io/rogue-ascent/?v=995)（2026/12/20、ユーザーの「更新」で `claude/v995-noct-balance` を main へ反映。ノクティリアの調整）。その前の v994（ノクティリア・専用カード・指輪・称号、Claude）、v993（水着スキン、Codex）、v992（キャラの絵、Claude）も公開済み。新しい変更は最新の main を基準にする。モルヴェンの試作は `claude/morven-draft` に残す。
 - `feature/ai-learning` は main に統合済み。`tools/hl/learn` に学習データと測定ツールがある（`v973-trial` は見送った自動プレイ案で、公開版 v973 とは別）。
 - [v973 の検証結果](docs/verification/v973/README.md) と [実装履歴](CODEX_HANDOFF.md) を GitHub に保存。引き継ぎ設定だけの変更ではゲームの版は変えない。
+
+## v995 公開（ブランチ `claude/v995-noct-balance`）
+
+- ユーザーが Claude の調整案のうち1と2を採用：物理攻撃の吸収はダメージの1/4のまま（パッシブの2倍は吸血のカードだけ、`absorbFx` の `phys`）、オーバーヒールの上限を最大HP×2→×1.5（`capHP`、`absGive`・`grailEat` も `capHP()` を使う）。不採用：吸収MPを1/4に、スカーレット・スパイラルの消費からオーバーヒールを除く。説明文・パッチノート（日英中韓）、GVER v995。
+- 確認：物理6ダメージで吸収2（以前4）、上限45/30。高速テスト（初期カード、シード9100000）ノクティリア 10/10 → 8/10で100階（10階・30階で1回ずつ負け）。剣士・ウルフィア・ガルドは v994 と同じ到達階。エラー0。
 
 ## v993 公開（ブランチ `codex/v993-swimsuit-art`）
 
