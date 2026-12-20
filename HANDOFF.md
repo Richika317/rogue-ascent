@@ -2,14 +2,14 @@
 
 ## 現在の状態
 
-- 公開版は [v987](https://richika317.github.io/rogue-ascent/?v=987)（2026/12/20、ユーザーの「更新」指示で `codex/v987-bugfix` を main へ反映）。新しい変更は最新の main を基準にする。モルヴェンの試作は `claude/morven-draft` に残す。
+- 公開版は [v988](https://richika317.github.io/rogue-ascent/?v=988)（2026/12/20 17:15、ユーザーの「更新」指示で `claude/v988-lose-time` を main へ反映）。新しい変更は最新の main を基準にする。モルヴェンの試作は `claude/morven-draft` に残す。
 - `feature/ai-learning` は main に統合済み。`tools/hl/learn` に学習データと測定ツールがある（`v973-trial` は見送った自動プレイ案で、公開版 v973 とは別）。
 - [v973 の検証結果](docs/verification/v973/README.md) と [実装履歴](CODEX_HANDOFF.md) を GitHub に保存。引き継ぎ設定だけの変更ではゲームの版は変えない。
 
-## 未公開：v988（ブランチ `claude/v988-lose-time`）
+## v988 公開（ブランチ `claude/v988-lose-time`）
 
 - ユーザーの指示「負けた時のリザルトにタイムがわかる様に」：`lose()` のリザルトの「〇階まで攻略した」の下に「プレイ時間 h:mm:ss」（`G.pt`、`fmtT`、`.rtime`）。勝ったときの画面は変えていない。GVER v988、パッチノート1行。
-- ユーザーの指示「プレイ履歴の戻るを右上に」：プレイ記録（`statView`）の下の「閉じる」をやめ、右上に「戻る」（`.stvBk`、sticky でスクロールしても右上に残る）。パッチノートに1行。縦375×667・横667×375で表示を確認、読み込みエラー0。公開は「更新」待ち。
+- ユーザーの指示「プレイ履歴の戻るを右上に」：プレイ記録（`statView`）の下の「閉じる」をやめ、右上に「戻る」（`.stvBk`、sticky でスクロールしても右上に残る）。パッチノートに1行。縦375×667・横667×375で表示を確認、読み込みエラー0。17:15 の「更新」で公開。
 
 ## v987 公開（2026/12/20、Codex）
 - ブランチ `codex/v987-bugfix`。基準 main `0ab3affaa7478b2a2a0ce0deb52dd0136eaf01b0`、ゲーム変更コミット `44b736db52ee3cb9c5471f1d2fc1f75338477c33`。ユーザーの「更新」の指示で公開。ノクティリア改名の決定は下記に転記済み。
