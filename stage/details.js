@@ -183,7 +183,7 @@ window.MFDetails=(()=>{
   aster:'Astella Ring|阿斯特拉戒指|아스텔라 반지|被ダメージの10%をMPで肩代わり（アステラは100%）。自然回復に最大MPの5%加算|MP absorbs 10% of damage (Astella 100%). Regen +5% max MP.|MP抵消10%伤害（阿斯特拉100%），自然恢复增加最大MP的5%|MP로 피해 10% 흡수 (아스텔라 100%). 자연 회복에 최대 MP 5% 추가',
   fari:'Farisio Ring|法里西奥戒指|파리시오 반지|自動使用率 +10%。激昂中の敵に×1.5|Auto-play chance +10%. ×1.5 against enraged enemies|自动出牌率 +10%，对激怒敌人伤害×1.5|자동 사용 확률 +10%. 격노한 적에게 피해 ×1.5',
   iya:'Iya Ring|伊娅戒指|이야 반지|回復魔法×2・消費MP×1.2|Healing spells ×2, MP cost ×1.2|治疗魔法×2，耗蓝×1.2|회복 마법 ×2, MP 소모 ×1.2',
-  elf:'Elfin Ring|艾尔芬戒指|엘핀 반지|最大MP +100|Max MP +100|最大MP +100|최대 MP +100',
+  elf:'Elfin Ring|艾尔芬戒指|엘핀 반지|最大MP +100。エルフィンはMPの％回復×1.5|Max MP +100. Elfin: % MP recovery ×1.5|最大MP +100，艾尔芬的百分比MP回复×1.5|최대 MP +100. 엘핀은 % MP 회복 ×1.5',
   ast:'Astral Ring|星辰戒指|아스트랄 반지|最大HP +150。アストラルはHP半分以下で攻撃×1.2|Max HP +150. Astral attacks ×1.2 at ≤50% HP|最大HP +150，星辰HP≤50%时攻击×1.2|최대 HP +150. 아스트랄 HP 50% 이하면 공격 ×1.2',
   oni:'Ogre Ring|鬼神戒指|귀신 반지|単発の物理攻撃×2|Single-hit physical attacks ×2|单次物理攻击×2|단발 물리 공격 ×2',
   arc:'Archmage Ring|大法师戒指|대마법사 반지|魔法×1.3|Magic ×1.3|魔法×1.3|마법 ×1.3',
