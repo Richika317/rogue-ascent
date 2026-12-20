@@ -3,7 +3,8 @@ window.MFPatch=(()=>{
  const lang=['ja','en','zh','ko'].indexOf(document.documentElement.lang)
  if(lang<1)return ()=>null
  const updates=new Map()
- const rows=`1001|Updated the character illustration in the title logo.|更新了标题标志中的角色插画。|타이틀 로고의 캐릭터 일러스트를 변경했습니다.
+ const rows=`1002|Updated the app icon with Astral's new illustration.|将应用图标更新为阿斯特拉尔的新插画。|아스트랄의 새 일러스트로 앱 아이콘을 업데이트했습니다.
+1001|Updated the character illustration in the title logo.|更新了标题标志中的角色插画。|타이틀 로고의 캐릭터 일러스트를 변경했습니다.
 1000|Fixed counter resolution, battle results, logs and physical attack effects.|修复反击结算、战斗结果、日志和物理攻击特效。|반격 처리, 전투 결과, 로그 및 물리 공격 효과를 수정했습니다.
 1000|Adjusted Noctilia, Graziel, Iya and Magic Barrier.|调整诺克蒂莉亚、格拉杰尔、伊娅及魔法屏障。|녹틸리아, 그라지엘, 이야 및 마법 장벽을 조정했습니다.
 1000|Fixed overheal display and hand reduction after shuffling; temporarily hid Trials.|修复溢出治疗显示及洗牌后手牌减少效果；暂时隐藏试炼。|초과 회복 표시와 셔플 후 손패 감소를 수정하고 시련을 일시적으로 숨겼습니다.
