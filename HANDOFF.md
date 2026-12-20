@@ -2,9 +2,15 @@
 
 ## 現在の状態
 
-- 公開版は [v988](https://richika317.github.io/rogue-ascent/?v=988)（2026/12/20 17:15、ユーザーの「更新」指示で `claude/v988-lose-time` を main へ反映）。新しい変更は最新の main を基準にする。モルヴェンの試作は `claude/morven-draft` に残す。
+- 公開版は [v989](https://richika317.github.io/rogue-ascent/?v=989)（2026/12/20、ユーザーの「更新」指示で公開。基準 main `c003da9903a2fba77e37f274a3f6cd990b306db8`、作成済みカード画像 `b5ace03661650348ef442d42eaab67129c7b0d89` を統合）。新しい変更は最新の main を基準にする。モルヴェンの試作は `claude/morven-draft` に残す。
 - `feature/ai-learning` は main に統合済み。`tools/hl/learn` に学習データと測定ツールがある（`v973-trial` は見送った自動プレイ案で、公開版 v973 とは別）。
 - [v973 の検証結果](docs/verification/v973/README.md) と [実装履歴](CODEX_HANDOFF.md) を GitHub に保存。引き継ぎ設定だけの変更ではゲームの版は変えない。
+
+## v989 公開（2026/12/20、Codex）
+
+- ユーザー提供の9セット（27枚）のスペシャルカード絵柄を `images/cards/spw4_*.png` で差し替え。共通SPECIAL枠、512×916透過PNG。技名・ID・効果・数値・デッキは変更しない。照合順は w1/w2/w3、m1/m2/m3、p1/p2/p3、r1/r2/r3、x2/x3/x1、v3/v1/v2、a3/a2/a1、d1/d2/d3、u1/u2/u3。
+- 先に依頼された称号「万の運命を越えし者」（`allch`）の格9→8（ダイヤ→プラチナ）も反映。既存の獲得条件は維持。公開 v988 の敗北時のプレイ時間と履歴の戻るボタンは保持。
+- 27 PNGの寸法・技ID・画像キャッシュハッシュ、目視の枠・切り出し、隔離HLの起動エラー0、称号格8を確認。公開版基準のHTML内スクリプト構文・更新差分も照合。本番通信なし。実ブラウザー・実機のカード表示は未検証。
 
 ## v988 公開（ブランチ `claude/v988-lose-time`）
 
