@@ -41,6 +41,19 @@ const assert=require('node:assert/strict'),fs=require('fs'),path=require('path')
  return{icons,version:GVER,price:SKN.noct_s.c,skinPaths,news,forms,shop:shop.match(/<div class="panel sskin[^>]*">(?:(?!<div class="panel sskin)[\\s\\S])*?skBuy\\('noct_s'\\)[\\s\\S]*?<\\/div>/)?.[0]||shop};
  })()`);
  assert.equal(r.version,'v998');assert.equal(env.errs.length,0,env.errs.join('\n'));for(const p of [...r.skinPaths,...r.icons.flatMap(x=>x.paths)])assert(fs.existsSync(path.join(__dirname,'../..',p)),p);
+ // Circular crops only: exactly the requested 16 states, with valid square view boxes.
+ const html=fs.readFileSync(path.join(__dirname,'../../index.html'),'utf8');
+ const crops=[...html.matchAll(/img:is\(\.ci,\.ci2\)\[src\*="\/([^"]+)"\]\{object-view-box:inset\(([^)]+)\)\}/g)];
+ const expected=["iya_fc.png","iya_fc2.png","zev_fc.png","zev_fc2.png","elfin_fc.png","elfin_fc2.png","gra_fc.png","gra_fc2.png","gra_s_fc2.png","zev_s_fc.png","astral_fc.png","astral_fc2.png","astral_s_fc.png","astral_s_fc2.png","val_fc.png","val_fc2.png"];
+ assert.deepEqual(crops.map(m=>m[1]).sort(),expected.sort());
+ const allPaths=r.icons.flatMap(i=>i.paths);
+ for(const [,name,insets] of crops){
+   assert(allPaths.includes('images/chars/'+name),name);
+   const v=insets.split(' ').map(parseFloat);
+   assert(v.length===4&&v.every(x=>Number.isFinite(x)&&x>=0&&x<50),name);
+   assert(Math.abs(v[0]+v[2]-v[1]-v[3])<.003,'non-square crop '+name);
+ }
+ console.log('PASS: all 16 circular crop targets are valid, including both .ci and .ci2');
  if(process.argv.includes('--preview'))fs.writeFileSync(path.join(__dirname,'../../preview-data.json'),JSON.stringify(r));console.log(JSON.stringify({version:r.version,skinPaths:r.skinPaths.length,iconVariants:r.icons.length,forms:r.forms.length,news:r.news.map(x=>x.k)}));console.log('PASS: price, shop, double purchase, 7 skin paths, four form previews, no combat or save mutation, 9 news entries, 29 portrait variants / 58 normal-damage states');
  }finally{env.dispose()}})().catch(e=>{console.error(e);process.exitCode=1});
 
