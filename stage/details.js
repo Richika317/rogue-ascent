@@ -118,7 +118,7 @@ window.MFDetails=(()=>{
     if(type==='spbolt')lines.push(tr(names.para)+' · '+chance('para',25))
     if(type==='spms')add('消費前のMP ×@0|Based on MP before casting ×@0|施法前MP ×@0|시전 전 MP ×@0',c.x??+(1.1**level).toFixed(2))
     break
-   case 'spice':add('@0秒間凍結。ダメージなし|Freeze for @0s. No damage.|冰冻@0秒，无伤害|@0초 빙결. 피해 없음',c.fz||5+level);break
+   case 'spice':add('@0秒間凍結。ダメージなし|Freeze for @0s. No damage.|冰冻@0秒，无伤害|@0초 빙결. 피해 없음',c.fz||10+level);break
    case 'spah':add('60秒間、毎秒最大HPの@0%回復|Heal @0% max HP per second for 60s|持续60秒，每秒恢复最大HP的@0%|60초간 매초 최대 HP의 @0% 회복',c.v||3.5);break
    case 'spph':add('25ターン以内に1回、HP@0%で復活して即行動|Revive once at @0% HP within 25 turns and act immediately|25回合内复活1次，恢复@0%生命并立即行动|25턴 내 1회 HP @0%로 부활 후 즉시 행동',c.v||60);break
    case 'spgr':add('最大HPの@0%回復|Restore @0% of max HP|恢复最大HP的@0%|최대 HP의 @0% 회복',45+9*level);break

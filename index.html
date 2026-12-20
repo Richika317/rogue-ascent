@@ -4,7 +4,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <script src="config.js"></script>
 <script src="services.js"></script>
-<script defer src="stage/usability.js?v=990"></script><script defer src="stage/comeback.js?v=990"></script><script defer src="stage/titles.js?v=989"></script><link rel="stylesheet" href="stage/game.css?v=975"><script src="stage/locale.js?v=990c"></script><script src="stage/encounters.js?v=973"></script><script src="stage/supplement.js?v=973"></script><script src="stage/game.js?v=973"></script><script src="stage/profile.js?v=973"></script><script src="stage/patch-notes.js?v=989"></script><script src="stage/details.js?v=973"></script><script src="stage/boot.js?v=986"></script><script src="stage/intro.js?v=975"></script><script src="stage/cards.js?v=986"></script><script src="stage/refuge.js?v=975"></script><script src="stage/hand.js?v=948"></script><script src="stage/gauges.js?v=948"></script><script src="stage/defeat.js?v=948"></script><script src="stage/debug.js?v=948"></script>
+<script defer src="stage/usability.js?v=990"></script><script defer src="stage/comeback.js?v=990"></script><script defer src="stage/titles.js?v=989"></script><link rel="stylesheet" href="stage/game.css?v=975"><script src="stage/locale.js?v=990c"></script><script src="stage/encounters.js?v=973"></script><script src="stage/supplement.js?v=990"></script><script src="stage/game.js?v=973"></script><script src="stage/profile.js?v=973"></script><script src="stage/patch-notes.js?v=989"></script><script src="stage/details.js?v=990"></script><script src="stage/boot.js?v=986"></script><script src="stage/intro.js?v=975"></script><script src="stage/cards.js?v=986"></script><script src="stage/refuge.js?v=975"></script><script src="stage/hand.js?v=948"></script><script src="stage/gauges.js?v=948"></script><script src="stage/defeat.js?v=948"></script><script src="stage/debug.js?v=948"></script>
 <meta name="theme-color" content="#0f1722">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1802,7 +1802,7 @@ const SPX=id=>{if(SPC[id]&&SPC[id].fbv){const _l=spLv(id);return{sp:1,enh:_l,v:M
  if(t=='spvrs'){o.v=[50,50,50,50,50,30][Math.min(5,spLv(id))];o.x=[2,3,4,5,6,10][Math.min(5,spLv(id))];return o}if(t=='spvsh'){o.v=Math.max(1,Math.round(50*e)*3);return o}if(t=='spvhl'){o.v=+(1*e).toFixed(1);return o}
  if(t=='spfa'){const _l=Math.min(5,spLv(id));o.v=Math.max(1,Math.round(L*(1.5+.5*_l)));o.fast=1;o.ct=[.5,.4,.3,.2,.1,0][_l];return o}if(t=='spvn'){o.v=Math.max(1,L*2);o.pw=Math.min(10,Math.max(2,2*spLv(id)));return o}if(t=='spas'){o.v=50*(1+Math.min(5,spLv(id)));o.ct=5;return o}
  if(t=='spah'){o.v=+(3.5*e).toFixed(1);return o}if(t=='spph'){o.v=60+5*spLv(id);return o}if(t=='spgr'){o.v=Math.max(1,Math.round(maxHP()*.45*e));return o}
- if(t=='spmnt'||t=='spdop'){o.v=5;return o}if(t=='spgmb'){o.v=Math.max(0,G.gold||0);return o}if(SPCH[id]){o.chg=SPCH[id];o.ct=SPCH[id][0];const _l=Math.min(5,spLv(id));if(t=='spice'){o.v=0;o.fz=[5,6,7,8,9,10][_l];return o}o.v=Math.max(1,Math.round(t=='spfire'?L*(14+4*_l):t=='spbolt'?[156,187,234,312,390,515][_l]:L*3*e));return o}
+ if(t=='spmnt'||t=='spdop'){o.v=5;return o}if(t=='spgmb'){o.v=Math.max(0,G.gold||0);return o}if(SPCH[id]){o.chg=SPCH[id];o.ct=SPCH[id][0];const _l=Math.min(5,spLv(id));if(t=='spice'){o.v=0;o.fz=[10,11,12,13,14,15][_l];return o}o.v=Math.max(1,Math.round(t=='spfire'?L*(14+4*_l):t=='spbolt'?[156,187,234,312,390,515][_l]:L*3*e));return o}
  if(t=='spimp')o.v=Math.round(L*(3+.5*Math.min(5,spLv(id))));else if(t=='sptrip'){o.hits=3;o.v=Math.max(1,Math.round(L*e))}else if(t=='spsb'){o.v=Math.max(1,Math.round(L*e));o.blk=Math.max(1,Math.round(L*(2+.2*spLv(id))))}else{o.v=Math.max(1,Math.round(q*e));o.blk=Math.round(L*3*e)}return o};
 const EM=[1,1.2,1.5,1.8],EH=[1,1.1,1.2,1.3],MTB={c1:[1,1.3,1.5,2],ap1:[1.5,1.6,1.7,1.8],mu1:[1.5,1.6,1.7,1.8],dn1:[.8,.7,.6,.5]},CTD={a17:1,h1:.15,h2:.15,h3:.15,po1:.3,po2:.3,pa1:.3,sl1:.3,fz1:.3,dn1:.3};const mk0=(id0,f=1,en)=>{const[id,sn,sm]=String(id0).split('+'),n=+sn||0,b=CARDS[id];if(sm&&+sm>0)f=f*(+sm/100);const _b=b,e=(b.t=='heal'?EH:EM)[Math.min(n,3)];return{mp:(en||(G&&G.ch=='rogue'&&b.t=='heal')||(typeof B!='undefined'&&B&&B.ons>0))?0:id=='sp_a1'?Math.floor(((G&&G.mp)||0)/2):id=='a17'?mpCur():(G&&G.ch=='gra'&&MPC[id]>0)?Math.ceil(MPC[id]*1.2):(G&&G.ch=='val'&&MG.includes(id)&&MPC[id]>0)?Math.max(1,Math.floor(MPC[id]*.8)):Math.ceil((MPC[id]||0)*1),id,fid:id0,n:b.n,t:b.t,v:id=='a18'||id=='a20'||id=='h4'||id=='h5'||id=='a22'||id=='va1'||id=='gd1'?1:id=='a23'||id=='va2'?10:id=='iga'?0:/^fk[1-4]$/.test(id)?10:id=='a19'?100:id=='a21'?500:id=='sb1'?(en?0:pBc()):id=='a17'?Math.round(2*(en?mpMax():mpCur())*((!en&&typeof B!='undefined'&&B&&B.ons>0)?.5:1)):id=='a10'&&n>0?Math.max(1,Math.round([3,4,5,6][Math.min(n,3)]*f)):Math.round((b.v||0)*f*e),p:b.p&&b.t=='evade'?(id=='iga'?100:Math.min(50,b.p+5*n)):b.t=='poison'?Math.min(90,b.p+10*Math.min(n,3)):b.p,pw:(b.pw||0)+(b.t=='poison'&&n>=3?1:0),e:b.e,ct:(()=>{const c0=(CT[id]-((CTD[id]||0)+((G&&G.ch=='rogue'&&!en&&b.t=='poison')?.1:0))*Math.min(n,3))-((G&&G.ch=='rogue'&&!en&&ATK.includes(b.t)&&b.t!='spvn'&&!MG.includes(id))?.1:0);return +((CT[id]>0?Math.max(.3,c0):Math.max(0,c0))).toFixed(1)})(),mg:MG.includes(id)&&!(G&&G.ch=='rogue'&&b.t=='heal'&&!en),m:MTB[id]?MTB[id][(en&&(id=='ap1'||id=='mu1'||id=='dn1'))?0:Math.min(n,3)]:b.m?Math.round((1+(b.m-1)*e)*100)/100:0,enh:n,...(id=='a21'?{chg:[5,5]}:{}),...((!en&&typeof B!='undefined'&&B&&B.sis&&ATK.includes(b.t)&&!MG.includes(id))?{ct:1}:{}),...(en?{}:SPX(id))}};
 const czp=(ch,id)=>cz(id,CARDS[id].v);
@@ -1906,6 +1906,8 @@ function sleepRoll(me){
 function controlGrace(side,key){
  return side==='p'&&((key==='para'&&B.e?.bn==='雷獣')||(key==='slp'&&B.e?.bn==='堕天使長'))?2:1
 }
+/* すでに同じ状態異常にかかっているか（別の状態異常なら入れ替えられる） */
+const ccSame=(x,t)=>!!(x&&(t=='freeze'?x.frz>0:t=='para'?x.para>0:t=='sleep'?x.slp:0));
 const applyControl=(()=>{const KS=['frz','para','slp'],on=(x,k)=>!!(x&&(k=='slp'?x.slp:x[k]>0));
  const CC_KEYS={freeze:'frz',para:'para',sleep:'slp'}
  const resisted={frz:'凍結を防いだ',para:'麻痺を防いだ',slp:'睡眠を防いだ'}
@@ -1938,6 +1940,8 @@ const applyControl=(()=>{const KS=['frz','para','slp'],on=(x,k)=>!!(x&&(k=='slp'
    setTimeout(()=>{if(B===battle&&!B.over)popN(side,label,'#d8e6ff',0,1)},200)
    return label+'！'
   }
+  // 氷・麻痺・睡眠のどれかにかかっているときに別のものをかけると、今の状態からその状態に入れ替わる
+  for(const k of KS)if(k!==key&&on(target,k)){target[k]=0;if(B._cc?.[side])B._cc[side][k]=false}
   target[key]=type==='freeze'?duration:type==='para'?3:1
   if(key==='slp')target.slpN=0
   apply?.()
@@ -2364,7 +2368,7 @@ function enemyImpact(c,tg,rolledControl=false){
   msg+='　次の手札−'+B.nextLoss+'（1ターン）'
  }
  const st=({'氷の女王':'freeze','雷獣':'para','堕天使長':'sleep'})[B.e.bn]
- if(!rolledControl&&st&&!tg.frz&&!tg.slp&&!tg.para&&stRoll({t:st,p:B.e.bn==='氷の女王'?5:2,nb:true},0)){
+ if(!rolledControl&&st&&!ccSame(tg,st)&&stRoll({t:st,p:B.e.bn==='氷の女王'?5:2,nb:true},0)){
   msg+='　'+applyControl(tg,st,6,({freeze:'氷結',para:'麻痺',sleep:'睡眠'})[st])
  }
  return msg
@@ -2883,8 +2887,9 @@ function play(c,P){/* トリプルラッシュ・シールドバッシュ：HP�
     r+='　'+applyControl(tg,type,P?10:6,tn+'は'+text+'！')
    }
    const sh=SPH[c.id]
-   if(sh&&t>0&&!(tg.para>0||tg.frz>0||tg.slp)&&stRoll({p:sh[1],t:sh[0]=='rand'?'sleep':sh[0],nb:/^gl/.test(c.id)},P)){
-    statusHit(sh[0]=='rand'?['para','freeze','sleep'][Math.floor(Math.random()*3)]:sh[0])
+   const shT=sh&&(sh[0]=='rand'?(()=>{const a=['para','freeze','sleep'].filter(t=>!ccSame(tg,t));return a[Math.floor(Math.random()*a.length)]})():sh[0])
+   if(sh&&t>0&&shT&&!ccSame(tg,shT)&&stRoll({p:sh[1],t:sh[0]=='rand'?'sleep':sh[0],nb:/^gl/.test(c.id)},P)){
+    statusHit(shT)
    }
    if(was&&!tg.slp)r+=`　${tn}は目を覚ました！`
    if(c.bsp&&c.st){
@@ -2900,15 +2905,15 @@ function play(c,P){/* トリプルラッシュ・シールドバッシュ：HP�
       tg.atkdown={v:Math.max(3,Math.round(c.v*.4)),n:2}
       r+=P?`　${tn}の攻撃ダウン！`:'　攻撃力を下げられた！'
      }
-    }else if(!rolledControl&&!(tg.para>0||tg.frz>0||tg.slp)){
+    }else if(!rolledControl&&!ccSame(tg,so)){
      if(stRoll({p:c.p,t:so,nb:!P},P))statusHit(so)
      else if(!P&&B.resB)r+='　耐性で状態異常を防いだ！'
     }
    }
    if(!P&&nh>0)r+=enemyImpact(c,tg,rolledControl)
    if(c.t=='spvn'){tg.poison+=c.pw;r=`${tn}を毒にした！（蓄積${tg.poison}）`}
-   if(c.t=='spice')r=applyControl(tg,'freeze',c.fz||10,`${tn}を${c.fz||10}秒間凍らせた！`,()=>{tg.slp=0;tg.para=0})
-   if(c.t=='spbolt'&&P&&!(tg.para>0||tg.frz>0||tg.slp)&&stRoll({p:25,t:'para'},P)){
+   if(c.t=='spice')r=applyControl(tg,'freeze',c.fz||10,`${tn}を${c.fz||10}秒間凍らせた！`)
+   if(c.t=='spbolt'&&P&&!ccSame(tg,'para')&&stRoll({p:25,t:'para'},P)){
     r+='　'+applyControl(tg,'para',0,`${tn}は麻痺した！`,()=>popN('e','⚡ 麻痺','#ffd400',0,1))
    }
   }
@@ -2918,9 +2923,9 @@ function play(c,P){/* トリプルラッシュ・シールドバッシュ：HP�
  }
  else if(c.t=='poison'){if(stRoll(c,P)){tg.poison+=c.pw*(P&&G.ch=='rogue'?2:1);SE.card(c,P);r=`${tn}を毒にした！（蓄積${tg.poison}）`}else{B.fz=1;r=B.resB?`${tn}は耐性で毒を防いだ！`:'毒は効かなかった…'}}
  else if(c.t=='para'||c.t=='freeze'||c.t=='sleep'){
-  if(tg.para>0||tg.frz>0||tg.slp){B.fz=1;r=`${tn}にはすでに状態異常がある`}
+  const type=c.id==='gl2'?(()=>{const a=['para','freeze','sleep'].filter(t=>!ccSame(tg,t));return a[Math.floor(Math.random()*a.length)]})():c.t
+  if(ccSame(tg,type)){B.fz=1;r=`${tn}はすでにその状態になっている`}
   else if(stRoll(c,P)){
-   const type=c.id==='gl2'?['para','freeze','sleep'][Math.floor(Math.random()*3)]:c.t
    const text={para:'麻痺にした',freeze:'凍らせた',sleep:'眠らせた'}[type]
    r=applyControl(tg,type,10,tn+'を'+text+'！',()=>SE.card(c,P))
   }
@@ -3498,7 +3503,7 @@ function cdesc0(c,v){const t=c.t,s=[];
   else if(t=='spsis')s.push('次に使う物理攻撃の威力が'+(c.v||20)+'倍になり、CTが1秒になる（1回だけ）　CTは'+c.ct+'秒　強化するたび倍率が4ずつ上がる');
   else if(t=='spfire')s.push(`MPを${c.mp}使って詠唱　${c.chg[0]}秒後、自分のターンが来ると自動発動し魔法${v}ダメージ（レベル×${14+4*spLv(c.id)}）　魔法　発動後${c.chg[1]}秒のCT　強化するたびレベル×18・22・26・30・34になる`);
   else if(t=='spbolt')s.push(`MPを${c.mp}使って詠唱　${c.chg[0]}秒後に自動発動し魔法${v}ダメージ　30%の確率で相手を麻痺にする　魔法　発動後${c.chg[1]}秒のCT　強化するたびダメージが187・234・312・390・515になる`);
-  else if(t=='spice')s.push(`MPを${c.mp}使って詠唱　${c.chg[0]}秒後に自動発動し、敵を${c.fz||5}秒間凍らせる（ダメージはない・凍っている間は敵が動けない）　デバフ魔法　発動後${c.chg[1]}秒のCT　強化するたび6・7・8・9・10秒になる`);
+  else if(t=='spice')s.push(`MPを${c.mp}使って詠唱　${c.chg[0]}秒後に自動発動し、敵を${c.fz||10}秒間凍らせる（ダメージはない・凍っている間は敵が動けない）　デバフ魔法　発動後${c.chg[1]}秒のCT　強化するたび11・12・13・14・15秒になる`);
   else if(/^spfr[123]$/.test(t))s.push(`物理${v}ダメージを与え、${t=='spfr2'?'眠っている敵にはさらに2倍のダメージ（眠りの2倍と合わせて4倍）':({spfr1:50,spfr3:5})[t]+'%の確率で相手を眠らせる'}　激昂中しか使えない　物理技　強化するたび威力が1.1倍ずつ上がる`);
   else if(t=='sptrip')s.push(`MPを${c.mp}使い、3回高速で攻撃　1回物理${v}ダメージ（レベル×${+(1*spE(c.id)).toFixed(2)}）　物理技　強化するたび威力が1.2・1.4・1.6・1.8・2倍になる　HPが半分以下のときは、ダメージが1.5倍`);
   else s.push(`MPを${c.mp}使い、防御${c.blk}（レベル×3）を得ながら物理${v}ダメージ（レベル÷3）を与える　物理技`);
@@ -5512,7 +5517,7 @@ const CHDF={war:1,rogue:1,val:2,priest:2,gra:2,gard:3,mage:3,ast:4,far:4,gori:5,
 const GRC={'早熟':'#ff6b6b','普通':'#f2f4f8','晩成':'#6fb2ff','大器晩成':'#ffd24a'};
 function chGD(k){const g=CHGR[k],d=CHDF[k];if(!g&&!d)return'';return`<span class=chgd>${g?`<span>成長：<b style="color:${GRC[g]||'#fff'}">${g}</b></span>`:''}${d?`<span>難しさ <b class=chdst>${'★'.repeat(d)}<i>${'★'.repeat(5-d)}</i></b></span>`:''}</span>`}
 /* ===== パッチノート（タイトルの設定の右） ===== */
-const PN=[["v990","2026/12/20",["設定に「連打の対策」のオン・オフを追加しました（タイトル画面ではいつも有効）。"]],["v989","2026/12/20",["9人のスペシャルカード、全27枚のイラストを更新しました。","称号「万の運命を越えし者」の格をダイヤからプラチナに変更しました。"]],["v988","2026/12/20",[
+const PN=[["v990","2026/12/20",["設定に「連打の対策」のオン・オフを追加しました（タイトル画面ではいつも有効）。","フロストバインドの凍らせる時間を、強化なしで10秒にしました（強化するたび11〜15秒）。","氷結・麻痺・睡眠のどれかにかかっているときに別のものをかけると、今の状態からその状態に入れ替わるようにしました。"]],["v989","2026/12/20",["9人のスペシャルカード、全27枚のイラストを更新しました。","称号「万の運命を越えし者」の格をダイヤからプラチナに変更しました。"]],["v988","2026/12/20",[
  "負けたときのリザルト画面に、プレイ時間を表示するようにしました。","プレイ記録の「戻る」ボタンを右上に移しました。"
 ]],["v987","2026/12/20",[
  "試練をクリアした進行状況をクラウドへ同期し、送信できなかったときは次の起動でも再送するようにしました。",

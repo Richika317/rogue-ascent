@@ -284,6 +284,7 @@ window.mfSupplement={
 "耐性で状態異常を防いだ！":["Prevents abnormality due to resistance!", "防止因抵抗而出现异常现象!", "저항 때문에 비정상적인 방지!"],
 "秒間凍らせた！":["Freeze for seconds!", "别动!", "초에 대한 동결!"],
 "にはすでに状態異常がある":["already has a state failure", "已经存在状态失败", "이미 상태 실패"],
+"はすでにその状態になっている":[" already has that status", "已经处于该状态", " 이미 그 상태입니다"],
 "マジックバリア！（":["Magic Barrier!", "魔法障碍!", "마법의 장벽!"],
 "魔力アップ！（魔法攻撃×":["Magic Attack", "魔法攻击", "마법 공격"],
 "攻撃ダウンを無効化した！":["Disable Attack Down!", "禁用攻击下!", "공격을 해제!"],
