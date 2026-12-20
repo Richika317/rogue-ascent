@@ -7,6 +7,7 @@ window.MFPatch=(()=>{
 994|Noctilia’s Specials: Nocto Drain, Scarlet Spiral, Blood Grail.|诺克蒂莉亚的特殊卡：夜之汲取、绯红螺旋、血之圣杯。|녹틸리아의 스페셜: 녹토 드레인, 스칼렛 스파이럴, 블러드 그레일.
 994|Added three exclusive cards that appear in the shop from floor 50 and change at max upgrade (Gard, Wulfia, Noctilia).|新增3张专属卡，从50层起在商店出现，强化到最大时会变化（加尔德、乌尔菲娅、诺克蒂莉亚）。|전용 카드 3장을 추가했습니다. 50층부터 상점에 나오며 최대 강화 시 변화합니다 (가르드, 울피아, 녹틸리아).
 994|The Piercing Ring is now the Gard Ring: same effect, and Gard adds 20% of the enemy shield to physical attack.|贯穿戒指改为加尔德戒指：效果不变，加尔德装备时敌方护盾的20%加到物理攻击力。|관통 반지를 가르드 반지로 바꿨습니다. 효과는 같고, 가르드가 장착하면 적 보호막의 20%를 물리 공격력에 더합니다.
+994|The three “all 12 characters” clear titles now unlock with any 10 characters. “Heir of Twelve Fates” is now “Heir of Ten Fates”.|三个“全部12人通关”的称号改为任意10名角色通关即可解锁。“继承十二命运者”改名为“继承十命运者”。|“12명 모두 클리어” 칭호 3개를 원하는 캐릭터 10명으로 클리어하면 해금되도록 바꿨습니다. “열두 운명을 잇는 자”는 “열 운명을 잇는 자”로 이름을 바꿨습니다.
 994|Added the Noctilia Ring, Mirei Ring and Wulfia Ring.|新增诺克蒂莉亚戒指、米蕾戒指、乌尔菲娅戒指。|녹틸리아 반지, 미레이 반지, 울피아 반지를 추가했습니다.
 993|Updated the swimsuit artwork, expressions, portraits and cut-ins of seven characters (Wulfia: normal form only).|更新了7名角色的泳装立绘、表情差分、头像与特写（乌尔菲娅仅普通形态）。|7명의 수영복 스킨 일러스트, 표정, 얼굴 아이콘 및 컷인을 교체했습니다 (울피아는 일반 형태만).
 992|Updated the artwork of Astral (normal outfit and skin).|更新了阿斯特拉尔的插画（普通服装与皮肤）。|아스트랄의 일러스트를 교체했습니다 (일반 의상과 스킨).
