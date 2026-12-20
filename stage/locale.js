@@ -657,4 +657,7 @@ HPが満タンの状態から、敵のクリティカル1発で倒れる|Fall to
 累計いいね数 上位10件|10 most liked runs of all time|累计点赞前10名|누적 좋아요 상위 10건
 直近7日のいいね数 上位10件|10 most liked runs in the last 7 days|最近7天点赞前10名|최근 7일 좋아요 상위 10건
 （送信待ち）|(Pending)|(待发送)|(전송 대기)
-踏破ボーナス|Clear bonus|通关奖励|클리어 보너스`
+踏破ボーナス|Clear bonus|通关奖励|클리어 보너스
+通常の姿に戻す|Return to normal form|恢复普通形态|일반 형태로 돌아가기
+変身後を見る|View transformed form|查看变身后形态|변신 후 모습 보기
+ノクティリア（水着）|Noctilia (Swimsuit)|诺克蒂莉亚（泳装）|녹틸리아(수영복)`

@@ -3,7 +3,11 @@ window.MFPatch=(()=>{
  const lang=['ja','en','zh','ko'].indexOf(document.documentElement.lang)
  if(lang<1)return ()=>null
  const updates=new Map()
- const rows=`997|Majesty Drain now takes 5% of a frozen enemy’s current HP instead of 10%.|冰冻状态下威严汲取夺取的HP由当前HP的10%改为5%。|마제스티 드레인이 빙결된 적에게서 빼앗는 HP를 현재 HP의 10%에서 5%로 줄였습니다.
+ const rows=`998|Adjusted the positions of seven character portraits in battle.|调整了战斗中7名角色头像的位置。|전투 중 7명의 얼굴 아이콘 위치를 조정했습니다.
+998|Wulfia's normal and transformed forms can now be viewed in the character library.|现在可以在角色图鉴切换乌尔菲娅的普通形态与变身形态。|캐릭터 도감에서 울피아의 일반 형태와 변신 형태를 볼 수 있습니다.
+998|Added Noctilia’s swimsuit skin (10 Miracle Stones).|新增诺克蒂莉亚泳装皮肤（10奇迹之石）。|녹틸리아의 수영복 스킨(기적의 돌 10)을 추가했습니다.
+998|Updated the NEW announcements on the title screen with the latest characters, cards, accessories and skins.|更新了标题画面右下角的最新角色、卡牌、饰品与皮肤公告。|타이틀 화면의 NEW 표시를 최신 캐릭터, 카드, 액세서리 및 스킨으로 갱신했습니다.
+997|Majesty Drain now takes 5% of a frozen enemy’s current HP instead of 10%.|冰冻状态下威严汲取夺取的HP由当前HP的10%改为5%。|마제스티 드레인이 빙결된 적에게서 빼앗는 HP를 현재 HP의 10%에서 5%로 줄였습니다.
 997|Adjusted Noctilia: Scarlet Spiral now consumes half of current HP excluding overheal.|调整了诺克蒂莉亚：绯红螺旋消耗的HP改为不含超量治疗的当前HP的一半。|녹틸리아를 조정했습니다. 스칼렛 스파이럴이 소모하는 HP를 오버힐을 제외한 현재 HP의 절반으로 바꿨습니다.
 996|Adjusted Noctilia: MP recovered from absorption is now a quarter of the absorbed HP instead of half.|调整了诺克蒂莉亚：吸收时回复的MP由吸收HP的一半改为四分之一。|녹틸리아를 조정했습니다. 흡수로 회복하는 MP를 흡수한 HP의 절반에서 4분의 1로 줄였습니다.
 995|Adjusted Noctilia: physical attacks now absorb a quarter of the damage instead of half (drain cards stay doubled), and the overheal cap is now half of max HP instead of equal to max HP.|调整了诺克蒂莉亚：物理攻击吸收量由伤害的一半改为四分之一（吸血卡仍为2倍），超量治疗上限由等于最大HP改为最大HP的一半。|녹틸리아를 조정했습니다. 물리 공격의 흡수량을 피해의 절반에서 4분의 1로 줄였습니다 (흡혈 카드는 2배 그대로). 오버힐 상한을 최대 HP와 같은 양에서 최대 HP의 절반으로 낮췄습니다.
