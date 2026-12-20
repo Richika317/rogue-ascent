@@ -3,7 +3,7 @@
 /* ---------- ノクティリア本体 ---------- */
 HPM.noct=4;MPB.noct=60;MPG.noct=6;
 CH.noct={n:'ノクティリア',cl:'吸血鬼',hp:30,deck:dk({a7:7,d1:3,h2:3,a11:3,a16:4}),d:'吸血型 HP30 MP60（レベルアップでHP+4・MP+6）',c:4,st:'noct_st',bu:'noct_bu',fc:'noct_fc',fch:'noct_fc2'};
-ABL.noct='吸血のカードと回復魔法の効果が2倍になる　物理攻撃はすべて与えたダメージの4分の1を吸収する　吸収してあふれた分はオーバーヒールになる（上限は最大HPの半分）　吸収したHPの半分のMPも回復する　魔法のCTが1秒短くなる　ボス・ユニークとの戦いでは氷結のカードの成功率が2倍になる　レベルアップでHP+4・MP+6';
+ABL.noct='吸血のカードと回復魔法の効果が2倍になる　物理攻撃はすべて与えたダメージの4分の1を吸収する　吸収してあふれた分はオーバーヒールになる（上限は最大HPの半分）　吸収したHPの4分の1のMPも回復する　魔法のCTが1秒短くなる　ボス・ユニークとの戦いでは氷結のカードの成功率が2倍になる　レベルアップでHP+4・MP+6';
 CH.noct.d+='　固有：'+ABL.noct;
 CHCAT.noct='冒険者';CHGR.noct='普通';CHDF.noct=3;
 CHP.noct={pers:'気分屋の吸血鬼　一人称は「わらわ」で、「わらわは○○を欲しておる」「くるしゅうない」と古風に話す',kind:'美味しい血を求めて旅をしている吸血鬼　吸血と回復の力が強く、あふれた血はオーバーヒールとして蓄える　スペシャルはノクト・ドレイン・スカーレット・スパイラル・ブラッド・グレイルの3種類'};
@@ -43,12 +43,12 @@ Object.assign(ACC,{
 /* ---------- 吸収とオーバーヒール ---------- */
 const NC=()=>!!(G&&G.ch=='noct');
 const absRing=()=>A('nocr')?(NC()?3:2):1;
-/* プレイヤーが吸収で a 回復。ノクティリアはあふれた分がオーバーヒール（最大HPの1.5倍まで）、吸収した半分のMPも回復 */
+/* プレイヤーが吸収で a 回復。ノクティリアはあふれた分がオーバーヒール（最大HPの1.5倍まで）、吸収した4分の1のMPも回復 */
 function absGive(a,mp){
  a=Math.max(0,Math.round(a));if(!a)return'';
  if(!NC()){hl(true,a);return`（吸収${a}）`}
  const g=Math.max(0,Math.min(a,capHP()-G.hp));if(g>0){G.hp+=g;popN('p',''+g,'#4fe08a',g)}if(G.hp>maxHP()&&B)B.ovq=1;
- let m=0;if(mp!==0){m=Math.max(0,Math.min(Math.floor(a/2),maxMP()-G.mp));if(m>0){G.mp+=m;setTimeout(()=>{try{popN('p','MP+'+m,'#6fb4ff',0,1)}catch(e){}},200)}}
+ let m=0;if(mp!==0){m=Math.max(0,Math.min(Math.floor(a/4),maxMP()-G.mp));if(m>0){G.mp+=m;setTimeout(()=>{try{popN('p','MP+'+m,'#6fb4ff',0,1)}catch(e){}},200)}}
  return`（吸収${a}${G.hp>maxHP()?'・オーバーヒール'+(G.hp-maxHP()):''}${m?'・MP+'+m:''}）`}
 window.absGive=absGive;
 window.absorbFx=function(P,c,t,div){

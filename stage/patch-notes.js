@@ -3,7 +3,8 @@ window.MFPatch=(()=>{
  const lang=['ja','en','zh','ko'].indexOf(document.documentElement.lang)
  if(lang<1)return ()=>null
  const updates=new Map()
- const rows=`995|Adjusted Noctilia: physical attacks now absorb a quarter of the damage instead of half (drain cards stay doubled), and the overheal cap is now half of max HP instead of equal to max HP.|调整了诺克蒂莉亚：物理攻击吸收量由伤害的一半改为四分之一（吸血卡仍为2倍），超量治疗上限由等于最大HP改为最大HP的一半。|녹틸리아를 조정했습니다. 물리 공격의 흡수량을 피해의 절반에서 4분의 1로 줄였습니다 (흡혈 카드는 2배 그대로). 오버힐 상한을 최대 HP와 같은 양에서 최대 HP의 절반으로 낮췄습니다.
+ const rows=`996|Adjusted Noctilia: MP recovered from absorption is now a quarter of the absorbed HP instead of half.|调整了诺克蒂莉亚：吸收时回复的MP由吸收HP的一半改为四分之一。|녹틸리아를 조정했습니다. 흡수로 회복하는 MP를 흡수한 HP의 절반에서 4분의 1로 줄였습니다.
+995|Adjusted Noctilia: physical attacks now absorb a quarter of the damage instead of half (drain cards stay doubled), and the overheal cap is now half of max HP instead of equal to max HP.|调整了诺克蒂莉亚：物理攻击吸收量由伤害的一半改为四分之一（吸血卡仍为2倍），超量治疗上限由等于最大HP改为最大HP的一半。|녹틸리아를 조정했습니다. 물리 공격의 흡수량을 피해의 절반에서 4분의 1로 줄였습니다 (흡혈 카드는 2배 그대로). 오버힐 상한을 최대 HP와 같은 양에서 최대 HP의 절반으로 낮췄습니다.
 994|Added the new hero Noctilia (Vampire, 15 Miracle Stones). HP 30 / MP 60. Doubled drain and healing, absorbs HP with physical attacks, overflow becomes overheal, recovers MP from absorbed HP, magic CT −1 s, doubled freeze chance against bosses and uniques.|新增角色诺克蒂莉亚（吸血鬼，奇迹之石15）。HP30・MP60。吸血与治疗效果翻倍，物理攻击也能吸收HP，溢出部分成为超量治疗，吸收HP的一半也会回复MP，魔法CT缩短1秒，对首领和稀有敌人的冰冻成功率翻倍。|새 캐릭터 녹틸리아(흡혈귀, 기적의 돌 15)를 추가했습니다. HP30・MP60. 흡혈과 회복 효과 2배, 물리 공격으로도 HP를 흡수하고 넘친 만큼은 오버힐이 됩니다. 흡수한 HP의 절반만큼 MP도 회복, 마법 CT 1초 감소, 보스・유니크 전투에서 빙결 성공률 2배.
 994|Noctilia’s Specials: Nocto Drain, Scarlet Spiral, Blood Grail.|诺克蒂莉亚的特殊卡：夜之汲取、绯红螺旋、血之圣杯。|녹틸리아의 스페셜: 녹토 드레인, 스칼렛 스파이럴, 블러드 그레일.
 994|Added three exclusive cards that appear in the shop from floor 50 and change at max upgrade (Gard, Wulfia, Noctilia).|新增3张专属卡，从50层起在商店出现，强化到最大时会变化（加尔德、乌尔菲娅、诺克蒂莉亚）。|전용 카드 3장을 추가했습니다. 50층부터 상점에 나오며 최대 강화 시 변화합니다 (가르드, 울피아, 녹틸리아).

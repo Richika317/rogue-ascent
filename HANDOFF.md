@@ -2,9 +2,14 @@
 
 ## 現在の状態
 
-- 公開版は [v995](https://richika317.github.io/rogue-ascent/?v=995)（2026/12/20、ユーザーの「更新」で `claude/v995-noct-balance` を main へ反映。ノクティリアの調整）。その前の v994（ノクティリア・専用カード・指輪・称号、Claude）、v993（水着スキン、Codex）、v992（キャラの絵、Claude）も公開済み。新しい変更は最新の main を基準にする。モルヴェンの試作は `claude/morven-draft` に残す。
+- 公開版は [v996](https://richika317.github.io/rogue-ascent/?v=996)（2026/12/20、ユーザーの「更新」で `claude/v996-noct-mp` を main へ反映。ノクティリアの吸収MPを1/4に）。その前の v995（ノクティリアの調整）、 v994（ノクティリア・専用カード・指輪・称号、Claude）、v993（水着スキン、Codex）、v992（キャラの絵、Claude）も公開済み。新しい変更は最新の main を基準にする。モルヴェンの試作は `claude/morven-draft` に残す。
 - `feature/ai-learning` は main に統合済み。`tools/hl/learn` に学習データと測定ツールがある（`v973-trial` は見送った自動プレイ案で、公開版 v973 とは別）。
 - [v973 の検証結果](docs/verification/v973/README.md) と [実装履歴](CODEX_HANDOFF.md) を GitHub に保存。引き継ぎ設定だけの変更ではゲームの版は変えない。
+
+## v996 公開（ブランチ `claude/v996-noct-mp`）
+
+- ユーザーが調整案3も採用：吸収で回復するMPを吸収したHPの1/2→1/4（`absGive`）。説明文・パッチノート（日英中韓）、GVER v996。
+- 確認：ノクト・ドレイン15吸収でMP+3（以前7）、エラー0。高速テスト（初期カード、シード9100000）ノクティリア 8/10 → 5/10で100階（30・50・50・30・30階で負け）。
 
 ## v995 公開（ブランチ `claude/v995-noct-balance`）
 
