@@ -3,7 +3,8 @@ window.MFPatch=(()=>{
  const lang=['ja','en','zh','ko'].indexOf(document.documentElement.lang)
  if(lang<1)return ()=>null
  const updates=new Map()
- const rows=`998|Adjusted battle and circular character portrait framing.|调整了战斗头像与圆形角色头像的位置。|전투 및 원형 캐릭터 얼굴 아이콘 위치를 조정했습니다.
+ const rows=`999|Temporarily skip character introductions and go directly to floor selection.|暂时跳过角色介绍，直接进入楼层选择。|캐릭터 소개를 일시적으로 건너뛰고 바로 층 선택 화면으로 이동합니다.
+998|Adjusted battle and circular character portrait framing.|调整了战斗头像与圆形角色头像的位置。|전투 및 원형 캐릭터 얼굴 아이콘 위치를 조정했습니다.
 998|Wulfia's normal and transformed forms can now be viewed in the character library.|现在可以在角色图鉴切换乌尔菲娅的普通形态与变身形态。|캐릭터 도감에서 울피아의 일반 형태와 변신 형태를 볼 수 있습니다.
 998|Added Noctilia’s swimsuit skin (10 Miracle Stones).|新增诺克蒂莉亚泳装皮肤（10奇迹之石）。|녹틸리아의 수영복 스킨(기적의 돌 10)을 추가했습니다.
 998|Moved Noctilia to the Monsters category, above Slime.|将诺克蒂莉亚移至怪物分类，排列在史莱姆之前。|녹틸리아를 몬스터 분류의 슬라임 위로 이동했습니다.
