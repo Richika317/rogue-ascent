@@ -5,6 +5,14 @@ const assert=require('node:assert/strict'),fs=require('fs'),path=require('path')
  const r=env.run(`(()=>{
  const assert=(ok,msg)=>{if(!ok)throw Error(msg)};
  assert(!!CH.noct,'noct character');
+ assert(CHCAT.noct==='モンスター','noct monster category');
+ const order=Object.keys(CH);
+ assert(order[order.indexOf('wulf')+1]==='noct'&&order[order.indexOf('noct')+1]==='slime','base character ordering '+order);
+ for(const L of [['slime','noct','wulf'],['noct','slime','wulf'],['slime','noct'],['wulf','slime','noct']]){
+   const monsters=chGroups(L).find(([cat])=>cat==='モンスター');
+   assert(monsters&&monsters[1].join(',')==='noct,slime','monster grouping '+L);
+ }
+ assert(Object.keys(SKN)[Object.keys(SKN).indexOf('wulf_s')+1]==='noct_s','skin order');
  assert(SKN.noct_s.c===10,'price');
  const skinPaths=['st','an','lg','dmg','bu','fc','fc2'].map(f=>'images/chars/noct_s_'+f+'.png');
  SV.ch=[...new Set([...SV.ch,'wulf','noct'])]; SV.sk=[];SV.skn={}; LB.skp={};
