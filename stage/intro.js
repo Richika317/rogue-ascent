@@ -9,6 +9,7 @@ const cast={
  ast:['idol','sky','#ff93d4','★','sp_a1','小さな体に、大きな魔力。','傷を受け止めるのも、私の魔法！','Astella','Magical girl'],
  gard:['gra','guild','#c0daff','♜','sp_d2','お茶の支度は、抜かりなく。','迷宮の道も、私がお開けします。','Gard','Butler'],
  wulf:['rogue','night','#fc779f','☾','sp_u2','月の下、貴族の仮面が外れる。','今宵は、獣の姿で。','Wulfia','Noble'],
+ noct:['rogue','night','#ff4f6d','🦇','sp_y1','わらわは、美味しい血を欲しておる。','くるしゅうない、かかってまいれ。','Noctilia','Vampire'],
  slime:['gori','meadow','#80eaff','●','tf2','小さな体に、ひとつの秘密。','倒したボスの姿に変身！','Slime','Monster'],
  gori:['gori','sea','#ffd764','♣','sp_g3','勝負は、五ターンに一度。','今だ！　大きく賭けるぞ！','Gorainawo','Performer'],
  far:['war','dungeon','#ff9059','⚙','a24','整備完了。出力、最大。','道がないなら、正面から切り開く。','Farisio','Mechanic']

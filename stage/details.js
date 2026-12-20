@@ -195,7 +195,10 @@ window.MFDetails=(()=>{
   tmr:'Haste Ring|加速戒指|가속 반지|物理CT −0.2秒|Physical CT −0.2s|物理CT −0.2秒|물리 CT −0.2초',
   tmx:'Time Ring|时间戒指|시간의 반지|手札の選択時間 10秒 → 20秒|Decision time 10s → 20s|选牌时间10秒 → 20秒|카드 선택 시간 10초 → 20초',
   tstop:'Time Stop Ring|时停戒指|시간 정지 반지|5%でCT 0|5% chance of zero CT|5%概率免冷却|5% 확률로 CT 0',
-  ign:'Piercing Ring|贯穿戒指|관통 반지|盾と防御アップを無視|Ignore shield and defense buffs|无视护盾和防御提升|보호막과 방어 강화 무시',
+  ign:'Gard Ring|加尔德戒指|가르드 반지|盾と防御アップを無視。ガルドは敵の盾の2割を物理攻撃力に|Ignore shield and defense buffs. Gard: add 20% of the enemy shield to physical attack|无视护盾和防御提升，加尔德装备时敌方护盾的20%加到物理攻击力|보호막과 방어 강화 무시. 가르드는 적 보호막의 20%를 물리 공격력에 추가',
+  nocr:'Noctilia Ring|诺克蒂莉亚戒指|녹틸리아 반지|吸収量×2（ノクティリアは×3）|Absorbed HP ×2 (Noctilia ×3)|吸收量×2（诺克蒂莉亚×3）|흡수량 ×2 (녹틸리아 ×3)',
+  mirr:'Mirei Ring|米蕾戒指|미레이 반지|セールの確率×3|Shop sale chance ×3|商店打折概率×3|상점 세일 확률 ×3',
+  wulr:'Wulfia Ring|乌尔菲娅戒指|울피아 반지|自分のバフ+1ターン。ウルフィアは変身+2ターン|Own buffs last 1 more turn. Wulfia: transformation +2 turns|自身增益多持续1回合，乌尔菲娅变身+2回合|자신의 버프 +1턴. 울피아는 변신 +2턴',
   dg5:'Dodge Ring|闪避戒指|회피 반지|回避10%|Dodge 10%|闪避10%|회피 10%',
   soul:'Soul Ring|灵魂戒指|영혼 반지|HP半分で復活。発動後に壊れる|Revive at half HP. Breaks on use.|半血复活，触发后损坏|HP 절반으로 부활 후 파괴',
   nd:'Steadfast Necklace|坚毅项链|불굴의 목걸이|攻撃ダウン無効|Immune to attack down|免疫攻击降低|공격 감소 면역'

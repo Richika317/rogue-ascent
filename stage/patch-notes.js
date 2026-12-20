@@ -3,7 +3,12 @@ window.MFPatch=(()=>{
  const lang=['ja','en','zh','ko'].indexOf(document.documentElement.lang)
  if(lang<1)return ()=>null
  const updates=new Map()
- const rows=`993|Updated the swimsuit artwork, expressions, portraits and cut-ins of seven characters (Wulfia: normal form only).|更新了7名角色的泳装立绘、表情差分、头像与特写（乌尔菲娅仅普通形态）。|7명의 수영복 스킨 일러스트, 표정, 얼굴 아이콘 및 컷인을 교체했습니다 (울피아는 일반 형태만).
+ const rows=`994|Added the new hero Noctilia (Vampire, 15 Miracle Stones). HP 30 / MP 60. Doubled drain and healing, absorbs HP with physical attacks, overflow becomes overheal, recovers MP from absorbed HP, magic CT −1 s, doubled freeze chance against bosses and uniques.|新增角色诺克蒂莉亚（吸血鬼，奇迹之石15）。HP30・MP60。吸血与治疗效果翻倍，物理攻击也能吸收HP，溢出部分成为超量治疗，吸收HP的一半也会回复MP，魔法CT缩短1秒，对首领和稀有敌人的冰冻成功率翻倍。|새 캐릭터 녹틸리아(흡혈귀, 기적의 돌 15)를 추가했습니다. HP30・MP60. 흡혈과 회복 효과 2배, 물리 공격으로도 HP를 흡수하고 넘친 만큼은 오버힐이 됩니다. 흡수한 HP의 절반만큼 MP도 회복, 마법 CT 1초 감소, 보스・유니크 전투에서 빙결 성공률 2배.
+994|Noctilia’s Specials: Nocto Drain, Scarlet Spiral, Blood Grail.|诺克蒂莉亚的特殊卡：夜之汲取、绯红螺旋、血之圣杯。|녹틸리아의 스페셜: 녹토 드레인, 스칼렛 스파이럴, 블러드 그레일.
+994|Added three exclusive cards that appear in the shop from floor 50 and change at max upgrade (Gard, Wulfia, Noctilia).|新增3张专属卡，从50层起在商店出现，强化到最大时会变化（加尔德、乌尔菲娅、诺克蒂莉亚）。|전용 카드 3장을 추가했습니다. 50층부터 상점에 나오며 최대 강화 시 변화합니다 (가르드, 울피아, 녹틸리아).
+994|The Piercing Ring is now the Gard Ring: same effect, and Gard adds 20% of the enemy shield to physical attack.|贯穿戒指改为加尔德戒指：效果不变，加尔德装备时敌方护盾的20%加到物理攻击力。|관통 반지를 가르드 반지로 바꿨습니다. 효과는 같고, 가르드가 장착하면 적 보호막의 20%를 물리 공격력에 더합니다.
+994|Added the Noctilia Ring, Mirei Ring and Wulfia Ring.|新增诺克蒂莉亚戒指、米蕾戒指、乌尔菲娅戒指。|녹틸리아 반지, 미레이 반지, 울피아 반지를 추가했습니다.
+993|Updated the swimsuit artwork, expressions, portraits and cut-ins of seven characters (Wulfia: normal form only).|更新了7名角色的泳装立绘、表情差分、头像与特写（乌尔菲娅仅普通形态）。|7명의 수영복 스킨 일러스트, 표정, 얼굴 아이콘 및 컷인을 교체했습니다 (울피아는 일반 형태만).
 992|Updated the artwork of Astral (normal outfit and skin).|更新了阿斯特拉尔的插画（普通服装与皮肤）。|아스트랄의 일러스트를 교체했습니다 (일반 의상과 스킨).
 992|Updated the artwork of Elfin (normal outfit).|更新了艾尔芬的插画（普通服装）。|엘핀의 일러스트를 교체했습니다 (일반 의상).
 992|Updated the artwork of Iya (normal outfit and skin).|更新了伊娅的插画（普通服装与皮肤）。|이야의 일러스트를 교체했습니다 (일반 의상과 스킨).
