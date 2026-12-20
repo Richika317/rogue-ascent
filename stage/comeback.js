@@ -17,8 +17,11 @@
  const hammering=()=>taps.length>=3&&now()-taps[taps.length-3]<1100&&now()-taps[taps.length-1]<600
  // An "up" only disappears together with its own "down", so long presses never stick.
  const pair={pointerup:'pointerdown',mouseup:'mousedown',touchend:'touchstart'},held={}
+ // 設定で切れる（SV.tg===0）。タイトル画面ではいつも有効
+ const off=()=>typeof SV!=='undefined'&&SV&&SV.tg===0&&mode!=='title'
  function swallow(e){
   if(!e.isTrusted)return
+  if(off()){until=0;return}
   const t=now(),down=pair[e.type],press=e.type==='pointerdown'
   if(press){taps.push(t);if(taps.length>6)taps.shift()}
   if(down){if(!held[down])return;held[down]=false}

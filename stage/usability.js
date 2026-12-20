@@ -46,7 +46,7 @@ window.MFUI=(()=>{
   screen.append(get('#arsel').parentElement,recover,get('#readSetting'),get('#fsbtn'),get('#fsmsg'),fit,fit.nextElementSibling,get('#shkb'),get('#shlb'))
   audio.append(get('#mt'),get('#sb').parentElement,se,se.nextElementSibling,extras.shift())
   battle.append(get('#spdb'),get('#cutb'),prefs('quickDefeat'))
-  input.append(prefs('confirmSwap'),vibrate)
+  input.append(prefs('confirmSwap'),vibrate,...['#tgb','#tgmsg'].map(q=>o.querySelector(q)).filter(Boolean))
   more.append(language,get('#nmv').parentElement,share,share.nextElementSibling,visuals,...extras)
   o.replaceChildren(close,title,nav,...groups,end)
   AR_APPLY()

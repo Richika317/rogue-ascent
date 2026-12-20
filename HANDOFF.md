@@ -6,6 +6,11 @@
 - `feature/ai-learning` は main に統合済み。`tools/hl/learn` に学習データと測定ツールがある（`v973-trial` は見送った自動プレイ案で、公開版 v973 とは別）。
 - [v973 の検証結果](docs/verification/v973/README.md) と [実装履歴](CODEX_HANDOFF.md) を GitHub に保存。引き継ぎ設定だけの変更ではゲームの版は変えない。
 
+## 未公開：v990（ブランチ `claude/v990-tapguard`）
+
+- ユーザーの指示「タイトル以外、連打の対策のやつをオンオフできるように設定に」：設定の「操作」に「👆 連打の対策：オン／オフ」（`SV.tg`、既定オン、`tgL`・`tgTog`）。オフのときは `stage/comeback.js` の `swallow` がタップを止めない。タイトル画面（`mode==='title'`）ではオフでも有効。設定画面は `stage/usability.js` が組み直すので、そこで「操作」の欄へ移す。訳は `stage/locale.js`。GVER v990、パッチノート1行。`comeback.js`・`usability.js`・`locale.js` を `?v=990`。
+- 確認（Chromium）：オンなら止める・オフなら通る・タイトルはオフでも止める、ボタンでオン／オフ切り替え。縦375×667・横667×375で表示、エラー0。公開は「更新」待ち。
+
 ## v989 公開（2026/12/20、Codex）
 
 - ユーザー提供の9セット（27枚）のスペシャルカード絵柄を `images/cards/spw4_*.png` で差し替え。共通SPECIAL枠、512×916透過PNG。技名・ID・効果・数値・デッキは変更しない。照合順は w1/w2/w3、m1/m2/m3、p1/p2/p3、r1/r2/r3、x2/x3/x1、v3/v1/v2、a3/a2/a1、d1/d2/d3、u1/u2/u3。
