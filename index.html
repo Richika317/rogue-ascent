@@ -4072,8 +4072,8 @@ async function gInit(){const el=document.getElementById('gBtn');if(!el||!window.
  google.accounts.id.renderButton(el,{theme:'filled_blue',size:'large',text:'signin_with',locale:'ja',width:Math.min(300,el.clientWidth||300)});gdUI();try{if(localStorage.getItem('hy_gmail')&&!gdOn())setTimeout(gdAsk,400)}catch(e){}}
 function gPt(x){try{const w=JSON.parse(x);return +(w&&w.stat&&w.stat.pt)||0}catch(e){return 0}}
 function gPtSum(x){try{const w=JSON.parse(x),p=gPt(x),h=Math.floor(p/3600),m=Math.floor(p%3600/60);return '<span style="display:inline-block">プレイ時間 '+(h?h+'時間':'')+m+'分</span>・<span style="display:inline-block">奇跡の石 '+(w.stones|0)+'個</span>・<span style="display:inline-block">クリア '+(w.clr|0)+'回</span>'}catch(e){return ''}}
-/* 2つのボタンのうち、プレイ時間が長いほうを目立たせる */
-function gPtMark(ia,ib,xa,xb){const a=document.getElementById(ia),b=document.getElementById(ib);if(!a||!b)return;const pa=gPt(xa),pb=gPt(xb),w=pa>=pb?a:b,l=w===a?b:a;w.classList.add('pri');l.classList.remove('pri');l.style.opacity='.75';w.querySelectorAll('small,small *').forEach(x=>x.style.color='inherit');w.insertAdjacentHTML('afterbegin','<span style="display:block;font-size:12px;font-weight:bold;color:inherit">⭐ プレイ時間が長いほう</span>')}
+/* 2つのボタンのうち、プレイ時間が長いほうを目立たせる（上に大きく、短いほうは下に小さく） */
+function gPtMark(ia,ib,xa,xb){const a=document.getElementById(ia),b=document.getElementById(ib);if(!a||!b)return;const pa=gPt(xa),pb=gPt(xb),w=pa>=pb?a:b,l=w===a?b:a;w.classList.add('pri');l.classList.remove('pri');l.style.opacity='.75';/* 長いほうを上に大きく、短いほうを下に小さく（v986） */if(w.parentElement===l.parentElement&&w.compareDocumentPosition(l)&Node.DOCUMENT_POSITION_PRECEDING)l.parentElement.insertBefore(w,l);w.style.fontSize='17px';w.style.padding='12px 14px';l.style.fontSize='12px';l.style.padding='5px 10px';l.style.marginTop='6px';l.querySelectorAll('small').forEach(x=>x.style.fontSize='11px');w.querySelectorAll('small,small *').forEach(x=>x.style.color='inherit');w.insertAdjacentHTML('afterbegin','<span style="display:block;font-size:12px;font-weight:bold;color:inherit">⭐ プレイ時間が長いほう</span>')}
 /* ドライブ保存まで終わったら、閉じるをすすめる */
 function gdFin(){if(!gdOn())return;const q=document.getElementById('sioQ');if(!q)return;q.classList.add('pri');q.textContent='✅ 閉じる';q.style.animation='wrn .8s ease-in-out infinite alternate';const t=document.getElementById('gSt');if(t)t.innerHTML='<span style="display:inline-block">✅ ドライブへの保存まで終わりました</span>　<span style="display:inline-block">「閉じる」を押してください</span>'}
 async function gLogin(tok){const st=t=>{const x=document.getElementById('gSt');if(x)x.textContent=t};if(!tok)return st('ログインできませんでした');st('確認しています…');
@@ -5497,6 +5497,7 @@ const GRC={'早熟':'#ff6b6b','普通':'#f2f4f8','晩成':'#6fb2ff','大器晩�
 function chGD(k){const g=CHGR[k],d=CHDF[k];if(!g&&!d)return'';return`<span class=chgd>${g?`<span>成長：<b style="color:${GRC[g]||'#fff'}">${g}</b></span>`:''}${d?`<span>難しさ <b class=chdst>${'★'.repeat(d)}<i>${'★'.repeat(5-d)}</i></b></span>`:''}</span>`}
 /* ===== パッチノート（タイトルの設定の右） ===== */
 const PN=[["v986","2026/12/20",[
+ "セーブが2つあるときの選ぶ画面で、プレイ時間が長いほうを上に大きく、短いほうを下に小さく表示するようにしました。",
  "オープニングムービーを作り直しました。",
  "「試練」を追加しました。100階を踏破すると開放され、100階を踏破した履歴のキャラで10体のボスに順番に挑めます。初めて勝つと次の試練と隠しキャラ（準備中）が開放されます（ボスは仮で、これから作り直します）。",
  "使えないカード（MPが足りない・ウルフィアの変身中しか使えないスペシャルなど）は、マウスを乗せる前から暗く表示するようにしました。",
