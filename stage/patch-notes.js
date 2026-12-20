@@ -8,6 +8,7 @@ window.MFPatch=(()=>{
 992|Updated the artwork of Iya (normal outfit and skin).|更新了伊娅的插画（普通服装与皮肤）。|이야의 일러스트를 교체했습니다 (일반 의상과 스킨).
 992|Updated the artwork of Zev (normal outfit).|更新了泽芙的插画（普通服装）。|제브의 일러스트를 교체했습니다 (일반 의상).
 992|Updated the artwork of Valkyrie (normal outfit).|更新了瓦尔基里的插画（普通服装）。|발키리의 일러스트를 교체했습니다 (일반 의상).
+992|Updated the artwork of Graziel (normal outfit and skin).|更新了格拉吉尔的插画（普通服装与皮肤）。|그라지엘의 일러스트를 교체했습니다 (일반 의상과 스킨).
 991|Added the title Lorekeeper of All Monsters for completing the enemy bestiary.|新增集齐全部敌人图鉴后获得的称号「万魔通识者」。|적 도감을 모두 채우면 획득하는 칭호 「만마를 아는 자」를 추가했습니다.
 989|Updated the artwork of all 27 Special cards for nine heroes.|更新了9名角色的全部27张特殊卡牌插画。|9명 캐릭터의 스페셜 카드 27장 일러스트를 교체했습니다.
 989|Changed the title for clearing floor 100 with all 12 heroes from Diamond to Platinum.|将全12名角色通关100层的称号从钻石调整为白金。|12명 전원으로 100층을 돌파하는 칭호의 등급을 다이아몬드에서 플래티넘으로 변경했습니다.
