@@ -3,7 +3,8 @@ window.MFPatch=(()=>{
  const lang=['ja','en','zh','ko'].indexOf(document.documentElement.lang)
  if(lang<1)return ()=>null
  const updates=new Map()
- const rows=`989|Updated the artwork of all 27 Special cards for nine heroes.|更新了9名角色的全部27张特殊卡牌插画。|9명 캐릭터의 스페셜 카드 27장 일러스트를 교체했습니다.
+ const rows=`991|Added the title Lorekeeper of All Monsters for completing the enemy bestiary.|新增集齐全部敌人图鉴后获得的称号「万魔通识者」。|적 도감을 모두 채우면 획득하는 칭호 「만마를 아는 자」를 추가했습니다.
+989|Updated the artwork of all 27 Special cards for nine heroes.|更新了9名角色的全部27张特殊卡牌插画。|9명 캐릭터의 스페셜 카드 27장 일러스트를 교체했습니다.
 989|Changed the title for clearing floor 100 with all 12 heroes from Diamond to Platinum.|将全12名角色通关100层的称号从钻石调整为白金。|12명 전원으로 100층을 돌파하는 칭호의 등급을 다이아몬드에서 플래티넘으로 변경했습니다.
 975|Rapid taps that skip a scene no longer press buttons on the next screen.|连点跳过演出后，不会再误触下一画面的按钮。|연타로 연출을 건너뛴 뒤 다음 화면의 버튼이 눌리지 않도록 했습니다.
 975|Fixed missing sound after returning from another app.|修正切换到其他应用后返回时没有声音的问题。|다른 앱에서 돌아온 뒤 소리가 나지 않던 문제를 수정했습니다.

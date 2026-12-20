@@ -574,6 +574,7 @@ HPが満タンの状態から、敵のクリティカル1発で倒れる|Fall to
 ボス討伐隊|Boss Squad|首领讨伐队|보스 토벌대
 王殺し|Kingslayer|弑王者|왕 살해자
 十王を討つ者|Slayer of Ten Kings|讨伐十王者|열 왕을 벤 자
+万魔を識る者|Lorekeeper of All Monsters|万魔通识者|만마를 아는 자
 ユニークとの遭遇|Unique Encounter|遭遇稀有|유니크와의 조우
 異形の天敵|Bane of Uniques|异形天敌|이형의 천적
 駆け出しの戦士|Rookie Fighter|新手战士|신참 전사
@@ -600,6 +601,7 @@ HPが満タンの状態から、敵のクリティカル1発で倒れる|Fall to
 ボスを合計10回倒す|Defeat bosses 10 times in total|累计击败首领10次|보스를 총 10회 격파
 ボスを合計200回倒す|Defeat bosses 200 times in total|累计击败首领200次|보스를 총 200회 격파
 10体すべてのボスを倒す|Defeat all 10 bosses|击败全部10个首领|보스 10체를 모두 격파
+敵一覧図鑑をすべて埋める|Complete the enemy bestiary|集齐全部敌人图鉴|적 도감을 모두 채우기
 ユニークを1回倒す|Defeat a unique|击败稀有敌人1次|유니크를 1회 격파
 ユニークを合計50回倒す|Defeat uniques 50 times in total|累计击败稀有敌人50次|유니크를 총 50회 격파
 戦闘に合計100回勝つ|Win 100 battles|累计战斗胜利100次|전투에서 총 100회 승리

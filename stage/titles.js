@@ -35,6 +35,7 @@ const FIX=[
   ['boss50',4,'ボスハンター','ボスを合計50回倒す',t=>sum(t.bk)>=50],
   ['boss200',6,'王殺し','ボスを合計200回倒す',t=>sum(t.bk)>=200],
   ['allboss',5,'十王を討つ者','10体すべてのボスを倒す',t=>Object.keys(BHP).every(n=>N((t.bk||{})[n])>=1)],
+  ['enemybook',7,'万魔を識る者','敵一覧図鑑をすべて埋める',t=>LOCS.every(l=>l.en.every(e=>seenE(e[0]))&&MINI.filter(e=>e[3]===l.n).every(e=>seenE(e[0])))&&BOSS.every(e=>seenE(e[0]))],
   ['uniq1',1,'ユニークとの遭遇','ユニークを1回倒す',t=>N(t.mk)>=1],
   ['uniq10',3,'ユニーク狩り','ユニークを合計10回倒す',t=>N(t.mk)>=10],
   ['uniq50',5,'異形の天敵','ユニークを合計50回倒す',t=>N(t.mk)>=50],
