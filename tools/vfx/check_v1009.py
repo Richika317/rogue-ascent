@@ -25,22 +25,23 @@ with sync_playwright() as w:
             tag=label+("-saved" if saved else "-new")
             page.screenshot(path=str(out/(tag+".png")),animations="disabled")
             rows=page.evaluate("""()=>[...document.querySelectorAll('.ttl button.tm-btn')].filter(b=>b.getClientRects().length&&getComputedStyle(b).display!=='none').map(b=>{const r=b.getBoundingClientRect(),l=b.querySelector('.tm-label');return {id:b.dataset.titleAction,label:l.textContent,handler:b.getAttribute('onclick'),x:r.x,y:r.y,w:r.width,h:r.height,labelWidth:l.clientWidth,scrollWidth:l.scrollWidth,hit:document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)?.closest('button')===b}})""")
-            viewport=page.evaluate("()=>({w:visualViewport.width,h:visualViewport.height,scale:visualViewport.scale,layoutWidth:innerWidth,layoutHeight:innerHeight})")
+            viewport=page.evaluate("()=>({w:visualViewport.width,h:visualViewport.height,scale:visualViewport.scale,layoutWidth:innerWidth,layoutHeight:innerHeight,sx:STG.sx,sy:STG.sy,ox:STG.ox,oy:STG.oy})")
             print(tag,viewport,rows,flush=True)
             expected=set(names)-({"continue"} if not saved else set())
             assert set(r["id"] for r in rows)==expected and len(rows)==len(expected),rows
             for r in rows:
                 assert r["handler"]==names[r["id"]]+"()",r
                 assert r["w"]>80 and r["h"]>=34,r
-                assert r["x"]>=-1 and r["x"]+r["w"]<=viewport["w"]+1,r
+                assert r["x"]>=-1 and r["x"]+r["w"]<=viewport["layoutWidth"]+1,r
                 assert r["labelWidth"]+1>=r["scrollWidth"],r
-                assert r["y"]>=-1 and r["y"]+r["h"]<=viewport["h"]+1,r
+                assert r["y"]>=-1 and r["y"]+r["h"]<=viewport["layoutHeight"]+1,r
                 assert r["hit"],r
             if saved: assert "7F" in next(r["label"] for r in rows if r["id"]=="continue")
             # Record actual DOM click dispatch without playing a run or contacting the server.
             page.evaluate("(names)=>{window.__menuCalls=[];for(const name of names)window[name]=()=>window.__menuCalls.push(name)}",list(names.values()))
             for r in rows:
-                page.locator(".ttl button[data-title-action="+r["id"]+"]:visible").click()
+                # The game virtualizes DOM rects and pointer coordinates; use a real screen-pixel click.
+                page.mouse.click((r["x"]+r["w"]/2)*viewport["sx"]+viewport["ox"],(r["y"]+r["h"]/2)*viewport["sy"]+viewport["oy"])
             assert page.evaluate("window.__menuCalls")==[names[r["id"]] for r in rows]
             assert not errors,errors
             results.append({"case":tag,"viewport":viewport,"buttons":rows,"errors":errors,"clicks":"OK"})
