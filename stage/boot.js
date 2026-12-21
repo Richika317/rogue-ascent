@@ -5,40 +5,57 @@ window.playOpening=function(preview=false){
     (!args.has('opening')&&(matchMedia('(prefers-reduced-motion: reduce)').matches||navigator.connection?.saveData))))return Promise.resolve()
  return new Promise(resolve=>{
   const panel=document.createElement('div'),clip=document.createElement('video')
-  panel.id='mfFilm'
+  panel.id='mfFilm';panel.classList.add('openingFit')
   const lang=document.documentElement.lang
   const tip=document.createElement('span')
   tip.textContent=({ja:'3回タップでスキップ',zh:'连点3次跳过',ko:'세 번 탭하여 건너뛰기'})[lang]||'Tap 3 times to skip'
   const speaker=document.createElement('button')
   speaker.setAttribute('aria-label','Sound')
-  clip.src='stage/opening.mp4?v=1004';clip.playsInline=true;clip.muted=!preview||mute
+  clip.playsInline=true;clip.muted=!preview||mute
   clip.volume=Math.min(1,typeof VOL!=='undefined'?VOL.bgm:.5)
   panel.append(clip,speaker,tip);document.body.append(panel)
-  // Follow the subject of each shot when cropping a wide master for phones.
-  // Blend into the full logo framing over the last title shot.
-  const shots=[[0,50,50],[1.3545,65,65],[2.6325,31,31],[3.91,31,31],[5.188,69,69],[6.466,31,31],[7.745,69,69],[9.023,25,45],[10.3,35,45],[10.941,35,55],[11.579,48,48],[12.219,50,50],[12.857,50,50],[15.412,27,27],[16.052,73,73],[16.691,27,27],[17.329,73,73],[17.969,27,27],[18.589,27,27],[19.247,73,73],[19.867,73,73],[20.525,27,27],[21.145,27,27],[21.803,73,73],[22.423,73,73],[23.081,50,50]]
+  // Two separately composed masters. Resizing or rotating preserves playback time.
+  let portrait=panel.clientHeight>panel.clientWidth,frame,sourceGeneration=0,pendingSeek=null
+  function assignSource(){
+   panel.dataset.orientation=portrait?'portrait':'landscape'
+   clip.src='stage/'+(portrait?'opening-portrait.mp4':'opening.mp4')+'?v=1005'
+   sourceGeneration++
+  }
+  assignSource()
   const focus=()=>{
    if(!panel.isConnected||ended)return
-   const t=clip.currentTime
-   let i=0
-   while(shots[i+1]?.[0]<=t)i++
-   const [start,a,b]=shots[i]||shots[0]
-   const u=Math.min(1,(t-start)/((shots[i+1]?.[0]||30)-start))
-   const width=panel.clientWidth,height=panel.clientHeight
-   const crop=width/height<16/9
-   const scale=crop&&t<25.637?1.092:1
-   clip.style.transform='scale('+scale+')'
-   clip.style.objectPosition=(crop?a+(b-a)*u*u*(3-2*u):50)+'% 50%'
-   panel.classList.toggle('logoFrame',t>=25.637)
+   panel.classList.toggle('logoFrame',clip.currentTime>=25.637)
    if(!clip.paused)frame=requestAnimationFrame(focus)
   }
-  let frame
+  const resumeVideo=()=>{
+   const gen=sourceGeneration
+   clip.play().catch(()=>{
+    if(ended||gen!==sourceGeneration)return
+    clip.muted=true;icon();clip.play().catch(()=>{if(!ended&&gen===sourceGeneration)stop()})
+   })
+  }
+  const orient=()=>{
+   if(ended||!panel.isConnected)return
+   const next=panel.clientHeight>panel.clientWidth
+   if(next===portrait)return
+   pendingSeek=pendingSeek??clip.currentTime
+   clip.pause();portrait=next;assignSource();clip.load()
+  }
+  clip.addEventListener('loadedmetadata',()=>{
+   if(ended||pendingSeek===null)return
+   const at=pendingSeek;pendingSeek=null
+   clip.currentTime=Math.min(at,Math.max(0,clip.duration-.1))
+   resumeVideo()
+  })
   clip.addEventListener('playing',()=>{cancelAnimationFrame(frame);focus()})
+  clip.addEventListener('timeupdate',()=>panel.classList.toggle('logoFrame',clip.currentTime>=25.637))
+  window.addEventListener('resize',orient)
+  const teardown=()=>{window.removeEventListener('resize',orient);cancelAnimationFrame(frame)}
   const taps=[]
   let ended=false
   const stop=()=>{
    if(ended)return
-   ended=true;clearTimeout(deadline);clip.pause();clip.removeAttribute('src');clip.load()
+   ended=true;teardown();clearTimeout(deadline);clip.pause();clip.removeAttribute('src');clip.load()
    panel.remove();resolve()
   }
   const deadline=setTimeout(stop,44000)
@@ -53,7 +70,7 @@ window.playOpening=function(preview=false){
   if(preview)return stop()
   if(ended)return
   ended=true
-  clearTimeout(deadline)
+  teardown();clearTimeout(deadline)
   speaker.remove();tip.remove()
   panel.dataset.landed='1'
   // Keep the actual final frame until the title is laid out behind it.
@@ -62,12 +79,12 @@ window.playOpening=function(preview=false){
  }
   const icon=()=>speaker.textContent=clip.muted?'🔇':'🔊'
   icon()
-  speaker.onclick=ev=>{ev.stopPropagation();clip.muted=!clip.muted;icon();clip.play().catch(stop)}
+  speaker.onclick=ev=>{ev.stopPropagation();clip.muted=!clip.muted;icon();resumeVideo()}
   panel.onclick=()=>{
    const now=performance.now();taps.push(now)
    if(taps.length>=3&&now-taps[taps.length-3]<=1000){stop();window.tapGuard?.(700)}
   }
-  clip.play().catch(()=>{if(!ended){clip.muted=true;icon();clip.play().catch(stop)}})
+  resumeVideo()
  })
 }
 function landLogo(title,logo,panel){
@@ -82,11 +99,12 @@ function landLogo(title,logo,panel){
  panel.appendChild(clone)
  Promise.all([clone.decode(),logo.decode()]).then(()=>requestAnimationFrame(()=>{
   if(!logo.isConnected||!panel.isConnected)return release()
-  // Match the 960x540 movie's contained frame, including portrait letterboxing.
-  const k=Math.min(panel.clientWidth/960,panel.clientHeight/540)
+  // Match the contained frame and exact final logo position of the selected master.
+  const vertical=panel.dataset.orientation==='portrait'
+  const k=Math.min(panel.clientWidth/(vertical?540:960),panel.clientHeight/(vertical?960:540))
   const ratio=clone.naturalWidth/clone.naturalHeight
-  const h=Math.min(345,854/ratio)*k
-  const center=panel.clientHeight/2-11*k
+  const h=(vertical?500/ratio:Math.min(345,854/ratio))*k
+  const center=panel.clientHeight/2-(vertical?10:11)*k
   Object.assign(clone.style,{visibility:'visible',left:'50%',top:center+'px',width:h*ratio+'px',height:h+'px',maxWidth:'none',translate:'-50% -50%'})
   const box=logo.getBoundingClientRect()
   const dx=box.left+box.width/2-panel.clientWidth/2,dy=box.top+box.height/2-center

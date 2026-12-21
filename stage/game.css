@@ -372,3 +372,7 @@ html.vport #enh .enhp h2+small{font-size:clamp(15px,2.35vh,22px)!important}
 /* Centre the shop portraits without a percentage of their own width. Phones could
    keep the 0px width from before the picture loaded and draw it half a body aside. */
 html body.shopbg #app#app>.shopwrap .shopown .sown.sown{left:-100%!important;right:-100%!important;margin-left:auto!important;margin-right:auto!important;transform:none!important}
+
+/* v1005: both opening masters have their own composition; never crop or stretch either. */
+#mfFilm.openingFit,#mfFilm.openingFit.logoFrame{background:#04050b}
+#mfFilm.openingFit video,#mfFilm.openingFit.logoFrame video{width:100%;height:100%;inset:0;object-fit:contain;object-position:center;translate:none;transform:none;mask-image:none}
