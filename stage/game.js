@@ -43,6 +43,7 @@ window.Stage=(()=>{
  add('魔法使い','Mage','魔法师','마법사')
  add('軽量起動','Lite startup','轻量启动','빠른 시작')
  add('新演出','New effects','新特效','새 효과')
+ add('起動時にオープニングを再生','Play opening on startup','启动时播放开场影片','시작 시 오프닝 재생')
  add('映像を見る','Watch clips','观看影片','영상 보기')
  add('端末に合わせる','Automatic','跟随系统','자동')
  add('次回起動時に適用','Applies on next launch','下次启动时生效','다음 실행 시 적용')
@@ -229,6 +230,10 @@ window.Stage=(()=>{
  function menu(){return '<div class="mfMenu"><a href="stage/">▶ '+t('映像を見る')+'</a><a href="#" onclick="event.preventDefault();CardFX.gallery()">✦ '+t('カード演出')+'</a><select aria-label="Language" onchange="Stage.locale(this.value)">'+['','ja','en','zh','ko'].map((v,i)=>'<option value="'+v+'" '+((read('locale')||'')===v?'selected':'')+'>'+[t('端末に合わせる'),'日本語','English','简体中文','한국어'][i]+'</option>').join('')+'</select></div>'}
  const skipIntro=k=>read('introOnce')==='on'&&read('seen-'+k)==='1'
  const quickDefeat=()=>read('quickDefeat')==='on'
+ const openingEnabled=()=>read('opening')!=='off'
+ function openingOption(){
+  return `<div class="mfMenu pace" style="justify-content:flex-start;margin-top:8px"><label><input id="openingPref" type="checkbox" ${openingEnabled()?'checked':''} onchange="Stage.save('opening',this.checked?'on':'off')">${t('起動時にオープニングを再生')}</label><small>${t('次回起動時に適用')}</small></div>`
+ }
  function preference(key,label){
   return `<label><input type="checkbox" data-pref="${key}" ${read(key)==='on'?'checked':''} onchange="Stage.save(this.dataset.pref,this.checked?'on':'off')">${t(label)}</label>`
  }
@@ -290,5 +295,5 @@ window.Stage=(()=>{
   }
   return true
  }
- return {guide,specialSummary,span:(ms,min)=>Math.max(ms,min*rate),speed:()=>rate,dialogue,log,now,syncSpeed,screenTarget,leftHand,confirmSwap,skipIntro,quickDefeat,menu,options,impact,label,translate,enabled,t,save,lite,classic,locale:v=>{save('locale',v);location.reload()}}
+ return {guide,specialSummary,span:(ms,min)=>Math.max(ms,min*rate),speed:()=>rate,dialogue,log,now,syncSpeed,screenTarget,leftHand,confirmSwap,skipIntro,quickDefeat,openingEnabled,openingOption,menu,options,impact,label,translate,enabled,t,save,lite,classic,locale:v=>{save('locale',v);location.reload()}}
 })()

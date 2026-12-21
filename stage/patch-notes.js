@@ -3,7 +3,8 @@ window.MFPatch=(()=>{
  const lang=['ja','en','zh','ko'].indexOf(document.documentElement.lang)
  if(lang<1)return ()=>null
  const updates=new Map()
- const rows=`1006|Updated 21 backgrounds for battles, bosses, town, shop and menus.|更新了战斗、首领、城镇、商店及菜单等21张背景插画。|전투, 보스, 마을, 상점, 메뉴 등 배경 일러스트 21장을 업데이트했습니다.
+ const rows=`1007|The opening movie plays on startup by default; it can be turned off in Settings.|默认在启动时播放开场影片，可在设置中关闭。|기본적으로 시작 시 오프닝을 재생하며, 설정에서 끌 수 있습니다.
+1006|Updated 21 backgrounds for battles, bosses, town, shop and menus.|更新了战斗、首领、城镇、商店及菜单等21张背景插画。|전투, 보스, 마을, 상점, 메뉴 등 배경 일러스트 21장을 업데이트했습니다.
 1006|Increased treasure chest opening animation speed to 1.5×.|宝箱开启演出速度提高至1.5倍。|보물 상자 개봉 연출 속도를 1.5배로 높였습니다.
 1006|Improved opening playback on PCs and packaged apps.|改善了电脑及应用版的开场影片播放。|PC 및 앱에서 오프닝 영상 재생을 개선했습니다.
 1005|Added a dedicated portrait opening movie that switches automatically with screen orientation.|新增竖屏专用开场影片，并根据屏幕方向自动切换。|세로 화면 전용 오프닝 영상을 추가하고 화면 방향에 따라 자동으로 전환합니다.

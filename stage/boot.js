@@ -1,9 +1,9 @@
 // Start in parallel with asset loading. The title waits for the movie or a skip.
 window.playOpening=function(preview=false){
  const args=new URLSearchParams(location.search)
- // An explicit no-intro/debug flag still skips; normal launches always offer the movie,
- // independently of battle effects, OS animation preferences and data-saver settings.
- if(!preview&&(args.has('classic')||args.has('effects')||args.has('nointro')||window.__fsim))return Promise.resolve()
+ // Normal launches play by default. Only the dedicated preference or explicit debug/skip flags bypass it;
+ // manually requested previews remain available even when startup playback is off.
+ if(!preview&&(window.Stage?.openingEnabled?.()===false||args.has('classic')||args.has('effects')||args.has('nointro')||window.__fsim))return Promise.resolve()
  return new Promise(resolve=>{
   const panel=document.createElement('div'),clip=document.createElement('video')
   panel.id='mfFilm';panel.classList.add('openingFit')
