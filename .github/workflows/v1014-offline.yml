@@ -1,0 +1,24 @@
+name: v1014 offline history
+on:
+  push:
+    branches: [codex/v1014-offline-history]
+    paths: ['index.html','stage/locale.js','stage/patch-notes.js','.github/workflows/v1014-offline.yml','tools/web/offline-v1014.spec.js']
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --ignore-scripts
+        working-directory: tools/web
+      - run: npm run check
+        working-directory: tools/web
+      - run: |
+          export CHROME_PATH="$(command -v google-chrome || command -v google-chrome-stable)"
+          npx playwright test offline-v1014.spec.js --reporter=line
+        working-directory: tools/web

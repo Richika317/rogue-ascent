@@ -670,4 +670,10 @@ HPが満タンの状態から、敵のクリティカル1発で倒れる|Fall to
 恐怖の月|Moon of Terror|恐惧之月|공포의 달
 ルプス・エクステンド|Lupus Extend|狼形延展|루푸스 익스텐드
 かみつく|Bite|撕咬|물어뜯기
-マジェスティ・ドレイン|Majesty Drain|威严吸取|마제스티 드레인`
+マジェスティ・ドレイン|Majesty Drain|威严吸取|마제스티 드레인
+読み込み中…|Loading…|加载中…|불러오는 중…
+再試行|Retry|重试|다시 시도
+履歴を取得できません。通信状況を確認してください。|Could not load history. Check your connection.|无法获取历史记录，请检查网络连接。|기록을 불러오지 못했습니다. 연결 상태를 확인하세요.
+以前取得した記録を表示しています。|Showing previously loaded records.|正在显示此前获取的记录。|이전에 불러온 기록을 표시합니다.
+一部の情報を取得できません。|Some information could not be loaded.|无法获取部分信息。|일부 정보를 불러오지 못했습니다.
+この環境ではオンライン機能を使えません|Online features are unavailable in this environment.|此环境无法使用在线功能。|이 환경에서는 온라인 기능을 사용할 수 없습니다.`
