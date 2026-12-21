@@ -2,7 +2,7 @@
    キャラ選択：立ち絵をやめ、選んだキャラの背景絵を全面に。左にキャラの縦スクロール、右に性能、右下に決定ボタン。
    踏破リザルト：キャラごとの絵を全面に、右半分に結果。 */
 (()=>{
-const V='?v=1021';
+const V='?v=1021';const V2=ch=>ch==='gra'?'?v=1022':V;
 const SEL={war:1,mage:1,priest:1,rogue:1,val:1,gra:1,ast:1,gard:1,wulf:1,slime:1,gori:1,far:1,noct:1};
 const setBg=(name,url)=>{
  try{
@@ -25,11 +25,25 @@ function alignNav(){
   nav.style.paddingRight=Math.max(0,(n.right-p.right)/k)+'px';
  }catch(e){}
 }
-addEventListener('resize',()=>setTimeout(alignNav,60));
+addEventListener('resize',()=>setTimeout(()=>{alignNav();zoomClr()},60));
+/* 縦画面のゴライナウォの踏破画面は顔の大写し（鼻が画面の真ん中） */
+try{new MutationObserver(()=>zoomClr()).observe(document.body,{attributes:true,attributeFilter:['data-bg']})}catch(e){}
+const ZOOM={gori:{z:1.9,x:.2524,y:.3846}};
+function zoomClr(){
+ try{
+  const b=document.body,z=ZOOM[b.dataset.clrch];
+  b.style.backgroundSize=b.style.backgroundPosition='';
+  if(b.dataset.bg!=='clrart'||!z||!document.documentElement.classList.contains('vport'))return;
+  const W=innerWidth,H=innerHeight,h=H*z.z,w=h*1664/936;
+  b.style.backgroundSize=w+'px '+h+'px';
+  b.style.backgroundPosition=(W/2-z.x*w)+'px '+(H/2-z.y*h)+'px';
+ }catch(e){}
+}
 if(typeof selR==='function'){
  const orig=selR;
  selR=function(){
   const r=orig.apply(this,arguments);
+  try{document.body.style.backgroundSize=document.body.style.backgroundPosition=''}catch(e){}
   try{
    if(S.step!=2){
     const cols=document.querySelector('#app .cols[data-bg=guild]');
@@ -58,14 +72,14 @@ if(typeof clear==='function'){
   const ch=typeof G!=='undefined'&&G?G.ch:null;
   const r=orig.apply(this,arguments);
   if(SEL[ch]){
-   load('images/bg/res_'+ch+'.jpg'+V);
+   load('images/bg/res_'+ch+'.jpg'+V2(ch));
    /* 画面の切り替えが後から来ることがあるので、結果の画面が出るまで少し待つ */
    let n=0;const tryArt=()=>{
     try{
      const t=document.querySelector('#app .ttl');
      if(t&&/CLEAR/.test(t.querySelector('h1')?.textContent||'')){
       t.classList.add('clrArt');document.body.dataset.bg='clrart';document.body.dataset.clrch=ch;
-      setBg('--clrbg','images/bg/res_'+ch+'.jpg'+V);return;
+      setBg('--clrbg','images/bg/res_'+ch+'.jpg'+V2(ch));zoomClr();return;
      }
     }catch(e){}
     if(++n<40)setTimeout(tryArt,50);
@@ -114,11 +128,9 @@ body[data-bg="clrart"]{background:var(--clrbg,none) left center/cover no-repeat 
 .ttl.clrArt .rcmclr,.ttl.clrArt>button{width:min(100%,420px)!important;max-width:100%}
 html.vport body[data-bg="clrart"]{background-position:22% center}
 /* 縦画面はキャラの顔が真ん中に来るように（キャラごと） */
-html.vport body[data-bg="clrart"][data-clrch="gori"]{background-position:18% center}
 html.vport body[data-bg="clrart"][data-clrch="far"]{background-position:12% center}
 html.vport body[data-bg="clrart"][data-clrch="noct"]{background-position:12% center}
-html.vport body[data-bg="clrart"][data-clrch="gra"]{background-position:33% center}
-html.vport body[data-bg="clrart"][data-clrch="gard"]{background-position:4% center}
+html.vport body[data-bg="clrart"][data-clrch="gra"]{background-position:25% center}
 html.vport .ttl.clrArt{left:0;width:100%!important;margin:0!important;justify-content:flex-end;padding-bottom:max(18px,env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(10,16,30,0) 30%,rgba(10,16,30,.6) 55%,rgba(10,16,30,.82))}
 `;
 document.head.append(css);
