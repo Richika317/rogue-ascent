@@ -1,0 +1,20 @@
+[
+  {
+    "viewport": "desktop",
+    "default": "played",
+    "off": "skipped; no MP4 request",
+    "manual_preview_when_off": "played",
+    "on_again": "played",
+    "return_to_title": "no replay",
+    "errors": []
+  },
+  {
+    "viewport": "portrait",
+    "default": "played",
+    "off": "skipped; no MP4 request",
+    "manual_preview_when_off": "played",
+    "on_again": "played",
+    "return_to_title": "no replay",
+    "errors": []
+  }
+]

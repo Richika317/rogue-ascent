@@ -1,0 +1,6 @@
+{
+  "default": "played",
+  "off": "skipped",
+  "persisted": true,
+  "on_again": "played"
+}
