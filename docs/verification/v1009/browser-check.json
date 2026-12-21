@@ -1,0 +1,611 @@
+[
+  {
+    "case": "desktop-new",
+    "viewport": {
+      "w": 1280,
+      "h": 720,
+      "scale": 1,
+      "layoutWidth": 1280,
+      "layoutHeight": 720,
+      "sx": 1,
+      "sy": 1,
+      "ox": 0,
+      "oy": 0
+    },
+    "buttons": [
+      {
+        "id": "adventure",
+        "label": "冒険に出る",
+        "handler": "sel()",
+        "x": 460,
+        "y": 201.953125,
+        "w": 360,
+        "h": 64,
+        "labelWidth": 248,
+        "scrollWidth": 248,
+        "hit": true
+      },
+      {
+        "id": "practice",
+        "label": "模擬戦闘",
+        "handler": "simScr()",
+        "x": 240.359375,
+        "y": 291.953125,
+        "w": 260,
+        "h": 57.59375,
+        "labelWidth": 164,
+        "scrollWidth": 164,
+        "hit": true
+      },
+      {
+        "id": "records",
+        "label": "プレイ履歴",
+        "handler": "statView()",
+        "x": 510,
+        "y": 291.953125,
+        "w": 260,
+        "h": 57.59375,
+        "labelWidth": 164,
+        "scrollWidth": 164,
+        "hit": true
+      },
+      {
+        "id": "library",
+        "label": "資料一覧",
+        "handler": "lib()",
+        "x": 779.640625,
+        "y": 291.953125,
+        "w": 260,
+        "h": 57.59375,
+        "labelWidth": 164,
+        "scrollWidth": 164,
+        "hit": true
+      },
+      {
+        "id": "ai",
+        "label": "AIお任せ",
+        "handler": "aiSel()",
+        "x": 375.171875,
+        "y": 357.546875,
+        "w": 260,
+        "h": 57.59375,
+        "labelWidth": 164,
+        "scrollWidth": 164,
+        "hit": true
+      },
+      {
+        "id": "community",
+        "label": "みんなの履歴",
+        "handler": "onlScr()",
+        "x": 644.8125,
+        "y": 357.546875,
+        "w": 260,
+        "h": 57.59375,
+        "labelWidth": 164,
+        "scrollWidth": 164,
+        "hit": true
+      }
+    ],
+    "errors": [],
+    "clicks": "OK"
+  },
+  {
+    "case": "desktop-saved",
+    "viewport": {
+      "w": 1280,
+      "h": 720,
+      "scale": 1,
+      "layoutWidth": 1280,
+      "layoutHeight": 720,
+      "sx": 1,
+      "sy": 1,
+      "ox": 0,
+      "oy": 0
+    },
+    "buttons": [
+      {
+        "id": "continue",
+        "label": "続きからアストラル · 7F",
+        "handler": "resume()",
+        "x": 460,
+        "y": 201.953125,
+        "w": 360,
+        "h": 68.640625,
+        "labelWidth": 248,
+        "scrollWidth": 248,
+        "hit": true
+      },
+      {
+        "id": "adventure",
+        "label": "冒険に出る",
+        "handler": "sel()",
+        "x": 460,
+        "y": 286.59375,
+        "w": 360,
+        "h": 64,
+        "labelWidth": 250,
+        "scrollWidth": 250,
+        "hit": true
+      },
+      {
+        "id": "practice",
+        "label": "模擬戦闘",
+        "handler": "simScr()",
+        "x": 240.359375,
+        "y": 376.59375,
+        "w": 260,
+        "h": 57.59375,
+        "labelWidth": 164,
+        "scrollWidth": 164,
+        "hit": true
+      },
+      {
+        "id": "records",
+        "label": "プレイ履歴",
+        "handler": "statView()",
+        "x": 510,
+        "y": 376.59375,
+        "w": 260,
+        "h": 57.59375,
+        "labelWidth": 164,
+        "scrollWidth": 164,
+        "hit": true
+      },
+      {
+        "id": "library",
+        "label": "資料一覧",
+        "handler": "lib()",
+        "x": 779.640625,
+        "y": 376.59375,
+        "w": 260,
+        "h": 57.59375,
+        "labelWidth": 164,
+        "scrollWidth": 164,
+        "hit": true
+      },
+      {
+        "id": "ai",
+        "label": "AIお任せ",
+        "handler": "aiSel()",
+        "x": 375.171875,
+        "y": 442.1875,
+        "w": 260,
+        "h": 57.59375,
+        "labelWidth": 164,
+        "scrollWidth": 164,
+        "hit": true
+      },
+      {
+        "id": "community",
+        "label": "みんなの履歴",
+        "handler": "onlScr()",
+        "x": 644.8125,
+        "y": 442.1875,
+        "w": 260,
+        "h": 57.59375,
+        "labelWidth": 164,
+        "scrollWidth": 164,
+        "hit": true
+      }
+    ],
+    "errors": [],
+    "clicks": "OK"
+  },
+  {
+    "case": "portrait-new",
+    "viewport": {
+      "w": 390,
+      "h": 844,
+      "scale": 1,
+      "layoutWidth": 576,
+      "layoutHeight": 1248,
+      "sx": 0.6770833333333334,
+      "sy": 0.6762820512820513,
+      "ox": 0,
+      "oy": 0
+    },
+    "buttons": [
+      {
+        "id": "adventure",
+        "label": "冒険に出る",
+        "handler": "sel()",
+        "x": 77.59374812199519,
+        "y": 384.4062407434834,
+        "w": 420.7968299278846,
+        "h": 63.99998842935426,
+        "labelWidth": 309,
+        "scrollWidth": 309,
+        "hit": true
+      },
+      {
+        "id": "practice",
+        "label": "模擬戦闘",
+        "handler": "simScr()",
+        "x": 80.59374812199519,
+        "y": 470.4062280157731,
+        "w": 204.39061748798076,
+        "h": 64.00003355487263,
+        "labelWidth": 153,
+        "scrollWidth": 153,
+        "hit": true
+      },
+      {
+        "id": "ai",
+        "label": "AIお任せ",
+        "handler": "aiSel()",
+        "x": 290.9843599759615,
+        "y": 470.4062280157731,
+        "w": 204.40623497596152,
+        "h": 64.00003355487263,
+        "labelWidth": 153,
+        "scrollWidth": 153,
+        "hit": true
+      },
+      {
+        "id": "records",
+        "label": "プレイ履歴",
+        "handler": "statView()",
+        "x": 80.59374812199519,
+        "y": 549.3749826440313,
+        "w": 414.7968299278846,
+        "h": 64.00003355487263,
+        "labelWidth": 319,
+        "scrollWidth": 319,
+        "hit": true
+      },
+      {
+        "id": "library",
+        "label": "資料一覧",
+        "handler": "lib()",
+        "x": 80.59374812199519,
+        "y": 628.3437372722897,
+        "w": 414.7968299278846,
+        "h": 63.99998842935426,
+        "labelWidth": 319,
+        "scrollWidth": 319,
+        "hit": true
+      },
+      {
+        "id": "community",
+        "label": "みんなの履歴",
+        "handler": "onlScr()",
+        "x": 80.59374812199519,
+        "y": 707.3124919005479,
+        "w": 414.7968299278846,
+        "h": 64.00003355487263,
+        "labelWidth": 319,
+        "scrollWidth": 319,
+        "hit": true
+      }
+    ],
+    "errors": [],
+    "clicks": "OK"
+  },
+  {
+    "case": "portrait-saved",
+    "viewport": {
+      "w": 390,
+      "h": 844,
+      "scale": 1,
+      "layoutWidth": 576,
+      "layoutHeight": 1248,
+      "sx": 0.6770833333333334,
+      "sy": 0.6762820512820513,
+      "ox": 0,
+      "oy": 0
+    },
+    "buttons": [
+      {
+        "id": "continue",
+        "label": "続きからアストラル · 7F",
+        "handler": "resume()",
+        "x": 77.59374812199519,
+        "y": 384.4062407434834,
+        "w": 420.7968299278846,
+        "h": 74.46874768587085,
+        "labelWidth": 309,
+        "scrollWidth": 309,
+        "hit": true
+      },
+      {
+        "id": "adventure",
+        "label": "冒険に出る",
+        "handler": "sel()",
+        "x": 77.59374812199519,
+        "y": 474.875008099452,
+        "w": 420.7968299278846,
+        "h": 63.99998842935426,
+        "labelWidth": 311,
+        "scrollWidth": 311,
+        "hit": true
+      },
+      {
+        "id": "practice",
+        "label": "模擬戦闘",
+        "handler": "simScr()",
+        "x": 80.59374812199519,
+        "y": 560.8749953717416,
+        "w": 204.39061748798076,
+        "h": 63.99998842935426,
+        "labelWidth": 153,
+        "scrollWidth": 153,
+        "hit": true
+      },
+      {
+        "id": "ai",
+        "label": "AIお任せ",
+        "handler": "aiSel()",
+        "x": 290.9843599759615,
+        "y": 560.8749953717416,
+        "w": 204.40623497596152,
+        "h": 63.99998842935426,
+        "labelWidth": 153,
+        "scrollWidth": 153,
+        "hit": true
+      },
+      {
+        "id": "records",
+        "label": "プレイ履歴",
+        "handler": "statView()",
+        "x": 80.59374812199519,
+        "y": 639.84375,
+        "w": 414.7968299278846,
+        "h": 63.99998842935426,
+        "labelWidth": 319,
+        "scrollWidth": 319,
+        "hit": true
+      },
+      {
+        "id": "library",
+        "label": "資料一覧",
+        "handler": "lib()",
+        "x": 80.59374812199519,
+        "y": 718.8125046282582,
+        "w": 414.7968299278846,
+        "h": 63.99998842935426,
+        "labelWidth": 319,
+        "scrollWidth": 319,
+        "hit": true
+      },
+      {
+        "id": "community",
+        "label": "みんなの履歴",
+        "handler": "onlScr()",
+        "x": 80.59374812199519,
+        "y": 797.7812592565166,
+        "w": 414.7968299278846,
+        "h": 63.99998842935426,
+        "labelWidth": 319,
+        "scrollWidth": 319,
+        "hit": true
+      }
+    ],
+    "errors": [],
+    "clicks": "OK"
+  },
+  {
+    "case": "narrow-saved",
+    "viewport": {
+      "w": 360,
+      "h": 780,
+      "scale": 1,
+      "layoutWidth": 576,
+      "layoutHeight": 1248,
+      "sx": 0.625,
+      "sy": 0.625,
+      "ox": 0,
+      "oy": 0
+    },
+    "buttons": [
+      {
+        "id": "continue",
+        "label": "続きからアストラル · 7F",
+        "handler": "resume()",
+        "x": 77.59375,
+        "y": 384.40625,
+        "w": 420.796875,
+        "h": 74.46875,
+        "labelWidth": 309,
+        "scrollWidth": 309,
+        "hit": true
+      },
+      {
+        "id": "adventure",
+        "label": "冒険に出る",
+        "handler": "sel()",
+        "x": 77.59375,
+        "y": 474.875,
+        "w": 420.796875,
+        "h": 64,
+        "labelWidth": 311,
+        "scrollWidth": 311,
+        "hit": true
+      },
+      {
+        "id": "practice",
+        "label": "模擬戦闘",
+        "handler": "simScr()",
+        "x": 80.59375,
+        "y": 560.875,
+        "w": 204.390625,
+        "h": 64,
+        "labelWidth": 153,
+        "scrollWidth": 153,
+        "hit": true
+      },
+      {
+        "id": "ai",
+        "label": "AIお任せ",
+        "handler": "aiSel()",
+        "x": 290.984375,
+        "y": 560.875,
+        "w": 204.40625,
+        "h": 64,
+        "labelWidth": 153,
+        "scrollWidth": 153,
+        "hit": true
+      },
+      {
+        "id": "records",
+        "label": "プレイ履歴",
+        "handler": "statView()",
+        "x": 80.59375,
+        "y": 639.84375,
+        "w": 414.796875,
+        "h": 64,
+        "labelWidth": 319,
+        "scrollWidth": 319,
+        "hit": true
+      },
+      {
+        "id": "library",
+        "label": "資料一覧",
+        "handler": "lib()",
+        "x": 80.59375,
+        "y": 718.8125,
+        "w": 414.796875,
+        "h": 64,
+        "labelWidth": 319,
+        "scrollWidth": 319,
+        "hit": true
+      },
+      {
+        "id": "community",
+        "label": "みんなの履歴",
+        "handler": "onlScr()",
+        "x": 80.59375,
+        "y": 797.78125,
+        "w": 414.796875,
+        "h": 64,
+        "labelWidth": 319,
+        "scrollWidth": 319,
+        "hit": true
+      }
+    ],
+    "errors": [],
+    "clicks": "OK"
+  },
+  {
+    "case": "short-landscape-saved",
+    "viewport": {
+      "w": 844,
+      "h": 390,
+      "scale": 1,
+      "layoutWidth": 1248,
+      "layoutHeight": 576,
+      "sx": 0.6762820512820513,
+      "sy": 0.6770833333333334,
+      "ox": 0,
+      "oy": 0
+    },
+    "buttons": [
+      {
+        "id": "continue",
+        "label": "続きからアストラル · 7F",
+        "handler": "resume()",
+        "x": 443.9999930576125,
+        "y": 167.59374248798076,
+        "w": 360.0000138847749,
+        "h": 66.78125751201922,
+        "labelWidth": 248,
+        "scrollWidth": 248,
+        "hit": true
+      },
+      {
+        "id": "adventure",
+        "label": "冒険に出る",
+        "handler": "sel()",
+        "x": 443.9999930576125,
+        "y": 250.37499248798076,
+        "w": 360.0000138847749,
+        "h": 53.00000751201923,
+        "labelWidth": 250,
+        "scrollWidth": 250,
+        "hit": true
+      },
+      {
+        "id": "practice",
+        "label": "模擬戦闘",
+        "handler": "simScr()",
+        "x": 224.35938425651656,
+        "y": 329.3749849759615,
+        "w": 259.99996991632105,
+        "h": 46.078125,
+        "labelWidth": 164,
+        "scrollWidth": 164,
+        "hit": true
+      },
+      {
+        "id": "records",
+        "label": "プレイ履歴",
+        "handler": "statView()",
+        "x": 494.00001504183945,
+        "y": 329.3749849759615,
+        "w": 259.99996991632105,
+        "h": 46.078125,
+        "labelWidth": 164,
+        "scrollWidth": 164,
+        "hit": true
+      },
+      {
+        "id": "library",
+        "label": "資料一覧",
+        "handler": "lib()",
+        "x": 763.6406458271623,
+        "y": 329.3749849759615,
+        "w": 259.99996991632105,
+        "h": 46.078125,
+        "labelWidth": 164,
+        "scrollWidth": 164,
+        "hit": true
+      },
+      {
+        "id": "ai",
+        "label": "AIお任せ",
+        "handler": "aiSel()",
+        "x": 359.1718703717417,
+        "y": 383.45309495192305,
+        "w": 260.00001504183945,
+        "h": 46.078125,
+        "labelWidth": 164,
+        "scrollWidth": 164,
+        "hit": true
+      },
+      {
+        "id": "community",
+        "label": "みんなの履歴",
+        "handler": "onlScr()",
+        "x": 628.8125011570645,
+        "y": 383.45309495192305,
+        "w": 260.00001504183945,
+        "h": 46.078125,
+        "labelWidth": 164,
+        "scrollWidth": 164,
+        "hit": true
+      }
+    ],
+    "errors": [],
+    "clicks": "OK"
+  },
+  {
+    "locale": "en",
+    "labels": [
+      "Records",
+      "AI play"
+    ]
+  },
+  {
+    "locale": "zh",
+    "labels": [
+      "游戏记录",
+      "自动战斗"
+    ]
+  },
+  {
+    "locale": "ko",
+    "labels": [
+      "플레이 기록",
+      "AI 자동"
+    ]
+  }
+]
