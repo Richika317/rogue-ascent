@@ -1,0 +1,27 @@
+name: v1009 user journey audit
+on:
+  push:
+    branches: [codex/v1009-full-audit]
+    paths: ['.github/workflows/v1009-journey-retry.yml','tools/web/journey-retry-v1009.spec.js']
+permissions:
+  contents: read
+jobs:
+  journey:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --ignore-scripts
+        working-directory: tools/web
+      - run: |
+          export CHROME_PATH="$(command -v google-chrome || command -v google-chrome-stable)"
+          npx playwright test journey-retry-v1009.spec.js --reporter=line
+        working-directory: tools/web
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: journey-retry
+          path: tools/web/test-results
