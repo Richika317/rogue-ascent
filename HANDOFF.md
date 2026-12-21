@@ -2,7 +2,8 @@
 
 ## v1015 作業版（未公開、v1014と同じブランチ）
 
-- 更新履歴の要約13件を英中韓に追加。
+- 更新履歴の要約13件を英中韓に追加。全150件を確認。[履歴と翻訳の検証](https://github.com/Richika317/rogue-ascent/actions/runs/50894258539)・[総合テスト](https://github.com/Richika317/rogue-ascent/actions/runs/50894258524)成功。検証後に翻訳テストファイルを分離。
+- tools/hl/run.js の長時間検証を3冒険単位の子プロセスに分割。hs_aiと指定シードの乱数状態を引き継ぐ。その他の一時状態は初期化されるため過去の一括実行との結果一致は保証しない。ゲーム内AIに変更なし。監査時のv1009で --chars war,mage,priest,rogue,gori,val,gra,ast,slime,far,gard,wulf,noct --n 3 --seed 135 --norp --all-cards を実行し全13人各3回・学習39回・stuckとエラー0。v1015では先頭4人各1回も成功。
 
 ## v1014 作業版（未公開：`codex/v1014-offline-history`）
 
