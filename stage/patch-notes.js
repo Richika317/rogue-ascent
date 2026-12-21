@@ -3,7 +3,21 @@ window.MFPatch=(()=>{
  const lang=['ja','en','zh','ko'].indexOf(document.documentElement.lang)
  if(lang<1)return ()=>null
  const updates=new Map()
- const rows=`1014|Fixed community history getting stuck loading when offline and added a retry button.|修复离线时社区历史记录一直加载的问题，并添加重试按钮。|오프라인에서 모두의 기록이 계속 로딩되는 문제 수정 및 다시 시도 버튼 추가.
+ const rows=`1015|Added missing translations for 13 past updates.|补全13个旧版本的更新日志翻译。|과거 업데이트 13건의 누락된 번역 추가.
+990|Added a rapid-tap guard setting, set Frost Bind to 10–15s and made freeze, paralysis and sleep replace each other.|新增防连点设置，冰缚持续10至15秒，冰冻、麻痹与睡眠相互替换。|연타 방지 설정 추가, 프로스트 바인드 10~15초 조정, 빙결·마비·수면이 서로 교체되도록 변경.
+988|Show play time on defeat and move Back to the top right in records.|战败时显示游玩时间，记录页返回按钮移至右上角。|패배 시 플레이 시간 표시 및 기록 화면 뒤로 가기 버튼을 오른쪽 위로 이동.
+987|Synced trial progress, retained the latest winning builds and verified replay uploads.|同步试炼进度，保留最新通关配置并核验回放上传结果。|시련 진행도 동기화, 최근 클리어 빌드 보존 및 리플레이 업로드 확인.
+986|Updated save selection and opening, introduced trials, dimmed unavailable cards and adjusted MP recovery, Attack Down and bosses.|更新存档选择与开场动画，加入试炼，无法使用的卡牌变暗，调整回蓝、攻击下降和首领。|저장 선택 및 오프닝 개선, 시련 추가, 사용 불가 카드 어둡게 표시, MP 회복과 공격력 감소 및 보스 조정.
+985|Replay uploads now resume after reopening the game.|重新打开游戏后可继续上传回放。|게임 재시작 후 리플레이 업로드 재개.
+984|Fixed Google save sync and conflict selection. Hide unavailable replays for new records.|修复谷歌存档同步和冲突选择，新记录无回放时隐藏按钮。|Google 저장 동기화 및 충돌 선택 수정, 새 기록에 리플레이가 없으면 버튼 숨김.
+983|Removed test clears from community records.|移除社区记录中的测试通关数据。|모두의 기록에서 테스트 클리어 기록 삭제.
+982|Added titles, adjusted requirements and plates, kept scroll position and merged the Special and Skin tabs.|新增称号，调整条件与铭牌，保留滚动位置，合并特殊与皮肤标签。|칭호 추가 및 조건과 명판 조정, 스크롤 위치 유지, 특수 및 스킨 탭 통합.
+981|Added 100 titles with ten plate tiers and widened the records screen.|新增100个称号和十级铭牌，加宽记录画面。|칭호 100개와 명판 10등급 추가, 기록 화면 확장.
+980|Shops appear every ten floors on boss floors only, with up to five refreshes.|商店仅在每十层的首领层出现，最多刷新五次。|상점은 10층마다 보스 층에만 등장하며 최대 5회 갱신 가능.
+979|Updated the NEW badge and distinguished clear time from play time in community records.|更新NEW标记，社区记录区分通关时间与游玩时间。|모두의 기록에 NEW 표시 개선 및 클리어 시간과 플레이 시간 구분.
+978|Reduced oversized enemies in portrait mode.|缩小竖屏中过大的敌人。|세로 화면에서 지나치게 큰 적 축소.
+977|Enemies avoid repeating active disables. Fixed mobile cropping and portrait enemy scale.|敌人避免重复施加相同控制状态，修复手机画面裁切与竖屏敌人比例。|이미 걸린 행동 불가 상태의 중복 사용 방지, 모바일 화면 잘림과 세로 화면 적 크기 수정.
+1014|Fixed community history getting stuck loading when offline and added a retry button.|修复离线时社区历史记录一直加载的问题，并添加重试按钮。|오프라인에서 모두의 기록이 계속 로딩되는 문제 수정 및 다시 시도 버튼 추가.
 1013|Added effects for nine character cards and completed seven card descriptions.|为九张角色专属卡牌添加特效，并完善七张卡牌的详细说明。|캐릭터 전용 카드 9종의 연출 추가 및 카드 7종의 상세 설명 개선.
 1010|Fixed overheal being lost when resuming an ongoing battle. Overheal still expires after victory.|修复战斗中断后继续游戏时超量治疗消失的问题；战斗胜利后仍会清除。|전투 중 중단 후 이어하기 시 오버힐이 사라지는 문제를 수정했습니다. 전투 승리 후에는 기존대로 사라집니다.
 1009|Redesigned the seven title menu buttons in an ornate fantasy style.|将标题界面的七个菜单按钮更新为华丽的幻想风格。|타이틀 화면의 메뉴 버튼 7개를 화려한 판타지 디자인으로 변경했습니다.
