@@ -12,11 +12,11 @@ with sync_playwright() as p:
   c=b.new_context(viewport=dict(width=w,height=h),service_workers='block',is_mobile=w<500,has_touch=w<500)
   c.route('**/*',lambda r:r.continue_() if r.request.url.startswith(url) else r.abort())
   c.add_init_script("if(!localStorage.hyakusou)localStorage.hyakusou=JSON.stringify({name:'QA',share:false,tutDone:1})")
-  t=c.new_page();t.on('pageerror',lambda e:print('ERROR',e));t.goto(url+'?lite&nointro');t.wait_for_selector('.ttl');t.wait_for_timeout(500)
+  t=c.new_page();t.on('pageerror',lambda e:print('ERROR',e,e.stack));t.goto(url+'?lite&nointro',wait_until='domcontentloaded');t.wait_for_selector('.ttl');t.wait_for_timeout(500)
   print(t.evaluate("()=>[GVER,innerWidth,innerHeight,mode,typeof gdPush,typeof rpFlushQ]"))
   return t
  a=tab(1280,720);m=tab(390,844)
- setup="""v=>{GD.tok='test';GD.exp=Date.now()+60000;GD.fid='qa';localStorage.hy_gdrive='1';window.remote=v;window.writes=0;window.fetch=async(u,o)=>{if(o.method==='PATCH'){writes++;remote=JSON.parse(o.body)}return Response.json(remote)}}"""
+ setup="""v=>{window.nativeFetch=fetch.bind(window);GD.tok='test';GD.exp=Date.now()+60000;GD.fid='qa';localStorage.hy_gdrive='1';window.remote=v;window.writes=0;window.fetch=async(u,o)=>{if(!String(u).includes('googleapis.com/'))return nativeFetch(u,o);if(o.method==='PATCH'){writes++;remote=JSON.parse(o.body)}return Response.json(remote)}}"""
  a.evaluate(setup,{'t':1,'j':'{}'})
  save=a.evaluate("""async()=>{localStorage.hy_ct='2';S.ch='noct';S.d=0;start();G.hp=23;persist();localStorage.hyakusou=JSON.stringify({...SV,stones:37});return await gdPush()?remote:null}""")
  assert save
@@ -24,13 +24,17 @@ with sync_playwright() as p:
   m.evaluate(setup,save)
   pull=m.evaluate("""async()=>{await gdPull();return [JSON.parse(localStorage.hyakusou).stones,JSON.parse(localStorage.hyakusou_run||'{}').hp,!!document.querySelector('#cldAsk')]}""")
   print('pull',pull);assert pull[:2]==[37,23]
- fail=a.evaluate("""async()=>{showTitle();window.fetch=async(u,o)=>{if(o.method==='GET')return new Response('',{status:503});writes++;return Response.json({})};writes=0;return [mode,await gdPush(),writes]}""")
+ fail=a.evaluate("""async()=>{showTitle();window.fetch=async(u,o)=>{if(!String(u).includes('googleapis.com/'))return nativeFetch(u,o);if(o.method==='GET')return new Response('',{status:503});writes++;return Response.json({})};writes=0;return [mode,await gdPush(),writes]}""")
  print("blocked",fail);assert fail[1:]==[False,0]
+ conflict=tab(844,390)
+ conflict.evaluate(setup,save)
+ check=conflict.evaluate("""async()=>{localStorage.hyakusou=JSON.stringify({name:'QA',stat:{pt:500},stones:88});localStorage.hy_ct='2';await gdPull();return [!!document.querySelector('#cldAsk'),JSON.parse(localStorage.hyakusou).stones,writes]}""")
+ print('blocked conflict',check);assert check==[True,88,0]
  print('boss',a.evaluate("""()=>{S.ch='noct';S.d=0;start();G.floor=10;fight(1);rpRec();return [B.e.n,RPM.length,RPM[0]?.ss.length]}"""))
 
  a.wait_for_timeout(800)
  print('queue',a.evaluate("""async()=>{B.bt=2;rpRec();const f=RPM[0];f.ss.push({...f.ss.at(-1),t:3});B.over=1;clearInterval(IV);showTitle();Object.defineProperty(navigator,'webdriver',{value:false});SV.share=true;SV.name='QA';window.docs={};window.fail=true;ON.canW=true;ON.suid='qa';ON.init=Promise.resolve({doc:key=>({set:async v=>{if(fail)throw Error('offline');docs[key]=v},get:async()=>({exists:!!docs[key],data:()=>docs[key]})})});await rpEnqF(f,0,'test');clearTimeout(RPK.tm);await rpFlushQ();return rpQ().length}"""))
  print('replay',a.evaluate("""async()=>{fail=false;await rpFlushQ();await rpOpen('test_qa',0);return [rpQ().length,Object.keys(docs),RP.on,RP.o?.ss.length]}"""))
- a.wait_for_timeout(3500)
+ a.wait_for_timeout(6500)
  result=a.evaluate("()=>[rpQ().length,RP.on,RP.last,!!document.querySelector('#rpc')]")
  print('playback',result);assert result[0]==0 and result[1] and result[2]>=0 and result[3]

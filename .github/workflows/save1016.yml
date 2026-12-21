@@ -12,3 +12,19 @@ jobs:
       - uses: actions/checkout@v4
       - run: pip install playwright
       - run: python -u tools/qa1016/check.py
+  desktop:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - working-directory: app
+        run: |
+          npm ci
+          node scripts/build-web.mjs --platform=steam
+          cp ../tools/qa1016/electron.cjs qa.cjs
+          export QA_PROFILE="$(mktemp -d)"
+          for phase in save resume; do
+            QA_PHASE=$phase xvfb-run -a node_modules/.bin/electron --no-sandbox qa.cjs
+          done
