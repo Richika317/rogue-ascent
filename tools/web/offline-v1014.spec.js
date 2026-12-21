@@ -13,6 +13,8 @@ test('blocked external history shows a retry instead of loading forever',async({
  await expect(page.locator('#onlb')).not.toContainText('読み込み中')
  await page.getByRole('button',{name:'再試行',exact:true}).click()
  await expect(page.locator('#onlb')).toContainText('履歴を取得できません',{timeout:20000})
+ // Allow the title double-tap guard to expire after retry.
+ await page.waitForTimeout(800)
  await page.getByRole('button',{name:'戻る',exact:true}).click()
  await expect(page.locator('.ttl .tlogo')).toBeVisible()
  expect(errors).toEqual([])
