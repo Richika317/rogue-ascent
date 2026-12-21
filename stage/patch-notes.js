@@ -3,7 +3,8 @@ window.MFPatch=(()=>{
  const lang=['ja','en','zh','ko'].indexOf(document.documentElement.lang)
  if(lang<1)return ()=>null
  const updates=new Map()
- const rows=`1002|Updated the app icon with Astral's new illustration.|将应用图标更新为阿斯特拉尔的新插画。|아스트랄의 새 일러스트로 앱 아이콘을 업데이트했습니다.
+ const rows=`1003|Updated the title screen and tavern backgrounds.|更新了标题画面和酒馆的背景插画。|타이틀 화면과 주점 배경 일러스트를 업데이트했습니다.
+1002|Updated the app icon with Astral's new illustration.|将应用图标更新为阿斯特拉尔的新插画。|아스트랄의 새 일러스트로 앱 아이콘을 업데이트했습니다.
 1001|Updated the character illustration in the title logo.|更新了标题标志中的角色插画。|타이틀 로고의 캐릭터 일러스트를 변경했습니다.
 1000|Fixed counter resolution, battle results, logs and physical attack effects.|修复反击结算、战斗结果、日志和物理攻击特效。|반격 처리, 전투 결과, 로그 및 물리 공격 효과를 수정했습니다.
 1000|Adjusted Noctilia, Graziel, Iya and Magic Barrier.|调整诺克蒂莉亚、格拉杰尔、伊娅及魔法屏障。|녹틸리아, 그라지엘, 이야 및 마법 장벽을 조정했습니다.
