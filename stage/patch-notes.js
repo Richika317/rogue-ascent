@@ -3,7 +3,8 @@ window.MFPatch=(()=>{
  const lang=['ja','en','zh','ko'].indexOf(document.documentElement.lang)
  if(lang<1)return ()=>null
  const updates=new Map()
- const rows=`1017|Check Drive during adventures and stop secondary uploads when Drive checks or writes fail.|冒险中检查云端存档，读取或写入失败时停止向其他服务器上传。|모험 중 드라이브를 확인하고 확인 또는 저장 실패 시 다른 서버 업로드도 중단합니다.
+ const rows=`1017|Cancel the delayed battle start after exiting a fight.|离开战斗后取消延迟启动的战斗处理。|전투 종료 후 지연된 전투 시작 처리 취소.
+1017|Check Drive during adventures and stop secondary uploads when Drive checks or writes fail.|冒险中检查云端存档，读取或写入失败时停止向其他服务器上传。|모험 중 드라이브를 확인하고 확인 또는 저장 실패 시 다른 서버 업로드도 중단합니다.
 1016|Prevent overwrites when the title screen cannot verify a Drive save.|标题画面无法确认云端存档时防止覆盖。|타이틀에서 드라이브 저장 확인 실패 시 덮어쓰기 방지.
 1015|Added missing translations for 13 past updates.|补全13个旧版本的更新日志翻译。|과거 업데이트 13건의 누락된 번역 추가.
 990|Added a rapid-tap guard setting, set Frost Bind to 10–15s and made freeze, paralysis and sleep replace each other.|新增防连点设置，冰缚持续10至15秒，冰冻、麻痹与睡眠相互替换。|연타 방지 설정 추가, 프로스트 바인드 10~15초 조정, 빙결·마비·수면이 서로 교체되도록 변경.

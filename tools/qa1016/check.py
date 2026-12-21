@@ -36,8 +36,9 @@ with sync_playwright() as p:
  print('blocked manual',manual);assert '保存できません' in manual[0] and manual[1]==0
  print('boss',a.evaluate("""()=>{S.ch='noct';S.d=0;start();G.floor=10;fight(1);rpRec();return [B.e.n,RPM.length,RPM[0]?.ss.length]}"""))
 
- a.wait_for_timeout(800)
+ a.wait_for_timeout(200)
  print('queue',a.evaluate("""async()=>{B.bt=2;rpRec();const f=RPM[0];f.ss.push({...f.ss.at(-1),t:3});B.over=1;clearInterval(IV);showTitle();Object.defineProperty(navigator,'webdriver',{value:false});SV.share=true;SV.name='QA';window.docs={};window.fail=true;ON.canW=true;ON.suid='qa';ON.init=Promise.resolve({doc:key=>({set:async v=>{if(fail)throw Error('offline');docs[key]=v},get:async()=>({exists:!!docs[key],data:()=>docs[key]})})});await rpEnqF(f,0,'test');clearTimeout(RPK.tm);await rpFlushQ();return rpQ().length}"""))
+ a.wait_for_timeout(1200)
  print('replay',a.evaluate("""async()=>{fail=false;await rpFlushQ();await rpOpen('test_qa',0);return [rpQ().length,Object.keys(docs),RP.on,RP.o?.ss.length]}"""))
  a.wait_for_function("RP.last>=1",timeout=25000)
  result=a.evaluate("()=>[rpQ().length,RP.on,RP.last,!!document.querySelector('#rpc')]")
