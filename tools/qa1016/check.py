@@ -44,4 +44,6 @@ with sync_playwright() as p:
  result=a.evaluate("()=>[rpQ().length,RP.on,RP.last,!!document.querySelector('#rpc')]")
  print('playback',result);assert result[0]==0 and result[1] and result[2]>=1 and result[3]
 
+ state=a.evaluate("""async()=>{let reject;const old=new Promise((_,r)=>reject=r);docs.bad={j:JSON.stringify({g:{},ss:[]})};ON.init=Promise.resolve({doc:key=>({get:()=>key.includes('late')?old:Promise.resolve({data:()=>docs.bad})})});const id=RP.id;const late=rpOpen('late',0);await new Promise(r=>setTimeout(r,30));rpOCancel();reject(Error('late'));await late;await rpOpen('empty',0);return [RP.id===id,!!window.RPV,RP.o.ss.length]}""")
+ print('replay guard',state);assert state==[True,True,2]
  assert not errors,errors

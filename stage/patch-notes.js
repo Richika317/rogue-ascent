@@ -3,7 +3,8 @@ window.MFPatch=(()=>{
  const lang=['ja','en','zh','ko'].indexOf(document.documentElement.lang)
  if(lang<1)return ()=>null
  const updates=new Map()
- const rows=`1017|Cancel the delayed battle start after exiting a fight.|离开战斗后取消延迟启动的战斗处理。|전투 종료 후 지연된 전투 시작 처리 취소.
+ const rows=`1018|Verify cloud saves, retry failed sync after 30 seconds or restart, and ignore cancelled or empty replays.|校验云存档，失败后30秒或重启时重试，忽略已取消或空的回放。|클라우드 저장 확인 및 실패 30초 후 또는 재시작 시 재시도, 취소되거나 빈 리플레이 처리 개선.
+1017|Cancel the delayed battle start after exiting a fight.|离开战斗后取消延迟启动的战斗处理。|전투 종료 후 지연된 전투 시작 처리 취소.
 1017|Check Drive during adventures and stop secondary uploads when Drive checks or writes fail.|冒险中检查云端存档，读取或写入失败时停止向其他服务器上传。|모험 중 드라이브를 확인하고 확인 또는 저장 실패 시 다른 서버 업로드도 중단합니다.
 1016|Prevent overwrites when the title screen cannot verify a Drive save.|标题画面无法确认云端存档时防止覆盖。|타이틀에서 드라이브 저장 확인 실패 시 덮어쓰기 방지.
 1015|Added missing translations for 13 past updates.|补全13个旧版本的更新日志翻译。|과거 업데이트 13건의 누락된 번역 추가.
