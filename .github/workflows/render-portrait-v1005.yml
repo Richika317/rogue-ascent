@@ -20,7 +20,7 @@ jobs:
       - name: Render portrait master
         run: |
           set -euo pipefail
-          python3 -m http.server 8077 --bind 127.0.0.1 >/tmp/mf-http.log 2>&1 &
+          python3 tools/vfx/media_server.py >/tmp/mf-http.log 2>&1 &
           server=$!
           trap 'kill "$server" || true' EXIT
           for i in $(seq 1 30); do curl -fs http://127.0.0.1:8077/stage/ >/dev/null && break; sleep 1; done
@@ -41,15 +41,25 @@ jobs:
           diff -u /tmp/land-audio.sha docs/verification/v1005/audio.sha256.txt
           ffmpeg -nostdin -y -v error -i stage/opening-portrait.mp4 -vf "select='eq(n,23)+eq(n,45)+eq(n,119)+eq(n,150)+eq(n,181)+eq(n,211)+eq(n,340)+eq(n,445)+eq(n,475)+eq(n,506)+eq(n,537)+eq(n,676)',scale=270:480,tile=4x3" -frames:v 1 -q:v 2 docs/verification/v1005/portrait-preview.jpg
           sha256sum stage/opening.mp4 stage/opening-portrait.mp4 > docs/verification/v1005/movie.sha256.txt
-          python3 tools/vfx/check_opening_orientation.py
-      - name: Commit results only to draft branch
+      - name: Commit rendered master only to draft branch
         run: |
           set -euo pipefail
           test "$GITHUB_REF" = "refs/heads/codex/v1005-portrait-opening"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add stage/opening-portrait.mp4 docs/verification/v1005/
-          git commit -m "Render portrait opening and verify both screen orientations"
+          git commit -m "Render dedicated portrait opening"
+          git push origin HEAD:refs/heads/codex/v1005-portrait-opening
+      - name: Verify actual game on a seekable HTTP server
+        run: |
+          set -euo pipefail
+          python3 tools/vfx/media_server.py >/tmp/mf-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          for i in $(seq 1 30); do curl -fs http://127.0.0.1:8077/stage/ >/dev/null && break; sleep 1; done
+          python3 tools/vfx/check_opening_orientation.py
+          git add docs/verification/v1005/
+          git commit -m "Verify both screen orientations and switching"
           git push origin HEAD:refs/heads/codex/v1005-portrait-opening
       - name: Keep render and verification artifacts
         uses: actions/upload-artifact@v4
