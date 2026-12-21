@@ -3,7 +3,8 @@ window.MFPatch=(()=>{
  const lang=['ja','en','zh','ko'].indexOf(document.documentElement.lang)
  if(lang<1)return ()=>null
  const updates=new Map()
- const rows=`1009|Redesigned the seven title menu buttons in an ornate fantasy style.|将标题界面的七个菜单按钮更新为华丽的幻想风格。|타이틀 화면의 메뉴 버튼 7개를 화려한 판타지 디자인으로 변경했습니다.
+ const rows=`1010|Fixed overheal being lost when resuming an ongoing battle. Overheal still expires after victory.|修复战斗中断后继续游戏时超量治疗消失的问题；战斗胜利后仍会清除。|전투 중 중단 후 이어하기 시 오버힐이 사라지는 문제를 수정했습니다. 전투 승리 후에는 기존대로 사라집니다.
+1009|Redesigned the seven title menu buttons in an ornate fantasy style.|将标题界面的七个菜单按钮更新为华丽的幻想风格。|타이틀 화면의 메뉴 버튼 7개를 화려한 판타지 디자인으로 변경했습니다.
 1008|Brightened the red subtitle of the title logo for improved readability.|提亮了标题标志的红色副标题，使其在背景上更易阅读。|타이틀 로고의 붉은 부제목을 밝게 조정하여 가독성을 개선했습니다.
 1007|The opening movie plays on startup by default; it can be turned off in Settings.|默认在启动时播放开场影片，可在设置中关闭。|기본적으로 시작 시 오프닝을 재생하며, 설정에서 끌 수 있습니다.
 1006|Updated 21 backgrounds for battles, bosses, town, shop and menus.|更新了战斗、首领、城镇、商店及菜单等21张背景插画。|전투, 보스, 마을, 상점, 메뉴 등 배경 일러스트 21장을 업데이트했습니다.
@@ -53,106 +54,3 @@ window.MFPatch=(()=>{
 975|Fixed Mirei’s shop portrait sometimes being shifted and cut off.|修正商店中米蕾的立绘偶尔偏移并被截断的问题。|상점에서 미레이의 그림이 밀려 잘리던 문제를 수정했습니다.
 973|Slime now reverts with full HP and MP if poison breaks a transformation.|史莱姆变身中因中毒耗尽HP时，会恢复原形并回满HP和MP。|슬라임이 변신 중 독으로 HP를 잃고 쓰러지면 원래 모습으로 돌아와 HP와 MP를 모두 회복합니다.
 973|Necklaces halve status chances after hero modifiers.|抗性项链在角色修正后将异常概率减半。|저항 목걸이는 캐릭터 보정 후의 상태 이상 확률을 절반으로 줄입니다.
-973|A clear requires defeating the final form on floor 100.|击败100层首领的最终形态才算通关。|100층 보스의 최종 형태를 쓰러뜨려야 클리어로 기록됩니다.
-973|Fixed gauge fragments on speed changes and improved translations. Removed unused dungeon options.|修正切换速度时的血条碎片，完善翻译，移除未使用的迷宫选项。|속도 변경 시 게이지 파편과 번역을 수정하고 사용하지 않는 미궁 선택지를 삭제했습니다.
-968|Graziel now starts with 30% of HP as a shield. Single physical hits gain 20% of shield strength.|格拉齐尔初始护盾改为HP的30%，单次物理攻击附加护盾值的20%。|그라지엘의 시작 보호막은 HP의 30%, 단발 물리 공격 보너스는 보호막의 20%입니다.
-967|Strengthened Defense Up, revised Counter and adjusted boss balance.|加强防御提升，重做反击，调整首领平衡。|방어력 증가 강화, 반격 개편 및 보스 밸런스 조정.
-966|Fixed power multipliers for prayer rewards.|修正祈祷奖励卡牌的威力倍率。|기도 보상 카드의 위력 배율 수정.
-965|Reduced the floor 80 boss’s HP.|降低80层首领的HP。|80층 보스 HP 감소.
-963|Removed Zev’s spell CT penalty.|移除泽夫的魔法CT惩罚。|제브의 마법 CT 페널티 삭제.
-962|Flame CT reduced to 0.5s.|火炎CT缩短为0.5秒。|화염 CT를 0.5초로 단축.
-961|Limited sleep duration.|限制睡眠持续时间。|수면 지속 시간 제한.
-960|Adjusted boss status chances and combo timing.|调整首领异常概率与连击时机。|보스 상태 이상 확률 및 연타 타이밍 조정.
-959|Blocked physical hits now wake sleeping targets.|即使被盾挡下，物理攻击也会唤醒目标。|보호막이 물리 공격을 막아도 잠에서 깨어납니다.
-958|Adjusted late boss decks and control effects.|调整后期首领卡组和控制效果。|후반 보스 덱과 행동 제한 효과 조정.
-957|Replaced two Golem shield cards with attacks.|将魔像的两张大盾换为攻击。|골렘의 대형 방패 두 장을 공격으로 교체.
-956|Cooldown rings now share an equip limit.|限制同时装备缩短CT的戒指。|CT 단축 반지 동시 장착 제한.
-955|Fixed player-only combo accuracy and zero CT attacks.|修正连击必中对象和零CT攻击。|플레이어 연타 명중과 CT 0 공격 수정.
-954|Clarified the labyrinth description.|修正迷宫说明。|미궁 설명 수정.
-953|Fixed Attack Down on future cards.|修正后续卡牌的攻击降低显示。|예고 카드의 공격력 감소 표시 수정.
-952|Adjusted ten boss decks. Rewards come from the actual enemy deck.|调整十个首领卡组，奖励来自敌人实际卡组。|보스 10종의 덱 조정. 보상은 실제 적 덱에서 획득.
-951|Raised Wulfia’s starting HP to 50 and adjusted her human form.|乌尔菲娅初始HP升至50，调整人形威力。|울피아 초기 HP를 50으로 높이고 인간 상태 조정.
-950|Reduced two heavy attack cooldowns to 4s and 7s.|两种重型攻击CT缩短至4秒和7秒。|강공격 두 종류의 CT를 4초와 7초로 단축.
-949|Adjusted enemy damage and final boss HP.|调整敌方伤害和最终首领HP。|적 피해와 최종 보스 HP 조정.
-948|Preserved sound pitch in fast battles.|高速战斗保持音效音调。|고속 전투에서 효과음 음높이 유지.
-947|Fixed shop rotation and the defeat screen’s return button.|修正商店旋转和战败返回按钮。|상점 회전과 패배 후 돌아가기 버튼 수정.
-946|Adjusted major attacks, gauges and card motion.|调整大招、计量条和卡牌动画。|필살기, 게이지 및 카드 동작 조정.
-945|Added card text size options.|新增卡牌说明字号设置。|카드 설명 글자 크기 설정 추가.
-944|Adjusted defeat details on tall screens.|优化竖屏战败详情。|세로 화면의 패배 상세 정보 개선.
-943|Improved title and settings layout.|优化标题和设置布局。|타이틀과 설정 배치 개선.
-942|Added a 30-second opening movie.|加入30秒开场动画。|30초 오프닝 영상 추가.
-925|New hero · Wulfia|新增角色 · 乌尔菲娅|신규 캐릭터 · 울피아
-924|Adjusted Zev’s Fast Attack.|调整泽夫的快速攻击。|제브의 빠른 공격 조정.
-923|Slime can survive losing its borrowed form.|史莱姆变身解除后可以存活。|슬라임 변신 해제 시 생존 기능 추가.
-922|Fixed shop card multipliers.|修正商店卡牌倍率。|상점 카드 배율 수정.
-921|Improved the defeat summary.|改善战败结算。|패배 결과 개선.
-920|Added Slime’s wordless boss dialogue.|加入史莱姆的无声首领对话。|슬라임의 무언 보스 대화 추가.
-919|Added Counter and shield skills.|加入反击与护盾技能。|반격과 보호막 기술 추가.
-918|Show blocked damage numbers.|显示护盾抵挡的伤害值。|방어한 피해 수치 표시.
-917|Adjusted offensive spells.|调整攻击魔法。|공격 마법 조정.
-916|Adjusted Defense Up upgrades.|调整防御提升强化。|방어력 증가 강화 조정.
-915|Changed the critical hit sound.|更换暴击音效。|치명타 효과음 변경.
-910|Adjusted MP recovery after victory.|调整胜利回蓝。|승리 후 MP 회복 조정.
-909|Adjusted piercing damage and CT.|调整贯穿伤害和CT。|관통 피해와 CT 조정.
-908|Raised enemy critical chance to 10%.|敌方暴击率提高到10%。|적 치명타율 10%로 증가.
-907|Added the Thorns Ring.|加入荆棘戒指。|가시 반지 추가.
-906|Adjusted Astral’s low-HP defense.|调整阿斯特拉尔低HP时的防御。|아스트랄의 낮은 HP 방어 조정.
-905,904,903,901|Improved Google sign-in.|改进Google登录。|Google 로그인 개선.
-902,897|Updated Google Drive saves.|更新Google云端存档。|Google 드라이브 저장 개선.
-900|Adjusted the final boss’s last form.|调整最终首领的最终形态。|최종 보스 마지막 형태 조정.
-899|Restored Gravity’s casting time.|恢复重力的咏唱时间。|중력 시전 시간 복원.
-898,896|Adjusted audio levels.|调整音量。|음량 조정.
-895|Adjusted Astral’s special attack.|调整阿斯特拉尔的特殊攻击。|아스트랄 스페셜 공격 조정.
-894|Unified card rewards on one screen.|整合卡牌奖励画面。|카드 보상을 한 화면으로 통합.
-893|Added Magic Barrier.|新增魔法屏障。|마법 장벽 추가.
-892|Adjusted monster experience rewards.|调整怪物经验奖励。|몬스터 경험치 보상 조정.
-891|Changed how long Slime stays transformed.|调整史莱姆变身时长。|슬라임 변신 유지 시간 변경.
-890,889|Adjusted the fire dragon encounter.|调整炎龙战。|화염룡 전투 조정.
-887|Fixed boss power values in the enemy list.|修正敌人列表中的首领技能数值。|적 목록 보스 기술 수치 수정.
-886,884|Gorinawo takes at least 1 damage after reduction.|减伤后至少受到1点伤害。|피해 감소 후 최소 1 피해 적용.
-885,883|Adjusted Golem HP.|调整魔像HP。|골렘 HP 조정.
-882|Reorganized patch notes.|整理更新日志。|패치 노트 정리.
-879,878|Adjusted boss and unique enemy card scaling.|调整首领和独特敌人的卡牌倍率。|보스 및 유니크 카드 배율 조정.
-878shop|Improved repeated upgrades in shops.|优化商店连续强化。|상점 연속 강화 개선.
-877|Added seven swimsuit skins.|加入七款泳装皮肤。|수영복 스킨 7종 추가.
-876|New hero · Gard|新增角色 · 加尔德|신규 캐릭터 · 가르드
-873,872,861,858,851,850,849|Updated autoplay.|更新自动战斗。|자동 전투 업데이트.
-871,870,869|Adjusted Gravity effects and costs.|调整重力效果和消耗。|중력 효과와 소모량 조정.
-868|Adjusted enemy healing.|调整敌方治疗。|적 회복 조정.
-867|Adjusted Iya’s healing trait.|调整伊娅的治疗特性。|이야 회복 특성 조정.
-866|Reduced image downloads on update.|减少更新时的图片下载。|업데이트 시 이미지 다운로드 감소.
-864|Adjusted unique enemy HP.|调整独特敌人的HP。|유니크 HP 조정.
-863|Improved the portrait card swap screen.|优化竖屏换卡画面。|세로 화면 카드 교체 개선.
-862|Adjusted special card previews.|调整特殊卡预览。|스페셜 카드 미리보기 조정.
-860|Adjusted how disabled enemies act.|调整敌人受控时的行动。|행동 제한 상태의 적 조정.
-859|Shortened the prayer effect.|缩短祈祷动画。|기도 연출 단축.
-857|Added patch notes to the title screen.|标题画面加入更新日志。|타이틀에 패치 노트 추가.
-856|Updated character introductions.|更新角色介绍。|캐릭터 소개 변경.
-855|New hero · Farisio|新增角色 · 法里西奥|신규 캐릭터 · 파리시오
-854|Added route details in landscape.|横屏加入路线说明。|가로 화면 경로 설명 추가.
-852|Improved the hero shop layout.|优化角色商店布局。|캐릭터 상점 배치 개선.
-848|Added an update button.|新增更新按钮。|업데이트 버튼 추가.
-847|Adjusted Slime’s transformed deck.|调整史莱姆变身卡组。|슬라임 변신 덱 조정.
-846|Reduced the cost of status effects.|降低异常特效的性能消耗。|상태 이상 연출 부하 감소.
-845|Moved the practice exit button.|移动模拟战退出按钮。|모의전 종료 버튼 이동.
-844|Adjusted critical hits for bosses and unique enemies.|调整首领与独特敌人的暴击率。|보스 및 유니크 치명타율 조정.
-843|Adjusted unique enemy frequency.|调整独特敌人的出现频率。|유니크 출현 빈도 조정.
-842|Adjusted heavy attack availability.|调整重型攻击的出现条件。|강공격 등장 조건 조정.
-841|Removed enemy CT scaling.|移除敌方CT倍率。|적 CT 배율 삭제.
-840|New hero · Slime|新增角色 · 史莱姆|신규 캐릭터 · 슬라임
-839|Adjusted enemy positioning.|调整敌人位置。|적 위치 조정.
-838|Fixed touch-and-hold positioning.|修正长按位置。|길게 누르기 위치 수정.
-837,835,834,833|Updated the app icon.|更新应用图标。|앱 아이콘 변경.
-836|Added status effects in portrait.|竖屏加入异常状态特效。|세로 화면 상태 이상 연출 추가.
-832|Added the passive skill button.|加入被动能力按钮。|패시브 버튼 추가.
-831|Fixed the title logo and tutorial.|修正标题标志和教程。|타이틀 로고 및 튜토리얼 수정.`
- for(const line of rows.split('\n')){
-  const fields=line.split('|')
-  for(const id of fields[0].split(',')){
-   const v='v'+id
-   if(!updates.has(v))updates.set(v,[])
-   updates.get(v).push(fields[lang])
-  }
- }
- return ([version,,notes])=>updates.get(version==='v878'&&notes[0].startsWith('ショップ')?'v878shop':version)
-})()

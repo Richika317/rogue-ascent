@@ -1,0 +1,45 @@
+name: v1010 overheal before and after
+on:
+  push:
+    branches: [codex/v1010-overheal-resume]
+    paths: ['index.html', 'tools/web/overheal-v1010.spec.js', '.github/workflows/v1010-overheal.yml']
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: sudo apt-get update -qq && sudo apt-get install -y fonts-noto-cjk
+      - run: npm ci --ignore-scripts
+        working-directory: tools/web
+      - run: npm run check
+        working-directory: tools/web
+      - run: |
+          git show 3d6becb6e9e7322f174087f6b398dd9d9419a5af:index.html > /tmp/v1009-index.html
+          export CHROME_PATH="$(command -v google-chrome || command -v google-chrome-stable)"
+          export OVERHEAL_BASELINE=/tmp/v1009-index.html
+          export OVERHEAL_SCREENSHOTS="$GITHUB_WORKSPACE/docs/verification/v1010"
+          cd tools/web
+          npx playwright test overheal-v1010.spec.js --reporter=line
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: overheal-v1010
+          path: |
+            docs/verification/v1010
+            tools/web/test-results
+      - name: Commit actual screenshots on the work branch only
+        if: success()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/verification/v1010/*.png
+          git commit -m "test: record v1010 real before-and-after screens"
+          git push origin HEAD:refs/heads/codex/v1010-overheal-resume

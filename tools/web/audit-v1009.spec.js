@@ -30,11 +30,11 @@ test('Audit: library all character profiles and special cards',async({page})=>{
  for(const ch of chars){try{await page.evaluate(k=>{LB.ch=k;lib('ch')},ch);await page.waitForTimeout(120);await screen(page,ch)}catch(e){errors.push(ch+':'+e.message.slice(0,200))}}
  console.log('AUDIT_PROFILES '+JSON.stringify({chars,errors}));expect(errors).toEqual([])
 })
-test('Audit: Noctilia overheal survives a normal save and resume',async({page},info)=>{
+test('Audit: Noctilia overheal is not carried outside an active battle',async({page},info)=>{
  const before=await page.evaluate(()=>{S.ch='noct';S.d=0;start();G.hp=maxHP()+20;persist();return {hp:G.hp,max:maxHP(),saved:JSON.parse(localStorage.getItem('hyakusou_run')).hp}})
  await page.reload();await page.waitForSelector('.ttl');await page.evaluate(()=>resume())
  const after=await page.evaluate(()=>({hp:G.hp,max:maxHP(),floor:G.floor}))
- console.log('AUDIT_OVERHEAL '+JSON.stringify({before,after}));await page.screenshot({path:info.outputPath('overheal-resume.png')});expect(after.hp).toBe(before.hp)
+ console.log('AUDIT_OVERHEAL '+JSON.stringify({before,after}));await page.screenshot({path:info.outputPath('overheal-resume.png')});expect(after.hp).toBe(before.max)
 })
 test('Audit: magic barrier costs all upgrade levels and Noctilia base stats',async({page})=>{
  const data=await page.evaluate(()=>{S.ch='noct';S.d=0;start();return {hp:maxHP(),mp:maxMP(),costs:[0,1,2,3].map(i=>{const c=mk('mb1'+(i?'+'+i:''));return {mp:c.mp,v:c.v,ct:c.ct}}),spiral:mk('sp_y2').ct}})
