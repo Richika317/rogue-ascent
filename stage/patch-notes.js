@@ -3,7 +3,8 @@ window.MFPatch=(()=>{
  const lang=['ja','en','zh','ko'].indexOf(document.documentElement.lang)
  if(lang<1)return ()=>null
  const updates=new Map()
- const rows=`1019|Prevent old battle timers from restarting combat or clearing dialogue after leaving a fight.|修复离开战斗后旧计时器重启战斗或清除新对话的问题。|전투 이탈 후 이전 타이머가 전투를 재개하거나 새 대사를 지우는 문제를 수정했습니다.
+ const rows=`1020|Added intro movies for every character: tap twice to skip, then press Adventure to begin. The title movie can also be skipped with two taps and now plays with sound. Removed white gaps in hair art and fixed the settings close button.|新增全角色介绍影片：连点2次跳过，按“开始冒险”出发。标题影片也可连点2次跳过并默认有声。去除头发间残留的白色，修复设置的关闭按钮。|모든 캐릭터 소개 영상 추가: 두 번 탭하여 건너뛰고 '모험하기'로 시작. 타이틀 영상도 두 번 탭으로 건너뛰며 처음부터 소리가 납니다. 머리카락 사이 흰 부분 제거, 설정 닫기 버튼 수정.
+1019|Prevent old battle timers from restarting combat or clearing dialogue after leaving a fight.|修复离开战斗后旧计时器重启战斗或清除新对话的问题。|전투 이탈 후 이전 타이머가 전투를 재개하거나 새 대사를 지우는 문제를 수정했습니다.
 1018|Verify cloud saves, retry failed sync after 30 seconds or restart, and ignore cancelled or empty replays.|校验云存档，失败后30秒或重启时重试，忽略已取消或空的回放。|클라우드 저장 확인 및 실패 30초 후 또는 재시작 시 재시도, 취소되거나 빈 리플레이 처리 개선.
 1017|Cancel the delayed battle start after exiting a fight.|离开战斗后取消延迟启动的战斗处理。|전투 종료 후 지연된 전투 시작 처리 취소.
 1017|Check Drive during adventures and stop secondary uploads when Drive checks or writes fail.|冒险中检查云端存档，读取或写入失败时停止向其他服务器上传。|모험 중 드라이브를 확인하고 확인 또는 저장 실패 시 다른 서버 업로드도 중단합니다.

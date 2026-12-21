@@ -49,7 +49,10 @@ window.MFUI=(()=>{
   input.append(prefs('confirmSwap'),vibrate,...['#tgb','#tgmsg'].map(q=>o.querySelector(q)).filter(Boolean))
   more.append(language,get('#nmv').parentElement,share,share.nextElementSibling,visuals,...extras)
   const opening=get('#openingPref')?.closest('.mfMenu')
-  o.replaceChildren(close,title,nav,...(opening?[opening]:[]),...groups,end)
+  if(opening){screen.insertBefore(opening,screen.children[1]||null)}
+  // Title and close share one row inside the centered column, so the close button never sits under a PC scrollbar
+  const top=document.createElement('div');top.className='stTop';top.append(title,close)
+  o.replaceChildren(top,nav,...groups,end)
   AR_APPLY()
  }
  function stock(s,hdis){

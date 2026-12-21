@@ -9,10 +9,10 @@ window.playOpening=function(preview=false){
   panel.id='mfFilm';panel.classList.add('openingFit')
   const lang=document.documentElement.lang
   const tip=document.createElement('span')
-  tip.textContent=({ja:'3回タップでスキップ',zh:'连点3次跳过',ko:'세 번 탭하여 건너뛰기'})[lang]||'Tap 3 times to skip'
+  tip.textContent=({ja:'2回タップでスキップ',zh:'连点2次跳过',ko:'두 번 탭하여 건너뛰기'})[lang]||'Tap twice to skip'
   const speaker=document.createElement('button')
   speaker.setAttribute('aria-label','Sound')
-  clip.playsInline=true;clip.preload='auto';clip.muted=!preview||mute;clip.defaultMuted=clip.muted
+  clip.playsInline=true;clip.preload='auto';clip.muted=!!mute;clip.defaultMuted=clip.muted/* v1020: 音は最初からオン（自動再生で音が拒否されたら無音で流し、最初のタップで音を出す） */
   const retry=document.createElement('button')
   retry.className='openingRetry';retry.hidden=true
   const retryLabels={ja:['▶ オープニングを再生','映像を再生できません — タイトルへ'],zh:['▶ 播放开场','无法播放影片 — 返回标题'],ko:['▶ 오프닝 재생','영상을 재생할 수 없습니다 — 타이틀로']}
@@ -87,10 +87,12 @@ window.playOpening=function(preview=false){
  }
   const icon=()=>speaker.textContent=clip.muted?'🔇':'🔊'
   icon()
-  speaker.onclick=ev=>{ev.stopPropagation();clip.muted=!clip.muted;icon();resumeVideo()}
+  let userMuted=!!mute
+  speaker.onclick=ev=>{ev.stopPropagation();clip.muted=!clip.muted;userMuted=clip.muted;icon();resumeVideo()}
   panel.onclick=()=>{
+   if(clip.muted&&!userMuted){clip.muted=false;icon();resumeVideo()}
    const now=performance.now();taps.push(now)
-   if(taps.length>=3&&now-taps[taps.length-3]<=1000){stop();window.tapGuard?.(700)}
+   if(taps.length>=2&&now-taps[taps.length-2]<=600){stop();window.tapGuard?.(700)}
   }
   resumeVideo()
  })

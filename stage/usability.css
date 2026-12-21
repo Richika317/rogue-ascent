@@ -1,7 +1,9 @@
 /* Settings use device pixels. The game stage may have unequal horizontal and vertical scales. */
 html body #st{padding:8px 12px 35px!important;background:linear-gradient(160deg,#162b40,#0a111e 60%)!important;overscroll-behavior:contain;scroll-padding-top:62px}
 html body #st>h2{font-size:19px!important;line-height:44px;margin:0 auto;width:min(100%,640px)}
-html body #st>button:first-child{position:absolute!important;top:8px!important;right:12px!important;min-height:40px!important}
+html body #st .stTop{display:flex;align-items:center;gap:8px;width:min(100%,640px);margin:0 auto}
+html body #st .stTop>h2{flex:1;min-width:0;font-size:19px!important;line-height:44px;margin:0}
+html body #st .stTop>button{position:static!important;flex:none;min-height:40px!important;padding:6px 14px!important}
 html body #st nav{position:sticky;top:-8px;z-index:4;display:flex;gap:3px;padding:8px 0;background:#152638}
 html body #st :is(nav,section),html body #st>.stcl{width:min(100%,640px)!important;margin:0 auto 10px;display:grid;gap:6px;min-width:0}
 html body #st nav{display:flex;gap:3px}
