@@ -380,3 +380,7 @@ html body.shopbg #app#app>.shopwrap .shopown .sown.sown{left:-100%!important;rig
 /* Keep a visible action whenever desktop autoplay is blocked or video cannot load. */
 #mfFilm button.openingRetry{z-index:2;left:50%;top:50%;bottom:auto;transform:translate(-50%,-50%);max-width:90%;width:max-content;padding:14px 22px;border:1px solid #d4ad68;background:#121a2cf2;color:#ffe8ba;font-size:clamp(14px,3vw,20px);white-space:normal;box-shadow:0 6px 28px #000a}
 #mfFilm button.openingRetry[hidden]{display:none}
+
+/* Preserve the supplied artwork and brighten only the dark red subtitle in the title UI. */
+.ttl h1 .tlogoFrame{position:relative;display:grid;width:max-content;max-width:100%;margin:0 auto;isolation:isolate}
+.ttl h1 .tlogoTint{display:block;position:absolute;inset:0;margin:auto;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;pointer-events:none;clip-path:inset(68.7% 25.3% 13.3% 13.7%);filter:brightness(2.65) saturate(.95) drop-shadow(0 0 1px #ffd2c5a8)}

@@ -96,9 +96,10 @@ window.playOpening=function(preview=false){
  })
 }
 function landLogo(title,logo,panel){
- const hide=logo.style.visibility
- logo.style.visibility='hidden'
- const release=()=>{panel.remove();logo.style.visibility=hide}
+ const art=logo.closest('.tlogoFrame')||logo
+ const hide=art.style.visibility
+ art.style.visibility='hidden'
+ const release=()=>{panel.remove();art.style.visibility=hide}
  const fallback=setTimeout(release,2400)
  const clone=logo.cloneNode()
  clone.className='landingLogo'
