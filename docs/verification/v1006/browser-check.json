@@ -1,0 +1,96 @@
+[
+  {
+    "viewport": "desktop",
+    "opening": {
+      "orientation": "landscape",
+      "source": "http://127.0.0.1:8077/stage/opening.mp4?v=1006",
+      "width": 960,
+      "height": 540,
+      "time": 0.369639,
+      "fit": "contain"
+    },
+    "backgrounds": [
+      "images/bg/sea_mini.jpg",
+      "images/bg/meadow.jpg",
+      "images/bg/night.jpg",
+      "images/bg/sky_mini.jpg",
+      "images/bg/town2.jpg",
+      "images/bg/temple.jpg",
+      "images/bg/sea.jpg",
+      "images/shop_bg2.jpg",
+      "images/bg/sky.jpg",
+      "images/forest_4.jpg",
+      "images/bg/cave.jpg",
+      "images/bg/meadow_mini.jpg",
+      "images/bg/menu.jpg",
+      "images/bg/boss_thunder2.jpg",
+      "images/bg/boss_dk2.jpg",
+      "images/bg/boss_dragon2.jpg",
+      "images/bg/boss_shadow2.jpg",
+      "images/bg/boss_skel2.jpg",
+      "images/bg/boss_ice2.jpg",
+      "images/bg/boss_fallen2.jpg",
+      "images/bg/boss_lord2.jpg"
+    ],
+    "chest": {
+      "ms": 1051.1999999999534,
+      "intervals": [
+        70
+      ],
+      "frame": "100% 100%",
+      "fade": "opacity 0.3s"
+    }
+  },
+  {
+    "viewport": "portrait",
+    "opening": {
+      "orientation": "portrait",
+      "source": "http://127.0.0.1:8077/stage/opening-portrait.mp4?v=1006",
+      "width": 540,
+      "height": 960,
+      "time": 0.364515,
+      "fit": "contain"
+    },
+    "backgrounds": [
+      "images/bg/sea_mini.jpg",
+      "images/bg/meadow.jpg",
+      "images/bg/night.jpg",
+      "images/bg/sky_mini.jpg",
+      "images/bg/town2.jpg",
+      "images/bg/temple.jpg",
+      "images/bg/sea.jpg",
+      "images/shop_bg2.jpg",
+      "images/bg/sky.jpg",
+      "images/forest_4.jpg",
+      "images/bg/cave.jpg",
+      "images/bg/meadow_mini.jpg",
+      "images/bg/menu.jpg",
+      "images/bg/boss_thunder2.jpg",
+      "images/bg/boss_dk2.jpg",
+      "images/bg/boss_dragon2.jpg",
+      "images/bg/boss_shadow2.jpg",
+      "images/bg/boss_skel2.jpg",
+      "images/bg/boss_ice2.jpg",
+      "images/bg/boss_fallen2.jpg",
+      "images/bg/boss_lord2.jpg"
+    ],
+    "chest": {
+      "ms": 1051.7000000000116,
+      "intervals": [
+        70
+      ],
+      "frame": "100% 100%",
+      "fade": "opacity 0.3s"
+    }
+  },
+  {
+    "manual_play": {
+      "orientation": "landscape",
+      "source": "http://127.0.0.1:8077/stage/opening.mp4?v=1006",
+      "width": 960,
+      "height": 540,
+      "time": 0.355485,
+      "fit": "contain"
+    }
+  }
+]

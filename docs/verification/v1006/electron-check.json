@@ -1,0 +1,15 @@
+{
+  "result": {
+    "orientation": "landscape",
+    "src": "app://game/stage/opening.mp4?v=1006",
+    "time": 0.516422,
+    "width": 960,
+    "height": 540,
+    "fit": "contain"
+  },
+  "range": [
+    206,
+    "bytes 0-15/7851973",
+    16
+  ]
+}
