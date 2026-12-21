@@ -1,0 +1,140 @@
+[
+  {
+    "orientation": "portrait",
+    "source": "http://127.0.0.1:8077/stage/opening-portrait.mp4?v=1005",
+    "width": 540,
+    "height": 960,
+    "time": 4.95,
+    "fit": "contain",
+    "box": [
+      576,
+      1248
+    ],
+    "panel": [
+      576,
+      1248
+    ],
+    "logo": false
+  },
+  {
+    "orientation": "portrait",
+    "source": "http://127.0.0.1:8077/stage/opening-portrait.mp4?v=1005",
+    "width": 540,
+    "height": 960,
+    "time": 18.52,
+    "fit": "contain",
+    "box": [
+      576,
+      1248
+    ],
+    "panel": [
+      576,
+      1248
+    ],
+    "logo": false
+  },
+  {
+    "orientation": "portrait",
+    "source": "http://127.0.0.1:8077/stage/opening-portrait.mp4?v=1005",
+    "width": 540,
+    "height": 960,
+    "time": 27.8,
+    "fit": "contain",
+    "box": [
+      576,
+      1248
+    ],
+    "panel": [
+      576,
+      1248
+    ],
+    "logo": true
+  },
+  {
+    "rotation_from": "portrait",
+    "orientation": "landscape",
+    "source": "http://127.0.0.1:8077/stage/opening.mp4?v=1005",
+    "width": 960,
+    "height": 540,
+    "time": 18.51177,
+    "fit": "contain",
+    "box": [
+      1248,
+      576
+    ],
+    "panel": [
+      1248,
+      576
+    ],
+    "logo": false
+  },
+  {
+    "orientation": "landscape",
+    "source": "http://127.0.0.1:8077/stage/opening.mp4?v=1005",
+    "width": 960,
+    "height": 540,
+    "time": 4.95,
+    "fit": "contain",
+    "box": [
+      1248,
+      576
+    ],
+    "panel": [
+      1248,
+      576
+    ],
+    "logo": false
+  },
+  {
+    "orientation": "landscape",
+    "source": "http://127.0.0.1:8077/stage/opening.mp4?v=1005",
+    "width": 960,
+    "height": 540,
+    "time": 18.52,
+    "fit": "contain",
+    "box": [
+      1248,
+      576
+    ],
+    "panel": [
+      1248,
+      576
+    ],
+    "logo": false
+  },
+  {
+    "orientation": "landscape",
+    "source": "http://127.0.0.1:8077/stage/opening.mp4?v=1005",
+    "width": 960,
+    "height": 540,
+    "time": 27.8,
+    "fit": "contain",
+    "box": [
+      1248,
+      576
+    ],
+    "panel": [
+      1248,
+      576
+    ],
+    "logo": true
+  },
+  {
+    "rotation_from": "landscape",
+    "orientation": "portrait",
+    "source": "http://127.0.0.1:8077/stage/opening-portrait.mp4?v=1005",
+    "width": 540,
+    "height": 960,
+    "time": 18.514243,
+    "fit": "contain",
+    "box": [
+      576,
+      1248
+    ],
+    "panel": [
+      576,
+      1248
+    ],
+    "logo": false
+  }
+]
