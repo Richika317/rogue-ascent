@@ -3,7 +3,10 @@ window.MFPatch=(()=>{
  const lang=['ja','en','zh','ko'].indexOf(document.documentElement.lang)
  if(lang<1)return ()=>null
  const updates=new Map()
- const rows=`1005|Added a dedicated portrait opening movie that switches automatically with screen orientation.|新增竖屏专用开场影片，并根据屏幕方向自动切换。|세로 화면 전용 오프닝 영상을 추가하고 화면 방향에 따라 자동으로 전환합니다.
+ const rows=`1006|Updated 21 backgrounds for battles, bosses, town, shop and menus.|更新了战斗、首领、城镇、商店及菜单等21张背景插画。|전투, 보스, 마을, 상점, 메뉴 등 배경 일러스트 21장을 업데이트했습니다.
+1006|Increased treasure chest opening animation speed to 1.5×.|宝箱开启演出速度提高至1.5倍。|보물 상자 개봉 연출 속도를 1.5배로 높였습니다.
+1006|Improved opening playback on PCs and packaged apps.|改善了电脑及应用版的开场影片播放。|PC 및 앱에서 오프닝 영상 재생을 개선했습니다.
+1005|Added a dedicated portrait opening movie that switches automatically with screen orientation.|新增竖屏专用开场影片，并根据屏幕方向自动切换。|세로 화면 전용 오프닝 영상을 추가하고 화면 방향에 따라 자동으로 전환합니다.
 1004|Updated the opening movie with the latest character, card and background illustrations.|使用最新角色、卡牌和背景插画更新了开场影片。|최신 캐릭터, 카드, 배경 일러스트로 오프닝 영상을 업데이트했습니다.
 1003|Updated the title screen and tavern backgrounds.|更新了标题画面和酒馆的背景插画。|타이틀 화면과 주점 배경 일러스트를 업데이트했습니다.
 1002|Updated the app icon with Astral's new illustration.|将应用图标更新为阿斯特拉尔的新插画。|아스트랄의 새 일러스트로 앱 아이콘을 업데이트했습니다.

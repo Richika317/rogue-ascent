@@ -2,6 +2,8 @@
 // file:// で開くと保存やキャッシュが効かないので、app:// という専用のアドレスで配る
 const { app, BrowserWindow, protocol, net, Menu } = require('electron');
 const path = require('node:path');
+const fs = require('node:fs');
+const { Readable } = require('node:stream');
 const { pathToFileURL } = require('node:url');
 
 protocol.registerSchemesAsPrivileged([
@@ -29,7 +31,26 @@ app.whenReady().then(() => {
   protocol.handle('app', req => {
     const p = decodeURIComponent(new URL(req.url).pathname);
     const file = path.normalize(path.join(root, p));
-    if (!file.startsWith(root)) return new Response('forbidden', { status: 403 });
+    const rel = path.relative(root, file);
+    if (rel.startsWith('..'+path.sep) || rel==='..' || path.isAbsolute(rel)) return new Response('forbidden', { status: 403 });
+    if (/\.(mp4|webm)$/i.test(file)) {
+      // Chromium's native video element uses byte ranges for seeking and orientation changes.
+      let info; try { info=fs.statSync(file); } catch { return new Response('not found',{status:404}); }
+      if (!info.isFile()) return new Response('not found',{status:404});
+      const size=info.size, range=req.headers.get('range');
+      let start=0,end=size-1,status=200;
+      const headers={'Content-Type':/\.mp4$/i.test(file)?'video/mp4':'video/webm','Accept-Ranges':'bytes'};
+      if (range) {
+        const m=/^bytes=(\d*)-(\d*)$/.exec(range);
+        if (!m || (!m[1]&&!m[2])) return new Response(null,{status:416,headers:{'Content-Range':'bytes */'+size}});
+        if (!m[1]) { start=Math.max(0,size-Number(m[2])); }
+        else { start=Number(m[1]); if(m[2])end=Math.min(end,Number(m[2])); }
+        if (!Number.isSafeInteger(start)||!Number.isSafeInteger(end)||start<0||start>end||start>=size) return new Response(null,{status:416,headers:{'Content-Range':'bytes */'+size}});
+        status=206; headers['Content-Range']='bytes '+start+'-'+end+'/'+size;
+      }
+      headers['Content-Length']=String(end-start+1);
+      return new Response(req.method==='HEAD'?null:Readable.toWeb(fs.createReadStream(file,{start,end})),{status,headers});
+    }
     return net.fetch(pathToFileURL(file).toString());
   });
   Menu.setApplicationMenu(null);

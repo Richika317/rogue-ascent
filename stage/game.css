@@ -45,7 +45,7 @@ body:has(.reel) #gban{display:none!important}
 .gallery{background:#0a1426;border:1px solid #cdac70;border-radius:12px;color:#fbd98a;padding:10px;width:min(93vw,740px);overflow:hidden}
 .gallery::backdrop{background:#040816e6}
 .gallery>div{display:flex;justify-content:space-between;align-items:center;gap:5px}
-.gallery .gScene{overflow:hidden;height:min(51dvh,410px);background:linear-gradient(#08092355,#08081bcb),url(../images/bg/night.jpg) center/cover;position:relative;justify-content:center;border-block:1px solid #b89561;margin:6px 0;cursor:pointer}
+.gallery .gScene{overflow:hidden;height:min(51dvh,410px);background:linear-gradient(#08092355,#08081bcb),url(../images/bg/night.jpg?h=917cd3bc) center/cover;position:relative;justify-content:center;border-block:1px solid #b89561;margin:6px 0;cursor:pointer}
 .gScene img{height:82%;max-width:90%;object-fit:contain}
 .gScene b{position:absolute;z-index:1;bottom:3%;font-size:clamp(13px,2.3vmin,21px);text-shadow:0 1px 5px black}
 .gallery select{font:inherit;min-width:0;background:#1e2845;color:white;padding:9px;flex:1;border:1px solid #b49860}
@@ -127,7 +127,7 @@ body>.catTitle{position:fixed}
 .refuge{pointer-events:none;animation:refugeIn .38s ease-out}
 .innDawn,.prayerGift{isolation:isolate}
 .innDawn>.refuge{position:absolute;z-index:-1;animation:none;filter:brightness(.59)}
-#pry.prayerGift{background:radial-gradient(ellipse,#0a142884,#060919e8),url(../images/bg/temple.jpg) 68% 50%/cover}
+#pry.prayerGift{background:radial-gradient(ellipse,#0a142884,#060919e8),url(../images/bg/temple.jpg?h=9783c58c) 68% 50%/cover}
 .restGains{width:min(65vw,46vh,340px);display:grid;gap:10px;animation:refugeIn .35s both}
 .restGains div{display:grid;grid-template-columns:2em 1fr 3em;align-items:center;gap:10px;color:#ffb4bc;font:bold clamp(13px,3.2vh,20px) system-ui;text-shadow:0 1px 4px black}
 .restGains div+div{color:#94dfff}
@@ -147,7 +147,7 @@ body>.catTitle{position:fixed}
 .castList img{width:clamp(34px,5vw,48px);aspect-ratio:1;object-fit:cover;object-position:50% 12%;border-radius:5px}
 @media(max-width:730px){.previewList{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .scenePreview{position:fixed;inset:0;z-index:890;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3vh;background:#09071a center/cover;isolation:isolate}
-.scenePreview.previewTemple{background-image:radial-gradient(ellipse,#0a142884,#060919e8),url(../images/bg/temple.jpg);background-position:68% 50%}
+.scenePreview.previewTemple{background-image:radial-gradient(ellipse,#0a142884,#060919e8),url(../images/bg/temple.jpg?h=9783c58c);background-position:68% 50%}
 .scenePreview>img{max-width:96%;max-height:76%;object-fit:contain}
 .scenePreview>strong{color:#ffe9a8;text-shadow:0 2px 10px black;font-size:clamp(19px,5vh,40px);animation:innin .65s ease-out}
 .scenePreview>.previewBack,#mfFilm button.previewBack{position:absolute;top:5%;left:4%;bottom:auto;z-index:1}
@@ -376,3 +376,7 @@ html body.shopbg #app#app>.shopwrap .shopown .sown.sown{left:-100%!important;rig
 /* v1005: both opening masters have their own composition; never crop or stretch either. */
 #mfFilm.openingFit,#mfFilm.openingFit.logoFrame{background:#04050b}
 #mfFilm.openingFit video,#mfFilm.openingFit.logoFrame video{width:100%;height:100%;inset:0;object-fit:contain;object-position:center;translate:none;transform:none;mask-image:none}
+
+/* Keep a visible action whenever desktop autoplay is blocked or video cannot load. */
+#mfFilm button.openingRetry{z-index:2;left:50%;top:50%;bottom:auto;transform:translate(-50%,-50%);max-width:90%;width:max-content;padding:14px 22px;border:1px solid #d4ad68;background:#121a2cf2;color:#ffe8ba;font-size:clamp(14px,3vw,20px);white-space:normal;box-shadow:0 6px 28px #000a}
+#mfFilm button.openingRetry[hidden]{display:none}

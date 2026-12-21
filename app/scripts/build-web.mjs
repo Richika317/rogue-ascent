@@ -28,7 +28,7 @@ if (!['web', 'android', 'ios', 'steam'].includes(platform)) throw new Error('pla
 if (!['full', 'trial'].includes(edition)) throw new Error('edition は full / trial');
 
 // 遊ぶのに必要なもの（tools・app・.git などの開発用は入れない）
-const COPY = ['index.html', 'images', 'audio', 'icons', 'airp', 'privacy.html'];
+const COPY = ['index.html', 'images', 'audio', 'icons', 'airp', 'privacy.html', 'stage', 'services.js', 'vendor'];
 if (platform === 'web') COPY.push('manifest.webmanifest', 'sw.js');
 
 fs.rmSync(out, { recursive: true, force: true });

@@ -1,8 +1,9 @@
 // Start in parallel with asset loading. The title waits for the movie or a skip.
 window.playOpening=function(preview=false){
  const args=new URLSearchParams(location.search)
- if(!preview&&(!window.Stage||Stage.classic||args.has('effects')||args.has('nointro')||window.__fsim||
-    (!args.has('opening')&&(matchMedia('(prefers-reduced-motion: reduce)').matches||navigator.connection?.saveData))))return Promise.resolve()
+ // An explicit no-intro/debug flag still skips; normal launches always offer the movie,
+ // independently of battle effects, OS animation preferences and data-saver settings.
+ if(!preview&&(args.has('classic')||args.has('effects')||args.has('nointro')||window.__fsim))return Promise.resolve()
  return new Promise(resolve=>{
   const panel=document.createElement('div'),clip=document.createElement('video')
   panel.id='mfFilm';panel.classList.add('openingFit')
@@ -11,14 +12,21 @@ window.playOpening=function(preview=false){
   tip.textContent=({ja:'3回タップでスキップ',zh:'连点3次跳过',ko:'세 번 탭하여 건너뛰기'})[lang]||'Tap 3 times to skip'
   const speaker=document.createElement('button')
   speaker.setAttribute('aria-label','Sound')
-  clip.playsInline=true;clip.muted=!preview||mute
+  clip.playsInline=true;clip.preload='auto';clip.muted=!preview||mute;clip.defaultMuted=clip.muted
+  const retry=document.createElement('button')
+  retry.className='openingRetry';retry.hidden=true
+  const retryLabels={ja:['▶ オープニングを再生','映像を再生できません — タイトルへ'],zh:['▶ 播放开场','无法播放影片 — 返回标题'],ko:['▶ 오프닝 재생','영상을 재생할 수 없습니다 — 타이틀로']}
+  const labels=retryLabels[lang]||['▶ Play opening','Unable to play the movie — Go to title']
+  let mediaFailed=false
+  function promptRetry(failed=false){if(ended)return;mediaFailed=failed;retry.textContent=labels[failed?1:0];retry.hidden=false}
+  retry.onclick=ev=>{ev.stopPropagation();if(mediaFailed)return stop();resumeVideo()}
   clip.volume=Math.min(1,typeof VOL!=='undefined'?VOL.bgm:.5)
-  panel.append(clip,speaker,tip);document.body.append(panel)
+  panel.append(clip,speaker,tip,retry);document.body.append(panel)
   // Two separately composed masters. Resizing or rotating preserves playback time.
   let portrait=panel.clientHeight>panel.clientWidth,frame,sourceGeneration=0,pendingSeek=null
   function assignSource(){
    panel.dataset.orientation=portrait?'portrait':'landscape'
-   clip.src='stage/'+(portrait?'opening-portrait.mp4':'opening.mp4')+'?v=1005'
+   clip.src='stage/'+(portrait?'opening-portrait.mp4':'opening.mp4')+'?v=1006'
    sourceGeneration++
   }
   assignSource()
@@ -31,7 +39,7 @@ window.playOpening=function(preview=false){
    const gen=sourceGeneration
    clip.play().catch(()=>{
     if(ended||gen!==sourceGeneration)return
-    clip.muted=true;icon();clip.play().catch(()=>{if(!ended&&gen===sourceGeneration)stop()})
+    clip.muted=true;icon();clip.play().catch(()=>{if(!ended&&gen===sourceGeneration)promptRetry(!!clip.error)})
    })
   }
   const orient=()=>{
@@ -47,7 +55,7 @@ window.playOpening=function(preview=false){
    clip.currentTime=Math.min(at,Math.max(0,clip.duration-.1))
    resumeVideo()
   })
-  clip.addEventListener('playing',()=>{cancelAnimationFrame(frame);focus()})
+  clip.addEventListener('playing',()=>{retry.hidden=true;mediaFailed=false;clearTimeout(deadline);deadline=setTimeout(stop,44000);cancelAnimationFrame(frame);focus()})
   clip.addEventListener('timeupdate',()=>panel.classList.toggle('logoFrame',clip.currentTime>=25.637))
   window.addEventListener('resize',orient)
   const teardown=()=>{window.removeEventListener('resize',orient);cancelAnimationFrame(frame)}
@@ -58,8 +66,8 @@ window.playOpening=function(preview=false){
    ended=true;teardown();clearTimeout(deadline);clip.pause();clip.removeAttribute('src');clip.load()
    panel.remove();resolve()
   }
-  const deadline=setTimeout(stop,44000)
-  clip.onerror=stop
+  let deadline=setTimeout(stop,44000)
+  clip.onerror=()=>promptRetry(true)
  if(preview){
   const back=document.createElement('button')
   back.className='previewBack';back.textContent=Stage.t('戻る')
@@ -71,7 +79,7 @@ window.playOpening=function(preview=false){
   if(ended)return
   ended=true
   teardown();clearTimeout(deadline)
-  speaker.remove();tip.remove()
+  speaker.remove();tip.remove();retry.remove()
   panel.dataset.landed='1'
   // Keep the actual final frame until the title is laid out behind it.
   resolve()
