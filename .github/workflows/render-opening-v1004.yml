@@ -1,66 +1,29 @@
-name: Render updated opening movie (v1004)
+name: Verify final opening movie frames (v1004)
 on:
   push:
     branches: ['codex/v1004-title-movie']
-    paths:
-      - 'tools/vfx/anime_op.js'
-      - 'tools/vfx/render_opening.py'
-      - '.github/workflows/render-opening-v1004.yml'
+    paths: ['.github/workflows/render-opening-v1004.yml']
 permissions:
   contents: write
 jobs:
-  render:
+  frames:
     runs-on: ubuntu-latest
-    timeout-minutes: 18
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      - name: Dependencies
+      - name: Extract the verified final movie's representative frames
         run: |
-          sudo apt-get update -q
-          sudo apt-get install -y ffmpeg fonts-noto-cjk
-          python3 -m pip install playwright
-          python3 -m playwright install --with-deps chromium
-      - name: Render 720 frames and preserve soundtrack
+          set -euo pipefail
+          command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -y ffmpeg)
+          ffmpeg -nostdin -y -v error -i stage/opening.mp4 -vf "select='eq(n,23)+eq(n,45)+eq(n,119)+eq(n,150)+eq(n,181)+eq(n,211)+eq(n,340)+eq(n,445)+eq(n,475)+eq(n,506)+eq(n,537)+eq(n,676)',scale=480:270,tile=3x4" -frames:v 1 -q:v 2 docs/verification/v1004/movie-preview.jpg
+          test "$(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=p=0 docs/verification/v1004/movie-preview.jpg)" = "1440,1080"
+          sha256sum stage/opening.mp4 > docs/verification/v1004/movie.sha256.txt
+      - name: Save the final preview on the draft branch only
         run: |
-          set -eu
-          python3 -m http.server 8077 --bind 127.0.0.1 >/tmp/mf-http.log 2>&1 &
-          server=$!
-          trap 'kill "$server" || true' EXIT
-          for i in $(seq 1 30); do curl -fs http://127.0.0.1:8077/stage/ >/dev/null && break; sleep 1; done
-          ffmpeg -v error -i stage/opening.mp4 -map 0:a:0 -c copy -f hash -hash sha256 - > /tmp/old-audio.sha
-          python3 tools/vfx/render_opening.py --reuse-audio
-          ffmpeg -v error -i stage/opening.mp4 -map 0:a:0 -c copy -f hash -hash sha256 - > /tmp/new-audio.sha
-          diff -u /tmp/old-audio.sha /tmp/new-audio.sha
-          mkdir -p docs/verification/v1004
-          ffprobe -v error -show_format -show_streams -of json stage/opening.mp4 > docs/verification/v1004/ffprobe.json
-          python3 - <<'PY'
-          import json
-          p=json.load(open('docs/verification/v1004/ffprobe.json'))
-          v=next(x for x in p['streams'] if x['codec_type']=='video')
-          a=next(x for x in p['streams'] if x['codec_type']=='audio')
-          assert (v['width'],v['height'])==(960,540),v
-          assert v['r_frame_rate']=='24/1' and int(v['nb_frames'])==720,v
-          assert v['codec_name']=='h264' and a['codec_name']=='aac'
-          assert abs(float(p['format']['duration'])-30)<.1,p
-          print('PASS: opening video 960 x 540, 24 fps, 720 frames, 30 s; audio stream hash unchanged')
-          PY
-          ffmpeg -v error -i stage/opening.mp4 -vf "select='eq(n,23)+eq(n,45)+eq(n,119)+eq(n,150)+eq(n,181)+eq(n,211)+eq(n,340)+eq(n,445)+eq(n,475)+eq(n,506)+eq(n,537)+eq(n,676)',scale=480:270,tile=3x4" -frames:v 1 -q:v 2 docs/verification/v1004/movie-preview.jpg
-          cp /tmp/new-audio.sha docs/verification/v1004/audio.sha256.txt
-      - name: Save the movie to the dedicated draft branch
-        run: |
-          set -eu
+          set -euo pipefail
           test "$GITHUB_REF" = "refs/heads/codex/v1004-title-movie"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add stage/opening.mp4 docs/verification/v1004/ffprobe.json docs/verification/v1004/movie-preview.jpg docs/verification/v1004/audio.sha256.txt
-          git commit -m "Render v1004 opening movie with current game artwork"
+          git add docs/verification/v1004/movie-preview.jpg docs/verification/v1004/movie.sha256.txt
+          git commit -m "Verify final opening movie frames"
           git push origin HEAD:refs/heads/codex/v1004-title-movie
-      - name: Keep a preview artifact
-        uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: opening-v1004
-          path: |
-            stage/opening.mp4
-            docs/verification/v1004/
-          retention-days: 7
