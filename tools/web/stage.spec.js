@@ -21,6 +21,8 @@ test('Card registry, rendering and direct character selection',async({page})=>{
  await page.evaluate(()=>CardFX.gallery())
  await expect(page.locator('.gallery')).toBeVisible()
  await page.locator('.gallery button').first().click()
+ // Skip the per-character intro movie here; the movie flow is checked separately
+ await page.evaluate(ks=>{localStorage.setItem('mf-introOnce','on');ks.concat('war').forEach(k=>localStorage.setItem('mf-seen-'+k,'1'))},result.heroes)
  for(const key of result.heroes){
   await page.evaluate(k=>{showTitle();S.ch=k;S.step=2;selR()},key)
   await page.evaluate(()=>(()=>{const p=document.getElementById('mfPV');if(p){p.click();p.click();p.querySelector('.pvGo').click()}})())
