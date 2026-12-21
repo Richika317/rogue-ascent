@@ -20,4 +20,4 @@
 
 自動再生拒否後の手動再生、明示的なスキップも確認。詳細：[ブラウザ検証](browser-check.json)、[Electron検証](electron-check.json)。
 
-Windows実機とインストール済みPWAの更新は未確認。ElectronテストはUbuntuのCI上で実施。既存の総合Playwrightテストは今回未実施。配布済みPCアプリは再ビルドが必要。v1006は未公開。
+Windows実機とインストール済みPWAの更新は未確認。ElectronテストはUbuntuのCI上で実施。既存の総合Playwrightテストは今回未実施。配布済みPCアプリは再ビルドが必要。v1006はv1007に同梱して公開。
