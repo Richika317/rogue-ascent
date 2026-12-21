@@ -28,14 +28,23 @@ with sync_playwright() as w:
         assert max(abs(a-b) for a,b in zip(g["content"],g["tint"]))<2,g
         assert "brightness(2.65)" in g["filter"],g
         # Disable only the enhancement layer to see the unchanged original in the real title.
+        frame=page.locator(".tlogoFrame")
         page.locator(".tlogoTint").evaluate("(el)=>el.style.visibility='hidden'")
+        page.wait_for_timeout(150)
+        frame.screenshot(path=str(out/(label+"-logo-before.png")),animations="disabled")
         page.screenshot(path=str(out/(label+"-before.png")),animations="disabled")
         page.locator(".tlogoTint").evaluate("(el)=>el.style.visibility=''")
+        page.wait_for_timeout(150)
+        frame.screenshot(path=str(out/(label+"-logo-after.png")),animations="disabled")
         page.screenshot(path=str(out/(label+"-after.png")),animations="disabled")
-        a=Image.open(out/(label+"-before.png")).convert("RGB")
-        b=Image.open(out/(label+"-after.png")).convert("RGB")
-        x,y,wid,hei=g["content"]
-        box=(max(0,round(x+wid*.137)),max(0,round(y+hei*.687)),min(view["width"],round(x+wid*.747)),min(view["height"],round(y+hei*.867)))
+        a=Image.open(out/(label+"-logo-before.png")).convert("RGB")
+        b=Image.open(out/(label+"-logo-after.png")).convert("RGB")
+        wid,hei=a.size
+        actual_height=min(hei,wid*427/1280)
+        actual_width=min(wid,hei*1280/427)
+        x=(wid-actual_width)/2;y=(hei-actual_height)/2
+        box=(round(x+actual_width*.137),round(y+actual_height*.687),round(x+actual_width*.747),round(y+actual_height*.867))
+        print("crop",label,a.size,b.size,box,"diff",ImageChops.difference(a,b).getbbox(),flush=True)
         region1=a.crop(box);region2=b.crop(box)
         red=[(p,q) for p,q in zip(region1.getdata(),region2.getdata()) if p[0]>p[1]*1.25 and p[0]>p[2]*1.15 and p[0]>25]
         assert red,"no subtitle pixels"

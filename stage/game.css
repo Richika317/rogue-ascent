@@ -383,4 +383,4 @@ html body.shopbg #app#app>.shopwrap .shopown .sown.sown{left:-100%!important;rig
 
 /* Preserve the supplied artwork and brighten only the dark red subtitle in the title UI. */
 .ttl h1 .tlogoFrame{position:relative;display:grid;width:max-content;max-width:100%;margin:0 auto;isolation:isolate}
-.ttl h1 .tlogoTint{display:block;position:absolute;inset:0;margin:auto;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;pointer-events:none;clip-path:inset(68.7% 25.3% 13.3% 13.7%);filter:brightness(2.65) saturate(.95) drop-shadow(0 0 1px #ffd2c5a8)}
+.ttl h1 .tlogoTint{display:block;position:absolute;z-index:1;inset:0;margin:auto;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;pointer-events:none;clip-path:inset(68.7% 25.3% 13.3% 13.7%);filter:brightness(2.65) saturate(.95) drop-shadow(0 0 1px #ffd2c5a8)}
