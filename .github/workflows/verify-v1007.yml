@@ -26,6 +26,7 @@ jobs:
         run: |
           node --check stage/boot.js
           node --check stage/game.js
+          node --check stage/usability.js
           node --check stage/patch-notes.js
           node --check app/electron/main.js
           node app/scripts/build-web.mjs --platform=steam --no-obf

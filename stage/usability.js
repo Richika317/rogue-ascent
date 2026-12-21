@@ -48,7 +48,8 @@ window.MFUI=(()=>{
   battle.append(get('#spdb'),get('#cutb'),prefs('quickDefeat'))
   input.append(prefs('confirmSwap'),vibrate,...['#tgb','#tgmsg'].map(q=>o.querySelector(q)).filter(Boolean))
   more.append(language,get('#nmv').parentElement,share,share.nextElementSibling,visuals,...extras)
-  o.replaceChildren(close,title,nav,...groups,end)
+  const opening=get('#openingPref')?.closest('.mfMenu')
+  o.replaceChildren(close,title,nav,...(opening?[opening]:[]),...groups,end)
   AR_APPLY()
  }
  function stock(s,hdis){
