@@ -15,6 +15,7 @@ def skip(page):
     page.wait_for_timeout(850)
 def settings(page):
     page.wait_for_selector(".ttl",timeout=35000)
+    page.wait_for_selector("#boot",state="hidden",timeout=35000)
     page.locator(".ttl button[onclick^=settings]").click()
     return page.locator("#openingPref")
 def title(page):
@@ -24,7 +25,7 @@ with sync_playwright() as w:
     for name,view,wh in [("desktop",{"width":1280,"height":720},[960,540]),("portrait",{"width":390,"height":844},[540,960])]:
         page=browser.new_page(viewport=view,locale="ja",reduced_motion="reduce" if name=="desktop" else "no-preference",service_workers="block")
         page.route("**/*",lambda r:r.continue_() if r.request.url.startswith("http://127.0.0.1:8077/") else r.abort())
-        page.add_init_script("localStorage.setItem('mf-fx','off')")
+        page.add_init_script("""localStorage.setItem('mf-fx','off');if(!localStorage.getItem('hyakusou'))localStorage.setItem('hyakusou',JSON.stringify({name:'検証用',share:false}))""")
         errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
         page.goto(url,wait_until="domcontentloaded")
         assert wait_play(page)==wh
