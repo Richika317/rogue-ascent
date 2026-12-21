@@ -5,7 +5,7 @@ for(const lang of ['ja','en','zh','ko']){
   await page.route('**/*',r=>r.request().url().startsWith(root)?r.continue():r.abort())
   await page.addInitScript(l=>{localStorage.setItem('hyakusou',JSON.stringify({name:'CardTest',share:false,tutDone:1}));localStorage.setItem('mf-locale',l)},lang)
   await page.goto(root+'?lite&nointro');await page.waitForSelector('.ttl .tlogo');await page.waitForSelector('#boot',{state:'hidden'})
-  const errors=[];page.on('pageerror',e=>errors.push(e.message))
+  const errors=[];page.on('pageerror',e=>errors.push(e.stack||e.message))
   const r=await page.evaluate(ids=>{
    const all=[...Object.keys(CARDS),...BSPC.map((_,i)=>'bsp'+i),'grv'],missing=all.filter(id=>!CardFX.profiles[id]);
    const cv=document.createElement('canvas');cv.width=cv.height=360;const c=cv.getContext('2d');c.translate(180,180)
@@ -18,7 +18,7 @@ for(const lang of ['ja','en','zh','ko']){
   expect(r.lines.sp_y1.join(' ')).toContain('100%');expect(r.lines.sp_y2.join(' ')).toContain('2.8');expect(r.lines.sp_y3.join(' ')).toMatch(/CT 7/)
   if(lang!=='ja')expect(r.names[0]).not.toBe('ノクト・ドレイン')
   await page.evaluate(()=>CardFX.gallery());for(const id of ids){await page.locator('.gallery select').selectOption(id);await expect(page.locator('.gallery canvas')).toBeVisible()}
-  await page.screenshot({path:info.outputPath('card-gallery.png')})
+  await page.waitForTimeout(550);await page.screenshot({path:info.outputPath('card-gallery.png')});console.log('CARD_ERRORS '+JSON.stringify(errors))
   expect(errors).toEqual([])
  })
 }
