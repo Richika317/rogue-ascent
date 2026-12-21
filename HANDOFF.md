@@ -1,5 +1,10 @@
 # メニーフェイツ 引き継ぎメモ
 
+## v1017 作業版（未公開 codex/v1017-safe-cloud-save）
+
+- Googleドライブ有効時は冒険中も事前確認し、競合時は保存停止。ドライブ成功後のみ同じ内容をサーバーへ送信。認証有効時の一時エラーは30秒後に再試行。ドライブ無効時は既存サーバー保存を維持。終了済み戦闘の遅延開始タイマーも無効化。
+- [18ケースとChrome隔離検証](https://github.com/Richika317/rogue-ascent/actions/runs/50899162259)・[総合](https://github.com/Richika317/rogue-ascent/actions/runs/50899162360)成功。node tools/qa1017/save.cjs と python tools/qa1016/check.py。Google実アカウント、同時書込、終了直前の通信完了は未検証。2つの保存先をまたぐ原子的更新ではない。
+
 ## v1016 作業版（未公開 codex/v1016-save-replay-qa）
 
 - Drive保存のタイトル事前確認が失敗した場合に書込を止め、手動保存の失敗を明示。同期済みでローカル進行がある場合に既存の競合選択を使用。Google起動スクリプトのオフライン失敗処理を修正。
