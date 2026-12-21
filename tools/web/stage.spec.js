@@ -23,12 +23,14 @@ test('Card registry, rendering and direct character selection',async({page})=>{
  await page.locator('.gallery button').first().click()
  for(const key of result.heroes){
   await page.evaluate(k=>{showTitle();S.ch=k;S.step=2;selR()},key)
+  await page.evaluate(()=>(()=>{const p=document.getElementById('mfPV');if(p){p.click();p.click();p.querySelector('.pvGo').click()}})())
   await page.waitForFunction(k=>G?.ch===k&&G.floor===1&&!!document.querySelector('.fcard'),key)
   await expect(page.locator('.reel')).toHaveCount(0)
  }
  await page.setViewportSize({width:390,height:844})
  await page.evaluate(()=>{showTitle();S.ch='war';sel()})
  await page.locator('.selnav .pri').evaluate(b=>b.click())
+ await page.evaluate(()=>(()=>{const p=document.getElementById('mfPV');if(p){p.click();p.click();p.querySelector('.pvGo').click()}})())
  await page.waitForFunction(()=>G?.ch==='war'&&!!document.querySelector('.fcard'))
  await expect(page.locator('.reel')).toHaveCount(0)
  expect(errors).toEqual([])
@@ -73,7 +75,7 @@ test('All composited film strips decode and the previous effect remains selectab
  await page.locator('dialog input').last().check()
  await expect(page.locator('.legacyFx')).toBeVisible()
 })
-test('Opening requires three rapid taps and reveals the title',async({page})=>{
+test('Opening requires two rapid taps and reveals the title',async({page})=>{
  await page.route('**/*',r=>r.request().url().startsWith('http://127.0.0.1:8077/')?r.continue():r.abort())
  // Stub the media clock so this test also works on builds without H.264.
  await page.addInitScript(()=>{HTMLMediaElement.prototype.play=()=>Promise.resolve()})
@@ -81,7 +83,7 @@ test('Opening requires three rapid taps and reveals the title',async({page})=>{
  await page.goto('http://127.0.0.1:8077/?opening&lite',{waitUntil:'domcontentloaded'})
  const overlay=page.locator('#mfFilm')
  await expect(overlay).toBeVisible()
- const state=await overlay.evaluate(e=>{e.click();e.click();const afterTwo=e.isConnected;e.click();return [afterTwo,e.isConnected]})
+ const state=await overlay.evaluate(e=>{e.click();const afterOne=e.isConnected;e.click();return [afterOne,e.isConnected]})
  expect(state).toEqual([true,false])
  await expect(page.locator('.ttl')).toBeVisible({timeout:30000})
  await expect(page.locator('.mfDust')).toHaveCount(1)
