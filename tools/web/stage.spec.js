@@ -456,7 +456,7 @@ test('Debug previews return without starting or changing an adventure',async({pa
  page.on('pageerror',err=>errors.push(err.message))
  await page.route('https://**',r=>r.abort())
  await page.setViewportSize({width:390,height:844})
- await page.goto('http://127.0.0.1:8077/?lite&nointro',{waitUntil:'domcontentloaded'})
+ await page.goto('http://127.0.0.1:8077/?lite&nointro&dev=1',{waitUntil:'domcontentloaded'})
  await page.waitForSelector('.ttl')
  await page.waitForTimeout(700)
  if(await page.locator('#nmi').count()){await page.fill('#nmi','Test');await page.press('#nmi','Enter')}
@@ -465,7 +465,7 @@ test('Debug previews return without starting or changing an adventure',async({pa
  const saved=()=>page.evaluate(()=>[localStorage.getItem('hyakusou_run'),JSON.stringify(S),JSON.stringify(G)])
  const before=await saved()
  const tab=page.locator('.previewMenu')
- await expect(tab.locator('[data-hero]')).toHaveCount(12)
+ await expect(tab.locator('[data-hero]')).toHaveCount(13)
  await tab.getByText('オープニング').click()
  await page.waitForFunction(()=>document.querySelector('#mfFilm video')?.currentTime>0)
  await page.locator('#mfFilm .previewBack').click()

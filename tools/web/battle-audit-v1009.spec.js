@@ -1,10 +1,10 @@
 import {test,expect} from '@playwright/test'
 test.use({viewport:{width:1280,height:720},locale:'ja-JP'})
-test.beforeEach(async({page})=>{
+test.beforeEach(async({page},info)=>{
  test.setTimeout(120000)
  await page.route('https://**',r=>r.abort())
- await page.addInitScript(()=>{if(!localStorage.getItem('hyakusou'))localStorage.setItem('hyakusou',JSON.stringify({name:'Audit',share:false,tutDone:1}))})
- await page.goto('http://127.0.0.1:8077/?lite&nointro',{waitUntil:'domcontentloaded'})
+ await page.addInitScript(()=>{for(const k of ['hyakusou','mf-dev:hyakusou'])if(!localStorage.getItem(k))localStorage.setItem(k,JSON.stringify({name:'Audit',share:false,tutDone:1}))})
+ await page.goto('http://127.0.0.1:8077/?lite&nointro'+(/debug/i.test(info.title)?'&dev=1':''),{waitUntil:'domcontentloaded'})
  await page.waitForSelector('.ttl')
  if(await page.locator('#nmi').count()){await page.fill('#nmi','Audit');await page.press('#nmi','Enter')}
  await page.waitForTimeout(750)
