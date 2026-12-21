@@ -9,7 +9,7 @@ def seek(page,t):
     page.evaluate("""t=>new Promise((resolve,reject)=>{const v=document.querySelector('#mfFilm video');v.pause();const timer=setTimeout(()=>reject(Error('seek timeout')),10000);v.addEventListener('seeked',()=>{clearTimeout(timer);resolve()},{once:true});v.currentTime=t})""",t)
     page.wait_for_timeout(150)
 def ready(page,direction,width,height):
-    page.wait_for_function("""([d,w,h])=>{const p=document.querySelector('#mfFilm'),v=p?.querySelector('video');return p?.dataset.orientation===d&&v?.videoWidth===w&&v?.videoHeight===h&&v.readyState>=2&&!v.seeking}""",[direction,width,height],timeout=25000)
+    page.wait_for_function("""([d,w,h])=>{const p=document.querySelector('#mfFilm'),v=p?.querySelector('video');return p?.dataset.orientation===d&&v?.videoWidth===w&&v?.videoHeight===h&&v.readyState>=2&&!v.seeking}""",arg=[direction,width,height],timeout=25000)
 with sync_playwright() as w:
     exe=shutil.which('google-chrome') or shutil.which('google-chrome-stable')
     browser=w.chromium.launch(executable_path=exe,args=['--no-sandbox','--autoplay-policy=no-user-gesture-required'])
