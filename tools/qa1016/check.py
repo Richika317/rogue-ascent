@@ -12,7 +12,8 @@ with sync_playwright() as p:
   c=b.new_context(viewport=dict(width=w,height=h),service_workers='block',is_mobile=w<500,has_touch=w<500)
   c.route('**/*',lambda r:r.continue_() if r.request.url.startswith(url) else r.abort())
   c.add_init_script("if(!localStorage.hyakusou)localStorage.hyakusou=JSON.stringify({name:'QA',share:false,tutDone:1})")
-  t=c.new_page();t.on('pageerror',lambda e:print('ERROR',e,e.stack));t.goto(url+'?lite&nointro',wait_until='domcontentloaded');t.wait_for_selector('.ttl');t.wait_for_timeout(500)
+  c.add_init_script("window.addEventListener('unhandledrejection',e=>console.log('REJECTION',JSON.stringify(e.reason)))")
+  t=c.new_page();t.on('console',lambda msg:print(msg.text) if 'REJECTION' in msg.text else None);t.on('pageerror',lambda e:print('ERROR',e,e.stack));t.goto(url+'?lite&nointro',wait_until='domcontentloaded');t.wait_for_selector('.ttl');t.wait_for_timeout(500)
   print(t.evaluate("()=>[GVER,innerWidth,innerHeight,mode,typeof gdPush,typeof rpFlushQ]"))
   return t
  a=tab(1280,720);m=tab(390,844)
@@ -35,6 +36,6 @@ with sync_playwright() as p:
  a.wait_for_timeout(800)
  print('queue',a.evaluate("""async()=>{B.bt=2;rpRec();const f=RPM[0];f.ss.push({...f.ss.at(-1),t:3});B.over=1;clearInterval(IV);showTitle();Object.defineProperty(navigator,'webdriver',{value:false});SV.share=true;SV.name='QA';window.docs={};window.fail=true;ON.canW=true;ON.suid='qa';ON.init=Promise.resolve({doc:key=>({set:async v=>{if(fail)throw Error('offline');docs[key]=v},get:async()=>({exists:!!docs[key],data:()=>docs[key]})})});await rpEnqF(f,0,'test');clearTimeout(RPK.tm);await rpFlushQ();return rpQ().length}"""))
  print('replay',a.evaluate("""async()=>{fail=false;await rpFlushQ();await rpOpen('test_qa',0);return [rpQ().length,Object.keys(docs),RP.on,RP.o?.ss.length]}"""))
- a.wait_for_timeout(6500)
+ a.wait_for_function("RP.last>=1",timeout=25000)
  result=a.evaluate("()=>[rpQ().length,RP.on,RP.last,!!document.querySelector('#rpc')]")
- print('playback',result);assert result[0]==0 and result[1] and result[2]>=0 and result[3]
+ print('playback',result);assert result[0]==0 and result[1] and result[2]>=1 and result[3]

@@ -21,10 +21,10 @@ jobs:
           node-version: 22
       - working-directory: app
         run: |
-          npm ci
+          npm install --prefix "$RUNNER_TEMP/qa" electron@36 --no-audit --no-fund
           node scripts/build-web.mjs --platform=steam
           cp ../tools/qa1016/electron.cjs qa.cjs
           export QA_PROFILE="$(mktemp -d)"
           for phase in save resume; do
-            QA_PHASE=$phase xvfb-run -a node_modules/.bin/electron --no-sandbox qa.cjs
+            QA_PHASE=$phase xvfb-run -a "$RUNNER_TEMP/qa/node_modules/.bin/electron" --no-sandbox qa.cjs
           done
