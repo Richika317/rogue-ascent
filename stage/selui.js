@@ -64,7 +64,7 @@ if(typeof clear==='function'){
     try{
      const t=document.querySelector('#app .ttl');
      if(t&&/CLEAR/.test(t.querySelector('h1')?.textContent||'')){
-      t.classList.add('clrArt');document.body.dataset.bg='clrart';
+      t.classList.add('clrArt');document.body.dataset.bg='clrart';document.body.dataset.clrch=ch;
       setBg('--clrbg','images/bg/res_'+ch+'.jpg'+V);return;
      }
     }catch(e){}
@@ -113,6 +113,12 @@ body[data-bg="clrart"]{background:var(--clrbg,none) left center/cover no-repeat 
 .ttl.clrArt p{text-shadow:0 1px 6px #000}
 .ttl.clrArt .rcmclr,.ttl.clrArt>button{width:min(100%,420px)!important;max-width:100%}
 html.vport body[data-bg="clrart"]{background-position:22% center}
+/* 縦画面はキャラの顔が真ん中に来るように（キャラごと） */
+html.vport body[data-bg="clrart"][data-clrch="gori"]{background-position:18% center}
+html.vport body[data-bg="clrart"][data-clrch="far"]{background-position:12% center}
+html.vport body[data-bg="clrart"][data-clrch="noct"]{background-position:12% center}
+html.vport body[data-bg="clrart"][data-clrch="gra"]{background-position:33% center}
+html.vport body[data-bg="clrart"][data-clrch="gard"]{background-position:4% center}
 html.vport .ttl.clrArt{left:0;width:100%!important;margin:0!important;justify-content:flex-end;padding-bottom:max(18px,env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(10,16,30,0) 30%,rgba(10,16,30,.6) 55%,rgba(10,16,30,.82))}
 `;
 document.head.append(css);
