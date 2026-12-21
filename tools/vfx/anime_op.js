@@ -1,4 +1,4 @@
-// Opening (v986, cinematic). 30 s, 24 fps, 960x540. Runs on stage/?export with cinema.js helpers.
+// Opening (v1004, cinematic; updated game artwork). 30 s, 24 fps, 960x540. Runs on stage/?export with cinema.js helpers.
 // Cuts land on the downbeats of audio/battle (188 BPM, one bar = 1.278 s) started at 1.0 s.
 // Style: thin serif type revealed by masks, blurred backdrops, light leaks, thin gold rules.
 // Camera: every shot moves (push-ins, pull-outs from a face, tilt-ups, lateral dollies, dutch angles),
@@ -6,17 +6,17 @@
 const BAR=1.278,D=n=>1.3545+BAR*n
 // id, name, latin, role, colour, fx sheet, backdrop, face position in the standing art (x,y as a fraction)
 const HEROES=[
- ['astral','アストラル','ASTRAL','WARRIOR','#ffb15d','astral','guild',.49,.11],
- ['zev','ゼヴ','ZEV','ROGUE','#acf26a','sp_r2','town',.5,.17],
- ['elfin','エルフィン','ELFIN','MAGE','#af91ff','bolt','night',.45,.18],
- ['iya','イーヤ','IYA','PRIEST','#92f4cd','sp_p2','temple',.42,.15]]
+ ['astral','アストラル','ASTRAL','WARRIOR','#ffb15d','astral','guild',.505,.137],
+ ['zev','ゼヴ','ZEV','ROGUE','#acf26a','sp_r2','town',.50,.138],
+ ['elfin','エルフィン','ELFIN','MAGE','#af91ff','bolt','night',.51,.21],
+ ['iya','イーヤ','IYA','PRIEST','#92f4cd','sp_p2','temple',.505,.151]]
 const SPECIALS=[['astral','アストインパクト'],['zev','ベノムスラッシュ'],['elfin','超神聖雷撃エクスライトニング'],['iya','オートフェニックス']]
-const more={tower:'bg/title.jpg',dungeon:'bg/dungeon.jpg',meadow:'bg/meadow.jpg',temple:'bg/temple.jpg',guild:'bg/guild.jpg',town:'bg/town.jpg',
- B_golem:'bg/golem.jpg',S_golem:'enemies/boss_golem.png',wolf:'enemies/f_wolf.png',gob:'enemies/g_goblin.png',cardA:'cards/attack.png'}
+const more={tower:'bg/title.jpg',dungeon:'bg/dungeon.jpg',meadow:'bg/meadow.jpg',temple:'bg/temple.jpg',guild:'bg/guild2.jpg',town:'bg/town2.jpg',
+ B_golem:'bg/golem.jpg',S_golem:'enemies/boss_golem.png',wolf:'enemies/f_wolf.png',gob:'enemies/g_goblin.png',cardA:'cards/attack.png',cardW:'cards/spw4_w1.png',cardR:'cards/spw4_r2.png',cardM:'cards/spw4_m2.png',cardP:'cards/spw4_p2.png'}
 for(const [k] of HEROES)for(const p of ['st','an','bu'])more[k+'_'+p]='chars/'+k+'_'+p+'.png'
 for(const h of HEROES)more['FX_'+h[5]]='../stage/vfx/'+h[5]+'.webp'
 more.FX_blade='../stage/vfx/blade.webp';more.FX_heal='../stage/vfx/heal.webp'
-window.loaded=Promise.all(Object.entries(more).map(async([k,u])=>{const i=new Image;i.src='../images/'+u;try{await i.decode();art[k]=i}catch(e){console.log('missing',u)}}))
+window.loaded=Promise.all(Object.entries(more).map(async([k,u])=>{const i=new Image;i.src='../images/'+u;try{await i.decode();art[k]=i}catch(e){throw new Error('Missing opening asset: '+u)}}))
 
 const R=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)}
 const SERIF='"Noto Serif CJK JP"',SANS='"Noto Sans CJK JP"'
@@ -92,7 +92,7 @@ function scene(t){
  // ---- 1a: the tower — tilt up
  else if(t<D(1)){
   const u=t-D(0);ctx.save();cam(1.2,480,420-inout(u/BAR)*260,-.01)
-  cover('tower',1.35,0,40,'brightness(.55) saturate(.8)');tone('#1b2550',.35);leak(820,0,460,'#ffcf8a',.45);dust(t,60,'#ffe6b0',0,.6,-u*60)
+  cover('tower',1.65,-500,40,'brightness(.55) saturate(.8)');tone('#1b2550',.35);leak(820,0,460,'#ffcf8a',.45);dust(t,60,'#ffe6b0',0,.6,-u*60)
   ctx.restore();vignette(.8)
   vtype('百の階層',780,150,38,u-.05);fill(gold,.8,738,140,1,190*inout(u*1.5))
   type('ONE HUNDRED FLOORS',180,372,12,u-.35,{font:SANS,color:gold,sp:5,weight:400});rule(180,392,140,u-.4)
@@ -180,6 +180,9 @@ function scene(t){
    ctx.save();ctx.beginPath();ctx.rect(0,150,960,240);ctx.clip();fill('#05060c',.55,0,150,960,240)
    ctx.save();cam(1.08+.08*v,right?700:260,330,0);pic(k+'_bu',(right?700:260)+(right?1:-1)*(1-outq(v*2.5))*80,330,520,outq(v*2.5),0,right);ctx.restore()
    ctx.restore();rule(0,150,960,v*2.5,col,1);rule(0,389,960,v*2.5,col,1)
+   // Real, current gameplay card art, framed beside the hero (also inside the mobile crop).
+   const cardX=right?540:420,cardY=270,cardIn=outq(v*3.2)
+   ctx.save();ctx.shadowColor=col;ctx.shadowBlur=14*cardIn;pic(['cardW','cardR','cardM','cardP'][i],cardX+(right?-1:1)*(1-cardIn)*32,cardY,170,cardIn,right?.045:-.045);ctx.restore()
    const x=right?60:900,al=right?'left':'right'
    type('SPECIAL',x,220,11,v*3,{font:SANS,color:col,sp:8,weight:400,align:al})
    type(move,x,264,move.length>10?24:32,v*3-.2,{align:al,sp:2});type(h[2],x,304,10,v*3-.4,{font:SANS,color:'#ffffffaa',sp:6,weight:400,align:al})

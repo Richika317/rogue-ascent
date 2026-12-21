@@ -1,4 +1,4 @@
-"""Anime-style opening (v986). Run at repo root with a local static server on 8077.
+"""Anime-style opening (v1004). Run at repo root with a local static server on 8077.
 python3 tools/vfx/render_opening.py            -> stage/opening.mp4
 python3 tools/vfx/render_opening.py 3.2 10 ... -> /tmp/op/still_<t>.jpg only
 """
@@ -6,7 +6,8 @@ import sys,base64,subprocess,tempfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 work=tempfile.TemporaryDirectory();tmp=Path(work.name)
-stills=[float(x) for x in sys.argv[1:]]
+reuse_audio='--reuse-audio' in sys.argv[1:]
+stills=[float(x) for x in sys.argv[1:] if x!='--reuse-audio']
 with sync_playwright() as w:
  b=w.chromium.launch(args=['--no-sandbox'])
  p=b.new_page(locale='ja')
@@ -23,6 +24,14 @@ with sync_playwright() as w:
  v=subprocess.Popen(['ffmpeg','-loglevel','error','-y','-f','image2pipe','-framerate','24','-i','-','-c:v','libx264','-threads','2','-preset','veryfast','-crf','21','-pix_fmt','yuv420p',str(tmp/'v.mp4')],stdin=subprocess.PIPE)
  for j in range(720):v.stdin.write(snap(j/24))
  v.stdin.close();assert v.wait()==0
+if reuse_audio:
+ # Keep the original score and effects byte-for-byte; this is an artwork-only update.
+ old=Path('stage/opening.mp4')
+ output=tmp/'opening.mp4'
+ subprocess.run(['ffmpeg','-loglevel','error','-y','-i',str(tmp/'v.mp4'),'-i',str(old),'-map','0:v:0','-map','1:a:0','-t','30','-c:v','copy','-c:a','copy','-movflags','+faststart',str(output)],check=True)
+ import shutil
+ shutil.copyfile(output,old)
+ sys.exit(0)
 BAR=1.278;D=lambda n:1.3545+BAR*n
 # (sound, start, volume, length, offset in the source)
 track=[('battle',1.0,.55,D(19)-1.0+.35,0)]

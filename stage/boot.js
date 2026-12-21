@@ -11,12 +11,12 @@ window.playOpening=function(preview=false){
   tip.textContent=({ja:'3回タップでスキップ',zh:'连点3次跳过',ko:'세 번 탭하여 건너뛰기'})[lang]||'Tap 3 times to skip'
   const speaker=document.createElement('button')
   speaker.setAttribute('aria-label','Sound')
-  clip.src='stage/opening.mp4?v=986';clip.playsInline=true;clip.muted=!preview||mute
+  clip.src='stage/opening.mp4?v=1004';clip.playsInline=true;clip.muted=!preview||mute
   clip.volume=Math.min(1,typeof VOL!=='undefined'?VOL.bgm:.5)
   panel.append(clip,speaker,tip);document.body.append(panel)
   // Follow the subject of each shot when cropping a wide master for phones.
   // Blend into the full logo framing over the last title shot.
-  const shots=[[0,50,50],[3.91,31,31],[5.188,69,69],[6.466,31,31],[7.745,69,69],[9.023,25,45],[10.3,35,45],[10.941,35,55],[11.579,48,48],[12.219,50,50],[12.857,50,50],[15.412,27,27],[16.052,73,73],[16.691,27,27],[17.329,73,73],[17.969,27,27],[18.589,27,27],[19.247,73,73],[19.867,73,73],[20.525,27,27],[21.145,27,27],[21.803,73,73],[22.423,73,73],[23.081,50,50]]
+  const shots=[[0,50,50],[1.3545,65,65],[2.6325,31,31],[3.91,31,31],[5.188,69,69],[6.466,31,31],[7.745,69,69],[9.023,25,45],[10.3,35,45],[10.941,35,55],[11.579,48,48],[12.219,50,50],[12.857,50,50],[15.412,27,27],[16.052,73,73],[16.691,27,27],[17.329,73,73],[17.969,27,27],[18.589,27,27],[19.247,73,73],[19.867,73,73],[20.525,27,27],[21.145,27,27],[21.803,73,73],[22.423,73,73],[23.081,50,50]]
   const focus=()=>{
    if(!panel.isConnected||ended)return
    const t=clip.currentTime
