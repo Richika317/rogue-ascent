@@ -178,7 +178,11 @@ function scene(t){
   if(v<.62){
    cover('B_golem',1.2,(right?1:-1)*v*30,0,'blur(6px) brightness(.28)');tone(col,.15)
    ctx.save();ctx.beginPath();ctx.rect(0,150,960,240);ctx.clip();fill('#05060c',.55,0,150,960,240)
-   ctx.save();cam(1.08+.08*v,right?700:260,330,0);pic(k+'_bu',(right?700:260)+(right?1:-1)*(1-outq(v*2.5))*80,330,520,outq(v*2.5),0,right);ctx.restore()
+   // Focus each redesigned bust on the face and reserve a separate space for the card.
+   const [fx,fy]=[[.46,.30],[.52,.38],[.52,.39],[.54,.31]][i],reveal=outq(v*2.5)
+   const size=400+18*reveal,bust=art[k+'_bu'],width=size*bust.width/bust.height
+   const face=right?1-fx:fx,fxPos=(right?720:240)+(right?1:-1)*(1-reveal)*65
+   pic(k+'_bu',fxPos+(.5-face)*width,247+(.5-fy)*size,size,reveal,0,right)
    ctx.restore();rule(0,150,960,v*2.5,col,1);rule(0,389,960,v*2.5,col,1)
    // Real, current gameplay card art, framed beside the hero (also inside the mobile crop).
    const cardX=right?540:420,cardY=270,cardIn=outq(v*3.2)

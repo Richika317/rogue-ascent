@@ -44,7 +44,7 @@ jobs:
           assert abs(float(p['format']['duration'])-30)<.1,p
           print('PASS: opening video 960 x 540, 24 fps, 720 frames, 30 s; audio stream hash unchanged')
           PY
-          ffmpeg -v error -i stage/opening.mp4 -vf "select='eq(n,112)+eq(n,144)+eq(n,174)+eq(n,205)+eq(n,445)+eq(n,475)+eq(n,506)+eq(n,537)+eq(n,676)',scale=480:270,tile=3x3" -frames:v 1 -q:v 2 docs/verification/v1004/movie-preview.jpg
+          ffmpeg -v error -i stage/opening.mp4 -vf "select='eq(n,23)+eq(n,45)+eq(n,119)+eq(n,150)+eq(n,181)+eq(n,211)+eq(n,340)+eq(n,445)+eq(n,475)+eq(n,506)+eq(n,537)+eq(n,676)',scale=480:270,tile=3x4" -frames:v 1 -q:v 2 docs/verification/v1004/movie-preview.jpg
           cp /tmp/new-audio.sha docs/verification/v1004/audio.sha256.txt
       - name: Save the movie to the dedicated draft branch
         run: |
