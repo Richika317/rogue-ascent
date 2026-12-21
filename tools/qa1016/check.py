@@ -19,7 +19,7 @@ with sync_playwright() as p:
   return t
  a=tab(1280,720);m=tab(390,844)
  setup="""v=>{window.nativeFetch=fetch.bind(window);GD.tok='test';GD.exp=Date.now()+60000;GD.fid='qa';localStorage.hy_gdrive='1';window.remote=v;window.writes=0;window.fetch=async(u,o)=>{if(!String(u).includes('googleapis.com/'))return nativeFetch(u,o);if(o.method==='PATCH'){writes++;remote=JSON.parse(o.body)}return Response.json(remote)}}"""
- a.evaluate(setup,{'t':1,'j':'{}'})
+ a.evaluate(setup,{'t':1,'j':'{"data":{"hyakusou":"{}"}}'})
  save=a.evaluate("""async()=>{localStorage.hy_ct='2';S.ch='noct';S.d=0;start();G.hp=23;persist();localStorage.hyakusou=JSON.stringify({...SV,stones:37});return await gdPush()?remote:null}""")
  assert save
  if save:
