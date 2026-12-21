@@ -384,3 +384,55 @@ html body.shopbg #app#app>.shopwrap .shopown .sown.sown{left:-100%!important;rig
 /* Preserve the supplied artwork and brighten only the dark red subtitle in the title UI. */
 .ttl h1 .tlogoFrame{position:relative;display:grid;width:max-content;max-width:100%;margin:0 auto;isolation:isolate}
 .ttl h1 .tlogoTint{display:block;position:absolute;z-index:1;inset:0;margin:auto;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;pointer-events:none;clip-path:inset(68.7% 25.3% 13.3% 13.7%);filter:brightness(2.65) saturate(.95) drop-shadow(0 0 1px #ffd2c5a8)}
+
+/* v1009: the title actions share a gilded, jewel-set frame; their handlers are unchanged. */
+.ttl button.tm-btn{
+ --tm-mid:#1b344c;--tm-top:#263c52;--tm-low:#101b2a;--tm-edge:#caa367;--tm-light:#fff2c8;--tm-stone:#77afd4;--tm-mark:"✦";
+ position:relative;isolation:isolate;display:inline-grid;grid-template-columns:34px minmax(0,1fr) 14px;align-items:center;gap:9px;
+ box-sizing:border-box;vertical-align:middle;min-height:clamp(44px,calc(8*var(--vh)),59px);padding:6px 14px;
+ color:#fff0cb;font-weight:700;font-size:clamp(15px,calc(3.3*var(--vh)),20px);letter-spacing:.035em;line-height:1.2;
+ border:1px solid var(--tm-edge);border-radius:7px;
+ background:linear-gradient(180deg,#ffffff12 0%,transparent 49%,#00000019 50%,#00000026 100%),linear-gradient(100deg,var(--tm-low),var(--tm-mid) 50%,var(--tm-low));
+ box-shadow:0 3px 8px #000a,inset 0 0 0 2px #10121cc9,inset 0 1px 3px var(--tm-light),inset 0 -3px 7px #0009;
+ text-shadow:0 1px 3px #000c;transition:filter .15s,box-shadow .15s;
+}
+.ttl button.tm-btn::before{
+ content:"";position:absolute;z-index:-1;inset:4px;pointer-events:none;border:1px solid #cba66b62;border-radius:4px;
+ background:linear-gradient(135deg,#fff1bc 0 2px,transparent 2px) left top/9px 9px no-repeat,
+ linear-gradient(225deg,#fff1bc 0 2px,transparent 2px) right top/9px 9px no-repeat,
+ linear-gradient(45deg,#b98749 0 2px,transparent 2px) left bottom/9px 9px no-repeat,
+ linear-gradient(315deg,#b98749 0 2px,transparent 2px) right bottom/9px 9px no-repeat;
+}
+.ttl button.tm-btn::after{
+ content:"";width:7px;height:7px;justify-self:center;transform:rotate(45deg);border:1px solid #f6d79d;
+ background:linear-gradient(135deg,#fdf4ce,var(--tm-stone) 53%,#533a29);box-shadow:0 0 5px #f9d99850;pointer-events:none
+}
+.ttl .tm-icon{display:grid;place-items:center;justify-self:center;width:31px;height:31px;box-sizing:border-box;border:1px solid #e7c992;border-radius:50%;color:#ffe2a5;
+ background:radial-gradient(ellipse at 43% 24%,#ffffff21,transparent 55%),linear-gradient(160deg,#122137,#090f1b);box-shadow:0 1px 4px #000b,inset 0 0 0 2px #0006,inset 0 0 7px var(--tm-stone);
+ pointer-events:none}
+.ttl .tm-icon::before{content:var(--tm-mark);font-family:"Noto Sans Symbols 2","Segoe UI Symbol","Arial Unicode MS",serif;font-size:20px;font-weight:500;line-height:1;text-shadow:0 1px 2px #000,0 0 5px #f5c8656b}
+.ttl .tm-label{display:block;min-width:0;text-wrap:balance;overflow-wrap:anywhere;text-align:center;pointer-events:none}
+.ttl button.tm-btn[data-title-action=adventure]{--tm-mark:"➤";--tm-mid:#813b36;--tm-low:#391c26;--tm-edge:#e4b974;--tm-stone:#df7f55}
+.ttl button.tm-btn[data-title-action=continue]{--tm-mark:"↻";--tm-mid:#265851;--tm-low:#14332f;--tm-edge:#e5c17f;--tm-stone:#7cdbb7}
+.ttl button.tm-btn[data-title-action=practice]{--tm-mark:"⚔︎";--tm-stone:#e3a57c}
+.ttl button.tm-btn[data-title-action=records]{--tm-mark:"▥";--tm-stone:#92adc8}
+.ttl button.tm-btn[data-title-action=library]{--tm-mark:"▤";--tm-stone:#d2bd82}
+.ttl button.tm-btn[data-title-action=ai]{--tm-mark:"✧";--tm-stone:#b4a2f2}
+.ttl button.tm-btn[data-title-action=community]{--tm-mark:"◎";--tm-stone:#8dcdd5}
+.ttl .tm-primary button.tm-btn{grid-template-columns:38px minmax(0,1fr) 22px;padding:8px 15px;min-height:clamp(47px,calc(9*var(--vh)),64px);font-size:clamp(19px,calc(4*var(--vh)),24px)}
+.ttl .tm-primary button.tm-btn.pri{background:linear-gradient(180deg,#ffffff24,transparent 49%,#0000001a 50%,#00000030),linear-gradient(100deg,var(--tm-low),var(--tm-mid),var(--tm-low));color:#fff1c8;border-width:2px;box-shadow:0 4px 12px #0009,inset 0 0 0 2px #20151ac2,inset 0 1px 4px #ffe9b9,0 0 12px #e9bf7540}
+.ttl .tm-primary button.tm-btn .tm-icon{width:35px;height:35px}
+.ttl .tm-primary button.tm-btn .tm-icon::before{font-size:23px}
+.ttl .tm-primary button.tm-btn::after{width:10px;height:10px}
+.ttl .tm-primary button.tm-btn.resumeRun small{color:#d7f0d4!important;text-shadow:0 1px 3px #08140d!important;display:block;margin:2px 0 0;font-size:.62em;font-weight:600;letter-spacing:0}
+.ttl button.tm-btn:not(:disabled):hover{filter:brightness(1.2);box-shadow:0 3px 8px #000a,inset 0 0 0 2px #10121cc9,inset 0 1px 3px var(--tm-light),0 0 11px #e5c0816b}
+.ttl button.tm-btn:focus-visible{outline:2px solid #fff2bd;outline-offset:3px}
+html.vport .ttl .ttlw .airow>button.tm-btn{grid-template-columns:25px minmax(0,1fr);gap:3px;padding-inline:6px!important;font-size:clamp(13px,3.8vw,17px)!important;white-space:normal;min-height:44px}
+html.vport .ttl .ttlw .airow>button.tm-btn::after{display:none}
+html.vport .ttl .ttlw .airow>button.tm-btn .tm-icon{width:24px;height:24px}
+html.vport .ttl .ttlw .airow>button.tm-btn .tm-icon::before{font-size:16px}
+html.vport .ttl .ttlw>button.tm-btn{font-size:clamp(15px,4.3vw,20px)}
+html.vport .ttl .tm-primary button.tm-btn{min-width:0;max-width:100%;margin-inline:0}
+html.vport.vwide .ttl .ttlw>button.tm-btn,html.vport.vwide .ttl .ttlw .airow>button.tm-btn{height:auto!important;min-height:36px!important;font-size:15px!important;padding-block:3px!important}
+html.vport.vwide .ttl .ttlw button.tm-btn .tm-icon{width:23px;height:23px}
+@media(prefers-reduced-motion:reduce){.ttl button.tm-btn{transition:none}}
