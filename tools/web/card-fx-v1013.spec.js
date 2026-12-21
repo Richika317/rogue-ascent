@@ -17,7 +17,7 @@ for(const lang of ['ja','en','zh','ko']){
   for(const id of ids){expect(r.lines[id]?.length).toBeGreaterThan(1);expect(r.lines[id].join(' ')).not.toMatch(/undefined|NaN/)}
   expect(r.lines.sp_y1.join(' ')).toContain('100%');expect(r.lines.sp_y2.join(' ')).toContain('2.8');expect(r.lines.sp_y3.join(' ')).toMatch(/CT 7/)
   if(lang!=='ja')expect(r.names[0]).not.toBe('ノクト・ドレイン')
-  await page.evaluate(()=>CardFX.gallery());for(const id of ids){await page.locator('.gallery select').selectOption(id);await expect(page.locator('.gallery canvas')).toBeVisible()}
+  await page.evaluate(()=>CardFX.gallery());for(const id of ids){await page.locator('.gallery select').selectOption(id);await expect(page.locator('.gallery canvas')).toBeVisible();await page.waitForTimeout(120)}
   await page.waitForTimeout(550);await page.screenshot({path:info.outputPath('card-gallery.png')});console.log('CARD_ERRORS '+JSON.stringify(errors))
   expect(errors).toEqual([])
  })

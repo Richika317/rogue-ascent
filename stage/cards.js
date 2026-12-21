@@ -480,7 +480,7 @@ function movie(cv,id,p,reverse,audible,scene,chain,onContact){
   if(!cv.isConnected)return done()
   if(!img){
    if(strike()===false)return done()
-   if(audible)hitSound(cues[id][0][1],1)
+   if(audible){const first=cues[id]?.[0]?.[1];if(first)hitSound(first,1);else sound(p,id)}
    cv.width=cv.height=360;c.translate(180,180);frame(c,id,.42,true);setTimeout(done,380);return
   }
   const sw=img.naturalWidth/5,sh=img.naturalHeight/6
@@ -661,7 +661,7 @@ function transform(id,parent,T,audible,commit,automatic=false){
 }
 
 const specials={wend:"world_end",bsp9:"rupture"}
-const films=Object.fromEntries(Object.keys(profiles).filter(id=>!guards.has(id)&&!morph(id)&&(!buffs[id]||id==='sp_p1')).map(id=>[id,specials[id]||featured[id]||id]))
+const films=Object.fromEntries(Object.keys(profiles).filter(id=>cues[id]?.length&&!guards.has(id)&&!morph(id)&&(!buffs[id]||id==='sp_p1')).map(id=>[id,specials[id]||featured[id]||id]))
 const calamities={grv:[30,5,15,1650],bsp9:[30,5,13,1950],wend:[60,6,34,3550]}
 function calamity(id,parent,T,audible,impact){
  const scene=parent.querySelector('.gScene'),host=scene||parent
@@ -882,7 +882,7 @@ function gallery(){
   dlg.querySelectorAll('canvas,.guardFx,.supportFx,.catTitle,.bossShade').forEach(x=>x.remove())
   const i=select.selectedIndex,id=select.value
   scene.querySelector('b').textContent=(i+1)+' / '+items.length+'　'+select.selectedOptions[0].textContent
-  const friendly=buffs[id]||guards.has(id)||['heal','shield','wall','wing','tea','up','stage','morph'].includes(profiles[id]?.motif)
+  const friendly=id==='lm2'||buffs[id]||guards.has(id)||['heal','shield','wall','wing','tea','up','stage','morph'].includes(profiles[id]?.motif)
   const actor=scene.querySelector(':scope > img')
   actor.getAnimations().forEach(a=>a.cancel())
   actor.src=id.startsWith('bsp')||id==='wend'||id==='grv'?'images/chars/astral_st.png':morph(id)?(id==='sp_u1'?'images/chars/wulfia_st.png':'images/chars/slime_st.png'):friendly?'images/chars/astral_st.png':'images/enemies/boss_dragon.webp'

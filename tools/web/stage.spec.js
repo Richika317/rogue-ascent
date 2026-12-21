@@ -1,5 +1,5 @@
 import { test,expect } from '@playwright/test'
-test('Card registry, rendering and character introductions',async({page})=>{
+test('Card registry, rendering and direct character selection',async({page})=>{
  test.setTimeout(100000)
  const errors=[]
  page.on('pageerror',err=>errors.push(err.message))
@@ -21,25 +21,16 @@ test('Card registry, rendering and character introductions',async({page})=>{
  await page.evaluate(()=>CardFX.gallery())
  await expect(page.locator('.gallery')).toBeVisible()
  await page.locator('.gallery button').first().click()
- await page.evaluate(()=>sel())
  for(const key of result.heroes){
-  await page.evaluate(k=>{S.ch=k;S.step=2;selR()},key)
-  await expect(page.locator('.reel')).toBeVisible()
-  await page.evaluate(()=>{const e=document.querySelector('.reel');e.click();e.click()})
-  await expect(page.locator('.depart')).toBeHidden()
-  await page.evaluate(()=>document.querySelector('.reel').click())
-  await expect(page.locator('.depart')).toBeEnabled()
-  await page.evaluate(()=>Promise.all([...document.querySelectorAll('.reel img')].map(i=>i.decode())))
-  await page.locator('.rb').click()
+  await page.evaluate(k=>{showTitle();S.ch=k;S.step=2;selR()},key)
+  await page.waitForFunction(k=>G?.ch===k&&G.floor===1&&!!document.querySelector('.fcard'),key)
+  await expect(page.locator('.reel')).toHaveCount(0)
  }
  await page.setViewportSize({width:390,height:844})
- await page.waitForTimeout(900)
- await page.evaluate(()=>{S.ch="war";sel()})
- await page.waitForTimeout(600)
+ await page.evaluate(()=>{showTitle();S.ch='war';sel()})
  await page.locator('.selnav .pri').evaluate(b=>b.click())
- await expect(page.locator('.depart')).toBeEnabled({timeout:13000})
- await page.locator('.depart').click()
- await expect(page.locator('.fcard').first()).toBeVisible()
+ await page.waitForFunction(()=>G?.ch==='war'&&!!document.querySelector('.fcard'))
+ await expect(page.locator('.reel')).toHaveCount(0)
  expect(errors).toEqual([])
 })
 test('Cinema plays without changing the game save',async({page})=>{
@@ -450,7 +441,7 @@ test('Lethal combo leads to one boss or final-form defeat and one victory',async
 })
 
 test('Debug previews return without starting or changing an adventure',async({page})=>{
- await page.addInitScript(()=>localStorage.setItem('mf-locale','ja'))
+ await page.addInitScript(()=>{localStorage.setItem('mf-dev:mf-locale','ja');localStorage.setItem('mf-dev:hyakusou',JSON.stringify({name:'Test',share:false,tutDone:1}))})
  test.setTimeout(90000)
  const errors=[]
  page.on('pageerror',err=>errors.push(err.message))
