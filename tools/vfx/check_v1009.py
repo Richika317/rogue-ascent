@@ -25,15 +25,16 @@ with sync_playwright() as w:
             tag=label+("-saved" if saved else "-new")
             page.screenshot(path=str(out/(tag+".png")),animations="disabled")
             rows=page.evaluate("""()=>[...document.querySelectorAll('.ttl button.tm-btn')].filter(b=>b.getClientRects().length&&getComputedStyle(b).display!=='none').map(b=>{const r=b.getBoundingClientRect(),l=b.querySelector('.tm-label');return {id:b.dataset.titleAction,label:l.textContent,handler:b.getAttribute('onclick'),x:r.x,y:r.y,w:r.width,h:r.height,labelWidth:l.clientWidth,scrollWidth:l.scrollWidth,hit:document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)?.closest('button')===b}})""")
-            print(tag,rows,flush=True)
+            viewport=page.evaluate("()=>({w:visualViewport.width,h:visualViewport.height,scale:visualViewport.scale,layoutWidth:innerWidth,layoutHeight:innerHeight})")
+            print(tag,viewport,rows,flush=True)
             expected=set(names)-({"continue"} if not saved else set())
             assert set(r["id"] for r in rows)==expected and len(rows)==len(expected),rows
             for r in rows:
                 assert r["handler"]==names[r["id"]]+"()",r
                 assert r["w"]>80 and r["h"]>=34,r
-                assert r["x"]>=-1 and r["x"]+r["w"]<=width+1,r
+                assert r["x"]>=-1 and r["x"]+r["w"]<=viewport["w"]+1,r
                 assert r["labelWidth"]+1>=r["scrollWidth"],r
-                assert r["y"]>=-1 and r["y"]+r["h"]<=height+1,r
+                assert r["y"]>=-1 and r["y"]+r["h"]<=viewport["h"]+1,r
                 assert r["hit"],r
             if saved: assert "7F" in next(r["label"] for r in rows if r["id"]=="continue")
             # Record actual DOM click dispatch without playing a run or contacting the server.
@@ -42,7 +43,7 @@ with sync_playwright() as w:
                 page.locator(".ttl button[data-title-action="+r["id"]+"]:visible").click()
             assert page.evaluate("window.__menuCalls")==[names[r["id"]] for r in rows]
             assert not errors,errors
-            results.append({"case":tag,"buttons":rows,"errors":errors,"clicks":"OK"})
+            results.append({"case":tag,"viewport":viewport,"buttons":rows,"errors":errors,"clicks":"OK"})
             page.close()
     # Japanese labels were changed to the requested spelling; other locales remain translated.
     for lang,labels in [("en",["Records","AI play"]),("zh",["游戏记录","自动战斗"]),("ko",["플레이 기록","AI 자동"])]:
