@@ -13,6 +13,19 @@ const setBg=(name,url)=>{
 /* 背景を先に読んでおく（切り替えたときに暗くならないように） */
 const pre={};const load=src=>{if(!pre[src]){const i=new Image();i.src=src;pre[src]=i}};
 
+/* 下の「戻る」「キャラ紹介へ」を右の性能の枠と同じ横幅にそろえる（横画面） */
+function alignNav(){
+ try{
+  const cols=document.querySelector('#app .cols.csel'),nav=cols&&cols.nextElementSibling,panel=cols&&cols.querySelector(':scope>.panel');
+  if(!nav||!panel||!nav.classList.contains('selnav'))return;
+  nav.style.paddingLeft=nav.style.paddingRight='';
+  if(document.documentElement.classList.contains('vport'))return;
+  const n=nav.getBoundingClientRect(),p=panel.getBoundingClientRect(),k=n.width/(nav.offsetWidth||n.width)||1;
+  nav.style.paddingLeft=Math.max(0,(p.left-n.left)/k)+'px';
+  nav.style.paddingRight=Math.max(0,(n.right-p.right)/k)+'px';
+ }catch(e){}
+}
+addEventListener('resize',()=>setTimeout(alignNav,60));
 if(typeof selR==='function'){
  const orig=selR;
  selR=function(){
@@ -27,6 +40,7 @@ if(typeof selR==='function'){
      /* 近くのキャラの背景を先に読む */
      const ks=[...cols.querySelectorAll('.chbtn')].map(b=>(b.getAttribute('onclick')||'').match(/S\.ch='(\w+)'/)?.[1]).filter(Boolean);
      const i=ks.indexOf(S.ch);[ks[i-1],ks[i+1]].forEach(x=>{if(SEL[x])load('images/bg/sel_'+x+'.jpg'+V)});
+     alignNav();
      /* 選んでいるキャラが見えるようにスクロール（一覧の位置は保つ） */
      const on=cols.querySelector('.chbtn.on'),list=cols.querySelector('.chlist');
      if(on&&list){const a=on.offsetTop-list.offsetTop,bt=a+on.offsetHeight;
@@ -73,7 +87,9 @@ html body #app .cols.csel>div:first-child{background:rgba(10,16,30,.55);border:1
 .cols.csel .chbtn{scroll-snap-align:start;background:rgba(18,26,44,.6)!important}
 .cols.csel .chbtn.on{background:linear-gradient(110deg,rgba(98,46,48,.85),rgba(23,33,54,.75))!important}
 html body #app .cols.csel>.panel{border-image:url(images/ui/win_teal.png) 56/16px stretch!important;background:rgba(12,24,34,.58)!important;background-clip:padding-box!important;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
-.selnav:has(+ *),.csel~.selnav,.cols.csel+.selnav{justify-content:flex-end}
+html:not(.vport) body .cols.csel+.selnav{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important;box-sizing:border-box}
+html:not(.vport) body .cols.csel+.selnav>span{display:none!important}
+html:not(.vport) body .cols.csel+.selnav button{width:100%!important;margin:0!important;box-sizing:border-box}
 .cols.csel+.selnav button:not(.pri){background:rgba(18,26,44,.8)!important}
 html.vport body #app .cols.csel{grid-template-columns:clamp(74px,calc(21*var(--vw)),110px) minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important;column-gap:calc(1.5*var(--vw))!important;padding:calc(1*var(--vh)) calc(1.5*var(--vw)) 0!important}
 html.vport body #app .cols.csel>div:first-child{grid-column:1!important;grid-row:1!important;min-height:0}
