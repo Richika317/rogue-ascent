@@ -1,0 +1,14 @@
+name: Save replay QA
+on:
+  push:
+    branches: [codex/v1016-save-replay-qa]
+    paths: ['index.html','tools/qa1016/**','.github/workflows/save1016.yml']
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install playwright
+      - run: python -u tools/qa1016/check.py

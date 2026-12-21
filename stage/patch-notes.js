@@ -3,7 +3,8 @@ window.MFPatch=(()=>{
  const lang=['ja','en','zh','ko'].indexOf(document.documentElement.lang)
  if(lang<1)return ()=>null
  const updates=new Map()
- const rows=`1015|Added missing translations for 13 past updates.|补全13个旧版本的更新日志翻译。|과거 업데이트 13건의 누락된 번역 추가.
+ const rows=`1016|Prevent overwrites when the title screen cannot verify a Drive save.|标题画面无法确认云端存档时防止覆盖。|타이틀에서 드라이브 저장 확인 실패 시 덮어쓰기 방지.
+1015|Added missing translations for 13 past updates.|补全13个旧版本的更新日志翻译。|과거 업데이트 13건의 누락된 번역 추가.
 990|Added a rapid-tap guard setting, set Frost Bind to 10–15s and made freeze, paralysis and sleep replace each other.|新增防连点设置，冰缚持续10至15秒，冰冻、麻痹与睡眠相互替换。|연타 방지 설정 추가, 프로스트 바인드 10~15초 조정, 빙결·마비·수면이 서로 교체되도록 변경.
 988|Show play time on defeat and move Back to the top right in records.|战败时显示游玩时间，记录页返回按钮移至右上角。|패배 시 플레이 시간 표시 및 기록 화면 뒤로 가기 버튼을 오른쪽 위로 이동.
 987|Synced trial progress, retained the latest winning builds and verified replay uploads.|同步试炼进度，保留最新通关配置并核验回放上传结果。|시련 진행도 동기화, 최근 클리어 빌드 보존 및 리플레이 업로드 확인.
