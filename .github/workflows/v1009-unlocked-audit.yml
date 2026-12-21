@@ -1,0 +1,30 @@
+name: v1009 unlocked isolated simulations
+on:
+  push:
+    branches: [codex/v1009-full-audit]
+    paths: ['.github/workflows/v1009-unlocked-audit.yml']
+permissions:
+  contents: read
+jobs:
+  unlocked:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        ch: [war,mage,priest,rogue,gori,val,gra,ast,slime,far,gard,wulf,noct]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Independent seeded run per hero
+        shell: bash
+        run: |
+          timeout 180 node --max-old-space-size=1500 tools/hl/run.js index.html --chars ${{ matrix.ch }} --n 3 --seed 417 --norp --all-cards --out audit.json
+          node -e 'const r=require("./audit.json");console.log("AUDIT "+JSON.stringify({runs:r.res.map(x=>({ch:x.ch,f:x.f,win:x.h?.win,stuck:x.stuck,hp:x.hp})),errs:r.errs,hlErrs:r.hlErrs}));if(r.res.length!==3||r.errs.length||r.hlErrs.length||r.res.some(x=>x.stuck))process.exitCode=1'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: unlocked-${{ matrix.ch }}
+          path: audit.json
