@@ -79,7 +79,7 @@ const css=document.createElement('style');
 css.textContent=`
 body[data-bg="csel"]{background:linear-gradient(rgba(6,8,16,.12),rgba(6,8,16,.3)),var(--selbg,none) center/cover no-repeat fixed,#0d1320}
 body[data-bg="csel"] h2{text-shadow:0 2px 10px #000,0 0 16px #000a}
-.cols.csel{grid-template-columns:clamp(170px,calc(20*var(--vw)),240px) minmax(0,1fr) minmax(0,min(46%,560px))!important}
+.cols.csel{grid-template-columns:clamp(170px,calc(20*var(--vw)),240px) minmax(0,1fr) minmax(0,min(40%,490px))!important}
 .cols.csel>.selart{visibility:hidden;border:0!important;background:none!important}
 .cols.csel>.selart img{display:none}
 html body #app .cols.csel>div:first-child{background:rgba(10,16,30,.55);border:1px solid rgba(255,220,160,.3);border-radius:14px;padding:6px 6px 0;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
