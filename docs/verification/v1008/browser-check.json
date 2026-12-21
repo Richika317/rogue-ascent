@@ -1,0 +1,59 @@
+[
+  {
+    "orientation": "desktop",
+    "base": [
+      402.59375,
+      17.375,
+      474.796875,
+      158.390625
+    ],
+    "content": [
+      402.59375,
+      17.37567749023438,
+      474.796875,
+      158.38927001953124
+    ],
+    "tint": [
+      402.609375,
+      17.375,
+      474.75,
+      158.375
+    ],
+    "filter": "brightness(2.65) saturate(0.95) drop-shadow(rgba(255, 210, 197, 0.66) 0px 0px 1px)",
+    "clip": "inset(68.7% 25.3% 13.3% 13.7%)",
+    "subtitle_red_average_before": 59.5,
+    "subtitle_red_average_after": 151.7,
+    "red_pixels": 1528,
+    "errors": []
+  },
+  {
+    "orientation": "portrait",
+    "base": [
+      23.046874060997595,
+      168.2187494214677,
+      529.9062349759615,
+      190.00000231412915
+    ],
+    "content": [
+      23.046874060997595,
+      174.83204654152618,
+      529.9062349759615,
+      176.77340807401217
+    ],
+    "tint": [
+      23.0625,
+      174.82812615706456,
+      529.875,
+      176.76561285082198
+    ],
+    "filter": "brightness(2.65) saturate(0.95) drop-shadow(rgba(255, 210, 197, 0.66) 0px 0px 1px)",
+    "clip": "inset(68.7% 25.3% 13.3% 13.7%)",
+    "subtitle_red_average_before": 68.0,
+    "subtitle_red_average_after": 127.6,
+    "red_pixels": 1393,
+    "errors": []
+  },
+  {
+    "opening_landing": "finished, title wrapper visible"
+  }
+]
