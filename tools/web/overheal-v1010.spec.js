@@ -31,7 +31,7 @@ async function snapshot(browser,ch,battle,amount=20){
    if(battle&&ch==='noct'&&amount===20)absGive(amount);
    else if(battle&&ch==='priest'&&amount===20)hl(true,40);
    else G.hp=maxHP()+amount;
-   if(battle)bt();persist();
+   if(battle){bt();if(amount!==20||ch==='war')G.hp=maxHP()+amount}persist();
    const raw=localStorage.getItem('hyakusou_run')
    return {raw,hp:G.hp,max:maxHP(),cap:capHP(),floor:G.floor,active:!!JSON.parse(raw).bt}
   },{ch,battle,amount})
