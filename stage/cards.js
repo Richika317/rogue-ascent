@@ -96,6 +96,15 @@ sp_d3 tea 96e7a9 5 0 heal
 sp_u1 moon ffa6da 3 -20 claw
 sp_u2 claw e62861 6 35 drain
 sp_u3 skull b67aff 6 0 eclipse
+sp_y1 drain e53869 10 15 claw
+sp_y2 eclipse ff436e 12 35 slash
+sp_y3 seal a91b57 8 0 drain
+bt1 shield d6ba87 4 0 tea
+bt2 shield ffda84 9 0 seal
+lm1 moon 8062bd 4 0 eclipse
+lm2 moon ffce82 8 0 up
+bi1 claw c93258 2 -18
+bi2 frost 9ceaff 7 0 drain
 wend eclipse ff6622 10 0 meteor
 grv eclipse 9442fc 6 0 down`
 for(const line of list.trim().split('\n'))add(line.split(' ')[0],line.slice(line.indexOf(' ')+1))

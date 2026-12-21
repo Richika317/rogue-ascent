@@ -3,7 +3,8 @@ window.MFPatch=(()=>{
  const lang=['ja','en','zh','ko'].indexOf(document.documentElement.lang)
  if(lang<1)return ()=>null
  const updates=new Map()
- const rows=`1010|Fixed overheal being lost when resuming an ongoing battle. Overheal still expires after victory.|修复战斗中断后继续游戏时超量治疗消失的问题；战斗胜利后仍会清除。|전투 중 중단 후 이어하기 시 오버힐이 사라지는 문제를 수정했습니다. 전투 승리 후에는 기존대로 사라집니다.
+ const rows=`1013|Added effects for nine character cards and completed seven card descriptions.|为九张角色专属卡牌添加特效，并完善七张卡牌的详细说明。|캐릭터 전용 카드 9종의 연출 추가 및 카드 7종의 상세 설명 개선.
+1010|Fixed overheal being lost when resuming an ongoing battle. Overheal still expires after victory.|修复战斗中断后继续游戏时超量治疗消失的问题；战斗胜利后仍会清除。|전투 중 중단 후 이어하기 시 오버힐이 사라지는 문제를 수정했습니다. 전투 승리 후에는 기존대로 사라집니다.
 1009|Redesigned the seven title menu buttons in an ornate fantasy style.|将标题界面的七个菜单按钮更新为华丽的幻想风格。|타이틀 화면의 메뉴 버튼 7개를 화려한 판타지 디자인으로 변경했습니다.
 1008|Brightened the red subtitle of the title logo for improved readability.|提亮了标题标志的红色副标题，使其在背景上更易阅读。|타이틀 로고의 붉은 부제목을 밝게 조정하여 가독성을 개선했습니다.
 1007|The opening movie plays on startup by default; it can be turned off in Settings.|默认在启动时播放开场影片，可在设置中关闭。|기본적으로 시작 시 오프닝을 재생하며, 설정에서 끌 수 있습니다.

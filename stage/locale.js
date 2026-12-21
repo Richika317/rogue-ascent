@@ -660,4 +660,14 @@ HPが満タンの状態から、敵のクリティカル1発で倒れる|Fall to
 踏破ボーナス|Clear bonus|通关奖励|클리어 보너스
 通常の姿に戻す|Return to normal form|恢复普通形态|일반 형태로 돌아가기
 変身後を見る|View transformed form|查看变身后形态|변신 후 모습 보기
-ノクティリア（水着）|Noctilia (Swimsuit)|诺克蒂莉亚（泳装）|녹틸리아(수영복)`
+ノクティリア（水着）|Noctilia (Swimsuit)|诺克蒂莉亚（泳装）|녹틸리아(수영복)
+ノクティリア|Noctilia|诺克蒂莉亚|녹틸리아
+ノクト・ドレイン|Noct Drain|夜之吸取|녹트 드레인
+スカーレット・スパイラル|Scarlet Spiral|绯红螺旋|스칼렛 스파이럴
+ブラッド・グレイル|Blood Grail|鲜血圣杯|블러드 그레일
+未熟な執事|Novice Butler|见习管家|미숙한 집사
+コンプリート・バトラー|Complete Butler|完美管家|컴플리트 버틀러
+恐怖の月|Moon of Terror|恐惧之月|공포의 달
+ルプス・エクステンド|Lupus Extend|狼形延展|루푸스 익스텐드
+かみつく|Bite|撕咬|물어뜯기
+マジェスティ・ドレイン|Majesty Drain|威严吸取|마제스티 드레인`

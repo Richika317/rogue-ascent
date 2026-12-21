@@ -150,6 +150,28 @@ window.MFDetails=(()=>{
    case 'spwmo':add('5ターン狼に変身し最大HPの30%を回復。通常時の出現率 @0%|Become a wolf for 5 turns and heal 30% of max HP. Draw chance in human form @0%|变狼5回合，回复最大生命值的30%。常态抽到概率@0%|5턴간 늑대로 변신하고 최대 HP의 30% 회복. 평상시 등장 확률 @0%',c.wp||10);break
    case 'spwcn':hit();add(wolf);add('基礎威力は階層×@0|Base power is floor ×@0|基础威力为楼层×@0|기본 위력은 층수 ×@0',1+level);break
    case 'spwdp':add(wolf);add('発動時と変身中の毎ターン開始時に最大HPの@0%回復。元のCT5秒以上は最大3秒（自身・詠唱を除く）|Heal @0% max HP on use and each turn start in wolf form. Cap base CT ≥5s at 3s except this card and chants|发动时及变身期间每回合开始回复最大HP的@0%，原CT≥5秒时上限3秒（自身与吟唱除外）|발동 시와 변신 중 매 턴 시작 시 최대 HP @0% 회복. 기본 CT 5초 이상은 최대 3초(자신과 영창 제외)',c.v||10);break
+   case 'spnd':{
+    const rank=Math.min(5,level),pc=50+10*rank
+    add('最大HPの@0%を基礎威力にして攻撃|Attack with base power equal to @0% of max HP|以最大HP的@0%为基础威力攻击|최대 HP의 @0%를 기본 위력으로 공격',pc)
+    add('与えたダメージ分のHPを吸収（あふれた分はオーバーヒール）|Absorb HP equal to damage dealt; excess becomes overheal|吸收造成的伤害等量HP，溢出部分转为超量治疗|입힌 피해만큼 HP 흡수, 초과분은 오버힐')
+    break}
+   case 'spss':{
+    const mult=+(2+.2*Math.min(5,level)).toFixed(1)
+    add('現在HPの半分（オーバーヒール込み、切り捨て）を消費|Spend half of current HP, including overheal, rounded down|消耗当前HP的一半，含超量治疗，向下取整|현재 HP의 절반(오버힐 포함, 내림) 소모')
+    add('消費したHP×@0の基礎威力で攻撃|Attack with base power equal to HP spent ×@0|以消耗的HP×@0为基础威力攻击|소모 HP×@0를 기본 위력으로 공격',mult)
+    break}
+   case 'spbg':
+    add('相手の次のカードを不発にする|Cancel the next enemy card|使敌方下一张牌失效|적의 다음 카드 무효화')
+    add('グラビティはその割合分の最大HPを回復（超過可）。MP消費カードはMPを回復|Gravity restores the corresponding percentage of max HP, allowing overheal. MP-cost cards restore MP.|重力牌按比例回复最大HP，可超量治疗；耗MP牌回复MP|중력은 해당 비율의 최대 HP 회복(오버힐 가능), MP 소비 카드는 MP 회복')
+    add('攻撃は威力分のダメージ・吸収、回復はHP回復、デバフは敵へ、バフは自分へ2倍の効果|Attacks deal damage and absorb HP; heals restore HP; debuffs apply to the enemy and buffs to yourself with doubled duration or shield|攻击造成威力等量伤害并吸收，治疗回复HP，减益对敌、增益对己，持续时间或护盾翻倍|공격은 피해 및 HP 흡수, 회복은 HP 회복, 디버프는 적에게, 버프는 자신에게 지속시간 또는 보호막 2배')
+    break
+   case 'bdef':add('自分と相手の両方に盾 +100|Grant +100 shield to both combatants|双方护盾各+100|자신과 적 모두 보호막 +100');break
+   case 'fmoon':add('使用不可（最大強化で進化）|Cannot be played; evolves at max upgrade|无法使用，强化至最高级可进化|사용 불가, 최대 강화 시 진화');break
+   case 'lupx':add(wolf);add('変身の残りターン +2。通常時は手札に出ない|Extend transformation by 2 turns. Not drawn in human form.|变身延长2回合，常态不进入手牌|변신 지속 +2턴, 일반 형태에서는 손패에 나오지 않음');break
+   case 'bmaj':
+    add('50%で相手を10秒間凍結|50% chance to freeze the target for 10 seconds|50%概率冰冻目标10秒|50% 확률로 적을 10초간 빙결')
+    add('すでに凍結中なら現在HPの5%を奪い吸収（オーバーヒール可）|If already frozen, steal 5% of current HP and absorb it, allowing overheal|若目标已冰冻，夺取其当前HP的5%并吸收，可超量治疗|이미 빙결 상태면 현재 HP의 5%를 빼앗아 흡수(오버힐 가능)')
+    break
    case 'grv':add('最大HPの@0%を削り、盾も@0%減少。防御・回避不可|Remove @0% of max HP and @0% of shield. Cannot be blocked or dodged.|扣除最大HP的@0%和护盾的@0%，不可防御或闪避|최대 HP의 @0%와 보호막 @0% 감소. 방어·회피 불가',c.we?99:c.v);break
    default:return null
   }
@@ -159,7 +181,7 @@ window.MFDetails=(()=>{
   const cost=[]
   if(c.mp)cost.push('MP '+c.mp)
   if(c.chg)cost.push(tr('詠唱|Cast|吟唱|시전')+' '+c.chg[0]+sec)
-  const ct=c.chg?.[1]??c.ct
+  const ct=id==='sp_y3'?10-Math.min(5,level):c.chg?.[1]??c.ct
   if(ct!=null)cost.push('CT '+ct+sec)
   if(level)cost.push('★'+level)
   if(cost.length)lines.push(cost.join(' · '))
