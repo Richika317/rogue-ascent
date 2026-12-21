@@ -8,12 +8,13 @@ threading.Thread(target=httpd.serve_forever,daemon=True).start()
 url='http://127.0.0.1:%d/'%httpd.server_port
 with sync_playwright() as p:
  b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
+ errors=[]
  def tab(w,h):
   c=b.new_context(viewport=dict(width=w,height=h),service_workers='block',is_mobile=w<500,has_touch=w<500)
   c.route('**/*',lambda r:r.continue_() if r.request.url.startswith(url) else r.abort())
   c.add_init_script("if(!localStorage.hyakusou)localStorage.hyakusou=JSON.stringify({name:'QA',share:false,tutDone:1})")
   c.add_init_script("window.addEventListener('unhandledrejection',e=>console.log('REJECTION',JSON.stringify(e.reason)))")
-  t=c.new_page();t.on('console',lambda msg:print(msg.text) if 'REJECTION' in msg.text else None);t.on('pageerror',lambda e:print('ERROR',e,e.stack));t.goto(url+'?lite&nointro',wait_until='domcontentloaded');t.wait_for_selector('.ttl');t.wait_for_timeout(500)
+  t=c.new_page();t.on('console',lambda msg:print(msg.text) if 'REJECTION' in msg.text else None);t.on('pageerror',lambda e:(errors.append(str(e)),print('ERROR',e,e.stack)));t.goto(url+'?lite&nointro',wait_until='domcontentloaded');t.wait_for_selector('.ttl');t.wait_for_timeout(500)
   print(t.evaluate("()=>[GVER,innerWidth,innerHeight,mode,typeof gdPush,typeof rpFlushQ]"))
   return t
  a=tab(1280,720);m=tab(390,844)
@@ -31,6 +32,8 @@ with sync_playwright() as p:
  conflict.evaluate(setup,save)
  check=conflict.evaluate("""async()=>{localStorage.hyakusou=JSON.stringify({name:'QA',stat:{pt:500},stones:88});localStorage.hy_ct='2';await gdPull();return [!!document.querySelector('#cldAsk'),JSON.parse(localStorage.hyakusou).stones,writes]}""")
  print('blocked conflict',check);assert check==[True,88,0]
+ manual=a.evaluate("""async()=>{localStorage.hy_gmail='test@example.invalid';const d=document.createElement('div');d.id='gDr';document.body.prepend(d);gdUI();await document.querySelector('#gdNow').onclick();return [document.querySelector('#gdM').textContent,writes]}""")
+ print('blocked manual',manual);assert '保存できません' in manual[0] and manual[1]==0
  print('boss',a.evaluate("""()=>{S.ch='noct';S.d=0;start();G.floor=10;fight(1);rpRec();return [B.e.n,RPM.length,RPM[0]?.ss.length]}"""))
 
  a.wait_for_timeout(800)
@@ -39,3 +42,5 @@ with sync_playwright() as p:
  a.wait_for_function("RP.last>=1",timeout=25000)
  result=a.evaluate("()=>[rpQ().length,RP.on,RP.last,!!document.querySelector('#rpc')]")
  print('playback',result);assert result[0]==0 and result[1] and result[2]>=1 and result[3]
+
+ assert not errors,errors
