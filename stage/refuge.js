@@ -178,6 +178,15 @@ window.Refuge=(()=>{
   const session=window.INN={st:0}
   const run=G,hp=G.hp,mp=G.mp
   setMode('inn')
+  /* v1024: フロア→黒（0.5秒）→入口が浮かぶ（0.5秒） */
+  const blk=document.createElement('div');blk.style.cssText='position:fixed;inset:0;z-index:99990;background:#080915;opacity:0;transition:opacity .5s ease'
+  document.body.append(blk);requestAnimationFrame(()=>requestAnimationFrame(()=>{blk.style.opacity=1}))
+  let went=false
+  const go=skip=>{if(went)return;went=true;clearTimeout(tm);blk.remove();if(INN!==session||G!==run||mode!=='inn')return;enter();if(skip){document.querySelector('.innFilm')?.click()}}
+  const tm=setTimeout(()=>go(false),520)
+  /* タップで演出を飛ばす（ユーザーの指示） */
+  blk.addEventListener('click',e=>{e.stopPropagation();go(true)})
+  function enter(){
   ui('<div data-inn=1 class="innFilm"></div>')
   const host=document.querySelector('.innFilm')
   function finish(canvas){
@@ -191,6 +200,7 @@ window.Refuge=(()=>{
    try{SE.heal()}catch{}
   }
   if(!scene(host,true,finish))finish()
+  }
  }
  return {scene,stay,gains}
 })()

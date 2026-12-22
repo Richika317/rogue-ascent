@@ -124,7 +124,7 @@ body>.catTitle{position:fixed}
 .gaugeBreak i:nth-child(even){clip-path:polygon(16% 0,100% 12%,100% 100%,0 100%)}
 .innFilm,.refuge{position:fixed;inset:0;width:100%;height:100%}
 .innFilm{z-index:50;background:#080915;cursor:pointer}
-.refuge{pointer-events:none;animation:refugeIn .38s ease-out}
+.refuge{pointer-events:none;animation:refugeIn .5s ease-out}
 .innDawn,.prayerGift{isolation:isolate}
 .innDawn>.refuge{position:absolute;z-index:-1;animation:none;filter:brightness(.59)}
 #pry.prayerGift{background:radial-gradient(ellipse,#0a142850,#060919b8),url(../images/bg/pray.jpg?v=1024) 50% 50%/cover}

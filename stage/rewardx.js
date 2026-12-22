@@ -94,7 +94,9 @@ const motes=(o,n,colors,dur=2.6)=>{const m=document.createElement('div');m.class
   e.style.cssText=`left:${5+Math.random()*90}%;--s:${s}px;--c:${colors[i%colors.length]};--d:${dur*.6+Math.random()*dur*.7}s;--dl:${Math.random()*1.1}s;--x:${(Math.random()-.5)*12}vw`;m.append(e)}
  o.append(m);return m};
 const glow=(o,c)=>{const g=document.createElement('div');g.className='mfGlow';g.style.setProperty('--g',c);o.append(g)};
-const count=(el,a,b,ms,fmt)=>{const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/ms),e=1-Math.pow(1-k,3);el.innerHTML=fmt(Math.round(a+(b-a)*e));if(k<1&&el.isConnected)requestAnimationFrame(f)};requestAnimationFrame(f)};
+const count=(el,a,b,ms,fmt)=>{const t0=performance.now();const f=t=>{const k=el.__fin?1:Math.min(1,(t-t0)/ms),e=1-Math.pow(1-k,3);el.innerHTML=fmt(Math.round(a+(b-a)*e));if(k<1&&el.isConnected)requestAnimationFrame(f)};requestAnimationFrame(f)};
+/* タップで演出を最後まで飛ばす（ユーザーの指示）：ゲージは満タン、数字は最後の値、金貨・光の粒は消す */
+const skipOn=o=>{const sk=e=>{if(e.target.closest&&e.target.closest('button'))return;o.querySelectorAll('.mfHeal .bar i').forEach(i=>{i.style.transition='none';i.style.width='100%'});o.querySelectorAll('.mfHeal .n,.mfGold .gn').forEach(n=>n.__fin=1);o.querySelectorAll('.mfCoins,.mfMotes,.mfGlow').forEach(x=>x.remove());o.querySelectorAll('.mfHeal,.mfGold').forEach(x=>x.style.animation='none');o.removeEventListener('click',sk,true)};o.addEventListener('click',sk,true)};
 
 function heal(o,hp0,mp0,mh,mm){
  const box=o.firstElementChild;if(!box)return;
@@ -123,7 +125,7 @@ function wrapPray(){
   let hp0=0,mp0=0,mh=0,mm=0,g0=0;try{hp0=G.hp;mp0=G.mp;mh=maxHP();mm=maxMP();g0=G.gold}catch(e){}
   const r=o0.apply(this,arguments);
   try{const t=pre&&pre.t;if(t==0||t==1||t==2)o.classList.add('mfPry');
-   if(t==0)heal(o,hp0,mp0,mh,mm);else if(t==2)gold(o,G.gold-g0,g0)}catch(e){}
+   if(t==0)heal(o,hp0,mp0,mh,mm);else if(t==2)gold(o,G.gold-g0,g0);if(t==0||t==2)skipOn(o)}catch(e){}
   return r};
  f.__mf=1;window.prayResult=f;try{prayResult=f}catch(e){}
 }

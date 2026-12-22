@@ -327,8 +327,9 @@ test('Prayer and inn settle once on completion or skip',async({page})=>{
   await page.evaluate(skip=>{
    G.hp=maxHP()-24;G.mp=maxMP()-5;G.opts=[{k:'i'}]
    choose(0)
-   if(skip)document.querySelector('.innFilm').click()
   },skip)
+  // v1024: the inn fades to black for 0.5s before the film starts.
+  if(skip){await page.waitForSelector('.innFilm');await page.evaluate(()=>document.querySelector('.innFilm').click())}
   await expect(page.locator('.restGains strong')).toHaveText(['+24','+5'])
   expect(await page.evaluate(()=>innFull())).toBe(true)
   // Taps right after a skip are ignored on purpose (stage/comeback.js).
