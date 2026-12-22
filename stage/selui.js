@@ -39,6 +39,20 @@ function zoomClr(){
   b.style.backgroundPosition=(W/2-z.x*w)+'px '+(H/2-z.y*h)+'px';
  }catch(e){}
 }
+/* 下の「戻る」「キャラ紹介へ」をタイトルと同じ金の枠・宝石のボタンに（押したときの処理は変えない） */
+function dressNav(cols){
+ try{
+  const nav=cols.nextElementSibling;if(!nav||!nav.classList.contains('selnav'))return;
+  nav.classList.add('sbNav');
+  nav.querySelectorAll('button').forEach(b=>{
+   if(b.classList.contains('sbtn'))return;
+   const txt=b.textContent.trim();b.classList.add('sbtn');
+   b.dataset.sb=b.classList.contains('pri')?'go':'back';
+   b.innerHTML='<span class=sb-icon></span><span class=sb-label></span>';
+   b.querySelector('.sb-label').textContent=txt;
+  });
+ }catch(e){}
+}
 /* 縦画面：右の性能の枠は最初は下半分。上のボタンで上まで伸ばす／戻す（キャラを替えても状態は保つ） */
 let panelFull=false;
 function addFold(cols){
@@ -68,6 +82,7 @@ if(typeof selR==='function'){
      /* 近くのキャラの背景を先に読む */
      const ks=[...cols.querySelectorAll('.chbtn')].map(b=>(b.getAttribute('onclick')||'').match(/S\.ch='(\w+)'/)?.[1]).filter(Boolean);
      const i=ks.indexOf(S.ch);[ks[i-1],ks[i+1]].forEach(x=>{if(SEL[x])load('images/bg/sel_'+x+'.jpg'+V)});
+     dressNav(cols);
      alignNav();
      addFold(cols);
      /* 選んでいるキャラが見えるようにスクロール（一覧の位置は保つ） */
@@ -143,6 +158,27 @@ html:not(.vport) body #app .cols.csel>.pfold{display:none}
 .cols.csel .selbtns{flex-direction:row!important;align-items:center;flex-wrap:nowrap}
 .cols.csel .selbtns .selpas{width:auto!important}
 html.vport body[data-bg="csel"][data-selch="gard"]{background-position:26% top}
+.selnav.sbNav button.sbtn{
+ --sb-mid:#1b344c;--sb-low:#101b2a;--sb-edge:#caa367;--sb-stone:#77afd4;--sb-mark:"↩";
+ position:relative;isolation:isolate;display:inline-grid!important;grid-template-columns:30px minmax(0,1fr) 12px;align-items:center;gap:8px;
+ box-sizing:border-box;padding:6px 12px!important;color:#fff0cb!important;font-weight:700!important;letter-spacing:.06em;line-height:1.2;
+ border:1px solid var(--sb-edge)!important;border-radius:7px!important;
+ background:linear-gradient(180deg,#ffffff12 0%,transparent 49%,#00000019 50%,#00000026 100%),linear-gradient(100deg,var(--sb-low),var(--sb-mid) 50%,var(--sb-low))!important;
+ box-shadow:0 3px 8px #000a,inset 0 0 0 2px #10121cc9,inset 0 1px 3px #fff2c8,inset 0 -3px 7px #0009!important;
+ text-shadow:0 1px 3px #000c;transition:filter .15s,box-shadow .15s;font-family:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif}
+.selnav.sbNav button.sbtn::before{content:"";position:absolute;z-index:-1;inset:4px;pointer-events:none;border:1px solid #cba66b62;border-radius:4px;
+ background:linear-gradient(135deg,#fff1bc 0 2px,transparent 2px) left top/9px 9px no-repeat,linear-gradient(225deg,#fff1bc 0 2px,transparent 2px) right top/9px 9px no-repeat,
+ linear-gradient(45deg,#b98749 0 2px,transparent 2px) left bottom/9px 9px no-repeat,linear-gradient(315deg,#b98749 0 2px,transparent 2px) right bottom/9px 9px no-repeat}
+.selnav.sbNav button.sbtn::after{content:"";width:7px;height:7px;justify-self:center;transform:rotate(45deg);border:1px solid #f6d79d;
+ background:linear-gradient(135deg,#fdf4ce,var(--sb-stone) 53%,#533a29);box-shadow:0 0 5px #f9d99850;pointer-events:none}
+.selnav.sbNav .sb-icon{display:grid;place-items:center;justify-self:center;width:28px;height:28px;box-sizing:border-box;border:1px solid #e7c992;border-radius:50%;color:#ffe2a5;
+ background:radial-gradient(ellipse at 43% 24%,#ffffff21,transparent 55%),linear-gradient(160deg,#122137,#090f1b);box-shadow:0 1px 4px #000b,inset 0 0 0 2px #0006,inset 0 0 7px var(--sb-stone);pointer-events:none}
+.selnav.sbNav .sb-icon::before{content:var(--sb-mark);font-family:"Noto Sans Symbols 2","Segoe UI Symbol",serif;font-size:17px;line-height:1;text-shadow:0 1px 2px #000,0 0 5px #f5c8656b}
+.selnav.sbNav .sb-label{display:block;min-width:0;text-align:center;white-space:nowrap;pointer-events:none}
+.selnav.sbNav button.sbtn[data-sb=go]{--sb-mark:"➤";--sb-mid:#813b36;--sb-low:#391c26;--sb-edge:#e4b974;--sb-stone:#df7f55;border-width:2px!important;
+ box-shadow:0 4px 12px #0009,inset 0 0 0 2px #20151ac2,inset 0 1px 4px #ffe9b9,0 0 12px #e9bf7540!important}
+.selnav.sbNav button.sbtn:not(:disabled):hover{filter:brightness(1.18)}
+.selnav.sbNav button.sbtn:active{filter:brightness(.92);transform:translateY(1px)}
 #skv .skopts button.on{position:relative;border-color:#ffe08a!important;box-shadow:0 0 0 2px #ffe08a,0 0 12px 4px rgba(255,214,110,.85),inset 0 0 10px rgba(255,214,110,.35)!important;animation:skGlow 1.6s ease-in-out infinite}
 @keyframes skGlow{0%,100%{box-shadow:0 0 0 2px #ffe08a,0 0 10px 3px rgba(255,214,110,.6),inset 0 0 8px rgba(255,214,110,.25)}50%{box-shadow:0 0 0 2px #fff2bf,0 0 20px 7px rgba(255,214,110,.95),inset 0 0 12px rgba(255,214,110,.4)}}
 body[data-bg="clrart"]{background:var(--clrbg,none) left top/cover no-repeat fixed,#0d1320}
