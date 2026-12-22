@@ -440,3 +440,6 @@ html.vport.vwide .ttl .ttlw button.tm-btn .tm-icon{width:23px;height:23px}
 #mfFilm .endWhite{position:absolute;inset:0;background:#fff;animation:mfEndW .5s ease-out both;pointer-events:none}
 @keyframes mfEndW{from{opacity:0}to{opacity:1}}
 #mfFilm .endLogo{position:absolute;left:50%;top:50%;width:min(78%,calc(82vh*3));height:auto;margin:0;translate:-50% -50%;opacity:0;transform-origin:center;pointer-events:none;filter:drop-shadow(0 4px 14px #0004)}
+/* v1024: ゲーム全体の文字を Zen Antique に（ユーザーの指示）。fonts/ZenAntique.woff はゲームで使う字と第1水準の漢字だけに絞ったもの（SIL OFL 1.1、fonts/ZenAntique-OFL.txt） */
+@font-face{font-family:"Zen Antique";src:url(../fonts/ZenAntique.woff?v=1024) format("woff");font-display:swap}
+html body,html body *:not(.gi){font-family:"Zen Antique","Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif!important}
