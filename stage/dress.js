@@ -52,6 +52,17 @@ ready(()=>{
   (({en:[['rec','📊 Records'],['ttl','🏅 Titles']],zh:[['rec','📊 记录'],['ttl','🏅 称号']],ko:[['rec','📊 기록'],['ttl','🏅 칭호']]})[document.documentElement.lang]||[['rec','📊 記録'],['ttl','🏅 称号']]).forEach(([t,l])=>{const b=document.createElement('button');b.type='button';b.dataset.t=t;b.textContent=l;b.onclick=()=>{const y=w.scrollTop;set(t);w.scrollTop=t===w.__lt?y:0;w.__lt=t};tb.append(b)});
   tp.before(tb);set(window.__stvTab||'rec');w.__lt=window.__stvTab||'rec';window.Stage?.translate?.(tb);
   const pre=arguments[arguments.length-1];if(pre&&pre.y)w.scrollTop=pre.y},()=>{const o=document.querySelector('#stv .stvX');return o?{y:o.scrollTop}:null});
+
+ /* 設定：上の「戦闘・操作・画面・音声・その他」をタブにして、選んだ欄だけを出す */
+ const setTab=()=>{const o=document.getElementById('st');if(!o)return;const nav=o.querySelector(':scope>nav'),secs=[...o.querySelectorAll(':scope>section')];if(!nav||!secs.length)return;
+  o.classList.add('mfSet');nav.classList.add('mfTabs','stTabs');secs.forEach(x=>x.classList.add('mfSec'));
+  const bs=[...nav.querySelectorAll('button')];let i=Math.min(window.__setTab||0,secs.length-1);
+  const show=k=>{window.__setTab=k;secs.forEach((x,j)=>x.classList.toggle('mfOff',j!==k));bs.forEach((b,j)=>b.classList.toggle('on',j===k))};
+  bs.forEach((b,j)=>b.onclick=()=>{show(j);o.scrollTop=0});show(i);
+  const x=o.querySelector('.stTop>button');x&&x.classList.add('stX')};
+ wrap('settings',(a,pre)=>{setTab();const o=document.getElementById('st');if(o&&pre&&pre.y)o.scrollTop=pre.y},()=>{const o=document.getElementById('st');return o?{y:o.scrollTop}:null});
+ /* ステータス確認 */
+ wrap('menu',()=>{const o=document.getElementById('mn');if(!o)return;o.classList.add('mfMenu2')});
  /* 奇跡の石ショップ */
  wrap('stoneShop',()=>{const sc=document.getElementById('ssc');if(!sc)return;const app=sc.parentElement,head=app.querySelector(':scope>div:first-child');
   app.classList.add('ssApp');if(head){head.classList.add('ssHead');dress(head.querySelector('button'),'back')}
@@ -185,6 +196,38 @@ html body .row.fbar h2.k::after{background:linear-gradient(270deg,transparent,#e
 }
 .arena .hand .card2:not(.nomp):active,.shopwrap .shi .card2:active,.shopwrap .enhb:active .enhimg{scale:1.06}
 .shopwrap .shacc .opt:not(:disabled):active,html.vport .opts .fcard:active{scale:1.03}
+
+/* 設定 */
+#st.mfSet{background:radial-gradient(ellipse 70% 40% at 50% 0%,#caa36722,transparent 70%),linear-gradient(170deg,rgba(14,24,40,.98),rgba(7,11,20,.98))!important}
+#st.mfSet .stTop h2{font-family:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;color:#ffe2a5!important;letter-spacing:.08em;text-shadow:0 2px 8px #000}
+#st.mfSet .stTabs{position:sticky;top:0;z-index:3;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:6px 0;background:linear-gradient(rgba(10,16,28,.96),rgba(10,16,28,.85))}
+#st.mfSet .stTabs>button{flex:1 1 0;min-width:4.5em;max-width:9em;padding:6px 10px!important;font-size:15px}
+#st.mfSet .mfSec{border:1px solid ${GOLD}!important;border-radius:10px!important;background:${CORNER},linear-gradient(160deg,rgba(18,30,48,.92),rgba(9,14,26,.92))!important;box-shadow:0 4px 12px #0009,inset 0 0 0 2px #10121cc9,inset 0 0 0 3px #cba66b44!important;padding:10px 14px!important}
+#st.mfSet .mfSec.mfOff{display:none!important}
+#st.mfSet .mfSec>h3{display:flex;align-items:center;gap:8px;margin:0 0 8px!important;padding-bottom:5px;border-bottom:1px solid #caa36766;font-family:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;color:#ffe2a5!important;letter-spacing:.06em}
+#st.mfSet .mfSec>h3::before{content:"";flex:none;width:7px;height:7px;transform:rotate(45deg);border:1px solid #f6d79d;background:linear-gradient(135deg,#fdf4ce,#df7f55 53%,#533a29)}
+#st.mfSet .mfSec button:not(.stX){border:1px solid #9c7c4e!important;border-radius:7px!important;color:#fff0cb!important;background:${NAVY}!important;box-shadow:0 2px 5px #0008,inset 0 1px 2px #fff2c855!important}
+#st.mfSet .mfSec button:not(.stX):hover{filter:brightness(1.15)}
+#st.mfSet .mfSec label,#st.mfSet .mfSec .mfMenu{border-color:#6f5a3a!important}
+#st.mfSet .mfSec select,#st.mfSet .mfSec input[type=text]{border:1px solid #9c7c4e!important;background:rgba(6,10,20,.8)!important;color:#fff0cb!important;border-radius:6px}
+#st.mfSet .mfSec input[type=checkbox],#st.mfSet .mfSec input[type=range]{accent-color:#e0b85f}
+#st.mfSet .stcl{border:2px solid #e4b974!important;border-radius:9px!important;color:#fff4d6!important;background:linear-gradient(180deg,#ffffff14 0%,transparent 49%,#00000019 50%,#00000026 100%),linear-gradient(100deg,#391c26,#813b36 50%,#391c26)!important;box-shadow:0 4px 12px #0009,inset 0 1px 4px #ffe9b9!important;font-family:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif}
+#st.mfSet .stX{border:1px solid ${GOLD}!important;border-radius:999px!important;background:${NAVY}!important;color:#fff0cb!important}
+/* ステータス確認 */
+html body #mn.mfMenu2 .panel.mni,html body #mn.mfMenu2 .invb{border:1px solid ${GOLD}!important;border-image:none!important;border-radius:10px!important;background:${CORNER},linear-gradient(160deg,rgba(18,30,48,.93),rgba(9,14,26,.93))!important;box-shadow:0 5px 14px #000a,inset 0 0 0 2px #10121cc9,inset 0 0 0 3px #cba66b44!important}
+html body #mn.mfMenu2 .invb .invp{border:1px solid #6f5a3a!important;border-image:none!important;border-radius:8px!important;background:rgba(6,10,20,.55)!important;box-shadow:none!important}
+#mn.mfMenu2 .mni b{font-family:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif}
+#mn.mfMenu2 .mntop button,#mn.mfMenu2 .mni button,#mn.mfMenu2 button[onclick="pasView()"],#mn.mfMenu2 [data-rt]{border:1px solid ${GOLD}!important;border-radius:7px!important;color:#fff0cb!important;background:${CORNER},${NAVY}!important;box-shadow:0 3px 8px #000a,inset 0 0 0 2px #10121cc9,inset 0 1px 3px #fff2c8aa!important;text-shadow:0 1px 3px #000c;font-family:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;font-weight:700}
+#mn.mfMenu2 [data-rt].on{border-color:#f0cf86!important;background:linear-gradient(100deg,#391c26,#813b36 50%,#391c26)!important}
+#mn.mfMenu2 button.mclose,#mn.mfMenu2 button.pri{border:2px solid #e4b974!important;border-radius:9px!important;color:#fff4d6!important;background:linear-gradient(180deg,#ffffff14 0%,transparent 49%,#00000019 50%,#00000026 100%),linear-gradient(100deg,#391c26,#813b36 50%,#391c26)!important;box-shadow:0 4px 12px #0009,inset 0 0 0 2px #20151ac2,inset 0 1px 4px #ffe9b9,0 0 12px #e9bf7540!important;font-family:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;text-shadow:0 1px 3px #000c}
+#mn.mfMenu2 button:hover{filter:brightness(1.15)}
+/* 敵一覧の左の一覧 */
+.mfEnemyList .elr{border-radius:7px;border:1px solid transparent;margin:1px 0;transition:background .12s}
+.mfEnemyList .elr:hover{background:rgba(202,163,103,.1)!important}
+.mfEnemyList .elr[style*="22324b"]{background:linear-gradient(100deg,rgba(57,28,38,.9),rgba(129,59,54,.75) 50%,rgba(57,28,38,.9))!important;border-color:#e4b974}
+.mfEnemyList .elr b{font-family:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif}
+.mfEnemyList .elr>b{color:#ffe2a5;font-size:.92em;white-space:nowrap}
+#app>.mfTabs>button{padding:3px 10px!important}
 `;
 document.head.append(css);
 })();
