@@ -39,6 +39,20 @@ function zoomClr(){
   b.style.backgroundPosition=(W/2-z.x*w)+'px '+(H/2-z.y*h)+'px';
  }catch(e){}
 }
+/* 縦画面：右の性能の枠は最初は下半分。上のボタンで上まで伸ばす／戻す（キャラを替えても状態は保つ） */
+let panelFull=false;
+function addFold(cols){
+ try{
+  const panel=cols.querySelector(':scope>.panel');if(!panel)return;
+  cols.classList.toggle('pfull',panelFull);
+  if(cols.querySelector('.pfold'))return;
+  const b=document.createElement('button');b.type='button';b.className='pfold';
+  const lab=()=>{const l=document.documentElement.lang;const t={ja:['▲ 広げる','▼ 縮める'],zh:['▲ 展开','▼ 收起'],ko:['▲ 펼치기','▼ 접기']}[l]||['▲ Expand','▼ Collapse'];b.textContent=panelFull?t[1]:t[0]};
+  lab();
+  b.onclick=e=>{e.stopPropagation();panelFull=!panelFull;cols.classList.toggle('pfull',panelFull);lab()};
+  cols.append(b);
+ }catch(e){}
+}
 if(typeof selR==='function'){
  const orig=selR;
  selR=function(){
@@ -55,6 +69,7 @@ if(typeof selR==='function'){
      const ks=[...cols.querySelectorAll('.chbtn')].map(b=>(b.getAttribute('onclick')||'').match(/S\.ch='(\w+)'/)?.[1]).filter(Boolean);
      const i=ks.indexOf(S.ch);[ks[i-1],ks[i+1]].forEach(x=>{if(SEL[x])load('images/bg/sel_'+x+'.jpg'+V)});
      alignNav();
+     addFold(cols);
      /* 選んでいるキャラが見えるようにスクロール（一覧の位置は保つ） */
      const on=cols.querySelector('.chbtn.on'),list=cols.querySelector('.chlist');
      if(on&&list){const a=on.offsetTop-list.offsetTop,bt=a+on.offsetHeight;
@@ -119,6 +134,12 @@ html.vport .cols.csel .chbtn .chn{align-items:center;width:100%}
 html.vport .cols.csel .chbtn .chn b{font-size:clamp(9px,calc(2.5*var(--vw)),13px)!important;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 html.vport .cols.csel .chbtn .chn small{display:none!important}
 html.vport .cols.csel .chcat{writing-mode:horizontal-tb!important;border-top:none!important;border-left:3px solid #ffcf6b!important;min-width:0!important;margin:4px 0 0!important;padding:2px 4px!important;font-size:clamp(9px,calc(2.4*var(--vw)),12px)!important}
+html.vport body #app .cols.csel{position:relative}
+html.vport body #app .cols.csel>.panel{align-self:end;height:50%;min-height:0;transition:height .25s ease}
+html.vport body #app .cols.csel.pfull>.panel{height:calc(100% - 34px)}
+html.vport body #app .cols.csel>.pfold{position:absolute;right:calc(1.5*var(--vw));bottom:calc(50% + 2px);z-index:5;grid-column:2;min-height:0!important;padding:5px 14px!important;font-size:clamp(12px,calc(3.2*var(--vw)),16px)!important;font-weight:800;border-radius:10px 10px 0 0!important;border:1px solid #e8c27a!important;background:rgba(20,30,48,.85)!important;color:#ffe2a0!important;transition:bottom .25s ease}
+html.vport body #app .cols.csel.pfull>.pfold{bottom:calc(100% - 34px + 2px)}
+html:not(.vport) body #app .cols.csel>.pfold{display:none}
 #skv .skopts button.on{position:relative;border-color:#ffe08a!important;box-shadow:0 0 0 2px #ffe08a,0 0 12px 4px rgba(255,214,110,.85),inset 0 0 10px rgba(255,214,110,.35)!important;animation:skGlow 1.6s ease-in-out infinite}
 @keyframes skGlow{0%,100%{box-shadow:0 0 0 2px #ffe08a,0 0 10px 3px rgba(255,214,110,.6),inset 0 0 8px rgba(255,214,110,.25)}50%{box-shadow:0 0 0 2px #fff2bf,0 0 20px 7px rgba(255,214,110,.95),inset 0 0 12px rgba(255,214,110,.4)}}
 body[data-bg="clrart"]{background:var(--clrbg,none) left top/cover no-repeat fixed,#0d1320}

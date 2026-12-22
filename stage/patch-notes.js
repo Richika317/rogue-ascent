@@ -3,7 +3,7 @@ window.MFPatch=(()=>{
  const lang=['ja','en','zh','ko'].indexOf(document.documentElement.lang)
  if(lang<1)return ()=>null
  const updates=new Map()
- const rows=`1023|On wide screens, character heads are no longer cut off in the character select and clear screen art.|在宽屏上，角色选择与通关画面的插图不再切掉角色头部。|가로로 긴 화면에서 캐릭터 선택과 클리어 화면 일러스트의 머리가 잘리지 않게 했습니다.
+ const rows=`1023|On wide screens, character heads are no longer cut off in select and clear art. In portrait character select, the stats panel starts at half height and can be expanded.|宽屏下角色选择与通关插图不再切掉头部。竖屏角色选择的能力面板初始为下半部分，可展开。|가로로 긴 화면에서 선택·클리어 일러스트의 머리가 잘리지 않게 했습니다. 세로 화면 캐릭터 선택의 능력치 창은 처음에 아래 절반이며 펼칠 수 있습니다.
 1022|New clear screen art for Graziel. Portrait clear art is now centered on the character (Graziel, Gorainawo, Farisio, Noctilia).|格拉吉尔的通关画面换上新插图。竖屏通关插图改为以角色为中心（格拉吉尔、戈莱纳沃、法利西奥、诺克提莉亚）。|그라지엘 클리어 화면 일러스트 교체. 세로 화면 클리어 일러스트를 캐릭터 중심으로 조정(그라지엘, 고라이나워, 파리시오, 녹티리아).
 1021|New character select: each hero has their own background, with the list on the left and stats on the right. The equipped skin now glows, and the clear screen shows character art.|角色选择画面焕新：每位角色专属背景，左侧列表、右侧能力。所选皮肤边框发光，通关画面显示角色插图。|캐릭터 선택 화면 개편: 캐릭터별 배경, 왼쪽 목록과 오른쪽 능력치. 선택한 스킨 테두리가 빛나고 클리어 화면에 캐릭터 일러스트 표시.
 1020|Added intro movies for every character: tap twice to skip, then press Adventure to begin. The title movie can also be skipped with two taps and now plays with sound. Removed white gaps in hair art and fixed the settings close button.|新增全角色介绍影片：连点2次跳过，按“开始冒险”出发。标题影片也可连点2次跳过并默认有声。去除头发间残留的白色，修复设置的关闭按钮。|모든 캐릭터 소개 영상 추가: 두 번 탭하여 건너뛰고 '모험하기'로 시작. 타이틀 영상도 두 번 탭으로 건너뛰며 처음부터 소리가 납니다. 머리카락 사이 흰 부분 제거, 설정 닫기 버튼 수정.
