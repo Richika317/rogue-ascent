@@ -1,26 +1,25 @@
 /* v1024: フロアのカードを戦闘の手札と同じように裏（キャラの絵）から順に表へめくる。
-   めくるたびに紙をめくる音（ユーザーが選んだ案B：se_shf を0.22秒に切り、少しずつ高さを変える）。戦闘の手札でも同じ音を鳴らす（stage/hand.js） */
+   めくるたびに紙をめくる音（ユーザーが選んだ案B：se_shf の1回めくる所だけを切り出した se_flp、少しずつ高さを変える）。戦闘の手札でも同じ音を鳴らす（stage/hand.js） */
 (()=>{
 const RATE=[1.15,1.2,1.1,1.25,1.18];
 SE.flip=i=>{try{
- smp('shf');const b=SMP.shf;if(!b||mute||VOL.se<=0)return;
- const a=ac();if(!a)return;const s=a.createBufferSource(),g=a.createGain(),t=a.currentTime,v=VOL.se*SEM*.8;
- s.buffer=b;s.playbackRate.value=RATE[(i||0)%RATE.length];
- g.gain.setValueAtTime(v,t);g.gain.setValueAtTime(v,t+.14);g.gain.linearRampToValueAtTime(0,t+.2);
- s.connect(g);g.connect(seBus(a));s.start(t,0,.22);
+ smp('flp');const b=SMP.flp;if(!b||mute||VOL.se<=0)return;
+ const a=ac();if(!a)return;const s=a.createBufferSource(),g=a.createGain();
+ s.buffer=b;s.playbackRate.value=RATE[(i||0)%RATE.length];g.gain.value=VOL.se*SEM*.85;
+ s.connect(g);g.connect(seBus(a));s.start();
 }catch(e){}};
 /* 手札を押したとき＝めくる音のピッチを上げた音、捨てるカードを選んだとき＝下げた音（再生の速さ・長さは同じ、ユーザーの指示） */
-try{FA.selu='audio/se_selu.js';FA.seld='audio/se_seld.js'}catch(e){}
+try{FA.flp='audio/se_flp.js';FA.selu='audio/se_selu.js';FA.seld='audio/se_seld.js'}catch(e){}
 const one=(k,vol)=>{try{smp(k);const b=SMP[k];if(!b||mute||VOL.se<=0)return;const a=ac();if(!a)return;const s=a.createBufferSource(),g=a.createGain();s.buffer=b;g.gain.value=VOL.se*SEM*vol;s.connect(g);g.connect(seBus(a));s.start()}catch(e){}};
 SE.pick=()=>one('selu',.85);SE.toss=()=>one('seld',.85);
-const warm=()=>{try{smp('shf');smp('selu');smp('seld')}catch(e){}};document.addEventListener('pointerdown',warm,{once:true,capture:true});
+const warm=()=>{try{smp('flp');smp('selu');smp('seld')}catch(e){}};document.addEventListener('pointerdown',warm,{once:true,capture:true});
 const seen=new WeakSet();
 function flip(){
  try{
   if(!window.Stage?.enabled()||window.__fsim||!G||!G.opts||seen.has(G.opts))return;
   seen.add(G.opts);
   const cards=[...document.querySelectorAll('.opts .fcard')];if(!cards.length)return;
-  try{smp('shf')}catch(e){}
+  try{smp('flp')}catch(e){}
   const hero=CH[G.ch],src='images/chars/'+(hero.bu||hero.st)+'.png';
   const layer=document.createElement('div');layer.className='handFlight';layer.inert=true;
   const lead=120,stagger=150,half=120;
