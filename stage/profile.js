@@ -71,7 +71,7 @@ window.MFProfile=(()=>{
  ['A capricious vampire searching for delicious blood.','寻找美味血液的任性吸血鬼。','맛있는 피를 찾아다니는 변덕스러운 흡혈귀.'],
  ['Drain cards heal ×4, including shield damage, with CT −0.8s. Physical attacks absorb 25% of damage.','吸血卡恢复量×4，盾牌吸收的伤害也计算，CT−0.8秒。物理攻击吸收伤害的25%。','흡혈 카드 회복 ×4, 보호막 피해 포함, CT−0.8초. 물리 공격 피해의 25% 흡수.'],
  ['Absorption can overheal by up to max HP, and restores MP equal to 25% of absorbed HP. Magic damage ×1.2; freeze chance ×1.5 against bosses and uniques.','吸血溢出量上限为最大HP，恢复吸收HP的25%为MP。魔法伤害×1.2，首领和独特敌人的冰结概率×1.5。','흡혈 초과 회복 상한은 최대 HP와 동일하며, 흡수 HP의 25%만큼 MP 회복. 마법 피해 ×1.2, 보스·유니크 빙결 확률 ×1.5.'],
- ['Initial HP 40, MP 60. Level up: HP +2, MP +6.','初始HP 40、MP 60。升级HP+2、MP+6。','초기 HP 40, MP 60. 레벨 업 HP +2, MP +6.']
+ ['Initial HP 40, MP 60. Level up: HP +4, MP +6.','初始HP 40、MP 60。升级HP+4、MP+6。','초기 HP 40, MP 60. 레벨 업 HP +4, MP +6.']
  ],
  gori:[
  ['Every fifth turn','每五回合爆发','5턴마다 폭발'],
