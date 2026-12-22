@@ -8,8 +8,9 @@ const NAVY=`linear-gradient(180deg,#ffffff12 0%,transparent 49%,#00000019 50%,#0
 const dress=window.mfDress=(b,kind,mark)=>{if(!b||b.classList.contains('sbtn'))return b;const raw=b.textContent.trim(),txt=raw.replace(/^[^\p{L}\p{N}]+/u,'')||raw;
  b.parentElement&&b.parentElement.classList.add('mfx');b.classList.add('sbtn');b.dataset.sb=kind||'back';if(mark)b.style.setProperty('--sb-mark',JSON.stringify(mark));
  b.innerHTML='<span class=sb-icon></span><span class=sb-label></span>';b.querySelector('.sb-label').textContent=txt;return b};
-const wrap=(name,after)=>{const f=window[name];if(typeof f!=='function'||f.__mfd)return false;const g=function(){const r=f.apply(this,arguments);try{after.apply(this,arguments)}catch(e){}return r};g.__mfd=1;window[name]=g;try{eval(name+'=g')}catch(e){}return true};
-const ready=fn=>document.readyState==='loading'?document.addEventListener('DOMContentLoaded',fn):fn();
+const wrap=(name,after,before)=>{const f=window[name];if(typeof f!=='function'||f.__mfd)return false;const g=function(){let pre;try{pre=before&&before.apply(this,arguments)}catch(e){}const r=f.apply(this,arguments);try{after.apply(this,[...arguments,pre])}catch(e){}return r};g.__mfd=1;window[name]=g;try{eval(name+'=g')}catch(e){}return true};
+/* ほかの stage/*.js の包みより外側で動くよう、すべての defer の後（DOMContentLoaded）に包む */
+const ready=fn=>document.readyState==='complete'?fn():document.addEventListener('DOMContentLoaded',fn);
 ready(()=>{
 
  /* みんなの履歴 */
@@ -36,6 +37,19 @@ ready(()=>{
   if(CHS.includes(ch)){document.body.dataset.bg='mfres';document.body.style.setProperty('--mfresbg',`url(images/bg/sel_${ch}.jpg?v=1021)`);try{AR_BG()}catch(e){}}};
  wrap('lose',()=>resDress(typeof G!=='undefined'&&G?G.ch:'','lose'));
  wrap('histDtX',x=>resDress(x&&x.ch,x&&x.win?'win':'lose'));
+
+ /* プレイ記録：上に「記録」「称号」の切り替え。描き直しても選んだほうと位置を保つ */
+ wrap('statView',()=>{const w=document.querySelector('#stv .panel.win')||document.querySelector('.panel.win.stvWide');if(!w)return;
+  w.classList.add('stvX');dress(w.querySelector('.stvBk button'),'back');
+  w.querySelectorAll(':scope>.panel,:scope .panel').forEach(e=>e.classList.add('mfPanel'));
+  const tp=w.querySelector(':scope>.ttlP');if(!tp)return;
+  const kids=[...w.children].filter(e=>!e.classList.contains('stvBk')&&e.tagName!=='H2'&&e!==w.children[2]&&e!==tp);
+  kids.forEach(e=>e.classList.add('stvRec'));
+  const tb=document.createElement('div');tb.className='mfTabs stvTabs';
+  const set=t=>{window.__stvTab=t;w.dataset.tab=t;tb.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===t))};
+  [['rec','📊 記録'],['ttl','🏅 称号']].forEach(([t,l])=>{const b=document.createElement('button');b.type='button';b.dataset.t=t;b.textContent=l;b.onclick=()=>{const y=w.scrollTop;set(t);w.scrollTop=t===w.__lt?y:0;w.__lt=t};tb.append(b)});
+  tp.before(tb);set(window.__stvTab||'rec');w.__lt=window.__stvTab||'rec';window.Stage?.translate?.(tb);
+  const pre=arguments[arguments.length-1];if(pre&&pre.y)w.scrollTop=pre.y},()=>{const o=document.querySelector('#stv .stvX');return o?{y:o.scrollTop}:null});
  /* 奇跡の石ショップ */
  wrap('stoneShop',()=>{const sc=document.getElementById('ssc');if(!sc)return;const app=sc.parentElement,head=app.querySelector(':scope>div:first-child');
   app.classList.add('ssApp');if(head){head.classList.add('ssHead');dress(head.querySelector('button'),'back')}
@@ -82,7 +96,7 @@ html.vport #ssc[data-tab=ac]{grid-template-columns:1fr!important}
 /* みんなの履歴 */
 .onlApp .onlHead h2{font-family:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;color:#ffe2a5!important;letter-spacing:.08em;text-shadow:0 2px 8px #000}
 .onlApp .onlHead button.sbtn{min-width:7.5em}
-html body #app .mfPanel{border:1px solid ${GOLD}!important;border-image:none!important;border-radius:10px!important;
+html body .mfPanel:not(.win):not(.mfz1):not(.mfz2):not(.mfz3):not(.mfz4){border:1px solid ${GOLD}!important;border-image:none!important;border-radius:10px!important;
  background:${CORNER},linear-gradient(160deg,rgba(16,27,42,.9),rgba(8,12,22,.9))!important;box-shadow:0 5px 14px #000a,inset 0 0 0 2px #10121cc9,inset 0 0 0 3px #cba66b44,inset 0 1px 3px #fff2c844!important}
 .mfPanel input,.mfPanel select{border:1px solid #9c7c4e!important;background:rgba(6,10,20,.8)!important;color:#fff0cb!important;border-radius:6px}
 .onlTabs>button.on{color:#fff4d6!important}
@@ -113,6 +127,21 @@ body[data-bg="mfres"]{background:linear-gradient(rgba(6,9,18,.78),rgba(6,9,18,.8
 .mfRes #rcms{word-break:keep-all;overflow-wrap:anywhere}
 .mfRes button.mfPill{border:1px solid #9c7c4e!important;border-radius:999px!important;background:rgba(6,10,20,.7)!important;color:#fff0cb!important;padding:5px 14px!important}
 .mfRes button.sbtn{min-height:40px}
+
+/* プレイ記録 */
+#stv .panel.win.stvX{border:1px solid #caa367!important;border-image:none!important;border-radius:12px!important;background:radial-gradient(ellipse 70% 40% at 50% 0%,#caa36722,transparent 70%),linear-gradient(170deg,rgba(14,24,40,.97),rgba(7,11,20,.97))!important;box-shadow:inset 0 0 0 2px #10121cc9,inset 0 0 0 3px #cba66b55!important}
+.stvX h2.k{font-family:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;color:#ffe2a5!important;letter-spacing:.08em;text-shadow:0 2px 8px #000}
+.stvX .stvTabs{display:flex;justify-content:center;gap:8px;margin:6px 0 8px;grid-column:1/-1}
+.stvX .stvTabs>button{min-width:8em;font-size:15px;padding:6px 18px!important}
+.stvX[data-tab=rec] .ttlP{display:none!important}
+.stvX[data-tab=ttl] .stvRec{display:none!important}
+.stvX .mfPanel h3.k{font-family:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;color:#ffe2a5!important}
+.stvX .stvBk button.sbtn{min-width:7em}
+html body .stvX .stvGrid{display:block!important;columns:4 250px;column-gap:10px}
+html body .stvX .stvGrid>.panel{break-inside:avoid;display:block!important;margin:0 0 10px!important;width:auto!important}
+html.vport body .stvX .stvGrid{columns:2 150px}
+html body .stvX .mfPanel:not(.win):not(.mfz1):not(.mfz2):not(.mfz3):not(.mfz4){border:1px solid #caa367!important;border-image:none!important;border-radius:10px!important;background:linear-gradient(160deg,rgba(16,27,42,.92),rgba(8,12,22,.92))!important;box-shadow:0 4px 12px #0009,inset 0 0 0 2px #10121cc9,inset 0 0 0 3px #cba66b44!important}
+
 `;
 document.head.append(css);
 })();
