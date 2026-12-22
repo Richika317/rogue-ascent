@@ -2,10 +2,10 @@
    めくるたびに紙をめくる音（ユーザーが選んだ案B：se_shf の1回めくる所だけを切り出した se_flp、少しずつ高さを変える）。戦闘の手札でも同じ音を鳴らす（stage/hand.js） */
 (()=>{
 const RATE=[1.15,1.2,1.1,1.25,1.18];
-SE.flip=i=>{try{
+SE.flip=i=>{try{if(SV.cds===0)return;
  smp('flp');const b=SMP.flp;if(!b||mute||VOL.se<=0)return;
  const a=ac();if(!a)return;const s=a.createBufferSource(),g=a.createGain();
- s.buffer=b;s.playbackRate.value=RATE[(i||0)%RATE.length];g.gain.value=VOL.se*SEM*.85;
+ s.buffer=b;s.playbackRate.value=RATE[(i||0)%RATE.length];g.gain.value=VOL.se*SEM*.425;/* 半分に（ユーザーの指示） */
  s.connect(g);g.connect(seBus(a));s.start();
 }catch(e){}};
 /* 手札を押したとき＝めくる音のピッチを上げた音、捨てるカードを選んだとき＝下げた音（再生の速さ・長さは同じ、ユーザーの指示） */
@@ -14,7 +14,7 @@ const one=(k,vol)=>{try{smp(k);const b=SMP[k];if(!b||mute||VOL.se<=0)return;cons
 SE.pick=()=>one('selu',.85);SE.toss=()=>one('seld',.85);
 const warm=()=>{try{smp('bhov');smp('hov');smp('flp');smp('selu');smp('seld')}catch(e){}};document.addEventListener('pointerdown',warm,{once:true,capture:true});document.addEventListener('pointerover',warm,{once:true,capture:true});
 /* フロアのカード・戦闘の手札にマウスを乗せたとき「ト」と小さく鳴らす（ユーザーの指示。マウスだけ、同じカードの上では1回） */
-SE.hov=()=>one('hov',1);
+SE.hov=()=>SV.hvs===0||one('hov',1);
 let hovEl=null,hovT=0,hovLock=null;
 document.addEventListener('pointerdown',e=>{const c=e.target.closest&&e.target.closest('.opts .fcard,.arena .hand .card2');if(c)hovLock=c.closest('.opts,.hand')},true);
 document.addEventListener('pointerover',e=>{
@@ -27,7 +27,7 @@ document.addEventListener('pointerover',e=>{
  const now=performance.now();if(now-hovT<45)return;hovT=now;SE.hov();
 },true);
 /* 普通のボタンにマウスを乗せたとき「チッ」（ユーザーの指示）。カードは上の「どっ」 */
-SE.bhov=()=>one('bhov',.9);
+SE.bhov=()=>SV.hvs===0||one('bhov',.9);
 let bEl=null,bT=0;
 document.addEventListener('pointerover',e=>{
  if(e.pointerType!=='mouse')return;
@@ -47,16 +47,17 @@ function flip(){
   try{smp('flp')}catch(e){}
   const hero=CH[G.ch],src='images/chars/'+(hero.bu||hero.st)+'.png';
   const layer=document.createElement('div');layer.className='handFlight';layer.inert=true;
+  /* 縦画面は横長の札なので上下に、横画面は左右に回す（ユーザーの指示） */const ax=document.documentElement.classList.contains('vport')?'rotateX':'rotateY';
   const lead=120,stagger=150,half=120;
   cards.forEach((card,i)=>{
    const r=card.getBoundingClientRect();if(!r.width)return;
    const turn=lead+i*stagger;
-   card.animate([{transform:'perspective(900px) rotateY(-90deg)',opacity:0},{opacity:1,offset:.08},{transform:'perspective(900px) rotateY(0deg)',opacity:1}],{delay:turn+half,duration:half,easing:'ease-out',fill:'backwards'});
+   card.animate([{transform:`perspective(900px) ${ax}(-90deg)`,opacity:0},{opacity:1,offset:.08},{transform:`perspective(900px) ${ax}(0deg)`,opacity:1}],{delay:turn+half,duration:half,easing:'ease-out',fill:'backwards'});
    const back=document.createElement('div');back.className='portraitBack';
    back.style.cssText='left:'+r.left+'px;top:'+r.top+'px;width:'+r.width+'px;height:'+r.height+'px';
    const pic=new Image();pic.src=src;pic.alt='';const nm=document.createElement('span');nm.textContent=Stage.t(hero.n);
    back.append(pic,nm);layer.append(back);
-   back.animate([{transform:'perspective(900px) rotateY(0deg)'},{transform:'perspective(900px) rotateY(90deg)',opacity:.8}],{delay:turn,duration:half,easing:'ease-in',fill:'both'}).onfinish=()=>{back.remove();if(!layer.childElementCount)layer.remove()};
+   back.animate([{transform:`perspective(900px) ${ax}(0deg)`},{transform:`perspective(900px) ${ax}(90deg)`,opacity:.8}],{delay:turn,duration:half,easing:'ease-in',fill:'both'}).onfinish=()=>{back.remove();if(!layer.childElementCount)layer.remove()};
    setTimeout(()=>{if(layer.isConnected||document.querySelector('.opts'))SE.flip(i)},turn);
   });
   if(layer.childElementCount)document.body.append(layer);

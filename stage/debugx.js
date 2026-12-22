@@ -20,7 +20,7 @@ const T={
  tut(){SV.tutDone=0;return'チュートリアルをまだ遊んでいない状態にしました'}
 }
 const ready=()=>{if(!G||G.sim||window.TUT){say('冒険中に使ってください');return false}return true}
-const leave=()=>{close();clearInterval(IV);if(B)B.over=1;B=null;document.getElementById('rw')?.remove();G.lock=0;G.pn=null;G.ppz=null;G.stay=0;G.adv=0;G.bw=0}
+const leave=()=>{close();clearInterval(IV);if(B)B.over=1;B=null;document.querySelectorAll('#rw,#sw,.dlgA').forEach(e=>e.remove());G.lock=0;G.pn=null;G.ppz=null;G.stay=0;G.adv=0;G.bw=0}
 const go=n=>{leave();G.floor=n;G.keep=0;setMode('field');floor()}
 const R1={
  jump(){go(num('dxF',1,100,1))},
@@ -33,7 +33,7 @@ const R1={
  foe1(){if(!B||B.over||!B.e)return say('戦闘中に使ってください');B.e.hp=1;close();say('敵のHPを1に')},
  room(k){leave();setMode('field');if(k=='i')G.hp=Math.min(G.hp,Math.ceil(maxHP()/2));G.opts=[{k,loc:LOCS[0]},{k:'x',loc:LOCS[0]},{k:'c',loc:LOCS[0]}];G.keep=1;floor();setTimeout(()=>choose(0),900)},
  foe(){const[t,a,b]=val('dxE').split(':');leave()
-  if(t=='b'){G.floor=(+a+1)*10;G.keep=0;G.opts=null;floor();return setTimeout(()=>fight(1),900)}
+  if(t=='b'){G.floor=(+a+1)*10;G.keep=0;G.opts=null;floor();return setTimeout(()=>{const i=(G.opts||[]).findIndex(x=>x.k=='b');i<0?fight(1):choose(i)},900)}
   if(t=='u'){const m=MINI[+a],bak=[...MINI];if(G.floor%10==0)G.floor--;G.loc=LOCS.find(l=>l.n==m[3])||LOCS[0];MINI.splice(0,MINI.length,m);try{fight(0,true)}finally{MINI.splice(0,MINI.length,...bak)}return}
   if(G.floor%10==0)G.floor--;const l=LOCS[+a];G.loc={...l,en:[l.en[+b]]};fight(0,false)},
  card(){const k=val('dxC'),e=num('dxCe',0,3,0);if(!CARDS[k])return;if(G.deck.length>=20)G.deck.shift();G.deck.push(e?k+'+'+e:k);redraw();say(CARDS[k].n+' をデッキに入れました')},

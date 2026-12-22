@@ -468,3 +468,12 @@ html[lang=en] #tdf b{font-size:min(calc(var(--df)*.6),15cqw)}
 /* 倒れた画面：誰の何で倒れたか */
 #dft{max-width:100%;box-sizing:border-box}#dft .dfk{margin-top:.5em;font-size:.72em;font-weight:700;letter-spacing:.03em;line-height:1.5;color:#ffd9a0}#dft .dfk span{display:inline-block}#dft .dkc{color:#ff6262}
 #dft .dkd{color:#ff9d7a}
+
+/* v1029 */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}/* iPhone が文字を勝手に大きくするのを止める */
+.cols.csel .scrollHint:after{display:none!important}/* キャラ選択の「1 / 13」と下矢印は出さない（ユーザーの指示） */
+html body #st.mfSet .mfSec #readSetting{padding:8px 10px!important}
+.selnm .nmrow{display:flex;align-items:center;gap:.45em;min-width:0}
+.selnm .nmrow>b{white-space:nowrap;flex:none}
+.selnm .sknm{font-size:12px;line-height:1.3;padding:1px 7px;border:1px solid #c58ad8;border-radius:999px;color:#f3dcff;background:#3a2148cc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;font-weight:400}
+html.vport .selnm .sknm{font-size:min(15px,6.5cqw)}

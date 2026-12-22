@@ -6,7 +6,8 @@ window.MFUI=(()=>{
  let shopView
  function resize(left,top,width,height){
   const o=find('#st')
-  if(o)Object.assign(o.style,{width:width+'px',height:height+'px',left:(left-STG.ox)/STG.sx+'px',top:(top-STG.oy)/STG.sy+'px',transformOrigin:'0 0',transform:'scale('+1/STG.sx+','+1/STG.sy+')'})
+  // 引き伸ばしOFFで余白があるときも、ゲームの画面の内側に合わせる（外側は切れて見えない）
+  if(o)Object.assign(o.style,{width:STG.w*STG.sx+'px',height:STG.h*STG.sy+'px',left:'0px',top:'0px',transformOrigin:'0 0',transform:'scale('+1/STG.sx+','+1/STG.sy+')'})
   const store=find('#app .shopwrap')
   if(store&&shopView&&G?.shop===shopView[0]&&store.classList.contains('v2')!==document.documentElement.classList.contains('vport')){
    renderStore(...shopView)
@@ -44,7 +45,7 @@ window.MFUI=(()=>{
   recover.textContent='↺ '+Stage.t('自動に戻す')
   recover.onclick=()=>AR_SET('auto')
   screen.append(get('#arsel').parentElement,recover,get('#readSetting'),get('#fsbtn'),get('#fsmsg'),fit,fit.nextElementSibling,get('#shkb'),get('#shlb'))
-  audio.append(get('#mt'),get('#sb').parentElement,se,se.nextElementSibling,extras.shift())
+  audio.append(get('#mt'),get('#sb').parentElement,se,se.nextElementSibling,extras.shift(),...['#cdsb','#hvsb'].map(q=>o.querySelector(q)).filter(Boolean))
   battle.append(get('#spdb'),get('#cutb'),prefs('quickDefeat'))
   input.append(prefs('confirmSwap'),vibrate,...['#tgb','#tgmsg'].map(q=>o.querySelector(q)).filter(Boolean))
   more.append(language,get('#nmv').parentElement,share,share.nextElementSibling,visuals,...extras)

@@ -5,13 +5,13 @@
 (()=>{
 const css=document.createElement('style');
 css.textContent=`
-#rw .panel.win{border:1px solid #caa367!important;border-image:none!important;border-radius:14px!important;
+:is(#rw .panel.win,#sw .panel.win,#app .panel.win:is(.eqwin,.dwin)){border:1px solid #caa367!important;border-image:none!important;border-radius:14px!important;
  background:radial-gradient(ellipse 70% 30% at 50% 0%,#caa36726,transparent 70%),linear-gradient(170deg,rgba(14,24,40,.96),rgba(7,11,20,.96))!important;
  box-shadow:0 10px 40px #000c,inset 0 0 0 2px #10121cc9,inset 0 0 0 3px #cba66b55!important;color:#f3ead6}
-#rw .panel.win>h2.k,#rw .panel.win h2.k{word-break:keep-all;display:flex;align-items:center;justify-content:center;gap:.6em;color:#ffe6a6!important;letter-spacing:.12em;text-shadow:0 2px 4px #000,0 0 14px #ffcf6a55;margin:.1em 0 .35em}
-#rw .panel.win h2.k::before,#rw .panel.win h2.k::after{content:"";flex:0 100 5em;min-width:.8em;height:1px;background:linear-gradient(90deg,transparent,#caa367)}
-#rw .panel.win h2.k::after{background:linear-gradient(90deg,#caa367,transparent)}
-#rw .panel.win h2.k small{font-size:.6em;color:#e9d7ae;letter-spacing:.05em}
+:is(#rw .panel.win,#sw .panel.win,#app .panel.win:is(.eqwin,.dwin))>h2.k,:is(#rw .panel.win,#sw .panel.win,#app .panel.win:is(.eqwin,.dwin)) h2.k{word-break:keep-all;display:flex;align-items:center;justify-content:center;gap:.6em;color:#ffe6a6!important;letter-spacing:.12em;text-shadow:0 2px 4px #000,0 0 14px #ffcf6a55;margin:.1em 0 .35em}
+:is(#rw .panel.win,#sw .panel.win,#app .panel.win:is(.eqwin,.dwin)) h2.k::before,:is(#rw .panel.win,#sw .panel.win,#app .panel.win:is(.eqwin,.dwin)) h2.k::after{content:"";flex:0 100 5em;min-width:.8em;height:1px;background:linear-gradient(90deg,transparent,#caa367)}
+:is(#rw .panel.win,#sw .panel.win,#app .panel.win:is(.eqwin,.dwin)) h2.k::after{background:linear-gradient(90deg,#caa367,transparent)}
+:is(#rw .panel.win,#sw .panel.win,#app .panel.win:is(.eqwin,.dwin)) h2.k small{font-size:.6em;color:#e9d7ae;letter-spacing:.05em}
 #rw .panel.win .panel{border:1px solid #9c7c4e!important;border-image:none!important;border-radius:12px!important;
  background:radial-gradient(ellipse 90% 40% at 50% 0%,#ffe4a01c,transparent 70%),linear-gradient(180deg,#16263c,#0c1626)!important;
  box-shadow:0 4px 12px #0009,inset 0 0 0 1px #10121c,inset 0 1px 0 #fff2c833!important;transition:translate .15s,box-shadow .15s}
@@ -22,14 +22,18 @@ css.textContent=`
 #rw .panel.win .panel>small:nth-of-type(1){color:#c9b48a!important}
 #rw .panel.win .panel>small:last-of-type{color:#e8e0cc}
 #rw .panel.win .panel>b,#rw .panel.win .panel>small,#rw .panel.win .panel>div:not(:first-child){word-break:auto-phrase;text-wrap:balance}
-#rw .panel.win button{border:1px solid #caa367!important;border-radius:8px!important;color:#fff0cb!important;font-weight:700;
+:is(#rw .panel.win,#sw .panel.win,#app .panel.win:is(.eqwin,.dwin)) button{border:1px solid #caa367!important;border-radius:8px!important;color:#fff0cb!important;font-weight:700;
  background:linear-gradient(180deg,#ffffff12 0%,transparent 49%,#00000019 50%,#00000026 100%),linear-gradient(100deg,#101b2a,#1b344c 50%,#101b2a)!important;
  box-shadow:0 3px 8px #000a,inset 0 0 0 2px #10121cc9,inset 0 1px 3px #fff2c8aa!important;text-shadow:0 1px 3px #000c}
-#rw .panel.win button.pri{background:linear-gradient(180deg,#ffffff1c 0%,transparent 49%,#00000022 50%,#00000030 100%),linear-gradient(100deg,#5a1414,#9a2a22 50%,#5a1414)!important;border-color:#f0c879!important}
-#rw .panel.win button:hover{filter:brightness(1.15)}
-#rw .panel.win button:active{filter:brightness(.9);translate:0 1px}
+:is(#rw .panel.win,#sw .panel.win,#app .panel.win:is(.eqwin,.dwin)) button.pri{background:linear-gradient(180deg,#ffffff1c 0%,transparent 49%,#00000022 50%,#00000030 100%),linear-gradient(100deg,#5a1414,#9a2a22 50%,#5a1414)!important;border-color:#f0c879!important}
+:is(#rw .panel.win,#sw .panel.win,#app .panel.win:is(.eqwin,.dwin)) button:hover{filter:brightness(1.15)}
+:is(#rw .panel.win,#sw .panel.win,#app .panel.win:is(.eqwin,.dwin)) button:active{filter:brightness(.9);translate:0 1px}
 #rw .panel.win>div[style*="rgba(0,0,0,.25)"]{border:1px solid #6f5a3a;background:rgba(6,10,20,.55)!important}
 /* 勝利・カード入手 */
+#sw .panel.win{padding:16px 18px 18px!important;box-sizing:border-box}
+#app .panel.win.eqwin{padding:12px 16px 14px!important;box-sizing:border-box}
+#app .panel.win.eqwin button.pri{font-weight:700}
+:is(#sw,.eqwin) button:disabled{opacity:.45;filter:grayscale(.6)}
 #rw .rwwin>p:not(.rwmsg){margin:.2em auto .5em;max-width:560px;padding:.55em .8em;border:1px solid #6f5a3a;border-radius:10px;background:rgba(6,10,20,.55);box-shadow:inset 0 0 0 1px #10121c}
 #rw .rwwin .rwmsg{color:#ffe2a5;letter-spacing:.04em;margin:.4em 0;word-break:keep-all;overflow-wrap:anywhere}
 #rw .rwwin .rwmsg::before,#rw .rwwin .rwmsg::after{content:"◆";color:#caa367;font-size:.6em;margin:0 .7em;vertical-align:.2em}

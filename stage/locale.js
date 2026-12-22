@@ -198,6 +198,15 @@ SE音量|Sound effects|音效|효과음
 カットイン：オフ|Cut-ins · Off|特写：关|컷인 · 꺼짐
 画面の揺れ：オン|Shake · On|震屏：开|화면 흔들림 · 켜짐
 画面の揺れ：オフ|Shake · Off|震屏：关|화면 흔들림 · 꺼짐
+水着|Swimsuit|泳装|수영복
+リアル調|Realistic|写实风|실사풍
+グリーン|Green|绿色|그린
+レッド|Red|红色|레드
+イエロー|Yellow|黄色|옐로
+カードを配る音：オン|Card dealing sound · On|发牌音效：开|카드 배분 소리 · 켜짐
+カードを配る音：オフ|Card dealing sound · Off|发牌音效：关|카드 배분 소리 · 꺼짐
+マウスを乗せたときの音：オン|Hover sound · On|悬停音效：开|마우스를 올릴 때 소리 · 켜짐
+マウスを乗せたときの音：オフ|Hover sound · Off|悬停音效：关|마우스를 올릴 때 소리 · 꺼짐
 連打の対策：オン|Tap guard · On|防连点：开|연타 방지 · 켜짐
 連打の対策：オフ|Tap guard · Off|防连点：关|연타 방지 · 꺼짐
 揺れの強さ：弱|Shake · Low|震动：弱|강도 · 약
@@ -468,6 +477,12 @@ v831より前の記録はありません|No records before v831.|没有v831之�
 まで攻略した|completed|已通过|돌파
 踏破！|Cleared!|通关！|클리어!
 タイトルに「模擬戦闘」と「みんなの履歴」が出るようになりました|Mock Battle and Community History are now on the title screen.|标题画面现在会显示“模拟战斗”和“大家的记录”。|이제 타이틀에 '모의 전투'와 '모두의 기록'이 나타납니다.
+今つけている2つと効果が重なるので、このままでは付けられません|This overlaps with both necklaces you are wearing, so it cannot be equipped now.|与已装备的两件效果重复，目前无法装备。|착용 중인 두 개와 효과가 겹쳐 지금은 장착할 수 없습니다.
+アイテムスロットには入れられます|You can put it in an item slot.|可以放入物品栏。|아이템 슬롯에는 넣을 수 있습니다.
+アイテムスロットの物と入れ替えられます|You can swap it with something in your item slots.|可以与物品栏中的物品交换。|아이템 슬롯의 물건과 바꿀 수 있습니다.
+所持スペシャルを強化する（効果+20%）|Upgrade a special card (+20% effect)|强化已有的特殊卡（效果+20%）|보유한 스페셜 카드 강화 (효과 +20%)
+所持スペシャルを強化する（効果+20%）（未所持）|Upgrade a special card (none owned)|强化已有的特殊卡（未持有）|보유한 스페셜 카드 강화 (미보유)
+新しいスペシャルをランダムで入手（全て入手済み）|Get a new special card (all owned)|随机获得新的特殊卡（已全部获得）|새 스페셜 카드 무작위 획득 (모두 보유)
 迷宮を踏破した！|Labyrinth cleared!|成功通关迷宫！|미궁 클리어!`
 
 window.stageText+='\n'+`累計人気|All-time likes|累计人气|누적 인기
