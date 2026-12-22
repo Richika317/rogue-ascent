@@ -189,9 +189,10 @@ test('Opening hands its final logo to the title before the name prompt',async({p
  })
  await page.goto('http://127.0.0.1:8077/?opening&lite',{waitUntil:'domcontentloaded'})
  await page.locator('#mfFilm video').dispatchEvent('ended')
- await expect(page.locator('.landingLogo')).toBeVisible({timeout:30000})
+ // v1024: the movie ends in white, the logo fades in and that same logo travels to the title
+ await expect(page.locator('#mfFilm .endLogo')).toBeVisible({timeout:30000})
  await expect(page.locator('#nmd')).toHaveCount(0)
- await expect(page.locator('#mfFilm')).toHaveCount(0)
+ await expect(page.locator('#mfFilm')).toHaveCount(0,{timeout:10000})
  await expect(page.locator('.ttl .tlogo')).toBeVisible()
 })
 
