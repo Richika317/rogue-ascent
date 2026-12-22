@@ -441,5 +441,16 @@ html.vport.vwide .ttl .ttlw button.tm-btn .tm-icon{width:23px;height:23px}
 @keyframes mfEndW{from{opacity:0}to{opacity:1}}
 #mfFilm .endLogo{position:absolute;left:50%;top:50%;width:min(78%,calc(82vh*3));height:auto;margin:0;translate:-50% -50%;opacity:0;transform-origin:center;pointer-events:none;filter:drop-shadow(0 4px 14px #0004)}
 /* v1024: ゲーム全体の文字を Zen Antique に（ユーザーの指示）。fonts/ZenAntique.woff はゲームで使う字と第1水準の漢字だけに絞ったもの（SIL OFL 1.1、fonts/ZenAntique-OFL.txt） */
-@font-face{font-family:"Zen Antique";src:url(../fonts/ZenAntique.woff?v=1024) format("woff");font-display:swap}
-html body,html body *:not(.gi){font-family:"Zen Antique","Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif!important}
+@font-face{font-family:"Zen Antique";src:url(../fonts/ZenAntique.woff?v=1024) format("woff");font-display:swap;unicode-range:U+0-24,U+26-2A,U+3B-D6,U+D8-2211,U+2213-10FFFF}
+/* v1025: 数字（0〜9 と % + - . , / : ×）は、ゲーム全体で前のゴシック体に（ユーザーの指示）。Zen Antique の範囲から外し、次に来る明朝も漢字・かなだけに絞ると、数字だけ Hiragino Sans 以下になる */
+@font-face{font-family:"MF Mincho";src:local("Noto Serif JP"),local("HiraMinProN-W3"),local("Hiragino Mincho ProN"),local("YuMincho-Regular"),local("Yu Mincho");unicode-range:U+2E80-FFFF}
+html body,html body *:not(.gi){font-family:"Zen Antique","MF Mincho","Hiragino Sans","Noto Sans JP",system-ui,sans-serif!important}
+
+/* 模擬戦闘・みんなの履歴がまだ出ていないとき（ボタンが2つ）も、石のボタンが「冒険に出る」に重ならない位置に */
+html:not(.vport) .ttl .ttlw:not(:has([data-title-action=practice])){min-width:min(94%,calc(3*min(260px,44*var(--vw)) + 24px))}
+/* 石のボタン：石と数を横に並べ、「ショップ」の字が丸の下で切れないように */
+html .ttl .ttlw .stonebtn .sbr{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:center;gap:3px}
+html .ttl .ttlw .stonebtn .sbr .gem{margin:0!important}
+html .ttl .ttlw .stonebtn .sbr{scale:.86}
+/* v1025: 文字が太くて読みにくい（ユーザーの指摘）。Zen Antique の太さは1つだけなので、ブラウザが作る「にせの太字」をやめて本来の細さで出す */
+html body,html body *{font-synthesis:none!important;font-synthesis-weight:none!important}

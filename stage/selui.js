@@ -131,6 +131,7 @@ function dressClr(t){
  if(h){h.classList.add('clrH');card.append(h)}
  if(sub){sub.classList.add('clrSub');card.append(sub)}
  if(gems.length){const g=document.createElement('div');g.className='clrGems';gems.forEach(p=>g.append(p));card.append(g)}
+ const nw=t.querySelector('.clrNew');if(nw)card.append(nw);
  const rc=t.querySelector('.rcmclr');if(rc)card.append(rc);
  t.prepend(card);
  const dress=(b,k)=>{if(!b||b.classList.contains('sbtn'))return;const txt=b.textContent.trim().replace(/^[^\p{L}\p{N}]+/u,'')||b.textContent.trim();
@@ -283,6 +284,7 @@ html body #app .ttl.clrArt .rcm.rcmclr{width:100%!important;margin:4px 0 0!impor
 .ttl.clrArt>button.sbtn{width:min(100%,460px)!important;margin-top:8px}
 :is(.selnav.sbNav,.ttl.clrArt,.mfx) button.sbtn[data-sb=post]{--sb-mark:"✦";width:100%!important;flex:1 1 100%!important;--sb-stone:#d8b36a;min-height:40px}
 .ttl.clrArt button.sbtn[data-sb=go]{--sb-mark:"⌂"}
+html body .ttl.clrArt .clrNew{margin:2px 0;color:#ffe2a0;font-size:14px;line-height:1.6;word-break:keep-all;word-break:auto-phrase}
 html.vport .ttl.clrArt .clrCard{padding:12px 12px 10px}
 html:not(.vport) .ttl.clrArt>.clrCard,html:not(.vport) .ttl.clrArt>button.sbtn{align-self:flex-end;margin-right:max(0px,calc((100% - 460px)*.22))!important}
 

@@ -80,7 +80,7 @@ for(const [label,viewport] of [['desktop',desktop],['portrait',portrait]]){
    console.log('OLD '+label+' '+JSON.stringify(before.data))
   }
   const after=await resume(browser,viewport,saved.raw)
-  expect(after.data.version).toBe('v1010');expect(after.data.hp).toBe(60);expect(after.data.max).toBe(40);expect(after.data.shown).toContain('(+20)');expect(after.data.floor).toBe(saved.floor);expect(after.errors).toEqual([])
+  expect(Number(after.data.version.slice(1))).toBeGreaterThanOrEqual(1010);expect(after.data.hp).toBe(60);expect(after.data.max).toBe(40);expect(after.data.shown).toContain('(+20)');expect(after.data.floor).toBe(saved.floor);expect(after.errors).toEqual([])
   console.log('FIXED '+label+' '+JSON.stringify(after.data))
   const afterFile=await shot(after.page,label+'-after')
   // Finish the resumed battle using a normal attack and the real victory/reward path.

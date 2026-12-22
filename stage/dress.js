@@ -66,9 +66,22 @@ ready(()=>{
  /* 冒険の履歴・保存した履歴・模擬戦闘 */
  ['histScr','savedScr','simScr'].forEach(n=>wrap(n,()=>{const a=document.getElementById('app'),h=a&&a.querySelector(':scope>div:first-child');if(!h||!h.querySelector('h2'))return;h.classList.add('mfHstHead');
   const b=h.querySelector('button:last-of-type');b&&dress(b,'back');a.querySelectorAll('.panel').forEach(e=>e.classList.add('mfPanel','mfHst'))}));
+ /* 模擬戦闘：ボスを選ぶ画面・結果 */
+ wrap('simEnd',w=>{const t=document.querySelector('#app>.ttl');if(!t||t.querySelector('.mfSimE'))return;const ch=typeof G!=='undefined'&&G&&G.ch,c=document.createElement('div');c.className='mfSimE '+(w?'simOk':'simNg');c.append(...t.childNodes);t.append(c);t.classList.add('mfSimT');
+  c.querySelectorAll('br').forEach(e=>{if(!e.closest('p'))e.remove()});c.querySelectorAll('button').forEach(b=>dress(b,b.classList.contains('pri')?'go':/showTitle/.test(b.getAttribute('onclick')||'')?'nav':'back',b.classList.contains('pri')?'⚔':/showTitle/.test(b.getAttribute('onclick')||'')?'⌂':null));
+  if(CHS.includes(ch)){document.body.dataset.bg='mfres';document.body.style.setProperty('--mfresbg',`url(images/bg/${w?'res':'sel'}_${ch}.jpg?v=${w&&ch==='gra'?1022:1021})`);try{AR_BG()}catch(e){}}});
  /* 長い名前は切らずに、枠に入る大きさまで縮める */
  const fit=q=>{const go=()=>document.querySelectorAll(q).forEach(e=>{e.style.removeProperty('font-size');let f=parseFloat(getComputedStyle(e).fontSize),n=0;while(e.clientWidth&&e.scrollWidth>e.clientWidth+.5&&f>7&&n++<24){f*=.95;e.style.setProperty('font-size',f+'px','important')}});go();document.fonts&&document.fonts.ready.then(go);setTimeout(go,300)};
  wrap('selR',()=>fit('.cols.csel .chbtn .chn b'));wrap('lib',()=>fit('.mfLibrary .chbtn .chn b'));wrap('menu',()=>fit('#mn .mni .mi1>.k:first-child>b'));
+ /* 石ショップ：買う・切り替えるたびに画面を作り直さず、変わった札だけ入れ替える（上に戻る動きとブレをなくす。ユーザーの指示） */
+ if(typeof stoneShop==='function'){const f=window.stoneShop;const g=function(){const cur=document.getElementById('ssc'),u=ui;let html=null;
+   try{window.__ssUI=h=>{html=h};f.apply(this,arguments)}finally{window.__ssUI=null}
+   if(html==null)return;const tp=document.createElement('template');tp.innerHTML=html;const nx=tp.content.querySelector('#ssc'),raw=nx?[...nx.children].map(e=>e.outerHTML):[];
+   if(cur&&nx&&cur.__raw&&cur.__tab===STAB&&cur.__raw.length===raw.length&&cur.children.length===raw.length){
+    const nk=[...nx.children],ok=[...cur.children];const nz=x=>x.replace(/data-z="?\d+"?/g,'');nk.forEach((n,i)=>{if(nz(cur.__raw[i])===nz(raw[i])){/* 描き直すたびに変わる番号（拡大表示用）だけ写す */const a=ok[i].querySelectorAll('[data-z]'),b=n.querySelectorAll('[data-z]');if(a.length===b.length){b.forEach((x,j)=>a[j].setAttribute('data-z',x.getAttribute('data-z')));return}}n.querySelectorAll('img').forEach(m=>{m.decoding='sync'});const d=document.importNode(n,true);ok[i].replaceWith(d);try{window.Stage?.translate?.(d)}catch(e){}});
+    const c=cur.parentElement.querySelector('.ssGem b');if(c)c.textContent=SV.stones;cur.__raw=raw;try{newBadges()}catch(e){}
+   }else{u(html);const c=document.getElementById('ssc');if(c){c.__raw=raw;c.__tab=STAB;try{newBadges()}catch(e){}}}};
+  window.stoneShop=g;try{stoneShop=g}catch(e){}}
  /* 奇跡の石ショップ */
  wrap('stoneShop',()=>{const sc=document.getElementById('ssc');if(!sc)return;const app=sc.parentElement,head=app.querySelector(':scope>div:first-child');
   app.classList.add('ssApp');if(head){head.classList.add('ssHead');dress(head.querySelector('button'),'back')}
@@ -81,7 +94,7 @@ ready(()=>{
   /* 未解放だけ目立たせるボタン：絵文字をやめて切り替えの形に */
   const sb=document.getElementById('ssub');if(sb){sb.textContent=sb.textContent.replace(/^[^\p{L}]+/u,'');sb.classList.add('mfSw')}
   /* 見出しの「3/7」にゲージ */
-  sc.querySelectorAll('.ssgh small').forEach(x=>{const m=x.textContent.match(/^(\d+)\/(\d+)$/);if(!m)return;const g=document.createElement('i');g.className='ssGa';g.style.setProperty('--p',(m[1]/m[2]*100)+'%');if(m[1]===m[2])x.parentElement.classList.add('ssAll');x.after(g)});
+  sc.querySelectorAll('.ssgh small').forEach(x=>{const m=x.textContent.match(/^(\d+)\/(\d+)$/);if(!m)return;if(x.nextElementSibling?.classList.contains('ssGa'))return;const g=document.createElement('i');g.className='ssGa';g.style.setProperty('--p',(m[1]/m[2]*100)+'%');if(m[1]===m[2])x.parentElement.classList.add('ssAll');x.after(g)});
   sc.querySelectorAll('.sskin .sst>small').forEach(x=>{const m=x.textContent.replace('もう1つ付け','もう1つ　付け').split('　');if(m.length===2)x.innerHTML=m.map(t=>'<span style="display:inline-block">'+t+'</span>').join(/付け/.test(m[1])?'':'　')});
   /* 解放済みの印、出現のオン・オフ */
   sc.querySelectorAll('.panel.ssown small').forEach(x=>{if(x.style.whiteSpace==='nowrap')x.classList.add('ssDone')});
@@ -112,10 +125,36 @@ html body .stvX .ttlB.lock{background:#000!important}
 .mfEnemyList .elFig.unseen{background:#000!important}
 .mfEnemyList .elr .elw[style*="brightness(0)"]{background:#000;border-radius:6px}
 .mfgLock{background:#000!important}
+/* チュートリアル */
+#tutm .tutbox{border:1px solid ${GOLD}!important;border-radius:12px!important;padding:16px 20px!important;color:#f3ead6!important;
+ background:radial-gradient(ellipse 70% 40% at 50% 0%,#caa36726,transparent 70%),linear-gradient(170deg,rgba(14,24,40,.98),rgba(7,11,20,.98))!important;box-shadow:0 10px 40px #000c,inset 0 0 0 2px #10121cc9,inset 0 0 0 3px #cba66b55!important}
+#tutm .tutbox h3{color:#ffe2a5!important;letter-spacing:.06em;border-bottom:1px solid #caa36788;padding:0 3em 6px 0;margin-bottom:8px!important}
+#tutm .tutbox p{word-break:auto-phrase;margin:6px 0!important}#tutm .tutbox b{color:#ffe9b8}
+.tutn{color:#e9d7ae;opacity:.85!important;font-size:12px!important}
+.tutft{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}
+.tutq{border:0!important;background:none!important;box-shadow:none!important;color:#a99f88!important;font-size:12px!important;text-decoration:underline;text-underline-offset:3px;padding:6px 2px!important;min-height:0!important;white-space:nowrap}
+#tutn{border:1px solid #f0c879!important;border-radius:8px!important;color:#fff0cb!important;font-weight:700;min-width:8em;padding:8px 18px!important;
+ background:linear-gradient(180deg,#ffffff1c 0%,transparent 49%,#00000022 50%,#00000030 100%),linear-gradient(100deg,#5a1414,#9a2a22 50%,#5a1414)!important;box-shadow:0 3px 8px #000a,inset 0 0 0 2px #10121cc9,inset 0 1px 3px #fff2c8aa!important}
+#tutt{border:1px solid ${GOLD}!important;border-radius:9px!important;background:${CORNER},linear-gradient(160deg,rgba(18,30,48,.97),rgba(9,14,26,.97))!important;color:#f3ead6!important;word-break:auto-phrase}
+#tutt .tuth{display:block}#tutt .tuth b{color:#ffe2a5}#tutt .tutq{pointer-events:auto;display:block;font-size:11px!important;padding:3px 0 0!important}
+body:has(#tutm) #tutx,body:has(#tutt) #tutx{display:none!important}
+/* 模擬戦闘のボス選び・結果 */
+.mfSimT{display:flex!important;align-items:center;justify-content:center;min-height:calc(92*var(--vh))}
+.mfSimE{width:min(92%,460px);padding:20px 24px;border:1px solid ${GOLD};border-radius:14px;text-align:center;background:radial-gradient(ellipse 80% 40% at 50% 0%,#caa36730,transparent 70%),linear-gradient(170deg,rgba(14,24,40,.93),rgba(7,11,20,.94));box-shadow:0 10px 40px #000c,inset 0 0 0 2px #10121cc9,inset 0 0 0 3px #cba66b55}
+.mfSimE h2.k{color:#ffe6a6!important;letter-spacing:.08em;margin:.1em 0 .5em;padding-bottom:.4em;border-bottom:1px solid #caa36788;word-break:keep-all}
+.mfSimE.simNg h2.k{color:#ff9d86!important}.mfSimE p{word-break:keep-all;margin:.5em 0}
+.mfSimE button.sbtn{display:grid!important;width:100%!important;margin:8px 0 0!important;min-height:42px}
+html.vport #skv.mfSkv .skopts{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))}html.vport #skv.mfSkv .skvp{width:92%;max-height:94%!important;overflow:auto}html.vport #skv.mfSkv .skopts button{min-width:0;width:100%}
+/* スキン選び：服が分かる大きな上半身 */
+#skv.mfSkv .skopts{gap:12px}#skv.mfSkv .skopts button{padding:8px!important;gap:6px;font-size:14px}
+#skv.mfSkv .skopts button img{width:clamp(120px,calc(24*var(--vh)),190px)!important;height:auto!important;aspect-ratio:640/572;object-fit:cover!important;object-position:50% 0!important;border-radius:8px!important;background:radial-gradient(circle at 50% 35%,#2f587a,#0b1424 78%)}
+html.vport #skv.mfSkv .skopts button img{width:100%!important}
+#ssc .sskin .skimg[onclick] img[src*="_bu"]{object-position:50% 0!important}
 /* 履歴・模擬戦闘 */
 .mfHstHead h2{color:#ffe2a5!important;letter-spacing:.08em;text-shadow:0 2px 8px #000}
 .mfHstHead button.sbtn{min-width:7.5em}
 .mfHst .row{border-bottom:1px solid #6f5a3a88}
+.mfHst .row button.pri{color:#fff0cb!important;background:linear-gradient(180deg,#ffffff1c 0%,transparent 49%,#00000022 50%,#00000030 100%),linear-gradient(100deg,#5a1414,#9a2a22 50%,#5a1414)!important;text-shadow:0 1px 3px #000c}
 .mfHst .row button{border:1px solid #caa367!important;border-radius:7px!important}
 .stvX>.stvRec:last-child{margin-top:14px}
 #mn .mni .mi1>.k:first-child>b{display:inline-block;white-space:nowrap;max-width:100%}

@@ -459,7 +459,11 @@ window.stageText+='\n'+`チュートリアルをやめる|Exit tutorial|退出�
 はじめる|Start|开始|시작
 もう一度|Try again|重试|다시 시도
 次へ ▶|Next ▶|下一步 ▶|다음 ▶`
-window.mfGuide=`チュートリアルへようこそ|Welcome! Use cards to reach floor 100. Let’s try exploring, battling and taking on a boss.|欢迎！用卡牌挑战第100层。先来练习探索、战斗和挑战首领吧。|카드로 100층에 도전하세요. 탐험, 전투, 보스전을 연습해 봅시다.
+window.mfGuide=`状態異常|Poison hurts each turn. Paralysis, freeze and sleep stop actions for a while. Use them on enemies before they use them on you.|中毒会在每次行动时受伤。麻痹、冰冻、睡眠会让人暂时无法行动。善用它们压制敌人。|독은 행동할 때마다 피해를 줍니다. 마비·빙결·수면은 한동안 행동을 막습니다. 적에게 먼저 걸어 보세요.
+激昂|After one minute the enemy becomes enraged and its attacks keep getting stronger. Finish the fight early.|战斗超过1分钟后敌人会激昂，攻击越来越强。请尽早击败。|전투가 1분을 넘으면 적이 격앙해 공격이 점점 강해집니다. 빨리 끝내세요.
+ショップの下のボタン|Pay to restore HP and MP, or refresh the goods up to 5 times (the price rises each time).|可以花钱恢复HP和MP，也可以刷新商品（最多5次，价格递增）。|돈을 내고 HP·MP를 회복하거나 상품을 5번까지 새로 바꿀 수 있습니다(값이 점점 오릅니다).
+タイトル画面でできること|From the title you can view records and titles, and browse the library. Once you clear floor 100, you can also fight bosses in mock battle with a past deck and see other players’ runs. Good luck!|在标题画面可以查看记录与称号、资料图鉴。通关第100层后，还能用过去的牌组进行模拟战斗，并查看其他玩家的记录。祝好运！|타이틀에서 기록과 칭호, 자료를 볼 수 있습니다. 100층을 돌파하면 지난 덱으로 하는 모의 전투와 다른 사람의 기록도 열립니다. 행운을 빕니다!
+チュートリアルへようこそ|Welcome! Use cards to reach floor 100. Let’s try exploring, battling and taking on a boss.|欢迎！用卡牌挑战第100层。先来练习探索、战斗和挑战首领吧。|카드로 100층에 도전하세요. 탐험, 전투, 보스전을 연습해 봅시다.
 チュートリアルの特別ルール|Practice does not affect your save. Enemies are weaker and you can take as long as you like to pick a card.|练习不影响正式存档。敌人较弱，选牌不限时。|연습은 저장 데이터에 영향을 주지 않습니다. 적은 약하고 카드 선택 시간은 무제한입니다.
 チュートリアル完了|You’ve mastered the basics!|基础练习完成！|기본 연습 완료!
 おさらい|Choose a card, then wait for its CT. Enemies keep moving. Guard, heal or shuffle as needed. A boss awaits every 10 floors.|选牌后等待冷却，期间敌人会行动。适时格挡、治疗或洗牌。每10层挑战首领。|카드를 쓰고 CT가 끝날 때까지 적도 움직입니다. 방어, 회복, 셔플을 활용하세요. 10층마다 보스가 등장합니다.

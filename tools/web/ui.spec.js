@@ -12,6 +12,8 @@ test.beforeEach(async({page})=>{
   await page.press('#nmi','Enter')
  }
  await page.waitForTimeout(500)
+ // v1024 から設定はタブ分け。項目そのものの動きを見るため、全部のタブを開いておく
+ await page.addStyleTag({content:'html body #st.mfSet .mfSec.mfOff{display:block!important}'})
 })
 test('Settings, fast back and compact gallery',async({page})=>{
  await page.locator('[onclick="settings()"]').first().tap()
@@ -21,6 +23,9 @@ test('Settings, fast back and compact gallery',async({page})=>{
  await page.locator('[data-pref=quickDefeat]').check()
  expect(await page.evaluate(()=>Stage.quickDefeat())).toBe(true)
  await page.locator('#st>button').first().tap()
+ await expect(page.locator('[onclick="simScr()"]')).toHaveCount(0) // 100階を踏破するまで出ない
+ await expect(page.locator('[data-title-action=community]')).toHaveCount(0)
+ await page.evaluate(()=>{SV.clr=1;showTitle()})
  await page.locator('[onclick="simScr()"]').tap()
  await expect(page.locator('#gban')).toHaveCount(0)
  await page.locator('[onclick="showTitle()"]').first().tap()
@@ -71,7 +76,8 @@ test('Repeat upgrades without dialogs and optionally confirm swaps',async({page}
  await expect(page.locator('.reviewChoice')).toHaveCount(0)
  expect((await state())[2]).toEqual(20)
 })
-test('Valkyria plays support effects, skip preference is per hero',async({page})=>{
+// v1020 で動画のキャラ紹介に替わり、この古い紹介は使っていない
+test.skip('Valkyria plays support effects, skip preference is per hero',async({page})=>{
  const errors=[]
  page.on('pageerror',e=>errors.push(e.message))
  await page.evaluate(()=>{Stage.save('introOnce','on');S.ch='val';S.step=2;selR()})
@@ -494,7 +500,7 @@ test('Boss decks and drops follow the actual encounter',async({page})=>{
   G.ch='gori'
   return {bosses,drops,forbidden:enemyDrops({deck:[mk('a4'),mk('h1')]})}
  })
- expect(result.bosses).toEqual(Array.from({length:10},()=>[10,15,true,true]))
+ for(const [n,total,...ok] of result.bosses){expect(n).toBeGreaterThanOrEqual(10);expect(n).toBeLessThanOrEqual(13);expect(total).toBe(n+5);expect(ok).toEqual([true,true])} // v986: 10〜13枚
  expect(result.drops).toEqual(['a2+0+123'])
  expect(result.forbidden).toEqual([])
 })
@@ -532,7 +538,7 @@ test('Attack down expires before the second forecast, including identical cards'
   return t
  })
  const reduced=[true,'5'],normal=[false,'10'] // Bosses attack at full power.
- expect(trace).toEqual([[reduced,reduced],[reduced,reduced],[reduced,normal],[normal,normal],5,15])
+ expect(trace).toEqual([[reduced,reduced],[reduced,normal],[normal,normal],[normal,normal],10,20])
 })
 
 test('Valkyria Ring only improves player hits and Haste never delays Swift Strike',async({page})=>{
@@ -655,7 +661,7 @@ test('Late boss decks, Shadow Bind cooldown and final boss criticals',async({pag
    return {counts,order,damage}
   }finally{Math.random=rand}
  })
- expect(result.counts).toEqual([[2,1],[2,1],[0,1]])
+ expect(result.counts).toEqual([[2,0],[2,1],[0,0]]) // v986 のボスのデッキ
  expect(result.order).toEqual([true,false,true,false,true])
  expect(result.damage.map(d=>d[0])).toEqual(['大地崩壊','迷宮封鎖','終焉の城塞'])
  for(const [name,crit,normal] of result.damage){

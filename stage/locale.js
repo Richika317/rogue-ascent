@@ -467,6 +467,7 @@ v831より前の記録はありません|No records before v831.|没有v831之�
 を踏破した|cleared|已通关|클리어
 まで攻略した|completed|已通过|돌파
 踏破！|Cleared!|通关！|클리어!
+タイトルに「模擬戦闘」と「みんなの履歴」が出るようになりました|Mock Battle and Community History are now on the title screen.|标题画面现在会显示“模拟战斗”和“大家的记录”。|이제 타이틀에 '모의 전투'와 '모두의 기록'이 나타납니다.
 迷宮を踏破した！|Labyrinth cleared!|成功通关迷宫！|미궁 클리어!`
 
 window.stageText+='\n'+`累計人気|All-time likes|累计人气|누적 인기
