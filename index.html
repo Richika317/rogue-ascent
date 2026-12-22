@@ -4732,7 +4732,7 @@ const _sT=showTitle;showTitle=function(){const r=_sT.apply(this,arguments);try{i
 
 /* ===== AIオートプレイ（観戦モード：報酬・記録は残らない） ===== */
 (function(){
-const AI=window.AI={P:Object.assign({kD:1,kH:1.3,inc:.35,rate:1,strip:.75,sh:.8,def:.55,heal:.8,nh:4,nd:6,ns:.6,acc:1,buf:1,nb:2,enr:1,cz:1,quo:1,qh:6,qdn:3,qb:1,qd:2,qu:.45,qw:2,mpv:.5,ovh:.35,edu:1,czf:40,pot:.85,slow:.65,acx:1,sltf:1,pri:1,bsp:1,tune:1,ul:2,hp:1,pzf:1,core:.65,wall:1,hlr:700,ggv:1500,rep:1.08,ged:11},window.AIQ||{}),on:0,guard:0,t:null,busy:0,nextAt:0,done:0,shopF:-1,shopAct:0,stuckAt:0,lastSig:''};
+const AI=window.AI={P:Object.assign({kD:1,kH:1.3,inc:.35,rate:1,strip:.75,sh:.8,def:.55,heal:.8,nh:4,nd:6,ns:.6,acc:1,buf:1,nb:2,enr:1,cz:1,quo:1,qh:6,qdn:3,qb:1,qd:2,qu:.45,qw:2,mpv:.5,ovh:.35,edu:1,czf:40,pot:.85,slow:.65,acx:1,sltf:1,pri:1,bsp:1,tune:1,ul:2,hp:1,pzf:1,core:.65,wall:1,hlr:700,ggv:1500,rep:1.08,ged:11,ncv:1,nch:3},window.AIQ||{}),on:0,guard:0,t:null,busy:0,nextAt:0,done:0,shopF:-1,shopAct:0,stuckAt:0,lastSig:''};
 const LSOK=/^hs_(vol|mute|ar|ai|ai_sh|aispd|fit|simbest|simrp)$/;
 const _si=Storage.prototype.setItem,_ri=Storage.prototype.removeItem;
 const G_ON=()=>AI.on||Date.now()<AI.guard;
@@ -4844,6 +4844,9 @@ function mpShort(){
  mpMemo={key,need:used>0?Math.max(0,1-maxMP()/used):0}
  return mpMemo.need
 }
+const ncAbs=(c,d)=>{const R=A('nocr')?3:1;if(c.t=='drain')return d*R;if(c.drain)return d*2*R;return !c.mg&&!MG.includes(String(c.fid||c.id||'').split('+')[0])&&ISATK(c)&&c.t!='spice'?d/4*R:0}
+/* ノクティリア：攻撃の価値に吸収の回復分を足す。吸血はCTが0.8秒短い */
+{const _cn=cardRate;cardRate=function(id){let v=_cn(id);try{if(G&&G.ch=='noct'){const c=mk(id);if(ISATK(c)){const dr=c.t=='drain'||c.drain,ct0=Math.max(.6,c.ct||1),ct=dr?Math.max(.6,(c.ct||1)-.8):ct0;v=v*ct0/ct+ncAbs(c,dmgOf(c,1))*AI.P.heal*AI.P.ncv/ct}}}catch(e){}return v}}
 {const _crm=cardRate;cardRate=function(id){let v=_crm(id);try{if(!G||G.ch=='ast')return v
  const c=mk(id)
  if(!(ISATK(c)||['heal','def','wall'].includes(c.t)))return v
@@ -4946,6 +4949,8 @@ function scoreCard(c,ctx){const T=effCT(c),hp=G.hp,mx=maxHP(),eh=B.e.hp,eB=B.eB|
   if(boss)extra+=v.eat*ctx.wD*.8;/* ボスの盾を削るのも先の得 */
   if(v.strip&&dealt<eh){/* 雑魚の盾：短いCTの技ではがして、次の大技を通す */const big=Math.max(0,...(B.hand||[]).map(id=>mk(id)).filter(x=>x!==c&&ISATK(x)).map(x=>{try{return aV(x,1)*hitsE(x)}catch(e){return 0}}));extra+=Math.min(eB,big)*ctx.wD*AI.P.strip}
   if(t=='drain'||c.drain)heal=Math.min(mx-hp,dealt/2);
+  // ノクティリア：吸血は4倍、物理は1/4を吸収。あふれた分はオーバーヒールで残り、1/4はMPになる
+  if(ch=='noct'){const a=ncAbs(c,dealt+(t=='drain'||c.drain?Math.min(eB,d):0)),room=Math.max(0,capHP()-hp),full=Math.max(0,mx-hp);heal=Math.min(a,full)+Math.max(0,Math.min(a,room)-full)*.6;extra+=Math.min(a/4,Math.max(0,maxMP()-G.mp))*ctx.mpw}
   if(ch=='war'&&!c.mg)shield+=Math.round(v.per*.4)*Math.max(1,Math.round(v.n*.8));
   if(ch=='mage'&&c.mg)extra+=.3*ctx.av.ct*ctx.rate;
   if(ch=='ast'&&!c.mg&&(c.ct||0)>=2)extra+=2*ctx.wH;}
@@ -4960,6 +4965,8 @@ function scoreCard(c,ctx){const T=effCT(c),hp=G.hp,mx=maxHP(),eh=B.e.hp,eB=B.eB|
  else if(t=='mbar'){let mg=0,ph=0;try{G.deck.forEach(k=>{const q=mk(k);if(ISATK(q)){if(q.mg)mg++;else ph++}})}catch(e){}if(!(B.mbar>0)&&mg>=ph)extra=ctx.myRate*1.6*ctx.wD*(ctx.long?1:.3)}  else if(t=='atkup'||t=='mgup'){const k=t=='mgup'?'mgup':'atkup';if(!(sp[k]&&(sp[k].n>0||sp[k].v))){const hits=((c.m||1.5)-1)*2*topHit(k=='mgup');extra=AI.P.buf?Math.min(hits*.85,eh*.5)*ctx.wD:ctx.myRate*2.2*ctx.wD*(ctx.long?1:.3)}}
  else if(t=='ctr'){extra=sp.rv?0:ctx.av.dps*((c.ct||5)+2*ctx.av.ct)*.7*(c.m||1)*ctx.wD*(ctx.long?1:.2)}
  else if(t=='sptf'){extra=999}
+ else if(t=='spnd'){const a=mx*[.5,.6,.7,.8,.9,1][Math.min(5,spLv('sp_y1'))];dealt=Math.min(eh,Math.max(0,a-eB));const g=dealt*(A('nocr')?3:1),full=Math.max(0,mx-hp);heal=Math.min(g,full)+Math.max(0,Math.min(g,capHP()-hp)-full)*.6}
+ else if(t=='spss'){const cost=Math.floor(hp/2),x=[2,2.2,2.4,2.6,2.8,3][Math.min(5,spLv('sp_y2'))];dealt=Math.min(eh,Math.max(0,cost*x-eB));heal=-cost}
  else if(t=='spah'){extra=hp<mx*.85&&!B.ah?mx*.35*ctx.wH:2}
  else if(t=='spph'){extra=((!B.phx||B.phx<=3)&&(hp<mx*.5||B.e.boss||B.e.mini))?mx*.5*ctx.wH:1}
  else if(t=='spgr'){heal=Math.min(mx-hp,c.v||mx*.3)}
@@ -5219,6 +5226,7 @@ function quota(){
  if(ch=='gori')return{def:8}
  const q={heal:P.qh,atkdown:P.qdn,buff:P.qb,def:P.qd}
  if(ch=='ast'){q.heal=0;q.def=4}
+ if(ch=='noct'&&P.nch!=null)q.heal=P.nch // 回復は吸血がかわりをする
  if(ch=='gra')q.def=P.wall&&P.ged?P.ged:P.qd+2 // 最初から持っている防御系9枚を、序盤に手放さない
  if(P.hp&&G.floor>30){
   if(ch=='ast'){q.def=10;q.buff=2;q.atkdown=2}
@@ -5307,7 +5315,7 @@ window.aiStart=function(k){if(AI.on)return;try{aiShPull()}catch(e){}AI.sv=JSON.s
 const spMainChk=()=>{try{if(!AI.spMain&&G&&G.spl){const ks=Object.keys(G.spl);if(ks.length)AI.spMain=(G.spe&&ks.includes(G.spe))?G.spe:ks[0]}}catch(e){}};
 /* 高速シミュレーションでスペシャルを指定したとき（'キャラ|スペシャル'）：手に入るまでは新しいスペシャルを選び、手に入ったらそれをメインにする */
 // 50〜100階のボス戦を20回ずつ試して、はっきり差が出たキャラだけ、勝てるスペシャルを優先する
-const BEST_SP={war:'sp_w2',mage:'sp_m3',priest:'sp_p1',ast:'sp_a1',gard:'sp_d1',wulf:'sp_u1',val:'sp_v3',slime:'tf7'}
+const BEST_SP={war:'sp_w2',mage:'sp_m3',priest:'sp_p1',ast:'sp_a1',gard:'sp_d1',wulf:'sp_u1',val:'sp_v3',slime:'tf7',noct:'sp_y1'}
 const spFS=()=>{try{const f=window.__fsim&&window.__fsp||(AI.on&&AI.P.bsp&&G&&(G.ch==='gori'&&aiTwo()?'sp_g2':G.ch==='gra'&&AI.P.hp?'sp_x2':BEST_SP[G.ch]));return f&&G&&SPOOL[G.ch]&&SPOOL[G.ch].includes(f)?f:null}catch(e){return null}};
 {const _spa=spAct;spAct=function(root){spMainChk();{const FS=spFS();if(FS){if(!(FS in G.spl)){if(find(/^spPick\(\)/,root))return press(/^spPick\(\)/,root)}else{AI.spMain=FS;const eq=find(/^spEq\('/,root);if(eq){const nk=oc(eq).match(/spEq\('([^']+)'/)[1];if(nk===FS||G.spe!==FS)return(mark(eq,()=>eq.click()),true);return press(/^spDone\(\)/,root)}}}}const M=AI.spMain;if(M){
  const up=els(root).filter(e=>/^spUp\('/.test(oc(e)));if(up.length){const b=up.find(e=>oc(e).includes("spUp('"+M+"'"));if(b){mark(b,()=>b.click());return true}}
