@@ -86,9 +86,9 @@ if(typeof selR==='function'){
      alignNav();
      addFold(cols);
      /* 選んでいるキャラが見えるようにスクロール（一覧の位置は保つ） */
-     const on=cols.querySelector('.chbtn.on'),list=cols.querySelector('.chlist');
-     if(on&&list){const a=on.offsetTop-list.offsetTop,bt=a+on.offsetHeight;
-      if(a<list.scrollTop||bt>list.scrollTop+list.clientHeight)list.scrollTop=Math.max(0,a-8)}
+     setTimeout(()=>{const on=cols.querySelector('.chbtn.on'),list=cols.querySelector('.chlist');
+     if(on&&list&&list.isConnected){const sc=list.getBoundingClientRect().height/list.offsetHeight||1,a=(on.getBoundingClientRect().top-list.getBoundingClientRect().top)/sc+list.scrollTop,bt=a+on.offsetHeight;
+      if(a<list.scrollTop||bt>list.scrollTop+list.clientHeight)list.scrollTop=Math.max(0,a-8)}},0);
     }
    }
   }catch(e){}
@@ -130,7 +130,7 @@ html body #app .cols.csel>div:first-child{background:rgba(10,16,30,.55);border:1
 .cols.csel .chlist{overflow-y:auto!important;overscroll-behavior:contain;scroll-snap-type:y proximity;-webkit-overflow-scrolling:touch}
 .cols.csel .chbtn{scroll-snap-align:start;background:rgba(18,26,44,.6)!important}
 .cols.csel .chbtn.on{background:linear-gradient(110deg,rgba(98,46,48,.85),rgba(23,33,54,.75))!important}
-html body #app .cols.csel>.panel{border-image:url(images/ui/win_teal.png) 56/16px stretch!important;background:rgba(12,24,34,.58)!important;background-clip:padding-box!important;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+html body #app .cols.csel>.panel{border-style:solid!important;border-color:transparent!important;border-width:15px!important;padding:4px 6px!important;overflow-x:hidden!important;box-sizing:border-box;border-image:url(images/ui/win_teal.png) 56/16px stretch!important;background:rgba(12,24,34,.58)!important;background-clip:padding-box!important;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
 html:not(.vport) body .cols.csel+.selnav{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important;box-sizing:border-box}
 html:not(.vport) body .cols.csel+.selnav>span{display:none!important}
 html:not(.vport) body .cols.csel+.selnav button{width:100%!important;margin:0!important;box-sizing:border-box}
@@ -196,6 +196,48 @@ html.vport body[data-bg="clrart"][data-clrch="far"]{background-position:12% cent
 html.vport body[data-bg="clrart"][data-clrch="noct"]{background-position:12% center}
 html.vport body[data-bg="clrart"][data-clrch="gra"]{background-position:25% center}
 html.vport .ttl.clrArt{left:0;width:100%!important;margin:0!important;justify-content:flex-end;padding-bottom:max(18px,env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(10,16,30,0) 30%,rgba(10,16,30,.6) 55%,rgba(10,16,30,.82))}
+/* v1023：左のキャラ一覧とスキン・パッシブのボタンも、タイトルと同じ金の枠・宝石の飾りに */
+html body #app .cols.csel>div:first-child{position:relative;border:1px solid #caa367!important;border-radius:10px!important;
+ background:linear-gradient(180deg,#ffffff0d,transparent 30%),linear-gradient(160deg,rgba(16,27,42,.72),rgba(8,12,22,.7))!important;
+ box-shadow:0 4px 14px #0009,inset 0 0 0 2px #10121cc9,inset 0 0 0 3px #cba66b55,inset 0 1px 3px #fff2c855!important}
+html body #app .cols.csel>div:first-child::before{content:"";position:absolute;inset:5px;pointer-events:none;border-radius:6px;
+ background:linear-gradient(135deg,#fff1bc 0 2px,transparent 2px) left top/10px 10px no-repeat,linear-gradient(225deg,#fff1bc 0 2px,transparent 2px) right top/10px 10px no-repeat,
+ linear-gradient(45deg,#b98749 0 2px,transparent 2px) left bottom/10px 10px no-repeat,linear-gradient(315deg,#b98749 0 2px,transparent 2px) right bottom/10px 10px no-repeat}
+html body #app .cols.csel>div:first-child>h2{font-family:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;color:#ffe2a5!important;letter-spacing:.08em}
+.cols.csel .chbtn{position:relative;border:1px solid #9c7c4e!important;border-radius:7px!important;
+ background:linear-gradient(180deg,#ffffff10 0%,transparent 49%,#00000019 50%,#00000026 100%),linear-gradient(100deg,#101b2a,#1b344c 50%,#101b2a)!important;
+ box-shadow:0 2px 6px #0008,inset 0 0 0 1px #10121cc9,inset 0 1px 2px #fff2c855!important;color:#fff0cb!important}
+.cols.csel .chbtn .chi .ci,.cols.csel .chbtn .chi .cem{box-sizing:border-box;border:2px solid #d9b676;box-shadow:0 0 0 1px #10121c,0 1px 4px #000b}
+.cols.csel .chbtn .chn b{font-family:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;text-shadow:0 1px 3px #000c}
+.cols.csel .chbtn:not(.on):hover{filter:brightness(1.15)}
+.cols.csel .chbtn.on{border:2px solid #f0cf86!important;
+ background:linear-gradient(180deg,#ffffff14 0%,transparent 49%,#00000019 50%,#00000026 100%),linear-gradient(100deg,#391c26,#813b36 50%,#391c26)!important;
+ box-shadow:0 0 12px #e9bf7566,inset 0 0 0 1px #20151ac2,inset 0 1px 4px #ffe9b9!important}
+.cols.csel .chbtn.on .chi .ci,.cols.csel .chbtn.on .chi .cem{border-color:#fff0bf;box-shadow:0 0 0 1px #10121c,0 0 8px #ffd98a}
+html:not(.vport) .cols.csel .chbtn.on{padding-right:16px!important}
+.cols.csel .chbtn.on::after{content:"";position:absolute;right:7px;top:50%;width:7px;height:7px;margin-top:-4px;transform:rotate(45deg);border:1px solid #f6d79d;
+ background:linear-gradient(135deg,#fdf4ce,#df7f55 53%,#533a29);box-shadow:0 0 6px #f9d998aa;pointer-events:none}
+html.vport .cols.csel .chbtn.on::after{right:auto;left:50%;top:3px;margin:0 0 0 -4px}
+.cols.csel .chcat{font-family:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;color:#ffe2a5!important;border-color:#caa367!important;
+ background:linear-gradient(90deg,#caa36740,transparent)!important;text-shadow:0 1px 3px #000c}
+.cols.csel .selbtns .selpas{position:relative;border:1px solid #caa367!important;border-radius:6px!important;color:#fff0cb!important;font-weight:700;letter-spacing:.04em;
+ padding:4px 12px 4px 18px!important;font-family:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;
+ background:linear-gradient(180deg,#ffffff12 0%,transparent 49%,#00000019 50%,#00000026 100%),linear-gradient(100deg,#101b2a,#1b344c 50%,#101b2a)!important;
+ box-shadow:0 2px 6px #000a,inset 0 0 0 1px #10121cc9,inset 0 1px 3px #fff2c8aa!important;text-shadow:0 1px 3px #000c}
+.cols.csel .selbtns .selpas::before{content:"";position:absolute;left:6px;top:50%;width:5px;height:5px;margin-top:-3px;transform:rotate(45deg);border:1px solid #f6d79d;
+ background:linear-gradient(135deg,#fdf4ce,#77afd4 53%,#533a29);pointer-events:none}
+.cols.csel .selbtns .selpas[onclick^="skView"]::before{background:linear-gradient(135deg,#fdf4ce,#c58ad8 53%,#533a29)}
+.cols.csel .selbtns .selpas:hover{filter:brightness(1.18)}
+.cols.csel .selbtns .selpas:active{filter:brightness(.92);transform:translateY(1px)}
+html.vport body #app .cols.csel>.pfold{border:1px solid #caa367!important;font-family:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;
+ background:linear-gradient(180deg,#ffffff12,transparent 49%,#00000026),linear-gradient(100deg,#101b2a,#1b344c 50%,#101b2a)!important;box-shadow:0 -2px 6px #0008,inset 0 1px 3px #fff2c88a!important}
+/* 4:3・5:4 など横幅の少ない横画面：右の枠を少し広げ、スキン・パッシブは名前の下の行へ */
+@media (max-aspect-ratio:3/2){
+ html:not(.vport) body #app .cols.csel{grid-template-columns:clamp(170px,calc(25*var(--vw)),250px) minmax(0,1fr) minmax(0,min(48%,520px))!important}
+ html:not(.vport) body #app .cols.csel .selnm{flex-wrap:wrap}
+ html:not(.vport) body #app .cols.csel .selnm .selbtns{margin-left:0}
+ html:not(.vport) body .selnav.sbNav button.sbtn{grid-template-columns:26px minmax(0,1fr) 9px;gap:4px;padding:6px 8px!important;letter-spacing:.02em}
+}
 `;
 document.head.append(css);
 })();
