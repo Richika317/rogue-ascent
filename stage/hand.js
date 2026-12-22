@@ -1,6 +1,6 @@
 // Combat rebuilds the arena on status changes. Resume the same hand by its array identity.
 window.HandFX=(()=>{
- const starts=new WeakMap(),chosen=new WeakSet()
+ const starts=new WeakMap(),chosen=new WeakSet(),sounded=new WeakMap()
  let active=null,preload=null
  const enabled=()=>window.Stage?.enabled()&&!window.__fsim
  function clearBacks(){
@@ -48,6 +48,9 @@ window.HandFX=(()=>{
    ],{delay:turn-elapsed,duration:half,easing:'ease-out',fill:'backwards'})
    front.id='handFront'
    if(elapsed>=turn)return
+   /* v1024: めくるたびに紙の音（ユーザーの指示）。描き直しで同じカードを2回鳴らさない */
+   {const hand=B.hand;if(!sounded.has(hand))sounded.set(hand,new Set());const done=sounded.get(hand)
+    if(!done.has(i)){done.add(i);setTimeout(()=>{if(B&&B.hand===hand)(typeof SE!=="undefined"&&SE.flip&&SE.flip(i))},turn-elapsed)}}
    const back=document.createElement('div')
    back.className='portraitBack'
    back.style.cssText='left:'+r.left+'px;top:'+r.top+'px;width:'+r.width+'px;height:'+r.height+'px'
