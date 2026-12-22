@@ -42,12 +42,14 @@ ready(()=>{
  wrap('statView',()=>{const w=document.querySelector('#stv .panel.win')||document.querySelector('.panel.win.stvWide');if(!w)return;
   w.classList.add('stvX');dress(w.querySelector('.stvBk button'),'back');
   w.querySelectorAll(':scope>.panel,:scope .panel').forEach(e=>e.classList.add('mfPanel'));
+  w.querySelectorAll('.stvGrid>.panel>div').forEach(r=>r.classList.add('stvRow'));
   const tp=w.querySelector(':scope>.ttlP');if(!tp)return;
+  tp.querySelector(':scope>h3+div')?.classList.add('ttlNow');tp.querySelector('.ttlF')?.classList.add('mfTabs');
   const kids=[...w.children].filter(e=>!e.classList.contains('stvBk')&&e.tagName!=='H2'&&e!==w.children[2]&&e!==tp);
   kids.forEach(e=>e.classList.add('stvRec'));
   const tb=document.createElement('div');tb.className='mfTabs stvTabs';
   const set=t=>{window.__stvTab=t;w.dataset.tab=t;tb.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===t))};
-  [['rec','📊 記録'],['ttl','🏅 称号']].forEach(([t,l])=>{const b=document.createElement('button');b.type='button';b.dataset.t=t;b.textContent=l;b.onclick=()=>{const y=w.scrollTop;set(t);w.scrollTop=t===w.__lt?y:0;w.__lt=t};tb.append(b)});
+  (({en:[['rec','📊 Records'],['ttl','🏅 Titles']],zh:[['rec','📊 记录'],['ttl','🏅 称号']],ko:[['rec','📊 기록'],['ttl','🏅 칭호']]})[document.documentElement.lang]||[['rec','📊 記録'],['ttl','🏅 称号']]).forEach(([t,l])=>{const b=document.createElement('button');b.type='button';b.dataset.t=t;b.textContent=l;b.onclick=()=>{const y=w.scrollTop;set(t);w.scrollTop=t===w.__lt?y:0;w.__lt=t};tb.append(b)});
   tp.before(tb);set(window.__stvTab||'rec');w.__lt=window.__stvTab||'rec';window.Stage?.translate?.(tb);
   const pre=arguments[arguments.length-1];if(pre&&pre.y)w.scrollTop=pre.y},()=>{const o=document.querySelector('#stv .stvX');return o?{y:o.scrollTop}:null});
  /* 奇跡の石ショップ */
@@ -142,6 +144,26 @@ html body .stvX .stvGrid>.panel{break-inside:avoid;display:block!important;margi
 html.vport body .stvX .stvGrid{columns:2 150px}
 html body .stvX .mfPanel:not(.win):not(.mfz1):not(.mfz2):not(.mfz3):not(.mfz4){border:1px solid #caa367!important;border-image:none!important;border-radius:10px!important;background:linear-gradient(160deg,rgba(16,27,42,.92),rgba(8,12,22,.92))!important;box-shadow:0 4px 12px #0009,inset 0 0 0 2px #10121cc9,inset 0 0 0 3px #cba66b44!important}
 
+
+/* プレイ記録の中 */
+.stvX .mfPanel h3.k{display:flex;align-items:center;gap:8px;padding-bottom:5px;margin-bottom:6px!important;border-bottom:1px solid #caa36766;letter-spacing:.06em}
+.stvX .mfPanel h3.k::before{content:"";flex:none;width:7px;height:7px;transform:rotate(45deg);border:1px solid #f6d79d;background:linear-gradient(135deg,#fdf4ce,#df7f55 53%,#533a29)}
+.stvX .stvRow{border-top:1px solid #caa3672a!important;padding:4px 6px!important;border-radius:4px}
+.stvX .stvRow:nth-child(even){background:rgba(202,163,103,.06)}
+.stvX .stvRow:first-of-type{border-top:0!important}
+.stvX .stvRow>b{font-family:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;color:#ffe2a5;white-space:nowrap}
+.stvX .stvRow>span{color:#e9dcc0}
+.stvX .ttlNow{display:flex;flex-direction:column;align-items:center;gap:2px;margin:4px auto 10px!important;padding:10px 16px;max-width:520px;text-align:center;border:1px solid #caa367;border-radius:10px;
+ background:radial-gradient(ellipse 80% 70% at 50% 0%,#caa36730,transparent 70%),linear-gradient(170deg,rgba(26,30,44,.95),rgba(10,14,24,.95));box-shadow:inset 0 0 0 2px #10121cc9,inset 0 0 0 3px #cba66b44,0 3px 10px #0009}
+.stvX .ttlNow>b{font-family:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;font-size:20px;letter-spacing:.1em;color:#ffe2a5;text-shadow:0 0 10px #e9bf7566}
+.stvX .ttlNow>br{display:none}
+.stvX .ttlNow button{border:1px solid #9c7c4e!important;border-radius:999px!important;background:rgba(6,10,20,.7)!important;color:#fff0cb!important;padding:3px 14px!important;min-height:0!important;margin:4px 0!important}
+.stvX .ttlF{justify-content:center;margin:4px 0 8px}
+.stvX .ttlH{display:flex;align-items:center;gap:8px;margin:12px 0 6px!important}
+.stvX .ttlH::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#caa36788,transparent)}
+.stvX .ttlB.lock{filter:none!important;opacity:1!important;background:linear-gradient(160deg,#121c2c,#0a101c)!important;color:#8f8a7c!important;box-shadow:inset 3px 0 0 var(--tb,#888),0 2px 5px #0007!important;border-color:#3a3528!important}
+.stvX .ttlB.lock small{color:#77705f!important;opacity:1}
+.stvX .ttlB.on{outline:2px solid #ffe08a!important;outline-offset:1px;box-shadow:0 0 14px 3px #ffd86e99,var(--tx,none)!important}
 `;
 document.head.append(css);
 })();
