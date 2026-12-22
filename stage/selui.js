@@ -177,7 +177,7 @@ html:not(.vport) body #app .cols.csel>.pfold{display:none}
 .cols.csel .selbtns{flex-direction:row!important;align-items:center;flex-wrap:nowrap}
 .cols.csel .selbtns .selpas{width:auto!important}
 html.vport body[data-bg="csel"][data-selch="gard"]{background-position:26% top}
-:is(.selnav.sbNav,.ttl.clrArt) button.sbtn{
+:is(.selnav.sbNav,.ttl.clrArt,.mfx) button.sbtn{
  --sb-mid:#1b344c;--sb-low:#101b2a;--sb-edge:#caa367;--sb-stone:#77afd4;--sb-mark:"↩";
  position:relative;isolation:isolate;display:inline-grid!important;grid-template-columns:30px minmax(0,1fr) 12px;align-items:center;gap:8px;
  box-sizing:border-box;padding:6px 12px!important;color:#fff0cb!important;font-weight:700!important;letter-spacing:.06em;line-height:1.2;
@@ -185,19 +185,19 @@ html.vport body[data-bg="csel"][data-selch="gard"]{background-position:26% top}
  background:linear-gradient(180deg,#ffffff12 0%,transparent 49%,#00000019 50%,#00000026 100%),linear-gradient(100deg,var(--sb-low),var(--sb-mid) 50%,var(--sb-low))!important;
  box-shadow:0 3px 8px #000a,inset 0 0 0 2px #10121cc9,inset 0 1px 3px #fff2c8,inset 0 -3px 7px #0009!important;
  text-shadow:0 1px 3px #000c;transition:filter .15s,box-shadow .15s;font-family:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif}
-:is(.selnav.sbNav,.ttl.clrArt) button.sbtn::before{content:"";position:absolute;z-index:-1;inset:4px;pointer-events:none;border:1px solid #cba66b62;border-radius:4px;
+:is(.selnav.sbNav,.ttl.clrArt,.mfx) button.sbtn::before{content:"";position:absolute;z-index:-1;inset:4px;pointer-events:none;border:1px solid #cba66b62;border-radius:4px;
  background:linear-gradient(135deg,#fff1bc 0 2px,transparent 2px) left top/9px 9px no-repeat,linear-gradient(225deg,#fff1bc 0 2px,transparent 2px) right top/9px 9px no-repeat,
  linear-gradient(45deg,#b98749 0 2px,transparent 2px) left bottom/9px 9px no-repeat,linear-gradient(315deg,#b98749 0 2px,transparent 2px) right bottom/9px 9px no-repeat}
-:is(.selnav.sbNav,.ttl.clrArt) button.sbtn::after{content:"";width:7px;height:7px;justify-self:center;transform:rotate(45deg);border:1px solid #f6d79d;
+:is(.selnav.sbNav,.ttl.clrArt,.mfx) button.sbtn::after{content:"";width:7px;height:7px;justify-self:center;transform:rotate(45deg);border:1px solid #f6d79d;
  background:linear-gradient(135deg,#fdf4ce,var(--sb-stone) 53%,#533a29);box-shadow:0 0 5px #f9d99850;pointer-events:none}
-:is(.selnav.sbNav,.ttl.clrArt) .sb-icon{display:grid;place-items:center;justify-self:center;width:28px;height:28px;box-sizing:border-box;border:1px solid #e7c992;border-radius:50%;color:#ffe2a5;
+:is(.selnav.sbNav,.ttl.clrArt,.mfx) .sb-icon{display:grid;place-items:center;justify-self:center;width:28px;height:28px;box-sizing:border-box;border:1px solid #e7c992;border-radius:50%;color:#ffe2a5;
  background:radial-gradient(ellipse at 43% 24%,#ffffff21,transparent 55%),linear-gradient(160deg,#122137,#090f1b);box-shadow:0 1px 4px #000b,inset 0 0 0 2px #0006,inset 0 0 7px var(--sb-stone);pointer-events:none}
-:is(.selnav.sbNav,.ttl.clrArt) .sb-icon::before{content:var(--sb-mark);font-family:"Noto Sans Symbols 2","Segoe UI Symbol",serif;font-size:17px;line-height:1;text-shadow:0 1px 2px #000,0 0 5px #f5c8656b}
-:is(.selnav.sbNav,.ttl.clrArt) .sb-label{display:block;min-width:0;text-align:center;white-space:nowrap;pointer-events:none}
-:is(.selnav.sbNav,.ttl.clrArt) button.sbtn[data-sb=go]{--sb-mark:"➤";--sb-mid:#813b36;--sb-low:#391c26;--sb-edge:#e4b974;--sb-stone:#df7f55;border-width:2px!important;
+:is(.selnav.sbNav,.ttl.clrArt,.mfx) .sb-icon::before{content:var(--sb-mark);font-family:"Noto Sans Symbols 2","Segoe UI Symbol",serif;font-size:17px;line-height:1;text-shadow:0 1px 2px #000,0 0 5px #f5c8656b}
+:is(.selnav.sbNav,.ttl.clrArt,.mfx) .sb-label{display:block;min-width:0;text-align:center;white-space:nowrap;pointer-events:none}
+:is(.selnav.sbNav,.ttl.clrArt,.mfx) button.sbtn[data-sb=go]{--sb-mark:"➤";--sb-mid:#813b36;--sb-low:#391c26;--sb-edge:#e4b974;--sb-stone:#df7f55;border-width:2px!important;
  box-shadow:0 4px 12px #0009,inset 0 0 0 2px #20151ac2,inset 0 1px 4px #ffe9b9,0 0 12px #e9bf7540!important}
-:is(.selnav.sbNav,.ttl.clrArt) button.sbtn:not(:disabled):hover{filter:brightness(1.18)}
-:is(.selnav.sbNav,.ttl.clrArt) button.sbtn:active{filter:brightness(.92);transform:translateY(1px)}
+:is(.selnav.sbNav,.ttl.clrArt,.mfx) button.sbtn:not(:disabled):hover{filter:brightness(1.18)}
+:is(.selnav.sbNav,.ttl.clrArt,.mfx) button.sbtn:active{filter:brightness(.92);transform:translateY(1px)}
 /* 縦画面：スキン・パッシブのボタンは名前の行の右上に置き、下の成長・難しさの行と重ならないように */
 html.vport body #app .cols.csel .selnm{position:relative}
 html.vport body #app .cols.csel .selnm .selbtns{position:absolute;top:0;right:0}
@@ -255,7 +255,7 @@ html.vport body #app .cols.csel>.pfold{border:1px solid #caa367!important;font-f
  html:not(.vport) body #app .cols.csel{grid-template-columns:clamp(170px,calc(25*var(--vw)),250px) minmax(0,1fr) minmax(0,min(48%,520px))!important}
  html:not(.vport) body #app .cols.csel .selnm{flex-wrap:wrap}
  html:not(.vport) body #app .cols.csel .selnm .selbtns{margin-left:0}
- html:not(.vport) body :is(.selnav.sbNav,.ttl.clrArt) button.sbtn{grid-template-columns:26px minmax(0,1fr) 9px;gap:4px;padding:6px 8px!important;letter-spacing:.02em}
+ html:not(.vport) body :is(.selnav.sbNav,.ttl.clrArt,.mfx) button.sbtn{grid-template-columns:26px minmax(0,1fr) 9px;gap:4px;padding:6px 8px!important;letter-spacing:.02em}
 }
 /* v1024 踏破画面 */
 html:not(.vport) .ttl.clrArt{background:radial-gradient(ellipse 60% 45% at 55% 50%,#caa36722,transparent 70%),linear-gradient(90deg,rgba(8,12,24,0),rgba(8,12,24,.6) 16%,rgba(8,12,24,.86))!important}
@@ -278,7 +278,7 @@ html body #app .ttl.clrArt .rcm.rcmclr{width:100%!important;margin:4px 0 0!impor
 .ttl.clrArt .rcmr input{border:1px solid #9c7c4e!important;background:rgba(6,10,20,.75)!important;color:#fff0cb}
 .ttl.clrArt #rcms{word-break:keep-all;overflow-wrap:anywhere;text-align:center;color:#c9b996!important}
 .ttl.clrArt>button.sbtn{width:min(100%,460px)!important;margin-top:8px}
-:is(.selnav.sbNav,.ttl.clrArt) button.sbtn[data-sb=post]{--sb-mark:"✦";width:100%!important;flex:1 1 100%!important;--sb-stone:#d8b36a;min-height:40px}
+:is(.selnav.sbNav,.ttl.clrArt,.mfx) button.sbtn[data-sb=post]{--sb-mark:"✦";width:100%!important;flex:1 1 100%!important;--sb-stone:#d8b36a;min-height:40px}
 .ttl.clrArt button.sbtn[data-sb=go]{--sb-mark:"⌂"}
 html.vport .ttl.clrArt .clrCard{padding:12px 12px 10px}
 html:not(.vport) .ttl.clrArt>.clrCard,html:not(.vport) .ttl.clrArt>button.sbtn{align-self:flex-end;margin-right:max(0px,calc((100% - 460px)*.22))!important}
