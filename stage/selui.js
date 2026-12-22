@@ -62,7 +62,7 @@ if(typeof selR==='function'){
    if(S.step!=2){
     const cols=document.querySelector('#app .cols[data-bg=guild]');
     if(cols&&cols.querySelector('.selart')){
-     cols.classList.add('csel');document.body.dataset.bg='csel';
+     cols.classList.add('csel');document.body.dataset.bg='csel';document.body.dataset.selch=S.ch;
      const k=SEL[S.ch]?S.ch:null;
      setBg('--selbg',k?'images/bg/sel_'+k+'.jpg'+V:'');
      /* 近くのキャラの背景を先に読む */
@@ -140,6 +140,9 @@ html.vport body #app .cols.csel.pfull>.panel{height:calc(100% - 34px)}
 html.vport body #app .cols.csel>.pfold{position:absolute;right:calc(1.5*var(--vw));bottom:calc(50% + 2px);z-index:5;grid-column:2;min-height:0!important;padding:5px 14px!important;font-size:clamp(12px,calc(3.2*var(--vw)),16px)!important;font-weight:800;border-radius:10px 10px 0 0!important;border:1px solid #e8c27a!important;background:rgba(20,30,48,.85)!important;color:#ffe2a0!important;transition:bottom .25s ease}
 html.vport body #app .cols.csel.pfull>.pfold{bottom:calc(100% - 34px + 2px)}
 html:not(.vport) body #app .cols.csel>.pfold{display:none}
+.cols.csel .selbtns{flex-direction:row!important;align-items:center;flex-wrap:nowrap}
+.cols.csel .selbtns .selpas{width:auto!important}
+html.vport body[data-bg="csel"][data-selch="gard"]{background-position:26% top}
 #skv .skopts button.on{position:relative;border-color:#ffe08a!important;box-shadow:0 0 0 2px #ffe08a,0 0 12px 4px rgba(255,214,110,.85),inset 0 0 10px rgba(255,214,110,.35)!important;animation:skGlow 1.6s ease-in-out infinite}
 @keyframes skGlow{0%,100%{box-shadow:0 0 0 2px #ffe08a,0 0 10px 3px rgba(255,214,110,.6),inset 0 0 8px rgba(255,214,110,.25)}50%{box-shadow:0 0 0 2px #fff2bf,0 0 20px 7px rgba(255,214,110,.95),inset 0 0 12px rgba(255,214,110,.4)}}
 body[data-bg="clrart"]{background:var(--clrbg,none) left top/cover no-repeat fixed,#0d1320}
