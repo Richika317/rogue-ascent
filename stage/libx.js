@@ -52,7 +52,7 @@ function galBody(){const t=T(),ks=CHS.filter(k=>CH[k]);if(!GK||!own(GK))GK=ks.fi
  <div class=mfgHd><b>${CH[k].n}</b><small>${t.tap}</small></div>
  ${sec(t.st,`<div class="mfgGrid mfgSt">${arts(k).map(s=>im(s,'st')).join('')}</div>`)}
  ${sec(t.sel,`<div class="mfgGrid mfgWide">${im(`images/bg/sel_${k}.jpg?v=1021`,'wide')}</div>`)}
- ${sec(t.pv,`<div class="mfgGrid mfgWide"><button type=button class="mfgT wide mfgPv" data-view="stage/pv/${k}.mp4?v=1020" data-kind=video><img src="stage/pv/${k}.jpg?v=1020" alt="" loading=lazy draggable=false><span class=mfgPlay>▶</span></button></div>`)}
+ ${sec(t.pv,`<div class="mfgGrid mfgWide"><button type=button class="mfgT wide mfgPv" data-view="stage/pv/${k}.mp4?v=${k==='war'?1024:1020}" data-kind=video><img src="stage/pv/${k}.jpg?v=${k==='war'?1024:1020}" alt="" loading=lazy draggable=false><span class=mfgPlay>▶</span></button></div>`)}
  ${sec(t.res,cl?`<div class="mfgGrid mfgWide">${im(`images/bg/res_${k}.jpg${k==='gra'?'?v=1022':'?v=1021'}`,'wide')}</div>`:`<div class=mfgLock>🔒 ${t.lock}</div>`)}
  </div></div>`}
 window.mfGalPick=k=>{GK=k;const sc=document.querySelector('.mfgR')?.scrollTop||0,ls=document.querySelector('.mfgL')?.scrollTop||0;lib('gal');const r=document.querySelector('.mfgR');if(r)r.scrollTop=0;const l=document.querySelector('.mfgL');if(l)l.scrollTop=ls};
