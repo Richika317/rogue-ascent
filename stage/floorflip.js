@@ -27,7 +27,7 @@ document.addEventListener('pointerover',e=>{
  const now=performance.now();if(now-hovT<45)return;hovT=now;SE.hov();
 },true);
 /* 普通のボタンにマウスを乗せたとき「チッ」（ユーザーの指示）。カードは上の「どっ」 */
-SE.bhov=()=>one('bhov',.55);
+SE.bhov=()=>one('bhov',.9);
 let bEl=null,bT=0;
 document.addEventListener('pointerover',e=>{
  if(e.pointerType!=='mouse')return;
