@@ -59,6 +59,8 @@ const open=()=>{close();const o=document.createElement('div');o.id='dbx'
  document.body.appendChild(o);const p=o.firstElementChild;p.scrollTop=y;p.addEventListener('scroll',()=>window.__dxy=p.scrollTop)
  o.addEventListener('click',e=>{if(e.target===o)close()})}
 window.DBX={F,open,close,
+ mode(){SV.dbgOn=SV.dbgOn?0:1;save();const y=document.querySelector('.dbg')?.scrollTop||0;dbg();const d=document.querySelector('.dbg');if(d)d.scrollTop=y},
+ sw(){return `<button type=button class="dbgSw${SV.dbgOn?' on':''}" aria-pressed=${!!SV.dbgOn} onclick="DBX.mode()">🛠 デバッグモード：${SV.dbgOn?'オン':'オフ'}</button><small>オンにすると、冒険中に 🛠 のボタンが出ます</small>`},
  run(k,a){if(ready())R1[k](a)},
  flag(k){F[k]=F[k]?0:1;open()},
  title(k){const m=T[k]();save();DBG.msg=m;const y=document.querySelector('.dbg')?.scrollTop||0;dbg();const d=document.querySelector('.dbg');if(d)d.scrollTop=y},
@@ -67,17 +69,18 @@ window.DBX={F,open,close,
   <h3 class=k style="margin:10px 0 4px">ひとつずつ</h3><div class=dbgb>${b('seen','📖 敵の図鑑を全開放')}${b('skins','👗 スキンを全開放')}${b('titles','🏅 称号を全開放'+(SV.dbgTtl?'（オン）':''))}${b('clear1','👑 100階を踏破した状態に')}${b('clear0','↩ 踏破していない状態に')}${b('tut','📖 チュートリアルを未プレイに')}</div>
   <div style="color:var(--am);min-height:1.4em;margin-top:4px">${DBG.msg}</div>
   <h3 class=k style="margin:10px 0 4px">AIお任せ</h3><div class=dbgb><button onclick="aiSel()">🤖 AIお任せで冒険する</button><button onclick="simSetup()">⚡ 高速シミュレーション</button></div>
-  <p><small>冒険中は左の 🛠 から、階の移動・無敵・好きな敵と戦う・カードやアクセの追加などができます</small></p>`}}
-{const _s=soulSave;soulSave=function(){if(F.inv&&G&&!window.TUT){G.hp=maxHP();return true}return _s.apply(this,arguments)}}
+  <p><small>デバッグモードをオンにすると、冒険中に左の 🛠 から、階の移動・無敵・好きな敵と戦う・カードやアクセの追加などができます</small></p>`}}
+{const _s=soulSave;soulSave=function(){if(SV.dbgOn&&F.inv&&G&&!window.TUT){G.hp=maxHP();return true}return _s.apply(this,arguments)}}
 setInterval(()=>{try{
- const on=!!G&&!G.sim&&!window.TUT&&mode!='title'&&!window.AI?.on
+ const on=!!SV.dbgOn&&!!G&&!G.sim&&!window.TUT&&mode!='title'&&!window.AI?.on
  let b=document.getElementById('dbxb')
  if(on&&!b){b=document.createElement('button');b.id='dbxb';b.type='button';b.textContent='🛠';b.setAttribute('aria-label','デバッグ');b.onclick=open;document.body.appendChild(b)}
- if(!on){b?.remove();close();return}
+ if(!on){b?.remove();close();if(!SV.dbgOn)F.inv=F.one=F.mp=0;return}
  if(F.mp)G.mp=maxMP()
  if(B&&!B.over&&B.e){if(F.inv&&G.hp>0)G.hp=maxHP();if(F.one&&B.e.hp>1)B.e.hp=1}
 }catch(e){}},120)
 const css=document.createElement('style');css.textContent=`
+.dbgSwR{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;margin:6px 0 0}.dbgSw{padding:8px 16px}.dbgSw.on{background:#7a2430!important;border-color:#ffd37a!important;color:#fff!important}
 #dbxb{position:fixed;left:4px;top:42%;z-index:60;width:34px;height:34px;padding:0;border-radius:50%;opacity:.75;font-size:16px}
 #dbx{position:fixed;inset:0;z-index:61;display:flex;align-items:center;justify-content:center;background:rgba(5,8,14,.7);padding:12px}
 #dbx .dxp{width:min(720px,100%);max-height:100%;overflow:auto;box-sizing:border-box}
