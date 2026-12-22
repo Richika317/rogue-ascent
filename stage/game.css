@@ -454,3 +454,17 @@ html .ttl .ttlw .stonebtn .sbr .gem{margin:0!important}
 html .ttl .ttlw .stonebtn .sbr{scale:.86}
 /* v1025: 文字が太くて読みにくい（ユーザーの指摘）。Zen Antique の太さは1つだけなので、ブラウザが作る「にせの太字」をやめて本来の細さで出す */
 html body,html body *{font-synthesis:none!important;font-synthesis-weight:none!important}
+
+/* v1028: 行動順の下に、敵との差（早い＝青、遅い＝赤） */
+.arena .atg{--df:clamp(24px,calc(5.4*var(--vh)),38px)}
+html.vport .arena .atg{--df:clamp(20px,calc(3.6*var(--vh)),40px)}
+.arena .atg .tgl{bottom:calc(30px + var(--df))!important}
+html.vport body .arena .atg .tgl{height:calc(100% - 66px - var(--df))!important}
+.arena .atg::before,.arena .atg::after{bottom:calc(34px + var(--df))!important}
+#tdf{position:absolute;left:4px;right:4px;bottom:4px;height:var(--df);display:flex;align-items:center;justify-content:center;container-type:inline-size;border-radius:7px;background:#070b14d9;border:1px solid currentColor;box-sizing:border-box;z-index:4;pointer-events:none;color:#dfe6f2}
+#tdf b{font-size:min(calc(var(--df)*.66),17cqw);font-weight:800;line-height:1;white-space:nowrap;text-shadow:0 0 6px #000,0 1px 2px #000}
+html[lang=en] #tdf b{font-size:min(calc(var(--df)*.6),15cqw)}
+#tdf.fast{color:#6db9ff}#tdf.slow{color:#ff6262}
+/* 倒れた画面：誰の何で倒れたか */
+#dft{max-width:100%;box-sizing:border-box}#dft .dfk{margin-top:.5em;font-size:.72em;font-weight:700;letter-spacing:.03em;line-height:1.5;color:#ffd9a0}#dft .dfk span{display:inline-block}#dft .dkc{color:#ff6262}
+#dft .dkd{color:#ff9d7a}

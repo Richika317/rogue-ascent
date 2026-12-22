@@ -54,17 +54,22 @@ function dressNav(cols){
  }catch(e){}
 }
 /* 縦画面：右の性能の枠は最初は下半分。上のボタンで上まで伸ばす／戻す（キャラを替えても状態は保つ） */
-let panelFull=false;
+let panelFull=false,panelHide=false;
 function addFold(cols){
  try{
   const panel=cols.querySelector(':scope>.panel');if(!panel)return;
-  cols.classList.toggle('pfull',panelFull);
+  cols.classList.toggle('pfull',panelFull);cols.classList.toggle('phide',panelHide);
   if(cols.querySelector('.pfold'))return;
   const b=document.createElement('button');b.type='button';b.className='pfold';
   const lab=()=>{const l=document.documentElement.lang;const t={ja:['▲ 広げる','▼ 縮める'],zh:['▲ 展开','▼ 收起'],ko:['▲ 펼치기','▼ 접기']}[l]||['▲ Expand','▼ Collapse'];b.textContent=panelFull?t[1]:t[0]};
   lab();
   b.onclick=e=>{e.stopPropagation();panelFull=!panelFull;cols.classList.toggle('pfull',panelFull);lab()};
   cols.append(b);
+  /* 横画面：右の性能の枠を右へたたむ／開く（キャラを替えても状態は保つ） */
+  const h=document.createElement('button');h.type='button';h.className='phbtn';
+  const hl=()=>{const l=document.documentElement.lang;const t={ja:['たたむ','ひらく'],zh:['收起','展开'],ko:['접기','펼치기']}[l]||['Hide','Show'];h.innerHTML=`<i>${panelHide?'◀':'▶'}</i><span>${panelHide?t[1]:t[0]}</span>`;h.setAttribute('aria-expanded',String(!panelHide))};
+  hl();h.onclick=e=>{e.stopPropagation();panelHide=!panelHide;cols.classList.toggle('phide',panelHide);hl()};
+  cols.append(h);
  }catch(e){}
 }
 if(typeof selR==='function'){
@@ -175,6 +180,13 @@ html.vport body #app .cols.csel.pfull>.panel{height:calc(100% - 34px)}
 html.vport body #app .cols.csel>.pfold{position:absolute;right:calc(1.5*var(--vw));bottom:calc(50% + 2px);z-index:5;grid-column:2;min-height:0!important;padding:5px 14px!important;font-size:clamp(12px,calc(3.2*var(--vw)),16px)!important;font-weight:800;border-radius:10px 10px 0 0!important;border:1px solid #e8c27a!important;background:rgba(20,30,48,.85)!important;color:#ffe2a0!important;transition:bottom .25s ease}
 html.vport body #app .cols.csel.pfull>.pfold{bottom:calc(100% - 34px + 2px)}
 html:not(.vport) body #app .cols.csel>.pfold{display:none}
+html.vport body #app .cols.csel>.phbtn{display:none}
+html:not(.vport) body #app .cols.csel{position:relative}
+html:not(.vport) body #app .cols.csel>.panel{transition:opacity .22s ease,translate .22s ease,visibility 0s}
+html:not(.vport) body #app .cols.csel.phide>.panel{opacity:0;visibility:hidden;translate:30px 0;transition:opacity .22s ease,translate .22s ease,visibility 0s .22s}
+html:not(.vport) body #app .cols.csel>.phbtn{position:absolute;grid-column:3;right:100%;top:50%;translate:0 -50%;z-index:5;display:flex;flex-direction:column;align-items:center;gap:4px;box-sizing:border-box;min-width:0!important;min-height:0!important;width:30px!important;margin:0!important;padding:12px 0!important;border:1px solid #caa367!important;border-right:0!important;border-radius:9px 0 0 9px!important;color:#ffe2a0!important;font-size:14px!important;line-height:1.1;background:linear-gradient(90deg,#1b344c,#101b2a)!important;box-shadow:-2px 0 6px #0008,inset 0 1px 3px #fff2c88a!important;transition:right .22s ease}
+html:not(.vport) body #app .cols.csel.phide>.phbtn{right:0}
+.cols.csel>.phbtn i{font-style:normal;font-size:11px}.cols.csel>.phbtn span{writing-mode:vertical-rl;letter-spacing:.12em;white-space:nowrap}
 .cols.csel .selbtns{flex-direction:row!important;align-items:center;flex-wrap:nowrap}
 .cols.csel .selbtns .selpas{width:auto!important}
 html.vport body[data-bg="csel"][data-selch="gard"]{background-position:26% top}
