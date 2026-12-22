@@ -439,7 +439,7 @@ window.stageText+='\n'+`画面を横向きにして遊んでください|Rotate 
 首飾りをもう1つ付けられる|Equip one more necklace|额外装备一条项链|목걸이 하나 더 장착
 性格|Personality|性格|성격
 基本クリティカル率：キャラ5%・敵10%|Base critical chance · Heroes 5%, enemies 10%|基础暴击率 · 角色5%，敌人10%|기본 치명타율 · 캐릭터 5%, 적 10%
-戦闘に勝つとMPが最大MPの25%回復（アステラは10%）|Victory restores 25% of max MP (10% for Astella).|胜利后恢复最大MP的25%（阿斯特拉为10%）。|승리 시 최대 MP의 25% 회복(아스텔라는 10%).
+戦闘に勝つとMPが最大MPの15%回復（アステラは10%）|Victory restores 15% of max MP (10% for Astella).|胜利后恢复最大MP的15%（阿斯特拉为10%）。|승리 시 최대 MP의 15% 회복(아스텔라는 10%).
 防御（盾）は受けたダメージ分だけ減って持ち越す（雑魚敵の盾は攻撃を受けると消える。ボス・ユニークは持ち越す）|Shields lose the damage blocked. Remaining shield carries over except for ordinary enemies, who lose it on hit.|护盾按抵挡伤害减少并保留剩余值。普通敌人受击后护盾消失，首领与独特敌人保留。|보호막은 막은 피해만큼 줄고 남은 양은 유지됩니다. 일반 적만 피격 시 보호막이 사라집니다.
 スペシャルカード（ボス撃破で入手・強化　デッキに1枠だけ）|One special slot. Defeat bosses to obtain or upgrade specials.|特殊卡仅限一张，击败首领可获得或强化。|스페셜 슬롯 1개. 보스 처치로 획득 또는 강화.
 スペシャルカード（ボス撃破で入手　強化はできない　デッキに1枠だけ）|One special slot. Earned from bosses. Cannot be upgraded.|特殊卡仅限一张，击败首领获得，不可强化。|스페셜 슬롯 1개. 보스 처치로 획득. 강화 불가.
