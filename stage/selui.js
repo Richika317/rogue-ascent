@@ -91,7 +91,7 @@ if(typeof clear==='function'){
 
 const css=document.createElement('style');
 css.textContent=`
-body[data-bg="csel"]{background:linear-gradient(rgba(6,8,16,.12),rgba(6,8,16,.3)),var(--selbg,none) center/cover no-repeat fixed,#0d1320}
+body[data-bg="csel"]{background:linear-gradient(rgba(6,8,16,.12),rgba(6,8,16,.3)),var(--selbg,none) center top/cover no-repeat fixed,#0d1320}
 body[data-bg="csel"] h2{text-shadow:0 2px 10px #000,0 0 16px #000a}
 .cols.csel{grid-template-columns:clamp(170px,calc(20*var(--vw)),240px) minmax(0,1fr) minmax(0,min(40%,490px))!important}
 .cols.csel>.selart{visibility:hidden;border:0!important;background:none!important}
@@ -121,7 +121,7 @@ html.vport .cols.csel .chbtn .chn small{display:none!important}
 html.vport .cols.csel .chcat{writing-mode:horizontal-tb!important;border-top:none!important;border-left:3px solid #ffcf6b!important;min-width:0!important;margin:4px 0 0!important;padding:2px 4px!important;font-size:clamp(9px,calc(2.4*var(--vw)),12px)!important}
 #skv .skopts button.on{position:relative;border-color:#ffe08a!important;box-shadow:0 0 0 2px #ffe08a,0 0 12px 4px rgba(255,214,110,.85),inset 0 0 10px rgba(255,214,110,.35)!important;animation:skGlow 1.6s ease-in-out infinite}
 @keyframes skGlow{0%,100%{box-shadow:0 0 0 2px #ffe08a,0 0 10px 3px rgba(255,214,110,.6),inset 0 0 8px rgba(255,214,110,.25)}50%{box-shadow:0 0 0 2px #fff2bf,0 0 20px 7px rgba(255,214,110,.95),inset 0 0 12px rgba(255,214,110,.4)}}
-body[data-bg="clrart"]{background:var(--clrbg,none) left center/cover no-repeat fixed,#0d1320}
+body[data-bg="clrart"]{background:var(--clrbg,none) left top/cover no-repeat fixed,#0d1320}
 .ttl.clrArt{box-sizing:border-box;position:fixed!important;top:0;right:0;bottom:0;left:auto;width:50%!important;max-width:none!important;margin:0!important;overflow:auto;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:16px 18px;background:linear-gradient(90deg,rgba(10,16,30,0),rgba(10,16,30,.55) 14%,rgba(10,16,30,.7))}
 .ttl.clrArt h1{color:#ffd46a;text-shadow:0 2px 12px #000,0 0 24px rgba(255,200,90,.55)}
 .ttl.clrArt p{text-shadow:0 1px 6px #000}
