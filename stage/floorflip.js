@@ -14,7 +14,7 @@ const one=(k,vol)=>{try{smp(k);const b=SMP[k];if(!b||mute||VOL.se<=0)return;cons
 SE.pick=()=>one('selu',.85);SE.toss=()=>one('seld',.85);
 const warm=()=>{try{smp('hov');smp('flp');smp('selu');smp('seld')}catch(e){}};document.addEventListener('pointerdown',warm,{once:true,capture:true});document.addEventListener('pointerover',warm,{once:true,capture:true});
 /* フロアのカード・戦闘の手札にマウスを乗せたとき「ト」と小さく鳴らす（ユーザーの指示。マウスだけ、同じカードの上では1回） */
-SE.hov=()=>one('hov',.9);
+SE.hov=()=>one('hov',1);
 let hovEl=null,hovT=0,hovLock=null;
 document.addEventListener('pointerdown',e=>{const c=e.target.closest&&e.target.closest('.opts .fcard,.arena .hand .card2');if(c)hovLock=c.closest('.opts,.hand')},true);
 document.addEventListener('pointerover',e=>{
