@@ -477,3 +477,15 @@ html body #st.mfSet .mfSec #readSetting{padding:8px 10px!important}
 .selnm .nmrow>b{white-space:nowrap;flex:none}
 .selnm .sknm{font-size:12px;line-height:1.3;padding:1px 7px;border:1px solid #c58ad8;border-radius:999px;color:#f3dcff;background:#3a2148cc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;font-weight:400}
 html.vport .selnm .sknm{font-size:min(15px,6.5cqw)}
+
+/* 縦画面のフロアカード：横長バナーの絵（*_v.webp、1536×640。金の枠は絵の中にあり、まわりに透明の余白 左65 上35 右64 下36px）。
+   札の大きさを枠の形（1407×569）に合わせ、余白のぶんだけ絵を外へ広げる。文字は今までどおり上に重ねる */
+html.vport .opts{container-type:size}
+html.vport .opts .fcard{align-self:center!important;justify-self:center!important;width:min(100%,calc((100cqh - 4.4*var(--vh))/3*2.4728))!important;height:auto!important;aspect-ratio:1407/569!important;max-height:none!important}
+html.vport .opts .fcard:has(>img.fcimg){background:none!important;padding:0!important;border-radius:10px!important;overflow:visible!important}
+html.vport .opts .fcard>img.fcimg{inset:auto!important;left:-4.62%!important;top:-6.15%!important;width:109.17%!important;height:112.48%!important;max-width:none!important;max-height:none!important;object-fit:fill!important;border-radius:0!important;transform:none!important;filter:drop-shadow(0 4px 6px #000a)!important}
+html.vport .opts .fcard.used>img.fcimg{filter:brightness(.25) grayscale(.85)!important}
+html.vport .opts .fcard:has(>img.fcimg)::before{inset:5% 2.4%!important;border-radius:6px!important;box-shadow:none!important;background:linear-gradient(90deg,rgba(6,10,20,.82) 0%,rgba(6,10,20,.6) 36%,rgba(6,10,20,0) 72%)!important}
+html.vport .opts .fcard:has(>img.fcimg):not(.ffull)::after{display:none!important}
+html.vport .opts .fcard.ffull:has(>img.fcimg)::after{border:0!important;box-shadow:none!important;border-radius:8px!important}
+html.vport .opts .fcard .fnm{left:7.5%!important;max-width:74%!important}
