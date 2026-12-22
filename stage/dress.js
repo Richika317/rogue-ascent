@@ -68,7 +68,21 @@ ready(()=>{
   app.classList.add('ssApp');if(head){head.classList.add('ssHead');dress(head.querySelector('button'),'back')}
   app.querySelector('.sstabs')?.classList.add('mfTabs');
   sc.dataset.tab=(typeof STAB!=='undefined'&&STAB)||'ch';
-  sc.querySelectorAll('button:has(img.gem)').forEach(b=>b.classList.add('mfPrice'))});
+  sc.querySelectorAll('button:has(img.gem)').forEach(b=>b.classList.add('mfPrice'));
+  /* 石の数の札 */
+  const h=head&&head.querySelector('h2'),gm=h&&h.querySelector(':scope>img.gem');
+  if(gm&&!h.querySelector('.ssGem')){const w=document.createElement('span');w.className='ssGem';while(gm.nextSibling&&gm.nextSibling.nodeType===3){const t=gm.nextSibling;const b=document.createElement('b');b.textContent=t.textContent.trim();t.remove();w.append(b)}gm.before(w);w.prepend(gm)}
+  /* 未解放だけ目立たせるボタン：絵文字をやめて切り替えの形に */
+  const sb=document.getElementById('ssub');if(sb){sb.textContent=sb.textContent.replace(/^[^\p{L}]+/u,'');sb.classList.add('mfSw')}
+  /* 見出しの「3/7」にゲージ */
+  sc.querySelectorAll('.ssgh small').forEach(x=>{const m=x.textContent.match(/^(\d+)\/(\d+)$/);if(!m)return;const g=document.createElement('i');g.className='ssGa';g.style.setProperty('--p',(m[1]/m[2]*100)+'%');if(m[1]===m[2])x.parentElement.classList.add('ssAll');x.after(g)});
+  sc.querySelectorAll('.sskin .sst>small').forEach(x=>{const m=x.textContent.replace('もう1つ付け','もう1つ　付け').split('　');if(m.length===2)x.innerHTML=m.map(t=>'<span style="display:inline-block">'+t+'</span>').join(/付け/.test(m[1])?'':'　')});
+  /* 解放済みの印、出現のオン・オフ */
+  sc.querySelectorAll('.panel.ssown small').forEach(x=>{if(x.style.whiteSpace==='nowrap')x.classList.add('ssDone')});
+  sc.querySelectorAll('button[onclick^="togO("]').forEach(b=>{b.classList.add('mfSw');b.classList.toggle('on',/ON\s*$/.test(b.textContent));b.style.opacity=''});
+  document.body.dataset.bg='mfss';try{AR_BG()}catch(e){}});
+ /* スキンの大きい絵・着替えの画面 */
+ ['skDetail','skView','skLib'].forEach(n=>wrap(n,()=>{const o=document.getElementById('skv');if(!o)return;o.classList.add('mfSkv');const bs=o.querySelectorAll('.skvp>button');dress(bs[bs.length-1],'back')}));
 });
 
 const css=document.createElement('style');
@@ -103,8 +117,67 @@ html body #app #ssc .panel.ssown{border-color:#5f8a6a!important}
 #ssc button.mfPrice:not(:disabled):hover{filter:brightness(1.2)}
 #ssc .sst>b{word-break:keep-all;overflow-wrap:anywhere}
 html:not(.vport) #ssc[data-tab=ac]{grid-template-columns:repeat(auto-fill,minmax(330px,1fr))!important}
+html:not(.vport) body #app #ssc[data-tab=sp]{grid-template-columns:repeat(auto-fill,minmax(350px,1fr))!important}
+html:not(.vport) #ssc .sskin .skimg{width:80px;height:80px}
+html:not(.vport) #ssc .sskin .sst>small{font-size:13px}
+html:not(.vport) #ssc .sskin .ssDone{padding:3px 8px!important;font-size:12px!important}
+#ssc .sst>small{word-break:keep-all;overflow-wrap:anywhere}
 html.vport #ssc[data-tab=ac]{grid-template-columns:1fr!important}
 #ssc[data-tab=ac] .panel{align-items:center!important}
+
+body[data-bg=mfss]{background:linear-gradient(rgba(6,12,26,.62),rgba(5,8,18,.82)),url(images/bg/pray.jpg?v=1024) center/cover no-repeat fixed!important}
+.ssApp .ssHead{padding:2px 0 6px;border-bottom:1px solid #caa36766}
+.ssApp .ssHead h2{display:flex;align-items:center;flex-wrap:wrap;gap:4px 14px;margin:0;min-width:0;word-break:keep-all}
+.ssGem{display:inline-flex;align-items:center;gap:6px;padding:2px 16px 2px 10px;border:1px solid ${GOLD};border-radius:999px;font-size:.9em;color:#e8f7ff;letter-spacing:.04em;
+ background:linear-gradient(180deg,#ffffff18,transparent 50%,#00000022),linear-gradient(100deg,#0d2440,#1c5076 50%,#0d2440);box-shadow:0 0 14px #58b8ff55,inset 0 1px 3px #d8f2ff88}
+.ssGem b{font-weight:800}
+.ssApp .sstabs{padding:3px 2px;align-items:center}
+.ssApp .sstabs>button:not(.mfSw){position:relative;padding:7px 16px!important}
+.ssApp .sstabs>button.on:not(.mfSw)::after{content:"";position:absolute;left:50%;bottom:-4px;width:7px;height:7px;transform:translateX(-50%) rotate(45deg);border:1px solid #f6d79d;background:linear-gradient(135deg,#fdf4ce,#df7f55 53%,#533a29)}
+/* 切り替え（つまみが左右に動く） */
+.ssApp button.mfSw,html body #app #ssc button.mfSw{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid #7e6c4e!important;border-radius:999px!important;padding:4px 12px 4px 8px!important;color:#c3bba8!important;font-weight:700;white-space:nowrap;
+ background:linear-gradient(100deg,#141a26,#1f2836 50%,#141a26)!important;box-shadow:0 2px 5px #0008,inset 0 1px 2px #fff2c833!important}
+.ssApp button.mfSw::before{content:"";flex:none;width:28px;height:15px;border-radius:9px;border:1px solid #6d6557;background:radial-gradient(circle at 7px 50%,#a9a08e 0 5px,transparent 5.6px),#0a0e16;transition:background-position .15s}
+.ssApp button.mfSw.on,html body #app #ssc button.mfSw.on{border-color:${GOLD}!important;color:#fff0cb!important}
+.ssApp button.mfSw.on::before{border-color:#7fce9c;background:radial-gradient(circle at calc(100% - 7px) 50%,#fff3cf 0 5px,transparent 5.6px),linear-gradient(90deg,#1c5a3c,#37a06b)}
+/* 見出しのゲージ */
+#ssc .ssgh{align-items:center!important}#ssc .ssgh small{color:#d9c79f}
+.ssGa{flex:none;width:clamp(60px,18%,170px);height:6px;border-radius:4px;border:1px solid #8d744b;background:linear-gradient(90deg,#e0a653,#ffe9ae) left/var(--p) 100% no-repeat,#070b13}
+#ssc .ssAll .ssGa{background:linear-gradient(90deg,#3aa06c,#b9f3cc);box-shadow:0 0 8px #6fe0a066}
+/* 品物の札 */
+html body #app #ssc .panel{transition:border-color .15s,box-shadow .15s}
+@media(hover:hover){html body #app #ssc .panel:hover{border-color:#f0cf86!important;box-shadow:0 3px 10px #000a,0 0 12px #e9bf7540,inset 0 0 0 1px #10121cc9,inset 0 1px 2px #fff2c866!important}}
+html body #app #ssc .panel.ssown{background:${CORNER},linear-gradient(160deg,rgba(16,40,38,.92),rgba(8,17,24,.92))!important}
+.ssDone{display:inline-flex;align-items:center;gap:6px;color:#bdf0cd!important;font-weight:700;font-size:13px!important;padding:3px 10px!important;border:1px solid #5f8a6a;border-radius:999px;background:#0e2a20cc}
+.ssDone::before{content:"";width:9px;height:5px;margin-top:-3px;border-left:2px solid #8be8ac;border-bottom:2px solid #8be8ac;transform:rotate(-45deg)}
+#ssc .ssacb,#ssc .sskin .skimg{border:1px solid ${GOLD}!important;box-shadow:0 0 0 2px #10121c,0 0 0 3px #cba66b55,inset 0 0 12px #6cc8ff30;background:radial-gradient(circle at 50% 40%,#2f587a,#0b1424 75%)!important}
+#ssc .sskin .skimg[onclick]:hover{filter:brightness(1.12)}
+#ssc .sst>b{color:#ffeccb}#ssc .sst>small{color:#c9d5e4}
+#ssc .sschar .ssnm{color:#ffe2a5;text-shadow:0 1px 4px #000}
+#ssc .sschar .ssi img{border:1px solid ${GOLD};border-radius:8px;box-shadow:0 0 0 2px #10121c,0 0 0 3px #cba66b66,0 4px 10px #000a}
+#ssc .sschar .sscl{gap:6px}
+#ssc .sschar .ssbg{border-color:#8d744b}
+#ssc .sschar .sspt{display:flex;align-items:center;gap:8px;color:#ffe2a5}
+#ssc .sschar .sspt::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#caa36799,transparent)}
+#ssc .sschar .sspas{list-style:none;padding-left:0}
+#ssc .sschar .sspas li{position:relative;padding-left:1.1em;word-break:keep-all;overflow-wrap:anywhere}
+#ssc .sschar .sspas li::before{content:"";position:absolute;left:.2em;top:.55em;width:5px;height:5px;transform:rotate(45deg);background:#e0b264}
+#ssc{container-type:inline-size}
+@container (min-width:608px){
+html.vport #ssc[data-tab=cd] .panel{flex-wrap:wrap;justify-content:flex-end}
+html.vport #ssc[data-tab=cd] .panel>span:first-child{flex:1 1 100%!important}
+html.vport #ssc[data-tab=cd] .panel>span:nth-child(2){flex-direction:row!important;flex-wrap:wrap;justify-content:flex-end}
+}
+html.vport #ssc[data-tab=cd] .sst{min-width:0!important}
+html.vport .ssApp .ssHead h2{font-size:clamp(15px,4.6cqw,24px)}
+/* スキンの大きい絵・着替え */
+#skv.mfSkv{background:rgba(4,7,15,.8)}
+#skv.mfSkv .skvp{border:2px solid ${GOLD}!important;border-image:none!important;border-radius:10px!important;background:${CORNER},linear-gradient(160deg,rgba(20,38,62,.97),rgba(8,13,26,.98))!important;box-shadow:0 0 0 2px #10121c,0 0 0 3px #cba66b66,0 12px 34px #000c,inset 0 0 40px #4aa0e022!important}
+#skv.mfSkv .skvp>b.k{color:#ffe2a5!important;letter-spacing:.06em;text-shadow:0 2px 6px #000}
+#skv.mfSkv .skbig{border:1px solid #9c7c4e;border-radius:8px;background:radial-gradient(circle at 50% 40%,#2c5578,#0a1322 78%)}
+#skv.mfSkv .skopts button{border:1px solid #9c7c4e!important;border-radius:8px!important;color:#f3e6c8!important;background:${NAVY}!important}
+#skv.mfSkv .skopts button.on{border-color:#ffe09a!important;box-shadow:0 0 12px #ffd36b99!important}
+#skv.mfSkv .skvp>button.sbtn{width:auto!important;min-width:10em}
 
 /* みんなの履歴 */
 .onlApp .onlHead h2{font-family:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;color:#ffe2a5!important;letter-spacing:.08em;text-shadow:0 2px 8px #000}
