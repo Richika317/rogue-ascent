@@ -179,6 +179,10 @@ html.vport body[data-bg="csel"][data-selch="gard"]{background-position:26% top}
  box-shadow:0 4px 12px #0009,inset 0 0 0 2px #20151ac2,inset 0 1px 4px #ffe9b9,0 0 12px #e9bf7540!important}
 .selnav.sbNav button.sbtn:not(:disabled):hover{filter:brightness(1.18)}
 .selnav.sbNav button.sbtn:active{filter:brightness(.92);transform:translateY(1px)}
+/* 縦画面：スキン・パッシブのボタンは名前の行の右上に置き、下の成長・難しさの行と重ならないように */
+html.vport body #app .cols.csel .selnm{position:relative}
+html.vport body #app .cols.csel .selnm .selbtns{position:absolute;top:0;right:0}
+html.vport body #app .cols.csel .selnm>span:first-child{width:100%}
 #skv .skopts button.on{position:relative;border-color:#ffe08a!important;box-shadow:0 0 0 2px #ffe08a,0 0 12px 4px rgba(255,214,110,.85),inset 0 0 10px rgba(255,214,110,.35)!important;animation:skGlow 1.6s ease-in-out infinite}
 @keyframes skGlow{0%,100%{box-shadow:0 0 0 2px #ffe08a,0 0 10px 3px rgba(255,214,110,.6),inset 0 0 8px rgba(255,214,110,.25)}50%{box-shadow:0 0 0 2px #fff2bf,0 0 20px 7px rgba(255,214,110,.95),inset 0 0 12px rgba(255,214,110,.4)}}
 body[data-bg="clrart"]{background:var(--clrbg,none) left top/cover no-repeat fixed,#0d1320}
