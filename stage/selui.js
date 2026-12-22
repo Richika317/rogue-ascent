@@ -281,6 +281,8 @@ html body #app .ttl.clrArt .rcm.rcmclr{width:100%!important;margin:4px 0 0!impor
 :is(.selnav.sbNav,.ttl.clrArt) button.sbtn[data-sb=post]{--sb-mark:"✦";width:100%!important;flex:1 1 100%!important;--sb-stone:#d8b36a;min-height:40px}
 .ttl.clrArt button.sbtn[data-sb=go]{--sb-mark:"⌂"}
 html.vport .ttl.clrArt .clrCard{padding:12px 12px 10px}
+html:not(.vport) .ttl.clrArt>.clrCard,html:not(.vport) .ttl.clrArt>button.sbtn{align-self:flex-end;margin-right:max(0px,calc((100% - 460px)*.22))!important}
+
 `;
 document.head.append(css);
 })();
