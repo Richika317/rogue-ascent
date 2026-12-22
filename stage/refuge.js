@@ -14,8 +14,9 @@ window.Refuge=(()=>{
    img.src='images/'+url+'.jpg'
    return img
   }
-  const bg=art(inn?'bg/town':'bg/temple'),room=inn&&art('inn_bg')
-  const duration=inn?2800:2350
+  /* v1024: 宿は 入口→受付→ベッド、祈りは光の泉（ユーザー提供の絵） */
+  const bg=art(inn?'bg/inn_out':'bg/pray'),desk=inn&&art('bg/inn_desk'),room=inn&&art('bg/inn_bed')
+  const duration=inn?3600:2350
   const lite=Stage.lite
   let w,h,s,start,last=-100,raf,ended=false,sounded=false
   function light(x,y,r,color,power){
@@ -65,26 +66,25 @@ window.Refuge=(()=>{
    c.restore()
   }
   function night(t){
-   const inside=ease((t-.24)/.17),dawn=ease((t-.64)/.28)
-   if(inside<1)view(bg,1+.36*t,.34)
-   view(room,1.18-.16*t,.5,inside)
-   light(w*.5,h*.17,s*.47,'#fd8c28',inside*(.39+.04*Math.sin(t*51)))
-   c.fillStyle='rgba(6,4,21,'+(.97*ease((t-.41)/.21)*(1-dawn))+')'
+   // 入口へ近づく → 受付 → 部屋（夜）→ 眠り → 朝の光
+   const toDesk=ease((t-.17)/.1),toRoom=ease((t-.38)/.1),dawn=ease((t-.66)/.26)
+   if(toDesk<1)view(bg,1+.32*ease(t/.27),.5)
+   if(toDesk>0&&toRoom<1)view(desk,1.16-.12*ease((t-.17)/.3),.45,toDesk)
+   view(room,1.14-.12*ease((t-.38)/.62),.5,toRoom)
+   light(w*.55,h*.62,s*.4,'#ffb14a',toDesk*(1-toRoom)*(.28+.04*Math.sin(t*47)))
+   light(w*.6,h*.45,s*.32,'#fd9c38',toRoom*(.3+.04*Math.sin(t*51)))
+   c.fillStyle='rgba(6,4,21,'+(.93*ease((t-.5)/.14)*(1-dawn))+')'
    c.fillRect(0,0,w,h)
-   light(w*.68,h*.03,s*.94,'#ffac48',dawn*.61)
-   rays(w*.67,dawn)
-   motes(t,.32+.68*dawn)
+   light(w*.84,h*.1,s*.9,'#ffc070',dawn*.6)
+   rays(w*.82,dawn)
+   motes(t,.25+.6*dawn)
   }
   function prayer(t){
-   const x=w/2,y=h*.68,age=clamp((t-.47)/.53)
-   view(bg,1.03+t*.19,.68)
-   c.fillStyle='rgba(8,16,58,.41)';c.fillRect(0,0,w,h)
-   // Mirror the temple in horizontal strips, displacing the reflection at the wavefront.
-   for(let j=0;j<h-y;j+=lite?4:2){
-    const dx=s*.012*Math.sin(j*.26-t*14)*(1+age*2)
-    c.drawImage(canvas,0,y-j-3,w,3,dx,y+j,w,lite?4:2)
-   }
-   c.fillStyle='#052b53a8';c.fillRect(0,y,w,h-y)
+   // 光の泉：絵の水晶の下の水面（魔法陣のあたり）に滴が落ちて波が広がる
+   const zoom=1.03+t*.12,nw=bg.naturalWidth||1664,nh=bg.naturalHeight||936,k=zoom*Math.max(w/nw,h/nh),ih=nh*k
+   const x=w/2,y=(h-ih)/2+ih*.73,age=clamp((t-.47)/.53)
+   view(bg,zoom,.5)
+   c.fillStyle='rgba(8,16,58,.22)';c.fillRect(0,0,w,h)
    const burst=Math.sin(Math.PI*Math.sqrt(age))
    rays(x,.38+burst*.62)
    light(x,h*.15,s*.49,'#ffe2a4',.53)
