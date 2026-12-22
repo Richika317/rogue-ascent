@@ -288,7 +288,7 @@ window.Stage=(()=>{
  function impact(c,p,T){
   if(!enabled()||!window.CardFX)return false
   const id=CardFX.resolve(c)
-  if(!CardFX.show(id,T,true,document.body,!p,p?B.chain:0,null,!!c._counter))return false
+  if(!CardFX.show(id,T,true,document.body,!p,p?B.chain:0))return false
   if(id==='bsp0'&&!p&&B.hitT)popN('p',''+B.hitT,'#ff6540',B.hitT)
   if(c.t==='spas')popN('e','CRITICAL!','#ff4a4a',0,1)
   if(id==='sp_w1'||id==='a25'||id==='bsp9'){

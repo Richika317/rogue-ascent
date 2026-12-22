@@ -438,89 +438,7 @@ function skillTitle(id,host,enemy){
  host.appendChild(banner)
  return banner
 }
-// Draw on the film itself. Frame time follows pauses, slow previews and battle speed.
-function accent(c,id,j,events,reverse,counter=false){
- if(window.__fsim||!events?.length)return
- const p=profiles[id]
- if(!p||buffs[id]||guards.has(id)||morph(id))return
- let k=events.length-1
- while(k>=0&&events[k][0]>j)k--
- if(k<0)return
- const big=/^(sp_|bsp|tfb|wend|grv)/.test(id),lite=Stage.lite
- const u=(j-events[k][0])/(big?15:11)
- if(u>=1)return
- const tau=Math.PI*2,m=counter?'cross':p.motif,col=counter?'#ffb531':p.col
- const ice=/ice|frost/.test(m),fire=/fire|meteor/.test(m),blood=/drain|rose|vine/.test(m)
- const cut=/slash|claw|cross|lance|twins/.test(m),voids=/eclipse|moon|skull/.test(m)
- const e=1-(1-u)**3,fade=(1-u)**1.55,seed=id.length*7+p.n*5+k*13
- const rnd=i=>{const x=Math.sin(i*73.13+seed)*43758.54;return x-Math.floor(x)}
- c.save()
- try{
-  const s=c.canvas.height/400*(big?1.08:1)
-  c.translate(c.canvas.width/2,c.canvas.height/2)
-  c.scale(reverse?-s:s,s)
-  c.globalCompositeOperation='lighter'
-  const alpha=events.length>2&&k!==events.length-1?.57:.92
-  c.globalAlpha=alpha*fade
-  const g=c.createRadialGradient(0,0,0,0,0,105+54*e)
-  g.addColorStop(0,'#fffbd9');g.addColorStop(.13,col+'ac');g.addColorStop(.48,col+'38');g.addColorStop(1,col+'00')
-  c.fillStyle=g;c.fillRect(-165,-165,330,330)
-  const line=(color,width)=>{c.strokeStyle=color;c.lineWidth=width;c.stroke()}
-  const gem=(x,y,l,w,color)=>{
-   c.beginPath();c.moveTo(x-l,y);c.lineTo(x,y-w);c.lineTo(x+l*.55,y);c.lineTo(x,y+w);c.closePath();c.fillStyle=color;c.fill()
-  }
-  c.save()
-  c.rotate((p.angle+(k%2?-48:0))*Math.PI/180)
-  if(cut){
-   const n=m==='claw'?3:m==='cross'||m==='twins'?2:1
-   for(let i=0;i<n;i++){
-    c.save()
-    if(m==='claw')c.translate(0,(i-1)*28)
-    else if(i)c.rotate(1.52)
-    const r=138+110*e,b=m==='lance'?0:38+25*e
-    for(const [w,color] of [[23,col+'53'],[10,col],[3,'#fff']]){
-     c.beginPath();c.moveTo(-r,b);c.quadraticCurveTo(-8,-b-w*(1-u),r,b);c.quadraticCurveTo(8,-b+w*(1-u),-r,b);c.fillStyle=color;c.fill()
-    }
-    c.restore()
-   }
-  }else if(m==='bolt'){
-   for(let i=0;i<5;i++){
-    c.rotate(tau/5);c.beginPath();c.moveTo(0,0)
-    for(let a=1;a<=8;a++)c.lineTo(a*(15+8*e),(rnd(a+i*11+Math.floor(j/2))-.5)*47)
-    line(col+'65',10);line(col,4);line('#fff',1.6)
-   }
-  }else{
-   const n=blood||voids?3:2
-   for(let i=0;i<n;i++){
-    c.save();c.rotate(i*Math.PI/n+e*(blood?1.7:.55))
-    const r=blood?155*(1-e)+12:36+e*137-i*14
-    c.beginPath();c.ellipse(0,0,r,r*(voids||blood?.39:.77),0,.15,5.8)
-    line(col+'55',9);line(col,3);line('#fff',.9);c.restore()
-   }
-  }
-  c.restore()
-  const count=lite?10:big?32:22
-  for(let i=0;i<count;i++){
-   const a=i*tau/count+rnd(i)*.31,d=26+(blood?1-e:e)*(55+112*rnd(i+41))+rnd(i+31)*28
-   const l=(ice?39:fire?19:13)*(rnd(i+53)+.45)*(1-u*.6)
-   c.save();c.translate(Math.cos(a)*d,Math.sin(a)*d*(cut?.68:.85)+(fire?-56*u:35*u*u))
-   c.rotate(a+(blood?e*2:0));gem(0,0,l,ice?7:fire?4:1.7,col)
-   gem(0,0,l*.74,ice?2:1,'#fff')
-   if(i%5===0){c.rotate(Math.PI/2);gem(0,0,6,1,'#fff')}
-   c.restore()
-  }
-  if(big||/seal|star|gear|dice/.test(m)){
-   c.rotate(e*.6);const r=82+66*e
-   for(let i=0;i<12;i++){
-    c.rotate(tau/12);gem(r,0,i%3?6:19,i%3?2:5,'#ffe6a3')
-    c.beginPath();c.arc(0,0,r,.065,.46);line('#ffe6a3',1.4)
-   }
-  }
-  c.globalAlpha=alpha*fade*fade
-  gem(0,0,186,3,'#fff');gem(0,0,72,8,'#fff')
- }finally{c.restore()}
-}
-function movie(cv,id,p,reverse,audible,scene,chain,onContact,counter){
+function movie(cv,id,p,reverse,audible,scene,chain,onContact){
  const key=films[id],w=640,h=400
  cv.width=w;cv.height=h
  cv.style.mixBlendMode='screen'
@@ -601,8 +519,7 @@ function movie(cv,id,p,reverse,audible,scene,chain,onContact,counter){
    if(j>=30||!cv.isConnected)return done()
    if(last!==j){
     if(depth)project(j,contactFrame)
-    last=j;c.clearRect(0,0,w,h);c.drawImage(img,(j%5)*sw,Math.floor(j/5)*sh,sw,sh,0,0,w,h)
-    if(depth)try{accent(c,id,j,events,incoming,counter)}catch(err){console.warn(err)}
+    last=j;c.drawImage(img,(j%5)*sw,Math.floor(j/5)*sh,sw,sh,0,0,w,h)
     if(j>=contact){
      if(strike()===false)return done()
      while(events[cursor]?.[0]===j){
@@ -808,7 +725,6 @@ function calamity(id,parent,T,audible,impact){
     cv.style.transform='translate(-50%,-50%) translate('+Math.sin(j*4)*punch*14+'px,'+Math.cos(j*3)*punch*9+'px) scale('+(1+punch*.14)+')'
     cv.style.opacity=fade
     c.drawImage(img,j%cols*sw,Math.floor(j/cols)*sh,sw,sh,0,0,sw,sh)
-    if(motion)try{accent(c,id,j,events,false)}catch(err){console.warn(err)}
     if(j===hit)strike()
     while(events[cursor]?.[0]===j){
      const name=events[cursor++][1]
@@ -865,7 +781,7 @@ function changes(id,prior,state,T,player){
  }
 }
 
-function show(id,T,audible=true,parent=document.body,reverse=false,chain=0,onContact=null,counter=false){
+function show(id,T,audible=true,parent=document.body,reverse=false,chain=0,onContact=null){
  const p=profiles[id]
  if(!p||!T)return false
  const modern=!parent.classList.contains('legacyFx')&&!location.search.includes('oldfx')
@@ -918,19 +834,17 @@ function show(id,T,audible=true,parent=document.body,reverse=false,chain=0,onCon
  }else parent.appendChild(cv)
  live.add(cv)
  if(films[id]&&!parent.classList.contains('legacyFx')&&!location.search.includes('oldfx')){
-  movie(cv,id,p,reverse,audible,parent.classList.contains('gallery')?parent.querySelector('.gScene'):null,chain,onContact,counter);return true
+  movie(cv,id,p,reverse,audible,parent.classList.contains('gallery')?parent.querySelector('.gScene'):null,chain,onContact);return true
  }
  c.translate(cv.width/2,cv.height/2);c.scale((reverse?-1:1)*cv.width/360,cv.height/360)
  if(audible)try{sound(p,id)}catch(err){console.warn(err)}
  const start=Stage.now(),duration=/^(sp_|bsp|tf)/.test(id)?1100:700
- const extra=modern&&/^(bi[12]|sp_y[12])$/.test(id)&&!matchMedia("(prefers-reduced-motion: reduce)").matches
  let prev=-100
  function tick(now){
   const ms=Stage.now(now)-start,t=ms/duration
   if(!cv.isConnected||t>=1){live.delete(cv);cv.remove();return}
   if(ms-prev>=(lite?30:14)){
    prev=ms;c.clearRect(-180,-180,360,360);frame(c,id,t,lite)
-   if(extra){c.save();try{c.resetTransform();accent(c,id,t*30,[[8]],reverse)}finally{c.restore()}}
    if(chain>0)for(let j=1;j<=Math.min(chain,3);j++){
     c.save();c.translate(30*Math.cos(j*4),28*Math.sin(j*4));c.scale(.57,.57)
     if(t>j*.16)paint(c,p.motif,p,(t-j*.16)/(1-j*.16))
@@ -998,19 +912,7 @@ function handles(card){
  const id=resolve(card)
  return !location.search.includes('oldfx')&&!!(films[id]||guards.has(id)||buffs[id]||morph(id))
 }
-function fistImpact(host,size){
- if(!Stage.enabled()||location.search.includes('oldfx'))return
- const cv=document.createElement('canvas')
- cv.width=cv.height=400
- cv.style.cssText='position:absolute;left:50%;top:50%;translate:-50% -50%;pointer-events:none;width:'+size+'px'
- const c=cv.getContext('2d')
- if(!c)return
- accent(c,'bsp0',2,[[0]],false)
- host.appendChild(cv)
- const a=cv.animate([{scale:'.75',opacity:1},{scale:'1.35',opacity:0}],{duration:Stage.span(420,210),easing:'ease-out'})
- a.onfinish=a.oncancel=()=>cv.remove()
-}
-return {fistImpact,skillTitle,profiles,changes,calamity,calamities,buffs,morph,transform,frame,show,resolve,gallery,films,guards,cues,handles,prepare(id){
+return {skillTitle,profiles,changes,calamity,calamities,buffs,morph,transform,frame,show,resolve,gallery,films,guards,cues,handles,prepare(id){
  if(location.search.includes('oldfx'))return
  if(morph(id)){const img=new Image();img.src=formSrc(id);return img.decode().then(()=>img).catch(()=>null)}
  if(buffs[id]&&id!=='sp_p1'){if(!mute)smp(guards.has(id)?'def2':'bup');return}

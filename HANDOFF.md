@@ -1,9 +1,8 @@
 # メニーフェイツ 引き継ぎメモ
 
-## v1025 攻撃演出（2026/12/22、公開対象 codex/v1025-attack-fx、基準 83a4aa1e0df48f9903b41e6e0a1c1d0a71eee9ea）
+## v1026 公開用（2026/12/22）
 
-- stage/cards.js の movie・calamity に命中同期の追加描画。bi1/2、sp_y1/2、ゴーレムは別経路。stage/game.jsで反撃識別。演出OFF・軽減時は追加なし。ダメージ計算変更なし。
-- [追加光のみの比較](docs/verification/v1025/impacts.png)。Edge縦横で描画関数の105定義×30フレーム×2方向×軽量/標準を呼び出し確認。実機未確認。
+- ユーザー指示でv1025の演出を全撤回。stage/cards.js、stage/game.js、index.htmlの演出処理はv1024（83a4aa1）そのまま。バージョンとキャッシュキー、更新説明のみ変更。v1025の比較画像は履歴用。
 
 ## v1024 公開版（2026/12/22、ユーザーの「更新」で `claude/v1024-clrui` を main へ。基準 v1023 0640be1）
 
