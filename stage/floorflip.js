@@ -9,10 +9,10 @@ SE.flip=i=>{try{
  s.connect(g);g.connect(seBus(a));s.start();
 }catch(e){}};
 /* 手札を押したとき＝めくる音のピッチを上げた音、捨てるカードを選んだとき＝下げた音（再生の速さ・長さは同じ、ユーザーの指示） */
-try{FA.hov='audio/se_hov.js';FA.flp='audio/se_flp.js';FA.selu='audio/se_selu.js';FA.seld='audio/se_seld.js'}catch(e){}
+try{FA.bhov='audio/se_bhov.js';FA.hov='audio/se_hov.js';FA.flp='audio/se_flp.js';FA.selu='audio/se_selu.js';FA.seld='audio/se_seld.js'}catch(e){}
 const one=(k,vol)=>{try{smp(k);const b=SMP[k];if(!b||mute||VOL.se<=0)return;const a=ac();if(!a)return;const s=a.createBufferSource(),g=a.createGain();s.buffer=b;g.gain.value=VOL.se*SEM*vol;s.connect(g);g.connect(seBus(a));s.start()}catch(e){}};
 SE.pick=()=>one('selu',.85);SE.toss=()=>one('seld',.85);
-const warm=()=>{try{smp('hov');smp('flp');smp('selu');smp('seld')}catch(e){}};document.addEventListener('pointerdown',warm,{once:true,capture:true});document.addEventListener('pointerover',warm,{once:true,capture:true});
+const warm=()=>{try{smp('bhov');smp('hov');smp('flp');smp('selu');smp('seld')}catch(e){}};document.addEventListener('pointerdown',warm,{once:true,capture:true});document.addEventListener('pointerover',warm,{once:true,capture:true});
 /* フロアのカード・戦闘の手札にマウスを乗せたとき「ト」と小さく鳴らす（ユーザーの指示。マウスだけ、同じカードの上では1回） */
 SE.hov=()=>one('hov',1);
 let hovEl=null,hovT=0,hovLock=null;
@@ -26,6 +26,17 @@ document.addEventListener('pointerover',e=>{
  try{if(root&&root.classList.contains('opts')&&G&&G.lock)return;if(root&&root.classList.contains('hand')&&(!B||!B.hand||B.over))return}catch(e){}
  const now=performance.now();if(now-hovT<45)return;hovT=now;SE.hov();
 },true);
+/* 普通のボタンにマウスを乗せたとき「チッ」（ユーザーの指示）。カードは上の「どっ」 */
+SE.bhov=()=>one('bhov',.55);
+let bEl=null,bT=0;
+document.addEventListener('pointerover',e=>{
+ if(e.pointerType!=='mouse')return;
+ const b=e.target.closest&&e.target.closest('button,[role=button],.sbtn');
+ if(!b||b===bEl)return;bEl=b;
+ if(b.disabled||b.matches('.fcard,.card2')||b.closest('.opts .fcard,.arena .hand .card2,#mfFilm,#mfPV,.handFlight'))return;
+ const now=performance.now();if(now-bT<45)return;bT=now;SE.bhov();
+},true);
+document.addEventListener('pointerout',e=>{if(bEl&&!(e.relatedTarget&&bEl.contains(e.relatedTarget)))bEl=null},true);
 document.addEventListener('pointerout',e=>{if(hovEl&&!(e.relatedTarget&&hovEl.contains(e.relatedTarget)))hovEl=null},true);
 const seen=new WeakSet();
 function flip(){
