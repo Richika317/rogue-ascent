@@ -239,15 +239,16 @@ html:not(.vport) .cols.csel .chbtn.on{padding-right:16px!important}
 html.vport .cols.csel .chbtn.on::after{right:auto;left:50%;top:3px;margin:0 0 0 -4px}
 .cols.csel .chcat{font-family:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;color:#ffe2a5!important;border-color:#caa367!important;
  background:linear-gradient(90deg,#caa36740,transparent)!important;text-shadow:0 1px 3px #000c}
-.cols.csel .selbtns .selpas{position:relative;border:1px solid #caa367!important;border-radius:6px!important;color:#fff0cb!important;font-weight:700;letter-spacing:.04em;
+.cols.csel .selbtns .selpas,#mn.mfMenu2 button[onclick="pasView()"]{position:relative;border:1px solid #caa367!important;border-radius:6px!important;color:#fff0cb!important;font-weight:700;letter-spacing:.04em;
  padding:4px 12px 4px 18px!important;font-family:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;
  background:linear-gradient(180deg,#ffffff12 0%,transparent 49%,#00000019 50%,#00000026 100%),linear-gradient(100deg,#101b2a,#1b344c 50%,#101b2a)!important;
  box-shadow:0 2px 6px #000a,inset 0 0 0 1px #10121cc9,inset 0 1px 3px #fff2c8aa!important;text-shadow:0 1px 3px #000c}
-.cols.csel .selbtns .selpas::before{content:"";position:absolute;left:6px;top:50%;width:5px;height:5px;margin-top:-3px;transform:rotate(45deg);border:1px solid #f6d79d;
+#mn.mfMenu2 button[onclick="pasView()"]{font-size:13px!important;padding:4px 12px 4px 18px!important}
+.cols.csel .selbtns .selpas::before,#mn.mfMenu2 button[onclick="pasView()"]::before{content:"";position:absolute;left:6px;top:50%;width:5px;height:5px;margin-top:-3px;transform:rotate(45deg);border:1px solid #f6d79d;
  background:linear-gradient(135deg,#fdf4ce,#77afd4 53%,#533a29);pointer-events:none}
 .cols.csel .selbtns .selpas[onclick^="skView"]::before{background:linear-gradient(135deg,#fdf4ce,#c58ad8 53%,#533a29)}
-.cols.csel .selbtns .selpas:hover{filter:brightness(1.18)}
-.cols.csel .selbtns .selpas:active{filter:brightness(.92);transform:translateY(1px)}
+.cols.csel .selbtns .selpas:hover,#mn.mfMenu2 button[onclick="pasView()"]:hover{filter:brightness(1.18)}
+.cols.csel .selbtns .selpas:active,#mn.mfMenu2 button[onclick="pasView()"]:active{filter:brightness(.92);transform:translateY(1px)}
 html.vport body #app .cols.csel>.pfold{border:1px solid #caa367!important;font-family:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;
  background:linear-gradient(180deg,#ffffff12,transparent 49%,#00000026),linear-gradient(100deg,#101b2a,#1b344c 50%,#101b2a)!important;box-shadow:0 -2px 6px #0008,inset 0 1px 3px #fff2c88a!important}
 /* 4:3・5:4 など横幅の少ない横画面：右の枠を少し広げ、スキン・パッシブは名前の下の行へ */

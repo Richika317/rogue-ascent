@@ -30,6 +30,9 @@ window.charPV=function(k,done){
  clip.addEventListener('timeupdate',()=>{if(clip.currentTime>=8.4)showCl()});
  window.addEventListener('resize',place);
  panel.append(clip,last,cl,tip,go,back);document.body.append(panel);
+ /* 画面の外（ゲームの枠の外）もムービーの絵をぼかして埋める（ユーザーの指示、v1024） */
+ const H0=document.documentElement;H0.style.setProperty('--pvbg','url("stage/pv/'+k+'.jpg'+VV(k)+'")');H0.classList.add('pvOn');
+ const unbg=()=>{if(!document.getElementById('mfPV')||document.getElementById('mfPV')===panel)H0.classList.remove('pvOn')};
  let finished=false,closed=false,taps=[];
  const atEnd=()=>{
   if(finished)return;finished=true;
@@ -43,7 +46,7 @@ window.charPV=function(k,done){
   try{window.Stage?.save('seen-'+k,'1')}catch(e){}
   try{window.tapGuard?.(500)}catch(e){}
   if(typeof done==='function')done();
-  setTimeout(()=>panel.remove(),700);
+  setTimeout(()=>{unbg();panel.remove()},700);
  };
  clip.addEventListener('ended',atEnd);
  clip.addEventListener('error',atEnd);
@@ -52,7 +55,7 @@ window.charPV=function(k,done){
  back.onclick=ev=>{ev.stopPropagation();if(closed)return;closed=true;try{clip.pause()}catch(e){}
   try{window.Stage?.save('seen-'+k,'1')}catch(e){}try{window.tapGuard?.(500)}catch(e){}
   try{if(prev)setMode(prev)}catch(e){}try{S.step=1;selR()}catch(e){}
-  panel.style.transition='opacity .25s';panel.style.opacity='0';setTimeout(()=>panel.remove(),260)};
+  panel.style.transition='opacity .25s';panel.style.opacity='0';setTimeout(()=>{unbg();panel.remove()},260)};
  panel.onclick=()=>{
   if(finished)return;
   if(clip.muted&&!muted0){clip.muted=false;clip.play().catch(()=>{})}
@@ -67,6 +70,8 @@ const css=document.createElement('style');
 css.textContent=`#mfPV{position:fixed;inset:0;z-index:9500;background:#000;display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-user-select:none;user-select:none}
 #mfPV video,#mfPV .pvLast{width:100%;height:100%;object-fit:contain;background:#000;pointer-events:none}
 #mfPV .pvLast{position:absolute;inset:0}
+html.pvOn{background:#000!important}
+html.pvOn::before{content:"";position:fixed;inset:-60px;background:var(--pvbg) center/cover no-repeat;filter:blur(22px) brightness(.5) saturate(1.1);pointer-events:none;z-index:-1}
 #mfPV .pvCl{position:absolute;transform:translate(-50%,-100%);font-family:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;font-weight:700;letter-spacing:.18em;color:#fff4d6;white-space:nowrap;text-shadow:0 1px 3px #000,0 0 8px #000,0 0 12px rgba(233,191,117,.55);opacity:0;transition:opacity .6s;pointer-events:none}
 #mfPV .pvCl.on{opacity:1}
 #mfPV .pvTip{position:absolute;right:max(14px,env(safe-area-inset-right));top:max(10px,env(safe-area-inset-top));color:#fff;font-size:12px;opacity:.75;background:rgba(0,0,0,.45);padding:4px 10px;border-radius:12px;white-space:nowrap}

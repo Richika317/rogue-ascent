@@ -25,14 +25,15 @@ window.playOpening=function(preview=false){
   // Two separately composed masters. Resizing or rotating preserves playback time.
   let portrait=panel.clientHeight>panel.clientWidth,frame,sourceGeneration=0,pendingSeek=null
   function assignSource(){
-   panel.dataset.orientation=portrait?'portrait':'landscape'
-   clip.src='stage/'+(portrait?'opening-portrait.mp4':'opening.mp4')+'?v=1006'
+   /* v1024: ユーザー作の新しいタイトルムービー（1280×720・約57秒、圧縮せずそのまま）。縦画面も同じ映像を縮めて流す */
+   panel.dataset.orientation='landscape'
+   clip.src='stage/opening.mp4?v=1024'
    sourceGeneration++
   }
   assignSource()
   const focus=()=>{
    if(!panel.isConnected||ended)return
-   panel.classList.toggle('logoFrame',clip.currentTime>=25.637)
+   panel.classList.toggle('logoFrame',false)
    if(!clip.paused)frame=requestAnimationFrame(focus)
   }
   const resumeVideo=()=>{
@@ -44,8 +45,7 @@ window.playOpening=function(preview=false){
   }
   const orient=()=>{
    if(ended||!panel.isConnected)return
-   const next=panel.clientHeight>panel.clientWidth
-   if(next===portrait)return
+   return /* v1024: 縦横とも同じ映像なので切り替えない */
    pendingSeek=pendingSeek??clip.currentTime
    clip.pause();portrait=next;assignSource();clip.load()
   }
@@ -55,8 +55,8 @@ window.playOpening=function(preview=false){
    clip.currentTime=Math.min(at,Math.max(0,clip.duration-.1))
    resumeVideo()
   })
-  clip.addEventListener('playing',()=>{retry.hidden=true;mediaFailed=false;clearTimeout(deadline);deadline=setTimeout(stop,44000);cancelAnimationFrame(frame);focus()})
-  clip.addEventListener('timeupdate',()=>panel.classList.toggle('logoFrame',clip.currentTime>=25.637))
+  clip.addEventListener('playing',()=>{retry.hidden=true;mediaFailed=false;clearTimeout(deadline);deadline=setTimeout(stop,70000);cancelAnimationFrame(frame);focus()})
+  clip.addEventListener('timeupdate',()=>panel.classList.toggle('logoFrame',false))
   window.addEventListener('resize',orient)
   const teardown=()=>{window.removeEventListener('resize',orient);cancelAnimationFrame(frame)}
   const taps=[]
@@ -66,7 +66,7 @@ window.playOpening=function(preview=false){
    ended=true;teardown();clearTimeout(deadline);clip.pause();clip.removeAttribute('src');clip.load()
    panel.remove();resolve()
   }
-  let deadline=setTimeout(stop,44000)
+  let deadline=setTimeout(stop,70000)
   clip.onerror=()=>promptRetry(true)
  if(preview){
   const back=document.createElement('button')
@@ -80,10 +80,15 @@ window.playOpening=function(preview=false){
   ended=true
   teardown();clearTimeout(deadline)
   speaker.remove();tip.remove();retry.remove()
-  panel.dataset.landed='1'
-  // Keep the actual final frame until the title is laid out behind it.
-  resolve()
-  setTimeout(()=>panel.remove(),6500)
+  /* v1024: ムービーは白で終わるので、白の上に「メニー・フェイツ」のロゴをふわっと出し、
+     そのロゴがタイトル画面のロゴの位置へ移りながら白が消えてタイトルにつながる（ユーザーの指示） */
+  const white=document.createElement('div');white.className='endWhite'
+  const lg=new Image();lg.className='endLogo';lg.alt='';lg.src='images/ui/title_logo.png?v=1001'
+  panel.append(white,lg)
+  const go=()=>{if(panel.dataset.landed)return;panel.dataset.landed='1';resolve();setTimeout(()=>panel.remove(),8000)}
+  const show=()=>{lg.animate([{opacity:0,transform:'scale(.94)',filter:'blur(6px)'},{opacity:1,transform:'scale(1)',filter:'blur(0)'}],{duration:1300,easing:'cubic-bezier(.2,.7,.2,1)',fill:'forwards'});setTimeout(go,2100)}
+  lg.decode().then(show,show)
+  setTimeout(go,4500)
  }
   const icon=()=>speaker.textContent=clip.muted?'🔇':'🔊'
   icon()
@@ -102,6 +107,25 @@ function landLogo(title,logo,panel){
  const hide=art.style.visibility
  art.style.visibility='hidden'
  const release=()=>{panel.remove();art.style.visibility=hide}
+ const end=panel.querySelector('.endLogo')
+ if(end){
+  /* v1024: 白の上のロゴをタイトルのロゴの位置へ動かし、白を消す */
+  const fallback2=setTimeout(release,3000)
+  requestAnimationFrame(()=>{
+   if(!logo.isConnected||!panel.isConnected)return release()
+   const a=end.getBoundingClientRect(),box=logo.getBoundingClientRect()
+   const dx=box.left+box.width/2-(a.left+a.width/2),dy=box.top+box.height/2-(a.top+a.height/2)
+   const sc=a.width?box.width/a.width:1
+   panel.style.background='transparent'
+   const v=panel.querySelector('video');if(v)v.style.opacity='0'
+   panel.querySelector('.endWhite')?.animate([{opacity:1},{opacity:0}],{duration:1100,delay:150,easing:'ease-in-out',fill:'forwards'})
+   title.querySelector('.panel')?.animate([{opacity:0,translate:'0 24px'},{opacity:1,translate:'0 0'}],{duration:700,delay:650,fill:'backwards',easing:'ease-out'})
+   end.getAnimations().forEach(x=>x.commitStyles?.()||0);end.getAnimations().forEach(x=>x.cancel())
+   const t=end.animate([{transform:'translate(0,0) scale(1)'},{transform:'translate('+dx+'px,'+dy+'px) scale('+sc+')'}],{delay:200,duration:1000,fill:'forwards',easing:'cubic-bezier(.4,0,.2,1)'})
+   t.onfinish=()=>{clearTimeout(fallback2);release()}
+  })
+  return
+ }
  const fallback=setTimeout(release,2400)
  const clone=logo.cloneNode()
  clone.className='landingLogo'
