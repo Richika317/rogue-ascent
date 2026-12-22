@@ -10,14 +10,14 @@ html body #st nav{display:flex;gap:3px}
 html body #st nav button{flex:1;padding:1px!important;font-size:12px!important;color:#ffda90}
 html body #st section{border:1px solid #52647a;background:#102033;border-radius:12px;padding:12px;grid-template-columns:minmax(0,1fr);font:14px/1.45 system-ui;color:#edf4ff}
 html body #st h3{margin:0 0 4px;color:#ffda90;font-size:16px}
-html body #st :is(button,select,summary,a,label),html body #st #readSetting select{font:600 14px/1.35 system-ui!important;min-height:43px!important;white-space:normal!important;overflow-wrap:anywhere;padding:6px!important;max-width:100%!important}
+html body #st :is(button,select,summary,a,label),html body #st #readSetting select{font:600 14px/1.35 "Zen Antique","Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif!important;min-height:43px!important;white-space:normal!important;overflow-wrap:anywhere;padding:6px!important;max-width:100%!important}
 html body #st :is(.mfMenu,label,#readSetting){display:flex!important;align-items:center;gap:8px;flex-wrap:wrap;margin:0!important}
 html body #st :is(.mfMenu,#readSetting){padding:0!important;justify-content:start}
 html body #st .mfMenu label,html body #st .mfMenu details{width:100%;background:#1d3149;border-radius:8px}
 html body #st .mfMenu a{display:flex;align-items:center}
 html body #st input[type=checkbox]{width:20px;height:20px;margin:0;accent-color:#ffc561;flex:none}
 html body #st #arsel,html body #st section button:not(#nmv+button){width:100%!important;margin-top:0!important}
-html body #st section small,html body #st #readSetting small{font:13px/1.45 system-ui!important;color:#bfccdb!important}
+html body #st section small,html body #st #readSetting small{font:13px/1.45 "Zen Antique","Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif!important;color:#bfccdb!important}
 html[data-reading=large] body #st section small,html[data-reading=large] body #st #readSetting small{font-size:15px!important}
 html[data-reading=xl] body #st section small,html[data-reading=xl] body #st #readSetting small{font-size:17px!important}
 html body #st :is(input[type=range],select[aria-label]){width:100%;height:42px!important}

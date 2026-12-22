@@ -165,7 +165,7 @@ html.vport .cols.csel .chlist{flex-direction:column!important;flex-wrap:nowrap!i
 html.vport .cols.csel .chbtn{flex:0 0 auto!important;width:100%!important;height:auto!important;flex-direction:column!important;padding:4px 2px!important;gap:2px!important}
 html.vport .cols.csel .chbtn .chi .ci,html.vport .cols.csel .chbtn .chi .cem{height:calc(13*var(--vw))!important;width:calc(13*var(--vw))!important;max-height:64px;max-width:64px}
 html.vport .cols.csel .chbtn .chn{align-items:center;width:100%}
-html.vport .cols.csel .chbtn .chn b{font-size:clamp(9px,calc(2.5*var(--vw)),13px)!important;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.vport .cols.csel .chbtn .chn b{font-size:clamp(9px,calc(2.5*var(--vw)),13px)!important;max-width:100%;white-space:nowrap;overflow:hidden}
 html.vport .cols.csel .chbtn .chn small{display:none!important}
 html.vport .cols.csel .chcat{writing-mode:horizontal-tb!important;border-top:none!important;border-left:3px solid #ffcf6b!important;min-width:0!important;margin:4px 0 0!important;padding:2px 4px!important;font-size:clamp(9px,calc(2.4*var(--vw)),12px)!important}
 html.vport body #app .cols.csel{position:relative}
@@ -227,6 +227,8 @@ html body #app .cols.csel>div:first-child>h2{font-family:"Noto Serif JP","Hiragi
  background:linear-gradient(180deg,#ffffff10 0%,transparent 49%,#00000019 50%,#00000026 100%),linear-gradient(100deg,#101b2a,#1b344c 50%,#101b2a)!important;
  box-shadow:0 2px 6px #0008,inset 0 0 0 1px #10121cc9,inset 0 1px 2px #fff2c855!important;color:#fff0cb!important}
 .cols.csel .chbtn .chi .ci,.cols.csel .chbtn .chi .cem{box-sizing:border-box;border:2px solid #d9b676;box-shadow:0 0 0 1px #10121c,0 1px 4px #000b}
+.cols.csel>div:first-child>h2{white-space:nowrap}html.vport .cols.csel>div:first-child>h2{font-size:clamp(8px,calc(2.3*var(--vw)),13px)!important;letter-spacing:0!important}
+.cols.csel .chbtn .chn{min-width:0;flex:1}.cols.csel .chbtn .chn b{display:block;overflow:hidden;white-space:nowrap;max-width:100%;text-overflow:clip!important}
 .cols.csel .chbtn .chn b{font-family:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;text-shadow:0 1px 3px #000c}
 .cols.csel .chbtn:not(.on):hover{filter:brightness(1.15)}
 .cols.csel .chbtn.on{border:2px solid #f0cf86!important;

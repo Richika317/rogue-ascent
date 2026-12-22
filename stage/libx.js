@@ -20,7 +20,7 @@ window.mfView=function(src,kind){close();const o=document.createElement('div');o
   try{v.muted=typeof mute!=='undefined'&&mute;v.volume=Math.min(1,typeof VOL!=='undefined'?VOL.bgm:1)}catch(e){}
   try{prevMode=typeof mode!=='undefined'?mode:null;setMode('pv')}catch(e){prevMode=null}
   box.append(v)}
- else{const i=new Image();i.src=src;i.alt='';box.append(i)}
+ else{const i=new Image();i.dataset.skn='1';i.src=src;i.alt='';box.append(i)}
  const x=document.createElement('button');x.type='button';x.className='mfvX';x.textContent=T().close;x.onclick=e=>{e.stopPropagation();close()};
  o.append(box,x);o.addEventListener('click',e=>{if(e.target===o||e.target===box)close()});
  document.body.append(o)};
@@ -44,8 +44,8 @@ function arts(k){const p=pre(k),out=[];if(!p)return out;
  return out}
 let GK=null;
 function galBody(){const t=T(),ks=CHS.filter(k=>CH[k]);if(!GK||!own(GK))GK=ks.find(own)||'war';const k=GK;
- const list=ks.map(x=>own(x)?`<button class="${x==k?'on ':''}chbtn" onclick="mfGalPick('${x}')"><span class=chi>${cp(x,'fc','ci')}</span><span class=chn><b>${CH[x].n}</b><small>${CH[x].cl||''}</small></span></button>`:`<button class=chbtn disabled style="opacity:.55"><span class=chi><span class=ci style="display:flex;align-items:center;justify-content:center;background:#0f1722">🔒</span></span><span class=chn><b>？？？</b></span></button>`).join('');
- const im=(src,cls)=>`<button type=button class="mfgT ${cls||''}" data-view="${src}"><img src="${src}" alt="" loading=lazy draggable=false></button>`;
+ const list=ks.map(x=>own(x)?`<button class="${x==k?'on ':''}chbtn" onclick="mfGalPick('${x}')"><span class=chi>${cp(x,'fc','ci')}</span><span class=chn><b>${CH[x].n}</b><small>${CH[x].cl||''}</small></span></button>`:`<button class="chbtn mfLk" disabled><span class=chi><span class=ci style="display:flex;align-items:center;justify-content:center;background:#0f1722">🔒</span></span><span class=chn><b>？？？</b></span></button>`).join('');
+ const im=(src,cls)=>`<button type=button class="mfgT ${cls||''}" data-view="${src}"><img data-skn=1 src="${src}" alt="" loading=lazy draggable=false></button>`;
  const cl=cleared(k);
  const sec=(h,inner)=>`<section class="panel mfgS"><h3 class=k>${h}</h3>${inner}</section>`;
  return`<div class="mfGal"><div class="chlist mfgL">${list}</div><div class=mfgR>
@@ -128,7 +128,7 @@ html.vport .mfgSt{grid-template-columns:repeat(auto-fill,minmax(80px,1fr))}
 .mfEnemyList .elFig{position:relative;display:flex;flex-direction:column;align-items:center;margin:0 0 8px;padding:8px;border:1px solid #6f5a3a;border-radius:8px;background:radial-gradient(ellipse at 50% 60%,#2a3b56,#0b111d 75%)}
 .mfEnemyList .elFigB{display:block;padding:0!important;margin:0!important;border:0!important;background:none!important;box-shadow:none!important;min-height:0!important;cursor:zoom-in}
 .mfEnemyList .elFigB img{display:block;height:clamp(110px,calc(30*var(--vh)),240px);max-width:100%;object-fit:contain;filter:drop-shadow(0 6px 10px #000c)}
-.mfEnemyList .elFig.unseen img{filter:brightness(0) opacity(.55)}
+.mfEnemyList .elFig.unseen img{filter:brightness(0)}
 .mfEnemyList .elFigN{margin-top:4px;font-family:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;color:#ffe2a5;font-weight:700;letter-spacing:.06em}
 .mfEnemyList .elFig:not(.unseen)::after{content:"🔍";position:absolute;right:8px;top:6px;font-size:14px;opacity:.75;pointer-events:none}
 html.vport .mfEnemyList .elFigB img{height:clamp(80px,calc(16*var(--vh)),160px)}

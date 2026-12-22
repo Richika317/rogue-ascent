@@ -109,20 +109,25 @@ function landLogo(title,logo,panel){
  const release=()=>{panel.remove();art.style.visibility=hide}
  const end=panel.querySelector('.endLogo')
  if(end){
-  /* v1024: 白の上のロゴをタイトルのロゴの位置へ動かし、白を消す */
-  const fallback2=setTimeout(release,3000)
+  /* v1025: 白の上のロゴがタイトルのロゴの位置へ動き、ぴったり重なってから白が消える（ユーザーの指示） */
+  const fallback2=setTimeout(release,5000)
+  const sway=art.style.animation;art.style.animation='none'
   requestAnimationFrame(()=>{
-   if(!logo.isConnected||!panel.isConnected)return release()
+   if(!logo.isConnected||!panel.isConnected){art.style.animation=sway;return release()}
    const a=end.getBoundingClientRect(),box=logo.getBoundingClientRect()
+   const ratio=end.naturalWidth/end.naturalHeight||3
    const dx=box.left+box.width/2-(a.left+a.width/2),dy=box.top+box.height/2-(a.top+a.height/2)
-   const sc=a.width?box.width/a.width:1
-   panel.style.background='transparent'
-   const v=panel.querySelector('video');if(v)v.style.opacity='0'
-   panel.querySelector('.endWhite')?.animate([{opacity:1},{opacity:0}],{duration:1100,delay:150,easing:'ease-in-out',fill:'forwards'})
-   title.querySelector('.panel')?.animate([{opacity:0,translate:'0 24px'},{opacity:1,translate:'0 0'}],{duration:700,delay:650,fill:'backwards',easing:'ease-out'})
-   end.getAnimations().forEach(x=>x.commitStyles?.()||0);end.getAnimations().forEach(x=>x.cancel())
-   const t=end.animate([{transform:'translate(0,0) scale(1)'},{transform:'translate('+dx+'px,'+dy+'px) scale('+sc+')'}],{delay:200,duration:1000,fill:'forwards',easing:'cubic-bezier(.4,0,.2,1)'})
-   t.onfinish=()=>{clearTimeout(fallback2);release()}
+   const sc=a.width?Math.min(box.width,box.height*ratio)/a.width:1
+   end.getAnimations().forEach(x=>x.cancel())
+   end.style.opacity='1'
+   const t=end.animate([{transform:'translate(0,0) scale(1)'},{transform:'translate('+dx+'px,'+dy+'px) scale('+sc+')'}],{delay:200,duration:1100,fill:'forwards',easing:'cubic-bezier(.4,0,.2,1)'})
+   t.onfinish=()=>{
+    if(!panel.isConnected)return
+    art.style.visibility=hide
+    panel.style.background='transparent'
+    const v=panel.querySelector('video');if(v)v.style.visibility='hidden'
+    panel.animate([{opacity:1},{opacity:0}],{delay:250,duration:900,easing:'ease-in-out',fill:'forwards'}).onfinish=()=>{clearTimeout(fallback2);art.style.animation=sway;release()}
+   }
   })
   return
  }

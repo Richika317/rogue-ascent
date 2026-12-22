@@ -63,6 +63,12 @@ ready(()=>{
  wrap('settings',(a,pre)=>{setTab();const o=document.getElementById('st');if(o&&pre&&pre.y)o.scrollTop=pre.y},()=>{const o=document.getElementById('st');return o?{y:o.scrollTop}:null});
  /* ステータス確認 */
  wrap('menu',()=>{const o=document.getElementById('mn');if(!o)return;o.classList.add('mfMenu2')});
+ /* 冒険の履歴・保存した履歴・模擬戦闘 */
+ ['histScr','savedScr','simScr'].forEach(n=>wrap(n,()=>{const a=document.getElementById('app'),h=a&&a.querySelector(':scope>div:first-child');if(!h||!h.querySelector('h2'))return;h.classList.add('mfHstHead');
+  const b=h.querySelector('button:last-of-type');b&&dress(b,'back');a.querySelectorAll('.panel').forEach(e=>e.classList.add('mfPanel','mfHst'))}));
+ /* 長い名前は切らずに、枠に入る大きさまで縮める */
+ const fit=q=>{const go=()=>document.querySelectorAll(q).forEach(e=>{e.style.removeProperty('font-size');let f=parseFloat(getComputedStyle(e).fontSize),n=0;while(e.clientWidth&&e.scrollWidth>e.clientWidth+.5&&f>7&&n++<24){f*=.95;e.style.setProperty('font-size',f+'px','important')}});go();document.fonts&&document.fonts.ready.then(go);setTimeout(go,300)};
+ wrap('selR',()=>fit('.cols.csel .chbtn .chn b'));wrap('lib',()=>fit('.mfLibrary .chbtn .chn b'));wrap('menu',()=>fit('#mn .mni .mi1>.k:first-child>b'));
  /* 奇跡の石ショップ */
  wrap('stoneShop',()=>{const sc=document.getElementById('ssc');if(!sc)return;const app=sc.parentElement,head=app.querySelector(':scope>div:first-child');
   app.classList.add('ssApp');if(head){head.classList.add('ssHead');dress(head.querySelector('button'),'back')}
@@ -99,6 +105,23 @@ html body .ttl .svbtn[onclick^="saveIO"]{background:${CORNER},linear-gradient(18
 html body .ttl>button[onclick^="tutStart"] small{color:#ffd98a!important}
 html body .ttl .stonebtn{border:2px solid ${GOLD}!important;box-shadow:0 0 0 2px #10121cc9,0 0 0 3px #cba66b77,0 4px 14px #000b,0 0 16px #6cc8ff40,inset 0 1px 4px #fff2c8aa!important}
 
+/* 開放していないものは真っ暗に（ユーザーの指示） */
+html body .chbtn.mfLk,html body .panel.mfLk{opacity:1!important;filter:none!important;background:#000!important;border-color:#2a2419!important;box-shadow:none!important;color:#6d675a!important}
+.chbtn.mfLk .ci{background:#000!important;border-color:#2a2419!important;box-shadow:none!important;filter:grayscale(1) brightness(.55)}
+html body .stvX .ttlB.lock{background:#000!important}
+.mfEnemyList .elFig.unseen{background:#000!important}
+.mfEnemyList .elr .elw[style*="brightness(0)"]{background:#000;border-radius:6px}
+.mfgLock{background:#000!important}
+/* 履歴・模擬戦闘 */
+.mfHstHead h2{color:#ffe2a5!important;letter-spacing:.08em;text-shadow:0 2px 8px #000}
+.mfHstHead button.sbtn{min-width:7.5em}
+.mfHst .row{border-bottom:1px solid #6f5a3a88}
+.mfHst .row button{border:1px solid #caa367!important;border-radius:7px!important}
+.stvX>.stvRec:last-child{margin-top:14px}
+#mn .mni .mi1>.k:first-child>b{display:inline-block;white-space:nowrap;max-width:100%}
+.mfLibrary .chbtn .chn{min-width:0;overflow:hidden}.mfLibrary .chbtn .chn b{white-space:nowrap;max-width:100%;overflow:hidden}
+#ssc .sst>small,#ssc .sschar .sspas li,.mfLibrary .panel small,.mfLibrary .panel div{word-break:auto-phrase}
+@container stage (max-aspect-ratio:3/2){html:not(.vport) .ttl[data-bg=title] h1{padding-top:calc(7.5*var(--vh))!important}}
 /* 奇跡の石ショップ */
 .ssApp .ssHead h2{font-family:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;color:#ffe2a5!important;letter-spacing:.08em;text-shadow:0 2px 8px #000}
 .ssApp .ssHead button.sbtn{min-width:8.5em}

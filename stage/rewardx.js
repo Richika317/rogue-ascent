@@ -21,6 +21,7 @@ css.textContent=`
 #rw .panel.win .panel>b{color:#ffe6a6;letter-spacing:.05em}
 #rw .panel.win .panel>small:nth-of-type(1){color:#c9b48a!important}
 #rw .panel.win .panel>small:last-of-type{color:#e8e0cc}
+#rw .panel.win .panel>b,#rw .panel.win .panel>small,#rw .panel.win .panel>div:not(:first-child){word-break:auto-phrase;text-wrap:balance}
 #rw .panel.win button{border:1px solid #caa367!important;border-radius:8px!important;color:#fff0cb!important;font-weight:700;
  background:linear-gradient(180deg,#ffffff12 0%,transparent 49%,#00000019 50%,#00000026 100%),linear-gradient(100deg,#101b2a,#1b344c 50%,#101b2a)!important;
  box-shadow:0 3px 8px #000a,inset 0 0 0 2px #10121cc9,inset 0 1px 3px #fff2c8aa!important;text-shadow:0 1px 3px #000c}

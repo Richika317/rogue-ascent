@@ -298,6 +298,7 @@ window.mfLines={
  ast:['You think I’m too small?|嫌我太小吗？|내가 작다고 얕보는 거야?','Here comes my magic!|看我的魔法！|내 마법을 받아!'],
  gard:['Do excuse the intrusion.|恕我打扰。|실례하겠습니다.','I shall clear the way.|请容我开路。|길을 열겠습니다.'],
  wulf:['The moon is rising…|月亮升起来了……|달이 떠오르는군요…','Can you hear the howl?|听见狼嚎了吗？|울음소리가 들리나요?'],
+ noct:['I crave delicious blood.|妾身渴望美味的鲜血。|나는 맛있는 피를 원하노라.','Very well. Come at me!|无妨，放马过来吧！|괜찮다, 덤벼 보거라!'],
  far:['Checking the output…|检查输出……|출력 확인 중…','Full power!|全力输出！|출력 최대!'],
  gori:['The stakes are high!|赌注真大！|판이 커졌군!','I’m all in!|全押！|전부 건다!'],
  slime:['💧…?','😤💧!']
