@@ -164,6 +164,27 @@ html body .stvX .mfPanel:not(.win):not(.mfz1):not(.mfz2):not(.mfz3):not(.mfz4){b
 .stvX .ttlB.lock{filter:none!important;opacity:1!important;background:linear-gradient(160deg,#121c2c,#0a101c)!important;color:#8f8a7c!important;box-shadow:inset 3px 0 0 var(--tb,#888),0 2px 5px #0007!important;border-color:#3a3528!important}
 .stvX .ttlB.lock small{color:#77705f!important;opacity:1}
 .stvX .ttlB.on{outline:2px solid #ffe08a!important;outline-offset:1px;box-shadow:0 0 14px 3px #ffd86e99,var(--tx,none)!important}
+
+/* フロア（道を選ぶ画面）とHUD */
+html body .hud{border:1px solid ${GOLD}!important;border-image:none!important;border-radius:12px!important;
+ background:radial-gradient(ellipse 60% 120% at 0% 0%,#caa36722,transparent 60%),linear-gradient(170deg,rgba(18,30,48,.9),rgba(8,12,22,.9))!important;
+ box-shadow:0 4px 14px #000a,inset 0 0 0 2px #10121cc9,inset 0 0 0 3px #cba66b44,inset 0 1px 3px #fff2c844!important}
+html body .row.fbar button{border:1px solid ${GOLD}!important;border-radius:7px!important;color:#fff0cb!important;background:${CORNER},${NAVY}!important;
+ box-shadow:0 3px 8px #000a,inset 0 0 0 2px #10121cc9,inset 0 1px 3px #fff2c8aa,inset 0 -3px 7px #0009!important;text-shadow:0 1px 3px #000c;font-family:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;font-weight:700;letter-spacing:.04em}
+html body .row.fbar button:hover{filter:brightness(1.18)}
+html body .row.fbar h2.k{font-family:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;letter-spacing:.12em;color:#ffe2a5!important;text-shadow:0 2px 8px #000,0 0 14px #e9bf7555;display:flex;align-items:center;gap:10px;white-space:nowrap}
+html body .row.fbar h2.k::before,html body .row.fbar h2.k::after{content:"";width:clamp(14px,4vw,48px);height:1px;background:linear-gradient(90deg,transparent,#e8c27a)}
+html body .row.fbar h2.k::after{background:linear-gradient(270deg,transparent,#e8c27a)}
+/* 選ぼうとしているものをほんの少し大きく（ユーザーの指示）：戦闘の手札・ショップ・フロアのカード */
+.arena .hand .card2,.shopwrap .shi .card2,.shopwrap .enhb .enhimg,.shopwrap .shacc .opt,.opts .fcard{transition:scale .12s ease}
+@media (hover:hover){
+ .arena .hand .card2:not(.nomp):hover{scale:1.07;z-index:4}
+ .shopwrap .shi .card2:hover,.shopwrap .enhb:hover .enhimg{scale:1.06}
+ .shopwrap .shacc .opt:not(:disabled):hover{scale:1.03}
+ html.vport .opts .fcard:hover{scale:1.03}
+}
+.arena .hand .card2:not(.nomp):active,.shopwrap .shi .card2:active,.shopwrap .enhb:active .enhimg{scale:1.06}
+.shopwrap .shacc .opt:not(:disabled):active,html.vport .opts .fcard:active{scale:1.03}
 `;
 document.head.append(css);
 })();
