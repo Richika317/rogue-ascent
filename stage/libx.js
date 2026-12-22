@@ -75,6 +75,7 @@ function markBig(){const cols=document.querySelector('#app .cols');if(!cols)retu
  const im=sel&&sel.querySelector('img.eli');if(!im)return;
  const seen=!/brightness\(0\)/.test(im.closest('.elw')?.getAttribute('style')||'');
  const nm=sel.querySelector('b')?.textContent||'';
+ pan.classList.toggle('elHide',!seen);if(!seen)pan.querySelectorAll('.card2').forEach(c=>{c.removeAttribute('onclick');c.removeAttribute('tabindex');c.removeAttribute('data-z');c.removeAttribute('title');c.setAttribute('aria-hidden','true');c.replaceChildren()});
  const f=document.createElement('div');f.className='elFig'+(seen?'':' unseen');
  f.innerHTML=`<button type=button ${seen?`data-view="${im.getAttribute('src')}"`:'disabled'} class=elFigB><img src="${im.getAttribute('src')}" alt="" draggable=false></button><span class=elFigN>${seen?nm:'？？？'}</span>`;
  pan.prepend(f)}
@@ -129,6 +130,8 @@ html.vport .mfgSt{grid-template-columns:repeat(auto-fill,minmax(80px,1fr))}
 .mfEnemyList .elFigB{display:block;padding:0!important;margin:0!important;border:0!important;background:none!important;box-shadow:none!important;min-height:0!important;cursor:zoom-in}
 .mfEnemyList .elFigB img{display:block;height:clamp(110px,calc(30*var(--vh)),240px);max-width:100%;object-fit:contain;filter:drop-shadow(0 6px 10px #000c)}
 .mfEnemyList .elFig.unseen img{filter:brightness(0)}
+/* まだ会っていない敵は、使うカードも真っ黒で中身を見せない（ユーザーの指示） */
+.mfEnemyList .elHide .card2{background:#000!important;border:1px solid #2a2419!important;border-radius:6px;box-shadow:none!important;filter:none!important;pointer-events:none}
 .mfEnemyList .elFigN{margin-top:4px;font-family:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;color:#ffe2a5;font-weight:700;letter-spacing:.06em}
 .mfEnemyList .elFig:not(.unseen)::after{content:"🔍";position:absolute;right:8px;top:6px;font-size:14px;opacity:.75;pointer-events:none}
 html.vport .mfEnemyList .elFigB img{height:clamp(80px,calc(16*var(--vh)),160px)}
