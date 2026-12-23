@@ -15,7 +15,8 @@
   if(t>=until)limit=t+LIMIT
   until=Math.max(until,Math.min(limit,t+ms))
  }
- const hammering=()=>taps.length>=3&&now()-taps[taps.length-3]<1100&&now()-taps[taps.length-1]<600
+ // Three taps in 0.42 s is hammering; skip, next, card at a normal pace is not.
+ const hammering=()=>taps.length>=3&&taps[taps.length-1]-taps[taps.length-3]<420&&now()-taps[taps.length-1]<400
  // An "up" only disappears together with its own "down", so long presses never stick.
  const pair={pointerup:'pointerdown',mouseup:'mousedown',touchend:'touchstart'},held={}
  // 設定で切れる（SV.tg===0）。タイトル画面ではいつも有効
@@ -35,6 +36,7 @@
  for(const k of ['pointerdown','mousedown','touchstart','pointerup','mouseup','touchend','click'])
   window.addEventListener(k,swallow,{capture:true,passive:false})
  window.tapGuard=tapGuard
+ window.tapGuarded=()=>!off()&&now()<until
  // A scene that arrives in the middle of a burst of taps gets the same pause.
  const change=setMode
  setMode=function(next){
