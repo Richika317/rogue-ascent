@@ -1,8 +1,8 @@
 /* マルチダンジョン（試作の型）。開発モード（?dev=1）のデバッグ画面からだけ開ける。
    ・10階ぜんぶボス。敵はリアルタイムで動き、HPはみんなで共有。全員が戦闘不能になったら負け。
    ・部屋を立てた人（ホスト）の画面が戦闘を進め、ほかの人は押したカードだけを送る。
-   ・通信は bus だけが知っている。今は同じブラウザの別タブ・別ウィンドウどうし（BroadcastChannel）。
-     別の端末どうしにするときは bus の open / send / close を差し替える。
+   ・通信は bus と net だけが知っている。同じブラウザの別タブどうしは BroadcastChannel、
+     別の端末どうしは WebRTC で部屋主と直接つなぐ。共有サーバーは、最初に相手を見つける住所の交換だけに使う。
    ・数字の調整は BAL だけを触る。セーブ・記録・報酬には何も書かない。 */
 (()=>{
 if(!window.MF_DEV)return
@@ -30,7 +30,44 @@ const se=k=>{try{SE[k]&&SE[k]()}catch(e){}}
 const fc=(ch,low)=>`images/chars/${low&&CH[ch].fch||CH[ch].fc}.png`,bu=ch=>`images/chars/${CH[ch].bu}.png`
 
 /* ---- 通信 ---- */
-const bus={ch:null,open(f){this.close();this.ch=new BroadcastChannel('mf-multi-1');this.ch.onmessage=e=>f(e.data)},send(m){try{this.ch&&this.ch.postMessage(m)}catch(e){}},close(){try{this.ch&&this.ch.close()}catch(e){}this.ch=null}}
+const bus={ch:null,open(f){this.close();this.ch=new BroadcastChannel('mf-multi-1');this.ch.onmessage=e=>f(e.data)},send(m){try{this.ch&&this.ch.postMessage(m)}catch(e){}net.send(m)},close(){try{this.ch&&this.ch.close()}catch(e){}this.ch=null}}
+/* 別の端末どうし。部屋主が空き枠ごとに招待（offer）を置き、入る人が返事（answer）を置く。つながったあとはサーバーを使わない。
+   置き場所は replays/mlt_<番号>_h（招待）と replays/mlt_<番号>_<枠>（返事）。名前と接続の住所だけで、数分で無効になる。 */
+const net={gen:0,db:null,sl:[],g:null,st:'',nonce:'',last:'',lastT:0,busy:0,pollT:0,
+ ok(){return !!(window.RTCPeerConnection&&window.MF_EXT&&typeof extDb=='function'&&(!navigator.webdriver||window.__mltNet))},
+ doc(k){this.db=this.db||extDb(window.MF_EXT);return this.db.doc('replays/mlt_'+k)},
+ async get(k){const r=await this.doc(k).get(),v=r&&(typeof r.data=='function'?r.data():r);return v&&typeof v=='object'?v:null},
+ pc(){return new RTCPeerConnection({iceServers:[{urls:'stun:stun.l.google.com:19302'}]})},
+ gather(pc){return new Promise(r=>{const f=()=>{clearTimeout(t);r(pc.localDescription.sdp)},t=setTimeout(f,3000);if(pc.iceGatheringState=='complete')return f();pc.addEventListener('icegatheringstatechange',()=>pc.iceGatheringState=='complete'&&f())})},
+ wire(dc,x){dc.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch(_){return}if(!m||typeof m!='object')return;if(x){if(!S||m.code!==S.code)return;if(!x.id){if(m.k!='join'||typeof m.id!='string'||S.ps.some(p=>p.id==m.id&&!p.off))return;x.id=m.id}m.id=x.id}onMsg(m)}},
+ /* 部屋主 */
+ async slot(i,gen){const pc=this.pc(),x={i,pc,dc:pc.createDataChannel('m'),n:uid(),sdp:'',at:0,id:'',up:false};this.sl[i]=x;this.wire(x.dc,x);x.dc.onopen=()=>{x.up=true};x.dc.onclose=()=>{if(this.gen==gen&&this.sl[i]==x)this.redo(i,gen)}
+  await pc.setLocalDescription(await pc.createOffer());x.sdp=await this.gather(pc)},
+ redo(i,gen){try{this.sl[i].pc.close()}catch(e){}this.slot(i,gen).catch(()=>{})},
+ async host(){this.stop();if(!this.ok()){this.st='この環境では、同じブラウザの中だけでつながります';return}const gen=this.gen;this.st='別の端末から入れるように準備しています…';this.nonce=uid();this.last='';draw()
+  try{await Promise.all(Array.from({length:BAL.max-1},(_,i)=>this.slot(i,gen)));if(gen!=this.gen)return;await this.put(true)}catch(e){if(gen==this.gen){this.st='別の端末用の準備に失敗しました（通信を確かめてください）';draw()}}},
+ async put(chk){const c=S.code,o=this.sl.filter(x=>x&&x.sdp&&!x.at&&!x.up).map(x=>({i:x.i,n:x.n,s:x.sdp})),d={t:Date.now(),r:this.nonce,open:S.phase=='lobby'&&S.ps.length<BAL.max?1:0,o:S.phase=='lobby'?o:[]};this.last=this.key();this.lastT=Date.now();await this.doc(c+'_h').set(d)
+  if(chk){const gen=this.gen;let ok=0;for(let k=0;k<4&&!ok;k++){const r=await this.get(c+'_h').catch(()=>null);if(gen!=this.gen)return;ok=r&&r.r==this.nonce;if(!ok)await new Promise(r=>setTimeout(r,1500))}this.st=ok?'別のスマホやPCからも、この部屋番号で入れます':'別の端末用の準備に失敗しました（通信を確かめてください）';draw()}},
+ key(){return JSON.stringify([S.phase=='lobby',S.ps.length<BAL.max,this.sl.map(x=>x&&x.sdp&&!x.at&&!x.up?x.n:0)])},
+ async tick(){if(!host||!S||!this.ok()||!this.last||this.busy)return;const gen=this.gen,now=Date.now();
+  this.sl.forEach((x,i)=>{if(x&&x.at&&!x.up&&now-x.at>20000)this.redo(i,gen)})
+  if(now-this.pollT<2000)return;this.pollT=now;this.busy=1
+  try{if(this.key()!=this.last||S.phase=='lobby'&&now-this.lastT>60000)await this.put()
+   if(S&&S.phase=='lobby'&&S.ps.length<BAL.max)await Promise.all(this.sl.map(async x=>{if(!x||!x.sdp||x.at||x.up)return;const a=await this.get(S.code+'_'+x.i).catch(()=>null);if(gen!=this.gen||!a||a.n!=x.n||typeof a.s!='string'||x.at)return;x.at=Date.now();await x.pc.setRemoteDescription({type:'answer',sdp:a.s}).catch(()=>{x.at=1})}))}catch(e){}finally{if(gen==this.gen)this.busy=0}},
+ /* 入る人 */
+ async join(code){this.stop();if(!this.ok())return false;const gen=this.gen,say=t=>{const o=document.getElementById('mltJ');if(o)o.textContent=t}
+  for(let k=0;k<3;k++){const h=await this.get(code+'_h');if(gen!=this.gen)return true;if(!h||Date.now()-h.t>300000)return false;if(!h.open){top('部屋がいっぱいか、もう冒険が始まっています');return true}
+   if(!h.o||!h.o.length){await new Promise(r=>setTimeout(r,3000));if(gen!=this.gen)return true;continue}
+   const o=pickR(h.o),pc=this.pc(),g=this.g={pc,dc:null};let up;const won=new Promise(r=>up=r);say('部屋主とつないでいます…')
+   pc.ondatachannel=e=>{g.dc=e.channel;this.wire(g.dc,null);const f=()=>{up(true);lastS=Date.now();this.send(joinM())};if(g.dc.readyState=='open')f();else g.dc.onopen=f;g.dc.onclose=()=>{if(gen==this.gen&&this.g==g&&S)top('部屋との接続が切れました')}}
+   await pc.setRemoteDescription({type:'offer',sdp:o.s});await pc.setLocalDescription(await pc.createAnswer());const sdp=await this.gather(pc);if(gen!=this.gen)return true
+   await this.doc(code+'_'+o.i).set({t:Date.now(),n:o.n,s:sdp})
+   if(await Promise.race([won,new Promise(r=>setTimeout(()=>r(false),22000))]))return true
+   if(gen!=this.gen)return true;this.g=null;pc.close();say('もう一度つないでいます…')}
+  top('つながりませんでした。Wi-Fiやモバイル回線を替えて試してください');return true},
+ send(m){const j=JSON.stringify(m),L=host?this.sl.filter(x=>x&&x.up&&x.id&&(!m.to||m.to==x.id)).map(x=>x.dc):this.g?[this.g.dc]:[];for(const d of L)try{if(d&&d.readyState=='open'&&d.bufferedAmount<262144)d.send(j)}catch(e){}},
+ stop(){this.gen++;this.busy=0;const L=[...this.sl,this.g].filter(Boolean);this.sl=[];this.g=null;this.st='';setTimeout(()=>L.forEach(x=>{try{x.pc.close()}catch(e){}}),400)}}
+const joinM=()=>({k:'join',code:want,id:ME.id,n:ME.n,ch:ME.ch})
 
 const ME={id:uid(),n:'',ch:'war',ready:false}
 try{ME.n=localStorage.getItem('mf-multi-name')||''}catch(e){}
@@ -110,13 +147,13 @@ function onMsg(m){if(!m||!m.k)return
   if(m.k=='s'){if(V=='join'&&!m.s.ps.some(p=>p.id==ME.id))return;V='room';S=m.s;lastS=Date.now();draw()}
   else if(m.k=='no'&&m.to==ME.id){top(m.t)}
   else if(m.k=='end')top('部屋が閉じられました')}}
-let want=''
+let want='',joining=0
 const tell=o=>{o.id=ME.id;o.code=S?S.code:want;if(host)hostMsg(o);else bus.send(o)}
 function loop(){const now=Date.now(),dt=Math.min(5,(now-lastTick)/1000);lastTick=now
  if(V=='top'){if(now-sent>1000){sent=now;bus.send({k:'find'});for(const k in rooms)if(now-rooms[k].t>4000)delete rooms[k];drawRooms()}return}
- if(V=='join'){if(now-lastS>4000)top('部屋が見つかりませんでした');return}
+ if(V=='join'){if(now-lastS>1200&&!joining){joining=1;const c=want;net.join(c).then(ok=>{if(!ok&&V=='join'&&want==c)top('部屋が見つかりませんでした')}).catch(()=>{if(V=='join'&&want==c)top('通信できませんでした')})}return}
  if(!S)return
- if(host){const ph=S.phase;for(let r=dt;r>0;r-=.05)step(S,Math.min(.05,r))
+ if(host){net.tick();const ph=S.phase;for(let r=dt;r>0;r-=.05)step(S,Math.min(.05,r))
   for(const p of S.ps)if(!p.host&&!p.bot&&!p.off&&now-p.on>BAL.lost){if(S.phase=='lobby')S.ps=S.ps.filter(x=>x!==p);else{p.off=true;p.dead=true;p.hand=[];logS(S,`${p.n}の接続が切れた`)}}
   if(now-sent>=180||ph!=S.phase)push();else upd()}
  else{if(now-sent>2000){sent=now;tell({k:'ping'})}if(now-lastS>BAL.lost)return top('部屋との接続が切れました');upd()}}
@@ -125,17 +162,17 @@ function loop(){const now=Date.now(),dt=Math.min(5,(now-lastTick)/1000);lastTick
 const root=()=>{let o=document.getElementById('mlt');if(!o){o=document.createElement('div');o.id='mlt';o.setAttribute('translate','no');document.body.appendChild(o)}return o}
 let sig=''
 const B1=(t,f,c)=>`<button type=button class="mb ${c||''}" onclick="MULTI.${f}">${t}</button>`
-function top(t){const L=S&&!host?0:1;if(host&&S&&L)bus.send({k:'end',code:S.code});V='top';S=null;host=false;sig='';rooms={};msg=t||'';sent=0
+function top(t){const L=S&&!host?0:1;if(host&&S&&L)bus.send({k:'end',code:S.code});net.stop();V='top';S=null;host=false;sig='';rooms={};msg=t||'';sent=0
  root().innerHTML=`<div class="mw mtop"><header><h2>マルチダンジョン <small>試作</small></h2>${B1('閉じる','close()')}</header>
  <p class=mnote>10階すべてボスの協力ダンジョン</p>${msg?`<p class=merr>${eh(msg)}</p>`:''}
  <section class=mp><h3>自分</h3><label>名前 <input id=mltN maxlength=12 value="${eh(ME.n)}" placeholder=プレイヤー oninput="MULTI.name(this.value)"></label><div class=mchs>${chs()}</div></section>
  <div class=mtwo><section class=mp><h3>部屋を立てる</h3><p>立てた人の部屋に、ほかの人が入ります</p>${B1('部屋を立てる','make()','go')}</section>
  <section class=mp><h3>部屋に入る</h3><div id=mltR></div><div class=mcode><input id=mltC inputmode=numeric maxlength=4 placeholder=部屋番号>${B1('入る','code()')}</div></section></div></div>`;drawRooms()}
 const chs=()=>Object.keys(CH).filter(k=>CH[k].fc).map(k=>`<button type=button class="mch${ME.ch==k?' on':''}" onclick="MULTI.ch('${k}')" aria-label="${CH[k].n}"><img src="${fc(k)}" alt=""><small>${CH[k].n}</small></button>`).join('')
-function drawRooms(){const o=document.getElementById('mltR');if(!o)return;const L=Object.values(rooms),h=L.length?L.map(r=>`<button type=button class="mb mroom" onclick="MULTI.join('${eh(r.code)}')"><b>${eh(r.n)}の部屋</b><span>${eh(r.code)}</span><span>${+r.c}/${BAL.max}人</span></button>`).join(''):'<p class=mdim>今入れる部屋はありません</p>';if(o.__h!==h)o.innerHTML=o.__h=h}
+function drawRooms(){const o=document.getElementById('mltR');if(!o)return;const L=Object.values(rooms),h=L.length?L.map(r=>`<button type=button class="mb mroom" onclick="MULTI.join('${eh(r.code)}')"><b>${eh(r.n)}の部屋</b><span>${eh(r.code)}</span><span>${+r.c}/${BAL.max}人</span></button>`).join(''):'<p class=mdim>部屋主に部屋番号を聞いて入れてください</p>';if(o.__h!==h)o.innerHTML=o.__h=h}
 const mine=()=>S.ps.find(p=>p.id==ME.id)
 function lobbyH(){const me=mine()||{},n=S.ps.length
- return `<div class="mw mlob"><header><h2>部屋 ${eh(S.code)}</h2>${B1('部屋を出る','leave()')}</header><div class=mslots>${Array.from({length:BAL.max},(_,i)=>{const p=S.ps[i];return p?`<div class="mslot${p.ready||p.host?' rd':''}${p.id==ME.id?' me':''}"><img src="${bu(p.ch)}" alt=""><b>${eh(p.n)}</b><small>${CH[p.ch].n}</small><em>${p.host?'👑 部屋主':p.ready?'✔ 準備完了':'準備中…'}</em>${host&&p.bot?`<button type=button class=mx aria-label=外す onclick="MULTI.kick('${p.id}')">✕</button>`:''}</div>`:`<div class="mslot no"><span>空き</span>${host?B1('練習用の仲間','bot()'):''}</div>`}).join('')}</div>
+ return `<div class="mw mlob"><header><h2>部屋 ${eh(S.code)}</h2>${B1('部屋を出る','leave()')}</header>${host&&net.st?`<p class=mnote>${net.st}</p>`:''}<div class=mslots>${Array.from({length:BAL.max},(_,i)=>{const p=S.ps[i];return p?`<div class="mslot${p.ready||p.host?' rd':''}${p.id==ME.id?' me':''}"><img src="${bu(p.ch)}" alt=""><b>${eh(p.n)}</b><small>${CH[p.ch].n}</small><em>${p.host?'👑 部屋主':p.ready?'✔ 準備完了':'準備中…'}</em>${host&&p.bot?`<button type=button class=mx aria-label=外す onclick="MULTI.kick('${p.id}')">✕</button>`:''}</div>`:`<div class="mslot no"><span>空き</span>${host?B1('練習用の仲間','bot()'):''}</div>`}).join('')}</div>
  <div class=mchs>${chs()}</div><footer>${host?`<label class=mdbg>始める階 <select onchange="MULTI.from(this.value)">${FL.map((f,i)=>`<option value=${i} ${i==(S.from||0)?'selected':''}>${i+1}階　${BOSS[i][0]}</option>`).join('')}</select></label>${allReady(S)?B1('出発する','go()','go'):`<button type=button class=mb disabled>全員の準備を待っています</button>`}`:B1(me.ready?'準備をやめる':'準備完了','ready()',me.ready?'':'go')}</footer></div>`}
 const pan=p=>`<div class="mpl${p.id==ME.id?' me':''}" data-p="${p.id}"><div class=mf><img src="${fc(p.ch)}" alt=""></div><div class=mi><b>${eh(p.n)}</b><i class="mbar hp"><u></u><s></s></i><i class="mbar mpb"><u></u><s></s></i><div class=mst></div></div><strong class=mko>戦闘不能</strong></div>`
 function battleH(){const b=BOSS[S.floor]
@@ -145,7 +182,7 @@ function battleH(){const b=BOSS[S.floor]
 function endH(){const me=mine()||{},p=S.phase,L=[...S.ps].sort((a,b)=>b.dmg-a.dmg),t={clear:`${S.floor+1}階 クリア！`,win:'全10階 踏破！',over:'全滅……'}[p]
  return `<div class="mres ${p}"><h2>${t}</h2><table>${L.map(x=>`<tr class="${x.dead?'ko':''}"><td><img src="${fc(x.ch,x.dead)}" alt=""></td><td>${eh(x.n)}</td><td>${x.dead?'<b class=kot>戦闘不能</b>':'生存'}</td><td>与ダメージ <b>${x.dmg}</b></td></tr>`).join('')}</table>${p=='clear'?`<p>戦闘不能の人は、次の階でHP半分で復活します</p>${host?allReady(S)?B1('次の階へ','nextF()','go'):'<button type=button class=mb disabled>全員の準備を待っています</button>':B1(me.ready?'準備をやめる':'準備完了','ready()',me.ready?'':'go')}`:host?B1('部屋に戻る','back()','go'):'<p>部屋主が部屋に戻るのを待っています</p>'}${B1('部屋を出る','leave()')}</div>`}
 function draw(){if(!S||V!='room')return;const o=root(),lob=S.phase=='lobby'
- const s=lob?'L'+JSON.stringify([S.code,ME.ch,S.from,host,S.ps.map(p=>[p.id,p.n,p.ch,p.ready])]):'B'+JSON.stringify([S.code,S.floor,S.ps.map(p=>p.id)])
+ const s=lob?'L'+JSON.stringify([S.code,ME.ch,S.from,host,host&&net.st,S.ps.map(p=>[p.id,p.n,p.ch,p.ready])]):'B'+JSON.stringify([S.code,S.floor,S.ps.map(p=>p.id)])
  if(s!=sig){const y=o.firstElementChild?.scrollTop||0,ob=sig[0];sig=s;o.innerHTML=lob?lobbyH():battleH();if(ob==s[0])o.firstElementChild.scrollTop=y;if(!lob)seen=S.evn}
  if(!lob){const e=o.querySelector('.mend'),q=S.phase=='battle'?'':S.phase+JSON.stringify(S.ps.map(p=>[p.ready,p.off]));if(e.__q!==q){if(!e.__q&&q)se(S.phase=='over'?'lose':'win');e.__q=q;e.innerHTML=q?endH():''}upd();pops()}}
 const setB=(b,v,m,t)=>{if(!b)return;b.firstElementChild.style.width=cl(m?v/m*100:0,0,100)+'%';if(t!=null&&b.lastElementChild.textContent!==t)b.lastElementChild.textContent=t}
@@ -172,7 +209,7 @@ const CSS=`#mlt{position:fixed;inset:0;z-index:60;container-type:size;background
 #mlt .mchs{display:grid;grid-template-columns:repeat(13,1fr);gap:.4em;flex:none}#mlt .mch{padding:.2em;border:2px solid #4a5570;background:#0b1222;border-radius:8px;color:#e9ddc0;min-width:0;min-height:0;margin:0;width:auto;display:flex;flex-direction:column;align-items:center;gap:.2em}#mlt .mch img{width:100%;max-width:6em;aspect-ratio:1;object-fit:cover;border-radius:6px}#mlt .mch small{font-size:clamp(8px,.62em,12px);white-space:nowrap}#mlt .mch.on{border-color:#ffd66e;box-shadow:0 0 10px #ffc94d99}
 #mlt .mroom{display:flex;justify-content:space-between;gap:1em;width:100%!important;margin-bottom:.4em!important}
 #mlt .mslots{display:grid;grid-template-columns:repeat(4,1fr);gap:.8em;flex:1 0 auto}#mlt .mslot{position:relative;border:2px solid #4a5570;border-radius:12px;background:#0b1222d9;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:.2em;padding:.6em;min-width:0}#mlt .mslot img{width:100%;flex:1 1 0;min-height:22cqh;object-fit:contain;object-position:50% 100%}#mlt .mslot em{font-style:normal;color:#aeb8cc}#mlt .mslot.rd{border-color:#6fd08a}#mlt .mslot.rd em{color:#8ff0ab}#mlt .mslot.me{background:#1a2748e6}#mlt .mslot.no{justify-content:center;border-style:dashed;gap:.8em;color:#8d97ad}#mlt .mx{position:absolute;top:.4em;right:.4em;width:2.4em;height:2.4em;min-height:0;padding:0;border-radius:50%;background:#3a1218;color:#fff;border:1px solid #c56;margin:0}
-#mlt footer{display:flex;justify-content:center;align-items:center;gap:1em;flex-wrap:wrap}
+#mlt .mjoin{align-items:center;justify-content:center;text-align:center}#mlt .mnote{opacity:.85}#mlt footer{display:flex;justify-content:center;align-items:center;gap:1em;flex-wrap:wrap}
 #mlt .mbar{display:block;position:relative;height:1.25em;border-radius:.7em;background:#0008;border:1px solid #c79a4b88;overflow:hidden;font-style:normal}#mlt .mbar u{position:absolute;inset:0 auto 0 0;width:0;background:linear-gradient(#ff6b5e,#a8182a);text-decoration:none}#mlt .mbar s{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:.85em;color:#fff;text-shadow:0 1px 2px #000,0 0 3px #000}#mlt .mpb u{background:linear-gradient(#63b3ff,#1f4fae)}#mlt .atb u{background:linear-gradient(#ffcf5a,#d9731a)}#mlt .cdb u{background:linear-gradient(#8ff0ab,#2c9a5a)}
 #mlt .mbt{position:relative;height:100%;background:center/cover;display:grid;gap:.6em;padding:max(8px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));grid-template:auto minmax(0,1fr) auto/minmax(0,25cqw) minmax(0,1fr) minmax(0,21cqw);grid-template-areas:"h h h" "t b l" "c c c"}
 #mlt .mhead{grid-area:h;background:#070b16c9;border:1px solid #a37c3c;border-radius:12px;padding:.5em 1em;display:grid;grid-template-columns:auto 1fr;gap:.35em 1em;align-items:center}#mlt .mbn{display:flex;gap:.7em;align-items:baseline}#mlt .mbn b{font-size:1.25em;color:#ffe3a1}#mlt .mact{grid-column:1/-1;display:grid;grid-template-columns:1fr auto;gap:1em;align-items:center}#mlt .atb{height:.7em}#mlt .mnx{min-width:14em;text-align:right;white-space:nowrap}#mlt .mnx em{font-style:normal;color:#ff9c8f}
@@ -188,14 +225,15 @@ const CSS=`#mlt{position:fixed;inset:0;z-index:60;container-type:size;background
 #mlt .mbt{grid-template:auto minmax(0,1fr) auto auto auto/minmax(0,1fr);grid-template-areas:"h" "b" "l" "t" "c"}#mlt .mteam{display:grid;grid-template-columns:1fr 1fr}#mlt .mlog{align-self:auto;height:5.4em}#mlt .mf{width:3.4em;height:3.4em}#mlt .mcards{height:auto;min-height:33cqw;gap:1.2cqw}#mlt .mc{height:auto;width:16.5cqw;flex:none}#mlt .mshuf{padding:.4em!important;width:10cqw!important}#mlt .mshuf small{font-size:8px}#mlt .mres{padding:1em}#mlt .mres td{padding:.25em .35em}#mlt .mnx{min-width:0}#mlt .mact{grid-template-columns:1fr}#mlt .mnx{text-align:center}}`
 const BN=['ミント','ソラ','ハル','リン','コト']
 window.MULTI={BAL,_t:{step,floorS,newRoom,mkP,allReady,get S(){return S},FL},
- menu:()=>`<h3 class=k style="margin:4px 0">マルチダンジョン（試作）</h3><p>10階すべてボスの協力ダンジョンです。まだ遊ぶ人には出ません。今は同じブラウザの別タブ・別ウィンドウどうしでつながります。</p><div class=dbgb><button onclick="MULTI.open()">⚔ マルチダンジョンを開く</button></div>`,
+ menu:()=>`<h3 class=k style="margin:4px 0">マルチダンジョン（試作）</h3><p>10階すべてボスの協力ダンジョンです。まだ遊ぶ人には出ません。部屋を立てた人が部屋番号を教えると、別のスマホやPCから入れます。</p><div class=dbgb><button onclick="MULTI.open()">⚔ マルチダンジョンを開く</button></div>`,
  open(){if(!document.getElementById('mltS')){const s=document.createElement('style');s.id='mltS';s.textContent=CSS;document.head.appendChild(s)}if(!('BroadcastChannel'in window))return toast('このブラウザでは使えません');bus.open(onMsg);clearInterval(IVL);lastTick=Date.now();IVL=setInterval(loop,50);top()},
  close(){top();clearInterval(IVL);bus.close();V='';document.getElementById('mlt')?.remove()},
  name(v){ME.n=v.slice(0,12);try{localStorage.setItem('mf-multi-name',ME.n)}catch(e){}},
  ch(k){ME.ch=k;se('click');if(V=='room'&&S){if(host){mine().ch=k;push()}else tell({k:'ch',ch:k});draw()}else{document.querySelectorAll('#mlt .mch').forEach((b,i)=>b.classList.toggle('on',Object.keys(CH).filter(x=>CH[x].fc)[i]==k))}},
- make(){S=newRoom();S.ps=[mkP({...ME},true)];host=true;V='room';sig='';push()},
+ make(){S=newRoom();S.ps=[mkP({...ME},true)];host=true;V='room';sig='';push();net.host()},
  code(){const c=(document.getElementById('mltC').value||'').trim();if(!/^\d{4}$/.test(c))return;this.join(c)},
- join(c){want=c;V='join';S=null;host=false;lastS=Date.now();sig='';root().innerHTML='<div class="mw"><p>部屋に入っています…</p></div>';bus.send({k:'join',code:c,id:ME.id,n:ME.n,ch:ME.ch})},
+ join(c){want=c;V='join';S=null;host=false;joining=0;lastS=Date.now();sig='';net.stop();root().innerHTML=`<div class="mw mjoin"><h2>部屋 ${eh(c)}</h2><p id=mltJ>部屋をさがしています…</p>${B1('やめる','leave0()')}</div>`;bus.send(joinM())},
+ leave0(){top()},
  leave(){if(host)return top();tell({k:'leave'});S=null;top()},
  ready(){tell({k:'ready',v:!mine().ready})},
  bot(){if(!host||S.ps.length>=BAL.max)return;const used=S.ps.map(p=>p.ch),L=Object.keys(CH).filter(k=>CH[k].fc&&!used.includes(k)),p=mkP({id:uid(),bot:1,n:BN.find(n=>!S.ps.some(q=>q.n==n)),ch:pickR(L)});p.ready=true;S.ps.push(p);push()},

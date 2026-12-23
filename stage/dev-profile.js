@@ -19,6 +19,7 @@
   isolated.setItem('__probe','1');isolated.removeItem('__probe')
   Object.defineProperty(window,'localStorage',{configurable:true,value:isolated})
   if(window.localStorage!==isolated)throw Error('storage isolation failed')
+  window.MF_EXT=window.EXT_URL   // マルチの部屋さがしだけが使う（セーブや履歴は送らない）
   window.EXT_URL=''
   window.MF_DEV=true
   window.MFExitDev=()=>{const u=new URL(location.href);u.searchParams.delete('dev');location.assign(u.href)}
