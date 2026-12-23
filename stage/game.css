@@ -538,3 +538,13 @@ html body .panel.win:not(.stvX) button.pri:not(.sbtn),html body .shopwrap button
 #pno .pnv{border:1px solid #6f5a3a!important;border-radius:9px!important;background:rgba(6,10,20,.55)!important}
 /* 横画面：選んでもフロアが進まない札の紫の光を、札の形に沿わせる */
 html:not(.vport) .opts .fcard.fsp:not(.used):not(.ffull){box-shadow:none!important;animation:none!important;filter:drop-shadow(0 0 1px #c48cff) drop-shadow(0 0 7px #aa64ffcc)}
+/* v1033：ショップの「セール！」の札を、いつも一番手前に。枠で切れず、名前・値段・「あと〇G」にかからない位置へ（ユーザーの指示） */
+html body #app>.shopwrap :is(button.opt.shheal,.shacc button.opt):not(#x){overflow:visible!important}
+html body .shopwrap .salet{z-index:99!important}
+html body .shopwrap .opt .salet{top:-14px}
+html body .shopwrap .shc:has(.shortGold) .salet{top:17%}
+/* 横画面の回復ボタン：上はカードの値段があるので、札は左下の角に */
+html:not(.vport) body .shopwrap .shheal .salet{top:auto;bottom:-10px;left:-9px}
+html:not(.vport) body #app>.shopwrap .shheal:has(.salet):has(.shortGold){padding-left:14px!important}
+html.vport body .shopwrap .shheal:not(:has(.shortGold)) .salet{left:auto;right:-5px}
+html body .shopwrap .opt:has(.salet):is(:hover,:active){z-index:98}
