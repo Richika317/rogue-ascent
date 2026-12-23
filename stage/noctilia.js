@@ -27,7 +27,7 @@ Object.assign(CT,{sp_y1:5,sp_y2:3,sp_y3:10});
 Object.assign(FR,{spnd:'attack',spss:'attack',spbg:'magbar',bdef:'defence',fmoon:'magup',lupx:'atkup',bmaj:'freeze'});
 Object.assign(TL,{spnd:'吸収',spss:'攻撃',spbg:'不発',bdef:'防御',fmoon:'使用不可',lupx:'変身延長',bmaj:'氷結'});
 Object.assign(CATN,{'ノクト・ドレイン':'吸収','スカーレット・スパイラル':'攻撃','ブラッド・グレイル':'不発'});
-SPOOL.noct=['sp_y1','sp_y2','sp_y3'];
+SPOOL.noct=['sp_y1','sp_y2','sp_y3'];SPOOL.noct.forEach(k=>SPW.add(k));/* 専用の絵 images/cards/spw4_y1〜3（ユーザー提供、v1033） */
 SE.spnd=SE.spss=SE.spbg=SE.bdef=SE.lupx=SE.bmaj=()=>{try{SE.spimp()}catch(e){}};
 
 /* ---------- 専用カード（ショップで50階から・デッキに1枚・最大強化で変化） ---------- */
