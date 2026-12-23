@@ -1,0 +1,19 @@
+const pw=await import(process.env.PW||'playwright').then(m=>m.default||m);const OUT=process.env.OUT||'/tmp/mf-qa/';(await import('node:fs')).mkdirSync(OUT,{recursive:true});const {chromium}=pw;
+const store={},log=[];let fail=0;
+const mk=async(w,h)=>{const b=await chromium.launch({args:['--no-proxy-server','--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1','--disable-features=WebRtcHideLocalIpsWithMdns']});const c=await b.newContext({viewport:{width:w,height:h},serviceWorkers:'block',locale:'ja'});
+await c.route('**/*',async r=>{const u=r.request().url();if(u.startsWith('http://127.0.0.1'))return r.continue();if(!u.startsWith('https://script.google.com/'))return r.abort();await new Promise(x=>setTimeout(x,700));if(fail)return r.abort();const q=r.request();if(q.method()=='POST'){const d=JSON.parse(q.postData());log.push('set '+d.p+' '+q.postData().length);if(!/^replays\/[A-Za-z0-9_-]{1,120}$/.test(d.p))log.push('BAD');store[d.p]=d.d;return r.fulfill({body:'{"ok":true}'})}const s=new URL(u).searchParams;return r.fulfill({contentType:'text/javascript',body:`${s.get('callback')}(${JSON.stringify({ok:true,d:store[s.get('p')]||null})})`})});
+const p=await c.newPage();p.on('pageerror',e=>console.log('ERR',e.message));await p.addInitScript(()=>{window.__mltNet=1});await p.goto('http://127.0.0.1:8078/?lite&nointro&dev=1');await p.waitForTimeout(2500);await p.evaluate(()=>{document.getElementById('nmd')?.remove();MULTI.open()});return{b,p}};
+const H=await mk(1280,720),A=await mk(720,1280),B=await mk(1280,720),h=H.p,a=A.p,b=B.p;
+await h.fill('#mltN','りちか');await h.click('.mcolr .go');await h.waitForSelector('text=この部屋番号で入れます');const code=await h.evaluate(()=>MULTI._t.S.code);await h.screenshot({path:OUT+'nh.jpg',type:'jpeg'});
+const enter=async(p,n)=>{await p.fill('#mltN',n);await p.fill('#mltC',code);await p.click('.mcode .sbtn');const t=Date.now();await p.waitForSelector('.mlob,.merr',{timeout:90000});return n+' '+(Date.now()-t)+'ms '+(await p.locator('.merr').count()?await p.locator('.merr').innerText():'入室')};
+console.log(await Promise.all([enter(a,'エー'),enter(b,'ビー')]));await h.waitForTimeout(500);console.log('部屋',await h.evaluate(()=>MULTI._t.S.ps.map(p=>p.n)));
+await a.click('button.sbtn.go');await b.click('button.sbtn.go');await h.click('button:has-text("出発する")');const n0=log.length;
+const pl=async(p,ms)=>{const e=Date.now()+ms;while(Date.now()<e){const q=await p.$('.mc:not(.off) .card2');if(q)await q.click({timeout:400}).catch(()=>{});await p.waitForTimeout(100)}};
+await Promise.all([pl(h,9000),pl(a,9000),pl(b,9000)]);const st=p=>p.evaluate(()=>[MULTI._t.S.e.hp,...MULTI._t.S.ps.map(p=>p.n+':'+p.hp+'/'+p.dmg)].join(' '));console.log(await Promise.all([st(h),st(a),st(b)]));await a.screenshot({path:OUT+'na.jpg',type:'jpeg'});
+console.log('戦闘中のサーバーへの書き込み',log.length-n0);
+await B.b.close();await h.waitForTimeout(14000);console.log('Bが落ちた',await h.evaluate(()=>JSON.stringify(MULTI._t.S.ps.map(p=>[p.n,p.off,p.dead]))));
+await h.evaluate(()=>MULTI._t.S.ps.forEach(p=>{if(!p.dead){p.hp=1;p.st.psn={t:9,n:.1,v:5}}}));await h.waitForTimeout(800);await h.click('text=部屋に戻る');
+const C=await mk(1280,720);await h.waitForTimeout(6000);console.log('再入室',await enter(C.p,'シー'),await a.evaluate(()=>MULTI._t.S.ps.map(p=>p.n)));
+await h.click('button:has-text("部屋を出る")');await a.waitForTimeout(800);console.log('A',await a.locator('.merr').innerText());
+await a.fill('#mltC','0001');await a.click('.mcode .sbtn');await a.waitForSelector('.merr');console.log(await a.locator('.merr').innerText());fail=1;await a.click('.mcode .sbtn').catch(()=>{});await a.fill('#mltC','0002');await a.click('.mcode .sbtn');await a.waitForSelector('.merr',{timeout:60000});console.log(await a.locator('.merr').innerText());
+console.log(log.slice(0,6),log.length,log.includes('BAD'),Object.keys(store));process.exit(0)

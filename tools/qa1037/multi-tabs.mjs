@@ -1,0 +1,18 @@
+const pw=await import(process.env.PW||'playwright').then(m=>m.default||m);const OUT=process.env.OUT||'/tmp/mf-qa/';(await import('node:fs')).mkdirSync(OUT,{recursive:true});const {chromium}=pw;
+const b=await chromium.launch({args:['--no-proxy-server','--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1']});const c=await b.newContext({viewport:{width:1280,height:720},serviceWorkers:'block',locale:'ja'});await c.route('**/*',r=>r.request().url().startsWith('http://127.0.0.1')?r.continue():r.abort());
+const U='http://127.0.0.1:8078/?lite&nointro&dev=1',mkp=async()=>{const p=await c.newPage();p.on('pageerror',e=>console.log('ERR',e.message));await p.goto(U);await p.waitForTimeout(2500);await p.evaluate(()=>document.getElementById('nmd')?.remove());return p};
+const D=OUT+'mu_',sh=(p,n)=>p.screenshot({path:D+n+'.jpg',type:'jpeg'});
+const h=await mkp(),g=await mkp();await g.setViewportSize({width:720,height:1280});
+await h.evaluate(()=>dbg('mu'));await h.waitForTimeout(500);await sh(h,'dbg');await h.click('text=マルチダンジョンを開く');await g.evaluate(()=>MULTI.open());
+await h.fill('#mltN','ホスト');await h.click('.mcolr .go');await g.waitForTimeout(1500);await g.click('.mch >> nth=1');await g.fill('#mltN','ゲスト');await sh(g,'top');await g.click('.mroom');await g.waitForTimeout(500);
+await h.click('button:has-text("練習用の仲間")');await h.waitForTimeout(400);await sh(h,'lobby');await sh(g,'lobbyg');console.log('go visible before ready',await h.locator('text=出発する').count());await g.click('button.sbtn.go');await h.waitForTimeout(500);await h.click('button:has-text("出発する")');
+const pl=async(p,ms)=>{const e=Date.now()+ms;while(Date.now()<e){const q=await p.$('.mc:not(.off) .card2');if(q)await q.click({timeout:500}).catch(()=>{});await p.waitForTimeout(150)}};
+await Promise.all([pl(h,6000),pl(g,6000)]);await sh(h,'bat');await sh(g,'batg');
+console.log(await h.evaluate(()=>JSON.stringify(MULTI._t.S.ps.map(p=>[p.n,p.hp,p.mx,p.dmg]))),'e',await h.evaluate(()=>MULTI._t.S.e.hp),await g.evaluate(()=>MULTI._t.S.e.hp));
+await h.evaluate(()=>{MULTI._t.S.ps[1].hp=1;MULTI._t.S.ps[1].st.psn={t:9,n:.1,v:5}});await h.waitForTimeout(700);await sh(h,'ko');await sh(g,'kog');
+await h.evaluate(()=>{MULTI._t.S.e.hp=0});await h.waitForTimeout(500);await sh(g,'clearg');await g.click('button.sbtn.go');await h.waitForTimeout(400);await sh(h,'clear');await h.click('button:has-text("次の階へ")');await h.waitForTimeout(2500);console.log('floor',await g.evaluate(()=>MULTI._t.S.floor+' '+MULTI._t.S.ps[1].dead+' '+MULTI._t.S.ps[1].hp+'/'+MULTI._t.S.ps[1].mx));
+await h.evaluate(()=>{MULTI._t.S.ps.forEach(p=>{p.hp=1;p.st.psn={t:9,n:.1,v:5}})});await h.waitForTimeout(700);await sh(h,'over');await h.click('button:has-text("部屋に戻る")');await g.waitForTimeout(500);console.log('back',await g.evaluate(()=>MULTI._t.S.phase));
+await h.click('button:has-text("部屋を出る")');await g.waitForTimeout(500);console.log('guest:',await g.locator('.merr').innerText());
+// 自動の仲間だけで各階
+console.log(await h.evaluate(()=>{const T=MULTI._t,o=[];for(const n of [1,2,4])for(const i of [0,2,4,6,9]){let w=0,t=0;for(let r=0;r<20;r++){const s=T.newRoom(),K=Object.keys(CH);for(let j=0;j<n;j++){const p=T.mkP({id:'b'+j,bot:1,n:'b'+j,ch:K[(r*3+j*5)%13]});s.ps.push(p)}T.floorS(s,i);s.ps.forEach(p=>p.hp=p.mx);let k=0;while(s.phase=='battle'&&k++<24000)T.step(s,.05);if(s.phase!='over'&&s.phase!='battle')w++;t+=s.t}o.push(`${n}人 ${i+1}階 勝ち${w}/20 平均${Math.round(t/20)}秒`)}return o.join('\n')}));
+await g.goto('http://127.0.0.1:8078/?lite&nointro');await g.waitForTimeout(2000);console.log('通常版',await g.evaluate(()=>typeof MULTI));await b.close()
