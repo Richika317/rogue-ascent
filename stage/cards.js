@@ -417,7 +417,7 @@ function fetchFilm(key){
   const img=new Image()
   img.src='stage/vfx/'+key+'.webp?v=935'
   sheets.set(key,img.decode().then(()=>img).catch(()=>{sheets.delete(key);return null}))
-  if(sheets.size>(Stage.lite?1:2))sheets.delete(sheets.keys().next().value)
+  if(sheets.size>(Stage.lite?1:document.getElementById('mlt')?5:2))sheets.delete(sheets.keys().next().value)
  }
  return sheets.get(key)
 }
@@ -491,7 +491,7 @@ function movie(cv,id,p,reverse,audible,scene,chain,onContact){
   const contactFrame=events[0][0]
   const impactAt=boss?.34:contactFrame/30
   if(boss){
-   banner=skillTitle(id,cv.parentElement,!scene&&reverse?B?.e:null)
+   banner=skillTitle(id,cv.parentElement,!scene&&reverse&&!cv.closest('#mlt')?B?.e:null)
    banner.animate([{opacity:0,scale:motion?.86:1},{opacity:1,scale:1,offset:.12},{opacity:1,offset:.78},{opacity:0}],{duration:duration*.87,fill:'both'})
    shadow=document.createElement('div')
    shadow.className='bossShade'
