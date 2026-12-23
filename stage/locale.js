@@ -707,4 +707,68 @@ HPが満タンの状態から、敵のクリティカル1発で倒れる|Fall to
 カード・アクセ設定|Card & accessory settings|卡牌与饰品设置|카드·장신구 설정
 奇跡の石ショップで解放すると、ここでオン・オフできます|Unlock items in the Miracle Stone Shop to turn them on or off here.|在奇迹之石商店解锁后，可在此开启或关闭。|기적의 돌 상점에서 해금하면 여기서 켜고 끌 수 있습니다.
 タイトルにチュートリアルを表示：オン|Tutorial on title · On|标题显示教程：开|타이틀에 튜토리얼 표시 · 켜짐
-タイトルにチュートリアルを表示：オフ|Tutorial on title · Off|标题显示教程：关|타이틀에 튜토리얼 표시 · 꺼짐`
+タイトルにチュートリアルを表示：オフ|Tutorial on title · Off|标题显示教程：关|타이틀에 튜토리얼 표시 · 꺼짐
+に挑む| challenged|挑战|에 도전
+へ変貌した| transformed|变貌了|(으)로 변모
+不発|Fizzled|未发动|불발
+使用不可|Unusable|无法使用|사용 불가
+うっかり！|Oops!|手滑了！|앗차!
+すべて|All|全部|전체
+とじる|Close|关闭|닫기
+作成中…|Creating…|生成中…|만드는 중…
+を手に入れた！| obtained!|已获得！|획득!
+未所持（見るだけ）|Not owned (preview)|未拥有（仅预览）|미보유 (미리보기)
+保存した履歴|Saved histories|已保存的历史|저장한 기록
+通常プレイに戻る|Back to normal play|返回普通游玩|일반 플레이로
+若き剣士|Young Swordsman|年轻的剑士|젊은 검사
+緋の剣客|Scarlet Blade|绯红剑客|주홍의 검객
+紅蓮の剣豪|Crimson Swordmaster|红莲剑豪|홍련의 검호
+見習い魔導士|Apprentice Mage|见习魔导士|견습 마도사
+星読みの魔術師|Stargazing Sorcerer|观星术师|별을 읽는 마술사
+星環の賢者|Sage of the Star Ring|星环贤者|성환의 현자
+祈りの見習い|Prayer Novice|祈祷见习者|기도의 견습생
+癒しの巫女|Healing Maiden|治愈巫女|치유의 무녀
+光環の大司祭|High Priest of the Halo|光环大司祭|광환의 대사제
+影の新入り|Rookie of the Shadows|暗影新人|그림자의 신입
+疾風の盗賊|Gale Thief|疾风盗贼|질풍의 도적
+毒刃の暗殺者|Venomblade Assassin|毒刃刺客|독날의 암살자
+連撃の乙女|Maiden of Combos|连击少女|연격의 소녀
+戦場の舞姫|Battlefield Dancer|战场舞姬|전장의 무희
+天翔ける戦姫|Skyborne Valkyrie|翔天战姬|하늘을 나는 전희
+盾の見習い騎士|Apprentice Shield Knight|持盾见习骑士|방패의 견습 기사
+鉄壁の騎士|Ironclad Knight|铁壁骑士|철벽의 기사
+白銀の守護騎士|Silver Guardian Knight|白银守护骑士|백은의 수호 기사
+星降る少女|Starfall Girl|星降少女|별이 내리는 소녀
+蒼星の術士|Azure Star Caster|苍星术士|푸른 별의 술사
+魔障の星姫|Star Princess of the Ward|魔障星姬|마장의 별 공주
+忠実なる執事|Faithful Butler|忠诚的管家|충실한 집사
+老練の剣士|Veteran Swordsman|老练的剑士|노련한 검사
+刃を秘めし家令|Steward of the Hidden Blade|暗藏利刃的家令|칼날을 숨긴 가령
+気丈なお嬢様|Spirited Lady|坚强的大小姐|당찬 아가씨
+月夜の令嬢|Lady of the Moonlit Night|月夜千金|달밤의 영애
+狂月の獣姫|Beast Princess of the Mad Moon|狂月兽姬|광월의 야수 공주
+ぷるぷるの新入り|Jiggly Newcomer|软弹新人|말랑말랑 신입
+なりきり名人|Master of Disguise|变身达人|변신의 명인
+百変化の魔物|Hundred-Form Monster|百变魔物|백변화의 마물
+五の心得|Way of Five|五之心得|다섯의 마음가짐
+五撃の豪傑|Five-Strike Hero|五击豪杰|오격의 호걸
+五天の剛拳|Mighty Fist of Five Heavens|五天刚拳|오천의 강권
+気まぐれな吸血姫|Whimsical Vampire Princess|任性的吸血姬|변덕스러운 흡혈 공주
+紅き牙の姫君|Princess of the Crimson Fang|红牙公主|붉은 송곳니의 공주
+夜を統べる血の姫|Blood Princess Who Rules the Night|统御黑夜的血姬|밤을 다스리는 피의 공주
+紅刃を極めし剣聖|Sword Saint of the Crimson Edge|红刃剑圣|붉은 칼날의 검성
+星を統べる大魔導師|Archmage Who Commands the Stars|统御群星的大魔导师|별을 다스리는 대마도사
+慈光を纏いし聖女|Saint Robed in Merciful Light|身披慈光的圣女|자애의 빛을 두른 성녀
+疾影を駆ける暗殺者|Assassin of the Racing Shadow|疾影刺客|질영을 달리는 암살자
+不滅なる天の戦乙女|Immortal Valkyrie of Heaven|不灭的天之战乙女|불멸의 천상 전처녀
+何者も通さぬ聖盾|Holy Shield None Shall Pass|万夫莫开的圣盾|아무도 통과시키지 않는 성순
+蒼き魔力の守護星|Guardian Star of Azure Magic|苍蓝魔力的守护星|푸른 마력의 수호성
+銀刃を振るう執事長|Head Butler of the Silver Blade|挥舞银刃的管家长|은날을 휘두르는 집사장
+月に狂いし銀狼姫|Moon-Mad Silver Wolf Princess|为月疯狂的银狼姬|달에 미친 은랑 공주
+千の姿を持つ覇者|Champion of a Thousand Forms|千姿霸者|천의 모습을 지닌 패자
+ごりなお|Gorinao|戈莉纳奥|고리나오
+真紅の杯を掲げる夜の女王|Night Queen of the Crimson Chalice|高举绯红之杯的夜之女王|진홍의 잔을 든 밤의 여왕
+バシア|Basia|巴西亚|바시아
+ロード|Lord|领主|로드
+エドワード|Edward|爱德华|에드워드
+ラスボス|Final Boss|最终首领|최종 보스`

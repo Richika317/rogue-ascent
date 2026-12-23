@@ -160,6 +160,14 @@ window.Stage=(()=>{
   return t(name)+' · '+entry
  }
  function dynamicLabel(s){
+  {let q;const pre=(s.match(/^🔒 /)||[''])[0],b=s.slice(pre.length)
+   if((q=b.match(/^(.+)で100階を(\d+)回踏破する$/)))return pre+alt(`Clear floor 100 as ${t(q[1])} (×${q[2]})|用${t(q[1])}通关100层${q[2]}次|${t(q[1])}(으)로 100층 ${q[2]}회 클리어`)
+   if((q=b.match(/^(.+)を倒す$/))&&dict.has(q[1]))return pre+alt(`Defeat ${t(q[1])}|击败${t(q[1])}|${t(q[1])} 처치`)
+   if((q=b.match(/^(.+)を10回倒す$/))&&dict.has(q[1]))return pre+alt(`Defeat ${t(q[1])} 10 times|击败${t(q[1])}10次|${t(q[1])} 10회 처치`)
+   if((q=b.match(/^(.+)に負ける$/))&&dict.has(q[1]))return pre+alt(`Lose to ${t(q[1])}|输给${t(q[1])}|${t(q[1])}에게 패배`)
+   if((q=b.match(/^(.+)討伐$/))&&dict.has(q[1]))return pre+alt(`${t(q[1])} Slayer|讨伐${t(q[1])}|${t(q[1])} 토벌`)
+   if((q=b.match(/^(.+)の天敵$/))&&dict.has(q[1]))return pre+alt(`Nemesis of ${t(q[1])}|${t(q[1])}的天敌|${t(q[1])}의 천적`)
+   if((q=b.match(/^（(\d+)\/(\d+) 開放）$/)))return alt(`(${q[1]}/${q[2]} unlocked)|（已解锁${q[1]}/${q[2]}）|(${q[1]}/${q[2]} 해금)`)}
   let m
   if((m=s.match(/^(\d+)件（最新(\d+)件の範囲）$/)))return alt(`${m[1]} of the latest ${m[2]}|最近${m[2]}条中的${m[1]}条|최근 ${m[2]}건 중 ${m[1]}건`)
   if((m=s.match(/^踏破ボーナス 奇跡の石 [＋+](\d+)$/)))return alt('Clear bonus · Gems|通关奖励 · 奇迹石|클리어 보너스 · 기적의 돌')+' +'+m[1]

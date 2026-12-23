@@ -1088,15 +1088,69 @@ window.mfSupplement={
 
 /* v1036: 意味が違っていた機械翻訳のうち、ボタンと遊ぶのに必要な表示を直したもの（上の訳より優先）。形式：日本語|英|中|韓 */
 Object.assign(window.mfSupplement,Object.fromEntries(`
+ステータスを見る|View stats|查看属性|능력치 보기
+奇跡の石ショップ|Miracle Stone Shop|奇迹之石商店|기적의 돌 상점
+履歴のビルドを選ぶ（冒険の記録には影響しません）|Pick a build from your history (doesn't affect records)|从历史中选择构筑（不影响冒险记录）|기록의 빌드 고르기 (모험 기록에는 영향 없음)
+プレイヤー：|Player: |玩家：|플레이어:
+総プレイ時間|Total play time|总游玩时间|총 플레이 시간
+最速クリア|Fastest clear|最快通关|최단 클리어
+選んだ道|Routes chosen|选择的路线|고른 길
+まだ記録がありません|No records yet|暂无记录|아직 기록이 없습니다
+ユニーク（合計）|Uniques (total)|独特敌人（合计）|고유 적 (합계)
+平均戦闘時間|Average battle time|平均战斗时间|평균 전투 시간
+時間停止中を除いた戦闘の時間の平均（激昂はこの時間で、ボスも含めて1分から）|Average battle time, not counting time stops (Rage starts at 1 minute on this clock, bosses included)|不含时间停止的平均战斗时间（狂暴按此时间计算，包括首领在内从1分钟开始）|시간 정지를 뺀 평균 전투 시간 (격노는 이 시간 기준으로 보스 포함 1분부터)
+この版から数え始めた記録です|Counted since this version|自此版本起开始统计|이 버전부터 집계한 기록입니다
+冒険の履歴を見る|View adventure history|查看冒险历史|모험 기록 보기
+冒険の履歴|Adventure history|冒险历史|모험 기록
+全キャラ|All characters|全部角色|모든 캐릭터
+カード指定なし|Any card|不限卡牌|카드 지정 없음
+アクセ指定なし|Any gear|不限饰品|장비 지정 없음
+新しい順|Newest|最新|최신순
+レベル順|Level|等级|레벨순
+いいね数順|Likes|点赞数|좋아요순
+最大HP順|Max HP|最大HP|최대 HP순
+最大MP順|Max MP|最大MP|최대 MP순
+クリアタイム順|Clear time|通关时间|클리어 시간순
+絞り込みは全タブ共通です　並び替えは「新着」で使えます|Filters apply to every tab. Sorting works in the New tab.|筛选适用于所有标签，排序可在“最新”中使用。|필터는 모든 탭에 공통입니다. 정렬은 '신규'에서 쓸 수 있습니다.
+アプリとして追加|Add as an app|添加为应用|앱으로 추가
+ChromeかEdgeのアドレスバー右端の「インストール」アイコン、またはメニューの「アプリとしてインストール」を押してください。|Click the Install icon at the right of the Chrome or Edge address bar, or choose Install as app from the menu.|请点击Chrome或Edge地址栏右侧的“安装”图标，或在菜单中选择“安装为应用”。|Chrome나 Edge 주소창 오른쪽의 '설치' 아이콘을 누르거나 메뉴에서 '앱으로 설치'를 고르세요.
+Googleアカウントで保存|Save with your Google account|使用Google账号保存|Google 계정으로 저장
+Googleでログインすると、キャッシュを消したり端末を変えたりしても、もう一度ログインするだけでデータが戻ります|Sign in with Google and your data comes back just by signing in again, even after clearing the cache or changing devices.|使用Google登录后，即使清除缓存或更换设备，再次登录即可恢复数据。|Google로 로그인하면 캐시를 지우거나 기기를 바꿔도 다시 로그인하기만 하면 데이터가 돌아옵니다.
+つないだ端末どうしは、自動で同じセーブになります。コードとリンクは、人に見せないでください|Linked devices share the same save automatically. Don't show the code or link to anyone.|已关联的设备会自动使用同一存档。请勿向他人展示引继码和链接。|연결한 기기끼리는 자동으로 같은 세이브가 됩니다. 코드와 링크는 남에게 보여주지 마세요.
+あなたの引継ぎコード|Your transfer code|你的引继码|내 이어하기 코드
+引継ぎコードをコピー|Copy transfer code|复制引继码|이어하기 코드 복사
+「紐づけ」を押すと、専用のリンクをコピーします。自分宛て（LINEのKeepなど）に送り、もう一方の端末で開くだけで、つながります|Press Link to copy a private link. Send it to yourself and open it on the other device to connect.|点击“关联”会复制专用链接。发送给自己并在另一台设备上打开即可关联。|'연결'을 누르면 전용 링크가 복사됩니다. 자신에게 보내 다른 기기에서 열면 연결됩니다.
+ファイルで移す|Transfer by file|通过文件转移|파일로 옮기기
+ファイルに書き出す|Export to file|导出到文件|파일로 내보내기
+Googleのログイン画面を読み込めませんでした|Couldn't load the Google sign-in screen|无法加载Google登录画面|Google 로그인 화면을 불러오지 못했습니다
+スロット②|Slot 2|栏位②|슬롯②
+回復魔法・バフ|Healing & buffs|回复魔法・增益|회복 마법・버프
+グリーンスライム|Green Slime|绿色史莱姆|그린 슬라임
+レッドスライム|Red Slime|红色史莱姆|레드 슬라임
+イエロースライム|Yellow Slime|黄色史莱姆|옐로 슬라임
+ゴライナウォ（リアル調）|Gorainawo (realistic)|戈莱纳沃（写实风）|고라이나워 (실사풍)
+ファリシオ（リアル調）|Farisio (realistic)|法里西奥（写实风）|파리시오 (실사풍)
+スペシャルごとの平均到達（その冒険の終わりに付けていたスペシャル）|Average floor by special (the one equipped at the end of the run)|各特殊技的平均到达层数（冒险结束时装备的特殊技）|스페셜별 평균 도달 층 (모험이 끝날 때 장착한 스페셜)
+保存した他の人の履歴|Saved histories from others|已保存的他人历史|저장한 다른 사람의 기록
+CTの短い物理攻撃（CT 2秒以下）|Fast physical attacks (CT 2s or less)|CT较短的物理攻击（CT 2秒以下）|CT가 짧은 물리 공격 (CT 2초 이하)
+単発の物理攻撃と、防御・守りのカード|Single-hit physical attacks and defensive cards|单次物理攻击与防御类卡牌|단발 물리 공격과 방어 카드
+魔法カード|Magic cards|魔法卡牌|마법 카드
+入手できるカード|Obtainable cards|可获得的卡牌|얻을 수 있는 카드
+（魔法・MP消費・回復・状態異常のカードは、戦闘報酬・ショップに出ない）|(Magic, MP-cost, healing and status cards never appear in battle rewards or shops)|（魔法、消耗MP、回复、异常状态类卡牌不会出现在战斗奖励和商店中）|(마법, MP 소모, 회복, 상태 이상 카드는 전투 보상과 상점에 나오지 않음)
+自分の記録にはいいねできません|You can't like your own record|不能给自己的记录点赞|자신의 기록에는 좋아요를 누를 수 없습니다
+敵より先に動ける|You act first|可先于敌人行动|적보다 먼저 행동
+敵が先に動く|Enemy acts first|敌人先行动|적이 먼저 행동
+MP全回復|MP fully restored|MP全部恢复|MP 전부 회복
+保存した履歴はありません　みんなの履歴で履歴を開き「💾 保存」を押すと、ここに追加されます|Nothing saved yet. Open a run in Community and press 💾 Save to add it here.|暂无已保存的历史。在大家的历史中打开记录并点击“💾 保存”即可添加。|저장한 기록이 없습니다. 모두의 기록에서 기록을 열고 '💾 저장'을 누르면 여기에 추가됩니다.
 ここに付ける|Equip here|装备到这里|여기에 장착
 取らない|Skip|不拿取|받지 않기
 つけられない|Can't equip|无法装备|장착 불가
 これを装備する|Equip this|装备这个|이것을 장착
 カードをタップで装備|Tap a card to equip it|点击卡牌进行装备|카드를 눌러 장착
-スペシャル枠に装備しました|Equipped in the special slot|已装备到必杀卡栏|스페셜 칸에 장착했습니다
-スペシャルの枠に入れました|Placed in the special slot|已放入必杀卡栏|스페셜 칸에 넣었습니다
-スペシャル枠（所持|Specials (owned |必杀卡栏（持有|스페셜 칸(보유
-スペシャル（所持|Specials (owned |必杀卡（持有|스페셜(보유
+スペシャル枠に装備しました|Equipped in the special slot|已装备到特殊技栏|스페셜 칸에 장착했습니다
+スペシャルの枠に入れました|Placed in the special slot|已放入特殊技栏|스페셜 칸에 넣었습니다
+スペシャル枠（所持|Specials (owned |特殊技栏（持有|스페셜 칸(보유
+スペシャル（所持|Specials (owned |特殊技（持有|스페셜(보유
 同じ効果の装備は同時につけられません　入れ替える場所を選んでください|Items with the same effect can't be worn together. Choose which one to replace.|相同效果的装备不能同时佩戴。请选择要替换的位置。|같은 효과의 장비는 함께 장착할 수 없습니다. 바꿀 자리를 고르세요.
 空きがありません　付ける場所を選んでください|No empty slot. Choose where to equip it.|没有空位。请选择装备位置。|빈자리가 없습니다. 장착할 자리를 고르세요.
 空きがありません　付ける場所を選ぶと、そこにあった物は失われます|No empty slot. The item you replace will be lost.|没有空位。被替换的装备将会消失。|빈자리가 없습니다. 바꾼 장비는 사라집니다.
@@ -1160,14 +1214,14 @@ MPが足りない！|Not enough MP!|MP不足！|MP가 부족하다!
 このカードは強化できません|This card can't be upgraded|这张卡牌无法强化|이 카드는 강화할 수 없습니다
 強化完了！いい仕上がりだよ！|Upgraded! It turned out great!|强化完成！效果不错哦！|강화 완료! 잘 됐어요!
 強化はできない|Can't be upgraded|无法强化|강화할 수 없음
-強化するスペシャルを選ぶ|Choose a special to upgrade|选择要强化的必杀卡|강화할 스페셜 고르기
+強化するスペシャルを選ぶ|Choose a special to upgrade|选择要强化的特殊技|강화할 스페셜 고르기
 強化するたびに効果+|Each upgrade: effect +|每次强化效果+|강화할 때마다 효과 +
-スペシャルカードの戦利品を選んでください|Choose your special card reward|请选择必杀卡战利品|스페셜 카드 전리품을 고르세요
-新しいスペシャルをランダムで入手|Get a random new special|随机获得新的必杀卡|새 스페셜을 무작위로 획득
+スペシャルカードの戦利品を選んでください|Choose your special card reward|请选择特殊技战利品|스페셜 카드 전리품을 고르세요
+新しいスペシャルをランダムで入手|Get a random new special|随机获得新的特殊技|새 스페셜을 무작위로 획득
 （全て入手済み）|(all obtained)|（已全部获得）|(모두 획득함)
 （ゴライナウォは強化できない）|(Gorainawo can't upgrade)|（戈莱纳沃无法强化）|(고라이나워는 강화 불가)
-スペシャル入手！|New special!|获得必杀卡！|스페셜 획득!
-スペシャルカード（ボス撃破で入手|Special cards (earned by defeating bosses|必杀卡（击败首领获得|스페셜 카드(보스를 쓰러뜨리면 획득
+スペシャル入手！|New special!|获得特殊技！|스페셜 획득!
+スペシャルカード（ボス撃破で入手|Special cards (earned by defeating bosses|特殊技（击败首领获得|스페셜 카드(보스를 쓰러뜨리면 획득
 に変身できるようになった！| transformation unlocked!|的变身已解锁！|(으)로 변신할 수 있게 됐다!
 あなたはもう変身している|You are already transformed|你已经变身了|이미 변신해 있다
 出やすいカード（通常の1.2倍）|More likely to appear (1.2x)|更容易出现的卡牌（1.2倍）|잘 나오는 카드 (1.2배)

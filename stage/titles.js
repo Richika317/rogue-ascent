@@ -124,14 +124,14 @@ const FIX=[
  // 迷惑客：その階のショップで何も買わずに次の階へ進んだら（入り直しても、買わなければ開放）
  try{const _l=leaveShop;leaveShop=function(){try{if(G&&G.shop&&!G.shop.bye&&!G.sim&&!window.TUT)G.__mw=G.shop.__bought?0:N(G.floor)}catch(e){}return _l.apply(this,arguments)}}catch(e){}
  try{const _f=floor;floor=function(){try{if(G&&G.__mw&&N(G.floor)>G.__mw){if(!(G.shop&&G.shop.__bought)&&!G.sim&&!window.TUT){const t=ST();t.ach=t.ach||{};t.ach.meiwaku=1}G.__mw=0}}catch(e){}return _f.apply(this,arguments)}}catch(e){}
- const wb=s=>eh(s).replace(/(の|で|を|に|以内に)(?=[^<])/g,'$1<wbr>')
+ const wb=s=>document.documentElement.lang!=='ja'?eh(window.Stage?.label(s)||s):eh(s).replace(/(の|で|を|に|以内に)(?=[^<])/g,'$1<wbr>')
  const byId=id=>list().find(x=>x.id==id)
  const name=id=>{const x=id&&byId(String(id));return x?x.n:''}
  const RK=['','bronze','silver','gold','jade','sapphire','ruby','amethyst','platinum','diamond','orichalcum'],RN=['','銅','銀','金','翡翠','サファイア','ルビー','アメジスト','プラチナ','ダイヤ','オリハルコン']
  const rk=id=>{const x=id&&byId(String(id));return x?RK[x.r]||'bronze':''}
  const cur=()=>{const t=st(),x=byId(t.ttl);if(!x)return'';try{return x.ok(t)?x.id:''}catch(e){return''}}
  window.TTL={list,name,cur,rk}
- window.ttlTag=id=>{const n=name(id);return n?` <small class="ttlTag t-${rk(id)}" data-t="${eh(String(id))}" translate=no>${eh(n)}</small>`:''}
+ window.ttlTag=id=>{const n=name(id);return n?` <small class="ttlTag t-${rk(id)}" data-t="${eh(String(id))}" translate=no>${eh(window.Stage?.t(n)||n)}</small>`:''}
  window.ttlSet=id=>{const t=st();t.ttl=id||'';try{save()}catch(e){}try{onPlayer()}catch(e){}const o=document.getElementById('stv');if(o)statView()}
  let VF='all'
  window.ttlView=v=>{VF=v;statView()}

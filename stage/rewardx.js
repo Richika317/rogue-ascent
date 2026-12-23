@@ -140,7 +140,7 @@ function wrapPray(){
 }
 /* 長いアクセサリー名が札からはみ出さないように、入りきるまで字を小さくする（ボス撃破・宝箱・祈り） */
 const fitNames=()=>{const go=()=>document.querySelectorAll('#rw .panel .panel>b').forEach(b=>{const w=b.parentElement.clientWidth,cs=getComputedStyle(b.parentElement),max=w-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
- b.style.setProperty('max-width','none');b.style.setProperty('width','max-content');b.style.setProperty('text-align','center');b.style.wordBreak='keep-all';if(!b.children.length&&!b.dataset.w){b.dataset.w=1;b.innerHTML=b.innerHTML.replace('の','の<wbr>')}b.style.removeProperty('font-size');if(b.dataset.fs)b.style.fontSize=b.dataset.fs;else b.dataset.fs=b.style.fontSize||getComputedStyle(b).fontSize;
+ b.style.setProperty('max-width','none');b.style.setProperty('width','max-content');b.style.setProperty('text-align','center');b.style.wordBreak='keep-all';if(document.documentElement.lang==='ja'&&!b.children.length&&!b.dataset.w){b.dataset.w=1;b.innerHTML=b.innerHTML.replace('の','の<wbr>')}b.style.removeProperty('font-size');if(b.dataset.fs)b.style.fontSize=b.dataset.fs;else b.dataset.fs=b.style.fontSize||getComputedStyle(b).fontSize;
  b.style.maxWidth=max+'px';let f=parseFloat(getComputedStyle(b).fontSize),n=0;while(max>20&&b.scrollWidth>max+.5&&f>9&&n++<20){f*=.95;b.style.setProperty('font-size',f+'px','important')}});go();document.fonts&&document.fonts.ready.then(go)};
 function wrapAcc(){const o0=window.accDrop;if(typeof o0!=='function'||o0.__mf)return;const f=function(){const r=o0.apply(this,arguments);try{fitNames()}catch(e){}return r};f.__mf=1;window.accDrop=f;try{accDrop=f}catch(e){}}
 function wrapChest(){
