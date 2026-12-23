@@ -1085,3 +1085,122 @@ window.mfSupplement={
 "体験版　キャラ4人で遊べます":["Experience Edition 4 characters can play", "体验版 4 字符可以播放", "체험판 4 캐릭터는 플레이 할 수 있습니다"],
 "製品版ではキャラとスキンが増えます":["More characters and skins in the product version", "产品版本中更多字符和皮肤", "제품 버전의 더 많은 문자와 스킨"],
 }
+
+/* v1036: 意味が違っていた機械翻訳のうち、ボタンと遊ぶのに必要な表示を直したもの（上の訳より優先）。形式：日本語|英|中|韓 */
+Object.assign(window.mfSupplement,Object.fromEntries(`
+ここに付ける|Equip here|装备到这里|여기에 장착
+取らない|Skip|不拿取|받지 않기
+つけられない|Can't equip|无法装备|장착 불가
+これを装備する|Equip this|装备这个|이것을 장착
+カードをタップで装備|Tap a card to equip it|点击卡牌进行装备|카드를 눌러 장착
+スペシャル枠に装備しました|Equipped in the special slot|已装备到必杀卡栏|스페셜 칸에 장착했습니다
+スペシャルの枠に入れました|Placed in the special slot|已放入必杀卡栏|스페셜 칸에 넣었습니다
+スペシャル枠（所持|Specials (owned |必杀卡栏（持有|스페셜 칸(보유
+スペシャル（所持|Specials (owned |必杀卡（持有|스페셜(보유
+同じ効果の装備は同時につけられません　入れ替える場所を選んでください|Items with the same effect can't be worn together. Choose which one to replace.|相同效果的装备不能同时佩戴。请选择要替换的位置。|같은 효과의 장비는 함께 장착할 수 없습니다. 바꿀 자리를 고르세요.
+空きがありません　付ける場所を選んでください|No empty slot. Choose where to equip it.|没有空位。请选择装备位置。|빈자리가 없습니다. 장착할 자리를 고르세요.
+空きがありません　付ける場所を選ぶと、そこにあった物は失われます|No empty slot. The item you replace will be lost.|没有空位。被替换的装备将会消失。|빈자리가 없습니다. 바꾼 장비는 사라집니다.
+（外した装備はアイテムスロットに入ります）|(The replaced item goes to an item slot)|（被替换的装备会放入道具栏）|(교체한 장비는 아이템 슬롯에 들어갑니다)
+はアイテムスロットに送られました| was moved to an item slot|已移至道具栏|은(는) 아이템 슬롯으로 옮겼습니다
+どれと入れ替える？|Replace which one?|要替换哪一个？|어느 것과 바꿀까요?
+入れ替えるカードを下のデッキから押してください（緑の枠＝選んだカードと同じカード）|Tap the card in your deck to replace (green frame = same card as the one you picked)|请在下方牌组中点击要替换的卡牌（绿框＝与所选相同的卡牌）|아래 덱에서 바꿀 카드를 누르세요 (초록 테두리 = 고른 카드와 같은 카드)
+デッキは20枚までです　上のカードを選んでから、下のいらないカードを押してください|Your deck holds up to 20 cards. Pick a card above, then tap one below to discard.|牌组最多20张。先选择上方的卡牌，再点击下方不需要的卡牌。|덱은 20장까지입니다. 위의 카드를 고른 뒤 아래에서 버릴 카드를 누르세요.
+デッキが0枚です|The deck is empty|牌组中没有卡牌|덱에 카드가 없습니다
+キャラの初期デッキにする|Use the character's starting deck|使用角色的初始牌组|캐릭터의 시작 덱 사용
+デッキに1枠だけ）|One per deck)|牌组中仅限1张）|덱에 1장만)
+リザルトへ|Results|查看结果|결과 보기
+更新する？|Refresh the lineup?|要刷新商品吗？|상품을 새로고침할까요?
+買えない|Can't buy|无法购买|살 수 없음
+シャッフル ⏱1秒|Shuffle ⏱1s|洗牌 ⏱1秒|셔플 ⏱1초
+シャッフルする|Shuffle|洗牌|셔플
+今回の獲得|Gained|本次获得|이번 획득
+今回の奇跡の石|Miracle stones earned|本次奇迹之石|이번 기적의 돌
+踏破ボーナス 奇跡の石 +10|Clear bonus: Miracle stones +10|通关奖励 奇迹之石 +10|클리어 보너스 기적의 돌 +10
+レベルアップまであと|To next level: |距离升级还需|다음 레벨까지
+装備中のアクセサリー|Equipped accessories|装备中的饰品|장착 중인 장신구
+中断してタイトルへ（保存済み）|Back to title (saved)|返回标题（已保存）|타이틀로 (저장됨)
+欲しいものを選んでください|Choose what you want|请选择想要的物品|원하는 것을 고르세요
+HPとMPが満タンなので泊まれません|HP and MP are already full, so you can't stay|HP和MP已满，无法住宿|HP와 MP가 가득 차서 묵을 수 없습니다
+アクセサリーが手に入るかも（選んでもフロアは進みません）|You may find an accessory (does not advance the floor)|可能获得饰品（选择后不会前进楼层）|장신구를 얻을 수 있습니다 (골라도 층은 진행되지 않음)
+カードやアクセサリーを買える（選んでもフロアは進みません）|Buy cards and accessories (does not advance the floor)|可购买卡牌和饰品（选择后不会前进楼层）|카드와 장신구를 살 수 있습니다 (골라도 층은 진행되지 않음)
+夜の草原|Night Grassland|夜之草原|밤의 초원
+使うカード|Cards it uses|使用的卡牌|사용하는 카드
+次に使うカード|Next card|下一张使用的卡牌|다음에 쓸 카드
+次に配られる手札|Next hand|下一手牌|다음 손패
+カードにカーソルを合わせる（長押し）と詳細が見られます|Hover over (or long-press) a card for details|将光标移到卡牌上（或长按）可查看详情|카드에 커서를 올리거나 길게 누르면 자세히 볼 수 있습니다
+HPとMPが全回復したよ！|HP and MP fully restored!|HP和MP已全部恢复！|HP와 MP가 모두 회복됐어요!
+氷が解除された！|The freeze wore off!|冰冻解除了！|빙결이 풀렸다!
+睡眠が解除された！|Woke up!|睡眠解除了！|수면이 풀렸다!
+状態異常|Status ailment|异常状态|상태 이상
+状態異常の耐性|Status resistance|异常状态抗性|상태 이상 내성
+耐性で状態異常を防いだ！|Resisted the status ailment!|凭抗性抵御了异常状态！|내성으로 상태 이상을 막았다!
+解けたばかりなので、次に行動するまで|Just recovered, so immune until the next action|刚刚解除，直到下次行动前免疫|막 풀렸으므로 다음 행동까지 면역
+氷（行動不能）|Frozen (can't act)|冰冻（无法行动）|빙결 (행동 불가)
+凍って行動できない|Frozen and unable to act|被冻住，无法行动|얼어서 행동할 수 없음
+眠っていて行動できない|Asleep and unable to act|睡着了，无法行动|잠들어 행동할 수 없음
+ターン開始時30％で起きる|30% chance to wake at turn start|回合开始时有30%几率醒来|턴 시작 시 30% 확률로 깨어남
+30％で起きる|30% to wake|30%醒来|30%로 깨어남
+カードを3回使うと治る|Cured after using 3 cards|使用3次卡牌后治愈|카드를 3번 쓰면 회복
+回復魔法で治ることがある|Healing magic may cure it|回复魔法有时可以治愈|회복 마법으로 나을 수 있음
+数字分、ターン終了時に|At turn end, by the number shown,|回合结束时按数字|턴 종료 시 숫자만큼
+ダメージを受ける|take damage|受到伤害|피해를 받는다
+倒れた時HP1で復活する|Revive with 1 HP when defeated|倒下时以1点HP复活|쓰러지면 HP 1로 부활
+蘇生（残りターン）|Revive (turns left)|复活（剩余回合）|부활 (남은 턴)
+敵の攻撃を回避しやすくなる|Easier to dodge enemy attacks|更容易闪避敌人的攻击|적의 공격을 피하기 쉬워짐
+この盾が肩代わりする|this shield absorbs it|由护盾承受|이 방패가 대신 받음
+時間が来ると発動する|Triggers when the time comes|时间到时发动|시간이 되면 발동
+自分のターンが来るまで|Until your next turn|直到自己的回合|내 턴이 올 때까지
+受けたダメージを返す（盾で受けた分も）|Returns damage taken (including shielded)|反弹受到的伤害（包括护盾承受的部分）|받은 피해를 되돌림 (방패로 막은 만큼도)
+魔法は半分だけ返す|Only half for magic|魔法仅反弹一半|마법은 절반만 되돌림
+会心30％|Critical 30%|暴击30%|치명타 30%
+回避後：次の自分のターンはクリティカル率30％|After dodging: 30% critical rate on your next turn|闪避后：下一个自己的回合暴击率30%|회피 후: 다음 내 턴의 치명타율 30%
+MPが足りない！|Not enough MP!|MP不足！|MP가 부족하다!
+攻撃力を下げられた！|Attack was lowered!|攻击力被降低了！|공격력이 떨어졌다!
+あなたは毒になった！（蓄積|You were poisoned! (stack |你中毒了！（累积|당신은 독에 걸렸다! (축적
+このカードは強化できません|This card can't be upgraded|这张卡牌无法强化|이 카드는 강화할 수 없습니다
+強化完了！いい仕上がりだよ！|Upgraded! It turned out great!|强化完成！效果不错哦！|강화 완료! 잘 됐어요!
+強化はできない|Can't be upgraded|无法强化|강화할 수 없음
+強化するスペシャルを選ぶ|Choose a special to upgrade|选择要强化的必杀卡|강화할 스페셜 고르기
+強化するたびに効果+|Each upgrade: effect +|每次强化效果+|강화할 때마다 효과 +
+スペシャルカードの戦利品を選んでください|Choose your special card reward|请选择必杀卡战利品|스페셜 카드 전리품을 고르세요
+新しいスペシャルをランダムで入手|Get a random new special|随机获得新的必杀卡|새 스페셜을 무작위로 획득
+（全て入手済み）|(all obtained)|（已全部获得）|(모두 획득함)
+（ゴライナウォは強化できない）|(Gorainawo can't upgrade)|（戈莱纳沃无法强化）|(고라이나워는 강화 불가)
+スペシャル入手！|New special!|获得必杀卡！|스페셜 획득!
+スペシャルカード（ボス撃破で入手|Special cards (earned by defeating bosses|必杀卡（击败首领获得|스페셜 카드(보스를 쓰러뜨리면 획득
+に変身できるようになった！| transformation unlocked!|的变身已解锁！|(으)로 변신할 수 있게 됐다!
+あなたはもう変身している|You are already transformed|你已经变身了|이미 변신해 있다
+出やすいカード（通常の1.2倍）|More likely to appear (1.2x)|更容易出现的卡牌（1.2倍）|잘 나오는 카드 (1.2배)
+キャラごとの出やすいカード|Likely cards by character|各角色容易出现的卡牌|캐릭터별로 잘 나오는 카드
+ひとことを載せました|Comment posted|留言已发布|한마디를 올렸습니다
+ひとことを消しました|Comment removed|留言已删除|한마디를 지웠습니다
+ボスを選び直す|Choose another boss|重新选择首领|보스 다시 고르기
+冒険の記録・報酬には影響しません|Doesn't affect adventure records or rewards|不影响冒险记录和奖励|모험 기록과 보상에는 영향이 없습니다
+強化したいカードを選んでください|Choose a card to upgrade|请选择要强化的卡牌|강화할 카드를 고르세요
+初回のみ時間がかかります。完了するとゲームが始まります|This takes a while the first time only. The game starts when it finishes.|仅首次需要一些时间，完成后游戏即开始。|처음 한 번만 시간이 걸립니다. 끝나면 게임이 시작됩니다.
+ゲームデータをダウンロード中…|Downloading game data…|正在下载游戏数据…|게임 데이터를 내려받는 중…
+冒険開始 ▼|Start adventure ▼|开始冒险 ▼|모험 시작 ▼
+画面の揺れ：|Screen shake: |画面震动：|화면 흔들림:
+揺れの強さ：|Shake strength: |震动强度：|흔들림 세기:
+カットイン：|Cut-ins: |特写演出：|컷인:
+つなぎました|Connected|已连接|연결했습니다
+でつないでいます| connected|已连接|(으)로 연결됨
+ログインできませんでした|Couldn't log in|无法登录|로그인하지 못했습니다
+通信できませんでした|Couldn't connect|无法连接|통신하지 못했습니다
+書き出しました|Exported|已导出|내보냈습니다
+書き出しをやめました|Export cancelled|已取消导出|내보내기를 취소했습니다
+書き込めませんでした|Couldn't save|无法写入|저장하지 못했습니다
+セーブの中身が読めません|Couldn't read the save data|无法读取存档内容|세이브 내용을 읽을 수 없습니다
+もう一度押すと、今のセーブを上書きして読み込みます|Press again to load it and overwrite your current save|再按一次将覆盖当前存档并读取|한 번 더 누르면 지금 세이브를 덮어쓰고 불러옵니다
+もう一度押すと、このコードのセーブに切り替えます|Press again to switch to this code's save|再按一次将切换到此引继码的存档|한 번 더 누르면 이 코드의 세이브로 바꿉니다
+見たいボス戦を選んでください|Choose a boss battle to watch|请选择想观看的首领战|보고 싶은 보스전을 고르세요
+オンラインに接続できません|Can't connect online|无法连接网络|온라인에 연결할 수 없습니다
+投稿者：|Posted by: |发布者：|올린 사람:
+いちばん使っているのは|Most used: |最常使用：|가장 많이 쓴 캐릭터:
+よく使うキャラ|Most-used characters|常用角色|자주 쓰는 캐릭터
+（実時間|(real time|（实际时间|(실제 시간
+守護の飾り|Guardian Charm|守护饰品|수호의 장식
+命の首飾り|Life Necklace|生命项链|생명의 목걸이
+首飾り②|Necklace 2|项链②|목걸이②
+新しい首飾り|New necklace|新项链|새 목걸이
+`.trim().split('\n').map(l=>{const[k,...v]=l.split('|');return[k,v]})));

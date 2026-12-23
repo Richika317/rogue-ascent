@@ -33,6 +33,7 @@ css.textContent=`
 #sw .panel.win{padding:16px 18px 18px!important;box-sizing:border-box}
 #app .panel.win.eqwin{padding:12px 16px 14px!important;box-sizing:border-box}
 #app .panel.win.eqwin button.pri{font-weight:700}
+#app .panel.win.dwin>small{word-break:keep-all!important;overflow-wrap:anywhere}
 html:not(.vport) #rw .panel.win.accwin{max-width:min(1060px,96%)!important}
 html:not(.vport) #rw .accwin .panel{max-width:none!important}
 html:not(.vport) #app .panel.win.eqwin{width:min(100%,900px)!important}
