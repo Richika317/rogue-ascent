@@ -548,3 +548,9 @@ html:not(.vport) body .shopwrap .shheal .salet{top:auto;bottom:-10px;left:-9px}
 html:not(.vport) body #app>.shopwrap .shheal:has(.salet):has(.shortGold){padding-left:14px!important}
 html.vport body .shopwrap .shheal:not(:has(.shortGold)) .salet{left:auto;right:-5px}
 html body .shopwrap .opt:has(.salet):is(:hover,:active){z-index:98}
+/* v1034: ステータス確認。中がずれて頭が切れないように。スライムは背が低く枠の後ろに隠れていたので、枠の上へ */
+#mn.mnp{overflow:clip!important}
+#mn.mnp .mnst[src*="/slime_"]{translate:0 -20%}
+@container stage (max-aspect-ratio:3/2){#mn.mnp .mnst[src*="/slime_"]{scale:.5;translate:-25% -42%}}
+html.vport #mn.mnp .mnst[src*="/slime_"]{scale:.45;translate:-27.5% -32%}
+html.vport.vwide #mn.mnp .mnst[src*="/slime_"]{scale:.5;translate:-25% -42%}
