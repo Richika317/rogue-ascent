@@ -33,6 +33,9 @@ css.textContent=`
 #sw .panel.win{padding:16px 18px 18px!important;box-sizing:border-box}
 #app .panel.win.eqwin{padding:12px 16px 14px!important;box-sizing:border-box}
 #app .panel.win.eqwin button.pri{font-weight:700}
+html:not(.vport) #rw .panel.win.accwin{max-width:min(1060px,96%)!important}
+html:not(.vport) #rw .accwin .panel{max-width:none!important}
+html:not(.vport) #app .panel.win.eqwin{width:min(100%,900px)!important}
 :is(#sw,.eqwin) button:disabled{opacity:.45;filter:grayscale(.6)}
 #rw .rwwin>p:not(.rwmsg){margin:.2em auto .5em;max-width:560px;padding:.55em .8em;border:1px solid #6f5a3a;border-radius:10px;background:rgba(6,10,20,.55);box-shadow:inset 0 0 0 1px #10121c}
 #rw .rwwin .rwmsg{color:#ffe2a5;letter-spacing:.04em;margin:.4em 0;word-break:keep-all;overflow-wrap:anywhere}
@@ -150,6 +153,11 @@ function wrapChest(){
 }
 /* 「次へ」ボタン（祈り・宿・カード入手のあと）を金の枠のボタンに（ユーザーの指示） */
 const nextBtn=()=>{document.querySelectorAll('#pryb:not(.sbtn),#innb:not(.sbtn),button[onclick="rwFin()"]:not(.sbtn)').forEach(b=>{try{window.mfDress&&mfDress(b,'go','➤');b.classList.add('mfNext')}catch(e){}})};
-const ready=()=>{wrapPray();wrapChest();wrapAcc();nextBtn();new MutationObserver(nextBtn).observe(document.body,{childList:true,subtree:true})};
+/* v1034: 報酬と付け替えの窓は、スクロールしなくても一番下のボタンまで見えるように縮める */
+const FIT='#rw .panel.win,#sw .panel.win,#app .panel.win.eqwin';
+const fit1=p=>{const t=p.scrollTop;p.style.zoom='';for(let z=.96;z>=.6&&p.scrollHeight>p.clientHeight+1&&/auto|scroll/.test(getComputedStyle(p).overflowY);z-=.04)p.style.zoom=z.toFixed(2);p.scrollTop=t};
+const fitAll=f=>document.querySelectorAll(FIT).forEach(p=>{if(p.__fit&&!f)return;p.__fit=1;fit1(p)});
+addEventListener('resize',()=>setTimeout(()=>fitAll(1),350));document.fonts?.ready?.then(()=>fitAll(1));
+const ready=()=>{wrapPray();wrapChest();wrapAcc();nextBtn();new MutationObserver(()=>{nextBtn();fitAll()}).observe(document.body,{childList:true,subtree:true})};
 document.readyState==='loading'?document.addEventListener('DOMContentLoaded',ready):ready();
 })();
