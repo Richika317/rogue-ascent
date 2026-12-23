@@ -142,7 +142,7 @@ function dressClr(t){
  const dress=(b,k)=>{if(!b||b.classList.contains('sbtn'))return;const txt=b.textContent.trim().replace(/^[^\p{L}\p{N}]+/u,'')||b.textContent.trim();
   b.classList.add('sbtn');b.dataset.sb=k;b.innerHTML='<span class=sb-icon></span><span class=sb-label></span>';b.querySelector('.sb-label').textContent=txt};
  dress(t.querySelector('.rcmr button'),'post');
- [...t.querySelectorAll(':scope>button')].forEach(b=>dress(b,'go'));
+ [...t.querySelectorAll(':scope>button')].forEach(b=>dress(b,b.classList.contains('rshare')?'post':'go'));
 }
 const css=document.createElement('style');
 css.textContent=`
@@ -293,7 +293,7 @@ html:not(.vport) .ttl.clrArt{background:radial-gradient(ellipse 60% 45% at 55% 5
 html body #app .ttl.clrArt .rcm.rcmclr{width:100%!important;margin:4px 0 0!important;padding:0!important;border:0!important;border-image:none!important;background:none!important;box-shadow:none!important}
 .ttl.clrArt .rcmr input{border:1px solid #9c7c4e!important;background:rgba(6,10,20,.75)!important;color:#fff0cb}
 .ttl.clrArt #rcms{word-break:keep-all;overflow-wrap:anywhere;text-align:center;color:#c9b996!important}
-.ttl.clrArt>button.sbtn{width:min(100%,460px)!important;margin-top:8px}
+.ttl.clrArt>button.sbtn.sbtn[data-sb]{width:min(100%,460px)!important;flex:none!important;margin-top:8px}
 :is(.selnav.sbNav,.ttl.clrArt,.mfx) button.sbtn[data-sb=post]{--sb-mark:"✦";width:100%!important;flex:1 1 100%!important;--sb-stone:#d8b36a;min-height:40px}
 .ttl.clrArt button.sbtn[data-sb=go]{--sb-mark:"⌂"}
 html body .ttl.clrArt .clrNew{margin:2px 0;color:#ffe2a0;font-size:14px;line-height:1.6;word-break:keep-all;word-break:auto-phrase}
