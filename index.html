@@ -5,7 +5,7 @@
 <script src="config.js"></script>
 <script src="stage/dev-profile.js?v=1011"></script>
 <script src="services.js"></script>
-<script defer src="stage/noctilia.js?v=1033"></script><script defer src="stage/shareimg.js?v=1037"></script><script defer src="stage/charpv.js?v=1033"></script><script defer src="stage/selui.js?v=1034"></script><script defer src="stage/simx.js?v=1031"></script><script defer src="stage/debugx.js?v=1029"></script><script defer src="stage/dress.js?v=1033"></script><script defer src="stage/rewardx.js?v=1037"></script><script defer src="stage/floorflip.js?v=1032"></script><script defer src="stage/libx.js?v=1027"></script><script defer src="stage/usability.js?v=1031"></script><script defer src="stage/comeback.js?v=1035"></script><script defer src="stage/titles.js?v=1037"></script><script defer src="stage/swift.js?v=1031"></script><link rel="preload" href="fonts/ZenAntique.woff?v=1024" as="font" type="font/woff" crossorigin><link rel="stylesheet" href="stage/game.css?v=1034"><script src="stage/locale.js?v=1037"></script><script src="stage/encounters.js?v=1027"></script><script src="stage/supplement.js?v=1037"></script><script src="stage/game.js?v=1037"></script><script src="stage/profile.js?v=1029"></script><script src="stage/patch-notes.js?v=1037"></script><script src="stage/details.js?v=1013"></script><script src="stage/boot.js?v=1032"></script><script src="stage/intro.js?v=1033"></script><script src="stage/cards.js?v=1031"></script><script src="stage/refuge.js?v=1033"></script><script src="stage/hand.js?v=1024"></script><script src="stage/gauges.js?v=948"></script><script src="stage/defeat.js?v=948"></script><script src="stage/debug.js?v=948"></script>
+<script defer src="stage/noctilia.js?v=1033"></script><script defer src="stage/shareimg.js?v=1037"></script><script defer src="stage/multi.js?v=1037a"></script><script defer src="stage/charpv.js?v=1033"></script><script defer src="stage/selui.js?v=1034"></script><script defer src="stage/simx.js?v=1031"></script><script defer src="stage/debugx.js?v=1029"></script><script defer src="stage/dress.js?v=1033"></script><script defer src="stage/rewardx.js?v=1037"></script><script defer src="stage/floorflip.js?v=1032"></script><script defer src="stage/libx.js?v=1027"></script><script defer src="stage/usability.js?v=1031"></script><script defer src="stage/comeback.js?v=1035"></script><script defer src="stage/titles.js?v=1037"></script><script defer src="stage/swift.js?v=1031"></script><link rel="preload" href="fonts/ZenAntique.woff?v=1024" as="font" type="font/woff" crossorigin><link rel="stylesheet" href="stage/game.css?v=1034"><script src="stage/locale.js?v=1037"></script><script src="stage/encounters.js?v=1027"></script><script src="stage/supplement.js?v=1037"></script><script src="stage/game.js?v=1037"></script><script src="stage/profile.js?v=1029"></script><script src="stage/patch-notes.js?v=1037"></script><script src="stage/details.js?v=1013"></script><script src="stage/boot.js?v=1032"></script><script src="stage/intro.js?v=1033"></script><script src="stage/cards.js?v=1031"></script><script src="stage/refuge.js?v=1033"></script><script src="stage/hand.js?v=1024"></script><script src="stage/gauges.js?v=948"></script><script src="stage/defeat.js?v=948"></script><script src="stage/debug.js?v=948"></script>
 <meta name="theme-color" content="#0f1722">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1888,7 +1888,7 @@ function dbgTxt(){const tx=[];const run=(()=>{try{return JSON.parse(localStorage
  const ls=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);ls.push([k,(localStorage.getItem(k)||'').length])}}catch(e){}
  return{run,ls}}
 function dbg(t){if(!window.MF_DEV)return;if(t)DBG.tab=t;setMode('title');const {run,ls}=dbgTxt();
- const T=[['ov','概要'],['ut','便利'],['fx','演出'],['cd','カード'],['ac','アクセ'],['ch','キャラ'],['en','敵'],['sm','模擬戦'],['sv','セーブ']];
+ const T=[['ov','概要'],['ut','便利'],['fx','演出'],['cd','カード'],['ac','アクセ'],['ch','キャラ'],['en','敵'],['sm','模擬戦'],['mu','マルチ'],['sv','セーブ']];
  const yes=b=>b?'✔':'<span style="opacity:.4">－</span>';
  let body='';
  if(DBG.tab=='ov'){
@@ -1918,6 +1918,7 @@ function dbg(t){if(!window.MF_DEV)return;if(t)DBG.tab=t;setMode('title');const {
  }else if(DBG.tab=='ut'){body=window.DBX?DBX.menu():''
  }else if(DBG.tab=='fx'){body=StagePreview.menu()
  }else if(DBG.tab=='sm'){body=dbgSmHtml()
+ }else if(DBG.tab=='mu'){body=window.MULTI?MULTI.menu():''
  }else{
   body=`<h3 class=k style="margin:4px 0">セーブデータ（SV）</h3><textarea class=dbgta readonly>${dEsc(JSON.stringify(SV,null,1))}</textarea><h3 class=k style="margin:8px 0 4px">冒険データ</h3><textarea class=dbgta readonly>${dEsc(run?JSON.stringify(run,null,1):'なし')}</textarea>`;
  }
