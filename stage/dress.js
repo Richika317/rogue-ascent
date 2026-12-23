@@ -72,7 +72,7 @@ ready(()=>{
   if(CHS.includes(ch)){document.body.dataset.bg='mfres';document.body.style.setProperty('--mfresbg',`url(images/bg/${w?'res':'sel'}_${ch}.jpg?v=${w&&ch==='gra'?1022:1021})`);try{AR_BG()}catch(e){}}});
  /* 長い名前は切らずに、枠に入る大きさまで縮める */
  const fit=q=>{const go=()=>document.querySelectorAll(q).forEach(e=>{e.style.removeProperty('font-size');let f=parseFloat(getComputedStyle(e).fontSize),n=0;while(e.clientWidth&&e.scrollWidth>e.clientWidth+.5&&f>7&&n++<24){f*=.95;e.style.setProperty('font-size',f+'px','important')}});go();document.fonts&&document.fonts.ready.then(go);setTimeout(go,300)};
- wrap('selR',()=>fit('.cols.csel .chbtn .chn b,.cols.csel .chbtn .chn small'));wrap('lib',()=>fit('.mfLibrary .chbtn .chn b,.mfLibrary .chbtn .chn small'));wrap('menu',()=>fit('#mn .mni .mi1>.k:first-child>b'));
+ wrap('selR',()=>fit('.cols.csel .chbtn .chn b,.cols.csel .chbtn .chn small'));wrap('lib',()=>fit('.mfLibrary .chbtn .chn b,.mfLibrary .chbtn .chn small'));wrap('menu',()=>fit('#mn .mni .mi1>.k:first-child>b'));wrap('stoneShop',()=>fit('#ssc[data-tab=cd] .sst>b'));
  /* 石ショップ：買う・切り替えるたびに画面を作り直さず、変わった札だけ入れ替える（上に戻る動きとブレをなくす。ユーザーの指示） */
  if(typeof stoneShop==='function'){const f=window.stoneShop;const g=function(){const cur=document.getElementById('ssc'),u=ui;let html=null;
    try{window.__ssUI=h=>{html=h};f.apply(this,arguments)}finally{window.__ssUI=null}
@@ -98,7 +98,7 @@ ready(()=>{
   sc.querySelectorAll('.sskin .sst>small').forEach(x=>{const m=x.textContent.replace('もう1つ付け','もう1つ　付け').split('　');if(m.length===2)x.innerHTML=m.map(t=>'<span style="display:inline-block">'+t+'</span>').join(/付け/.test(m[1])?'':'　')});
   /* 解放済みの印、出現のオン・オフ */
   sc.querySelectorAll('.panel.ssown small').forEach(x=>{if(x.style.whiteSpace==='nowrap')x.classList.add('ssDone')});
-  sc.querySelectorAll('button[onclick^="togO("]').forEach(b=>{b.classList.add('mfSw');b.classList.toggle('on',/ON\s*$/.test(b.textContent));b.style.opacity=''});
+  sc.querySelectorAll('button[onclick^="togO("]').forEach(b=>{b.classList.add('mfSw');b.classList.toggle('on',/ON\s*$/.test(b.textContent))});
   document.body.dataset.bg='mfss';try{AR_BG()}catch(e){}});
  /* スキンの大きい絵・着替えの画面 */
  ['skDetail','skView','skLib'].forEach(n=>wrap(n,()=>{const o=document.getElementById('skv');if(!o)return;o.classList.add('mfSkv');const bs=o.querySelectorAll('.skvp>button');dress(bs[bs.length-1],'back')}));

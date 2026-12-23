@@ -692,4 +692,19 @@ HPが満タンの状態から、敵のクリティカル1発で倒れる|Fall to
 履歴を取得できません。通信状況を確認してください。|Could not load history. Check your connection.|无法获取历史记录，请检查网络连接。|기록을 불러오지 못했습니다. 연결 상태를 확인하세요.
 以前取得した記録を表示しています。|Showing previously loaded records.|正在显示此前获取的记录。|이전에 불러온 기록을 표시합니다.
 一部の情報を取得できません。|Some information could not be loaded.|无法获取部分信息。|일부 정보를 불러오지 못했습니다.
-この環境ではオンライン機能を使えません|Online features are unavailable in this environment.|此环境无法使用在线功能。|이 환경에서는 온라인 기능을 사용할 수 없습니다.`
+この環境ではオンライン機能を使えません|Online features are unavailable in this environment.|此环境无法使用在线功能。|이 환경에서는 온라인 기능을 사용할 수 없습니다.
+出現の設定|Appearance settings|出现设置|출현 설정
+全員|Everyone|全员|전원
+全員の設定を使う|Use everyone's settings|使用全员设置|전원 설정 사용
+このキャラの設定を使う|Use this character's settings|使用此角色设置|이 캐릭터 설정 사용
+どのキャラでも使う設定|Used by every character|所有角色通用的设置|모든 캐릭터에 쓰는 설정
+全部オン|All on|全部开启|모두 켜기
+全部オフ|All off|全部关闭|모두 끄기
+全員の設定をコピー|Copy everyone's settings|复制全员设置|전원 설정 복사
+解放したカード・アクセ|Unlocked cards & accessories|已解锁的卡牌和饰品|해금한 카드·장신구
+全員の設定|Everyone's|全员设置|전원 설정
+このキャラの設定|This character's|此角色设置|이 캐릭터 설정
+カード・アクセ設定|Card & accessory settings|卡牌与饰品设置|카드·장신구 설정
+奇跡の石ショップで解放すると、ここでオン・オフできます|Unlock items in the Miracle Stone Shop to turn them on or off here.|在奇迹之石商店解锁后，可在此开启或关闭。|기적의 돌 상점에서 해금하면 여기서 켜고 끌 수 있습니다.
+タイトルにチュートリアルを表示：オン|Tutorial on title · On|标题显示教程：开|타이틀에 튜토리얼 표시 · 켜짐
+タイトルにチュートリアルを表示：オフ|Tutorial on title · Off|标题显示教程：关|타이틀에 튜토리얼 표시 · 꺼짐`

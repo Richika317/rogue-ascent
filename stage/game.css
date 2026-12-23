@@ -500,3 +500,28 @@ html.vport .handFlight .portraitBack.wide img{object-position:50% 22%;height:86%
 html.vport .handFlight .portraitBack.wide span{left:8%;right:auto;bottom:auto;top:50%;translate:0 -50%;font-size:7cqw}
 html.vport .handFlight .portraitBack.wide span::before{font-size:4cqw}
 html.vport .mfLibrary>:first-child>.sbtn:last-child{margin-left:auto}
+/* v1033：解放したカード・アクセのオン・オフ（全員／キャラごと） */
+#ssc .ssWho{grid-column:1/-1;display:flex;flex-direction:column;gap:7px;padding:8px 10px;border:1px solid #9c7c4e;border-radius:10px;background:rgba(6,10,20,.72)}
+.ssWhoL,.ssWhoR{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.ssWhoL>b{color:#ffe2a5;margin-right:2px;white-space:nowrap}
+.ssWho button,.ldRow button{min-height:0!important;min-width:0!important;margin:0!important;padding:5px 11px!important;border:1px solid #7e6c4e!important;border-radius:8px!important;background:#101b2a!important;color:#d8ceb8!important;font-size:13px!important;line-height:1.3;white-space:nowrap;width:auto!important}
+.ssWho button.on,.ldRow .ldSeg button.on{border-color:#f0cf86!important;color:#fff0cb!important;background:linear-gradient(100deg,#4a1e1a,#8d3a30 50%,#4a1e1a)!important}
+.ssWho .ssWc{position:relative;padding:2px!important;border-radius:50%!important;line-height:0}
+.ssWho .ssWc>*{width:36px!important;height:36px!important;display:block}
+.ssWho .ssWc.on{box-shadow:0 0 0 2px #f0cf86,0 0 10px #ffcf6a!important}
+.ssWho .ssWc.own::after{content:"";position:absolute;right:-1px;bottom:-1px;width:11px;height:11px;border-radius:50%;background:#46c982;border:2px solid #0b1320}
+.ssWhoR small{color:#cbbf9f;white-space:nowrap}.ssWn{color:#fff0cb;white-space:nowrap}
+.ldSeg{display:inline-flex}.ldSeg button:first-child{border-radius:8px 0 0 8px!important}.ldSeg button:last-child{border-radius:0 8px 8px 0!important;border-left:0!important}
+.ldRow{display:flex;flex-wrap:wrap;align-items:center;gap:5px 7px;padding:6px 8px;border:1px solid #6f5a3a;border-radius:9px;background:rgba(6,10,20,.5)}
+.ldRow>b{font-size:13px;color:#ffe2a5;white-space:nowrap}
+.ldRow .ldGo{margin-left:auto!important}
+#ssc[data-tab=cd] .sst>b{white-space:nowrap;display:block;max-width:100%;overflow:hidden}
+.ttl button.tm-btn[data-title-action=loadout]{--tm-mark:"☰";--tm-stone:#9fd48c}
+.ldNone{grid-column:1/-1;text-align:center;margin:24px 0;color:#e9dcc0;word-break:auto-phrase}
+/* 縦画面のタイトル：下のボタンは横2つずつ（ユーザーの指示）。1つ余ったら横いっぱい */
+html.vport body .ttl .ttlw{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(1.2*var(--vh)) 10px!important;width:calc(88*var(--vw));margin-inline:auto}
+html.vport body .ttl .ttlw>button:not(.stonebtn,.dbgv){width:100%!important;grid-column:1/-1}
+html.vport body .ttl .ttlw>button.tm-btn:not(.stonebtn,.dbgv){grid-column:auto;grid-template-columns:31px minmax(0,1fr)!important;gap:4px!important;padding-inline:9px!important;font-size:22px!important;min-height:66px!important;white-space:nowrap}
+html.vport body .ttl .ttlw>button.tm-btn::after{display:none}
+html.vport body .ttl .ttlw:not(:has([data-title-action=practice]))>button.tm-btn[data-title-action=loadout],html.vport body .ttl .ttlw>button.tm-btn[data-title-action=community]{grid-column:1/-1}
+html.vport.vwide body .ttl .ttlw>button.tm-btn:not(.stonebtn,.dbgv){font-size:18px!important;min-height:46px!important}
