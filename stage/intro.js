@@ -46,7 +46,7 @@ window.stageIntro=function(k=S.ch,exitPreview){
   ast:{lift:14,reach:5},gard:{lift:3,reach:8},wulf:{lift:16,reach:22},
   slime:{lift:18,reach:8},gori:{lift:7,reach:13},far:{lift:4,reach:18}
  }[k]
- const imgFor=key=>key.startsWith('tf')?'images/enemies/'+BI['bsp'+key.slice(2)]:'images/cards/spw4_'+key.slice(3)+'.png'
+ const imgFor=key=>key.startsWith('tf')?'images/enemies/'+BI['bsp'+key.slice(2)]:'images/cards/'+(key.startsWith('sp_g')?'spw3_':'spw4_')+key.slice(3)+'.png'
  for(const key of pool){const pre=new Image();pre.src=imgFor(key)}
  const clearFX=()=>e.querySelectorAll('.card-particles,.supportFx,.demoFloat').forEach(cv=>cv.remove())
  // The preview runs in an isolated demonstration, never mutating the active run.

@@ -11,7 +11,7 @@ window.Refuge=(()=>{
   canvas.setAttribute('aria-hidden','true')
   const art=(url)=>{
    const img=new Image()
-   img.src='images/'+url+'.jpg'
+   img.src='images/'+url+'.jpg?v=1033'
    return img
   }
   /* v1024: 宿は 入口→受付→ベッド、祈りは光の泉（ユーザー提供の絵） */

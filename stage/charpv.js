@@ -1,10 +1,10 @@
 /* ===== キャラ紹介ムービー（v1020） =====
    キャラ選択で「キャラ紹介へ」を押すと、そのキャラの10秒の紹介ムービーを流す。
-   最後のコマで止まり、右下の「冒険する」でフロア選択へ。2回タップでスキップ（最後のコマへ）。 */
+   最後のコマで止まり、右下の「冒険する」でフロア選択へ。1回タップでスキップ（最後のコマへ）。 */
 (()=>{
 const PV={war:1,mage:1,priest:1,rogue:1,val:1,gra:1,ast:1,gard:1,wulf:1,slime:1,gori:1,far:1,noct:1};
 const V='?v=1020',VV=k=>k==='war'?'?v=1024':V;
-const L=()=>{const l=document.documentElement.lang;return{ja:['冒険する','2回タップでスキップ','戻る'],zh:['开始冒险','连点2次跳过','返回'],ko:['모험하기','두 번 탭하여 건너뛰기','돌아가기']}[l]||['Adventure','Tap twice to skip','Back']};
+const L=()=>{const l=document.documentElement.lang;return{ja:['冒険する','タップでスキップ','戻る'],zh:['开始冒险','点击跳过','返回'],ko:['모험하기','탭하여 건너뛰기','돌아가기']}[l]||['Adventure','Tap to skip','Back']};
 window.charPVHas=k=>!!PV[k];
 /* ムービー中はBGMの簡易音も止める（TR に無いモードだと音のループが止まってしまう） */
 try{if(typeof TR!=='undefined'&&!TR.pv)TR.pv={p:[0],ms:400,ty:'sine',v:0,d:.1}}catch(e){}
@@ -33,7 +33,7 @@ window.charPV=function(k,done){
  /* 画面の外（ゲームの枠の外）もムービーの絵をぼかして埋める（ユーザーの指示、v1024） */
  const H0=document.documentElement;H0.style.setProperty('--pvbg','url("stage/pv/'+k+'.jpg'+VV(k)+'")');H0.classList.add('pvOn');
  const unbg=()=>{if(!document.getElementById('mfPV')||document.getElementById('mfPV')===panel)H0.classList.remove('pvOn')};
- let finished=false,closed=false,taps=[];
+ let finished=false,closed=false;const born=performance.now();
  const atEnd=()=>{
   if(finished)return;finished=true;
   /* 途中で飛ばしたときは最後のコマの画像を重ねる（動画のシークに頼らない） */
@@ -59,8 +59,9 @@ window.charPV=function(k,done){
  panel.onclick=()=>{
   if(finished)return;
   if(clip.muted&&!muted0){clip.muted=false;clip.play().catch(()=>{})}
-  const now=performance.now();taps.push(now);
-  if(taps.length>=2&&now-taps[taps.length-2]<=600)atEnd();
+  /* 開いた直後の、キャラ選択で押したタップの残りは数えない */
+  if(performance.now()-born<350)return;
+  atEnd();
  };
  clip.play().catch(()=>{clip.muted=true;clip.play().catch(atEnd)});
  /* 読み込めないときは止まらないように、最大16秒で最後の画面へ */

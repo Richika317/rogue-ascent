@@ -187,7 +187,7 @@ html:not(.vport) #ssc .sskin .ssDone{padding:3px 8px!important;font-size:12px!im
 html.vport #ssc[data-tab=ac]{grid-template-columns:1fr!important}
 #ssc[data-tab=ac] .panel{align-items:center!important}
 
-body[data-bg=mfss]{background:linear-gradient(rgba(6,12,26,.62),rgba(5,8,18,.82)),url(images/bg/pray.jpg?v=1024) center/cover no-repeat fixed!important}
+body[data-bg=mfss]{background:linear-gradient(rgba(6,12,26,.62),rgba(5,8,18,.82)),url(images/bg/pray.jpg?v=1033) center/cover no-repeat fixed!important}
 .ssApp .ssHead{padding:2px 0 6px;border-bottom:1px solid #caa36766}
 .ssApp .ssHead h2{display:flex;align-items:center;flex-wrap:wrap;gap:4px 14px;margin:0;min-width:0;word-break:keep-all}
 .ssGem{display:inline-flex;align-items:center;gap:6px;padding:2px 16px 2px 10px;border:1px solid ${GOLD};border-radius:999px;font-size:.9em;color:#e8f7ff;letter-spacing:.04em;

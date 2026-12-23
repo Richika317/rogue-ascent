@@ -127,7 +127,7 @@ body>.catTitle{position:fixed}
 .refuge{pointer-events:none;animation:refugeIn .5s ease-out}
 .innDawn,.prayerGift{isolation:isolate}
 .innDawn>.refuge{position:absolute;z-index:-1;animation:none;filter:brightness(.59)}
-#pry.prayerGift{background:radial-gradient(ellipse,#0a142850,#060919b8),url(../images/bg/pray.jpg?v=1024) 50% 50%/cover}
+#pry.prayerGift{background:radial-gradient(ellipse,#0a142850,#060919b8),url(../images/bg/pray.jpg?v=1033) 50% 50%/cover}
 .restGains{width:min(65vw,46vh,340px);display:grid;gap:10px;animation:refugeIn .35s both}
 .restGains div{display:grid;grid-template-columns:2em 1fr 3em;align-items:center;gap:10px;color:#ffb4bc;font:bold clamp(13px,3.2vh,20px) system-ui;text-shadow:0 1px 4px black}
 .restGains div+div{color:#94dfff}
@@ -147,7 +147,7 @@ body>.catTitle{position:fixed}
 .castList img{width:clamp(34px,5vw,48px);aspect-ratio:1;object-fit:cover;object-position:50% 12%;border-radius:5px}
 @media(max-width:730px){.previewList{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .scenePreview{position:fixed;inset:0;z-index:890;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3vh;background:#09071a center/cover;isolation:isolate}
-.scenePreview.previewTemple{background-image:radial-gradient(ellipse,#0a142884,#060919e8),url(../images/bg/pray.jpg?v=1024);background-position:50% 50%}
+.scenePreview.previewTemple{background-image:radial-gradient(ellipse,#0a142884,#060919e8),url(../images/bg/pray.jpg?v=1033);background-position:50% 50%}
 .scenePreview>img{max-width:96%;max-height:76%;object-fit:contain}
 .scenePreview>strong{color:#ffe9a8;text-shadow:0 2px 10px black;font-size:clamp(19px,5vh,40px);animation:innin .65s ease-out}
 .scenePreview>.previewBack,#mfFilm button.previewBack{position:absolute;top:5%;left:4%;bottom:auto;z-index:1}
@@ -490,7 +490,7 @@ html.vport .opts .fcard:has(>img.fcimg):not(.ffull)::after{display:none!importan
 html.vport .opts .fcard.ffull:has(>img.fcimg)::after{border:0!important;box-shadow:none!important;border-radius:8px!important}
 html.vport .opts .fcard .fnm{left:7.5%!important;max-width:74%!important}
 /* ボスのフロアカード（Issue #2）：横画面の絵は枠の外が黒く塗られているので、枠の形に切り抜く（縦画面の絵は透明） */
-html:not(.vport) .opts .fcard>img.fcboss{position:absolute;inset:0;margin:auto;width:min(100cqw,66.667cqh);height:auto;aspect-ratio:2/3;clip-path:polygon(3.13% 1.37%,1.17% 2.87%,1.17% 97.59%,2.93% 98.37%,3.42% 98.83%,47.80% 98.83%,49.07% 99.74%,49.07% 100.00%,50.73% 100.00%,50.93% 99.54%,52.10% 98.83%,96.48% 98.83%,98.83% 97.39%,98.73% 2.80%,96.58% 1.30%,54.35% 1.30%,53.67% 0.72%,52.59% 0.26%,52.59% 0.00%,47.31% 0.00%,47.31% 0.26%,45.45% 1.30%)}
+html:not(.vport) .opts .fcard>img.fcimg{position:absolute;inset:0;margin:auto;width:min(100cqw,66.667cqh);height:auto;aspect-ratio:2/3;clip-path:polygon(3.13% 1.37%,1.17% 2.87%,1.17% 97.59%,2.93% 98.37%,3.42% 98.83%,47.80% 98.83%,49.07% 99.74%,49.07% 100.00%,50.73% 100.00%,50.93% 99.54%,52.10% 98.83%,96.48% 98.83%,98.83% 97.39%,98.73% 2.80%,96.58% 1.30%,54.35% 1.30%,53.67% 0.72%,52.59% 0.26%,52.59% 0.00%,47.31% 0.00%,47.31% 0.26%,45.45% 1.30%)}
 /* v1031：先に押したカード（動けるようになったら使う） */
 .arena .hand .card2.mfNext{outline:3px solid #ffd76a!important;outline-offset:1px;filter:brightness(1.12) drop-shadow(0 0 10px #ffcf6a)!important;translate:0 -6%}
 /* 入手カードを選んで描き直したときは、経験値バーなどの演出を流し直さない */
@@ -525,3 +525,16 @@ html.vport body .ttl .ttlw>button.tm-btn:not(.stonebtn,.dbgv){grid-column:auto;g
 html.vport body .ttl .ttlw>button.tm-btn::after{display:none}
 html.vport body .ttl .ttlw:not(:has([data-title-action=practice]))>button.tm-btn[data-title-action=loadout],html.vport body .ttl .ttlw>button.tm-btn[data-title-action=community]{grid-column:1/-1}
 html.vport.vwide body .ttl .ttlw>button.tm-btn:not(.stonebtn,.dbgv){font-size:18px!important;min-height:46px!important}
+/* v1033：前の青緑の枠が残っていた窓と札を、金の枠にそろえる（ユーザーの指示）。並びや大きさは変えない */
+html body .panel.win:not(.stvX){border:1px solid #caa367!important;border-image:none!important;border-radius:14px!important;box-sizing:border-box;padding:14px 18px!important;filter:none!important;
+ background:radial-gradient(ellipse 70% 40% at 50% 0%,#caa36722,transparent 70%),linear-gradient(170deg,rgba(14,24,40,.97),rgba(7,11,20,.97))!important;box-shadow:0 10px 40px #000c,inset 0 0 0 2px #10121cc9,inset 0 0 0 3px #cba66b55!important}
+html body .panel:not(.win):not(.invp):not(.mni):not(.mnr):not(.tm-primary){border:1px solid #caa367!important;border-image:none!important;border-radius:10px!important;filter:none!important;
+ background:linear-gradient(160deg,rgba(16,27,42,.92),rgba(8,12,22,.92))!important;box-shadow:0 5px 14px #000a,inset 0 0 0 2px #10121cc9,inset 0 0 0 3px #cba66b44!important}
+html body .panel.win:not(.stvX) :is(h2,h3).k{color:#ffe2a5!important;letter-spacing:.05em}
+html body :is(#pno,#sio,#pasv,#logv) .panel.win button:not(.sbtn),html body .panel.win:not(.stvX) button.pri:not(.sbtn),html body .shopwrap button.opt,html body .shopwrap button.pri{border:1px solid #caa367!important;border-radius:8px!important;color:#fff0cb!important;text-shadow:0 1px 3px #000c;
+ background:linear-gradient(180deg,#ffffff12 0%,transparent 49%,#00000019 50%,#00000026 100%),linear-gradient(100deg,#101b2a,#1b344c 50%,#101b2a)!important;box-shadow:0 3px 8px #000a,inset 0 0 0 2px #10121cc9,inset 0 1px 3px #fff2c888!important}
+html body .panel.win:not(.stvX) button.pri:not(.sbtn),html body .shopwrap button.pri,html body .shopwrap .hyb.pri{border-color:#f0c879!important;color:#fff0cb!important;font-weight:700;
+ background:linear-gradient(180deg,#ffffff1c 0%,transparent 49%,#00000022 50%,#00000030 100%),linear-gradient(100deg,#5a1414,#9a2a22 50%,#5a1414)!important}
+#pno .pnv{border:1px solid #6f5a3a!important;border-radius:9px!important;background:rgba(6,10,20,.55)!important}
+/* 横画面：選んでもフロアが進まない札の紫の光を、札の形に沿わせる */
+html:not(.vport) .opts .fcard.fsp:not(.used):not(.ffull){box-shadow:none!important;animation:none!important;filter:drop-shadow(0 0 1px #c48cff) drop-shadow(0 0 7px #aa64ffcc)}
