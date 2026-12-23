@@ -5,7 +5,7 @@
 .stageFX .selart img{filter:drop-shadow(0 8px 12px #060b1a99)}
 .stageFX .arena .atop{background:linear-gradient(90deg,transparent,#091226de,transparent);border-bottom:1px solid #e0b56c80}
 .stageFX .arena .card2:focus-visible,.stageFX .arena .card2.spg{outline:2px solid #ffe3a1;outline-offset:1px;box-shadow:0 0 12px #ffad42a3;border-radius:7px}
-@media(hover:hover) and (prefers-reduced-motion:no-preference){.stageFX .arena .hand .card2:hover{translate:0 -4px}}
+@media(hover:hover){.stageFX .arena .hand .card2:hover{translate:0 -4px}}
 .stageFX #cutin.mfCut .ci-bg{background:linear-gradient(120deg,#080811f7,#7e112d,#0a0d1c);opacity:.96}
 .stageFX #cutin.mfCut .ci-img{background-position:50% 8%;filter:drop-shadow(6px 0 1px #ffe19d)}
 .stageFX #cutin.mfCut .ci-txt{color:#ffe8a6;text-shadow:0 3px 6px #080712}
@@ -40,7 +40,7 @@
 @keyframes reelHit{from{transform:translateX(20%) scale(.8)}18%{transform:translateX(-7%) scale(1.27)}to{transform:scale(1.15)}}
 @keyframes reelZoom{from{transform:scale(.8)}to{transform:scale(1.12)}}
 @media(orientation:portrait){.reel .halo,.reel .pose{left:50%;top:8%}.reel .pose{height:72%}.reel .pose:nth-of-type(3){height:101%;top:4%}.reel .halo{top:37%}.reel .line{top:62%;left:0;width:100%;padding:4% 6%;background:#080c1bd9;text-align:center}.reel.done .line,.reel.closeup .line{font-size:7.6vw}.reel .depart{bottom:max(4%,env(safe-area-inset-bottom))}}
-@media(prefers-reduced-motion:reduce){#ci.reel *{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){html:not(.stageFX) #ci.reel *{animation:none!important;transition:none!important}}
 body:has(.reel) #gban{display:none!important}
 .gallery{background:#0a1426;border:1px solid #cdac70;border-radius:12px;color:#fbd98a;padding:10px;width:min(93vw,740px);overflow:hidden}
 .gallery::backdrop{background:#040816e6}
@@ -80,7 +80,7 @@ body:has(.reel) #gban{display:none!important}
 }
 .reel .skillArt.trio img{filter:drop-shadow(0 0 9px #85daff) drop-shadow(0 2px 3px #080812);max-height:100%}
 .reel.skills .card-particles{opacity:.8}
-@media(prefers-reduced-motion:no-preference){
+@media all{
  .mfDust::after{content:"";position:absolute;top:9%;left:83%;width:clamp(45px,10vw,140px);height:2px;background:linear-gradient(90deg,#fffbea,#b8eaff8c,transparent);rotate:-24deg;filter:drop-shadow(0 0 5px #b4f3ff);animation:meteorTrail 14s linear infinite}
  @keyframes meteorTrail{0%,19%{opacity:0;transform:translateX(0)}20%{opacity:1}24%,100%{opacity:0;transform:translateX(-34vw)}}
 }
@@ -435,7 +435,7 @@ html.vport .ttl .ttlw>button.tm-btn{font-size:23px;min-height:64px}
 html.vport .ttl .tm-primary button.tm-btn{min-width:0;max-width:100%;margin-inline:0;font-size:27px;min-height:64px}
 html.vport.vwide .ttl .ttlw>button.tm-btn,html.vport.vwide .ttl .ttlw .airow>button.tm-btn{height:auto!important;min-height:36px!important;font-size:15px!important;padding-block:3px!important}
 html.vport.vwide .ttl .ttlw button.tm-btn .tm-icon{width:23px;height:23px}
-@media(prefers-reduced-motion:reduce){.ttl button.tm-btn{transition:none}}
+@media(prefers-reduced-motion:reduce){html:not(.stageFX) .ttl button.tm-btn{transition:none}}
 /* v1024: ムービーの最後（白）→ロゴ→タイトル */
 #mfFilm .endWhite{position:absolute;inset:0;background:#fff;animation:mfEndW .5s ease-out both;pointer-events:none}
 @keyframes mfEndW{from{opacity:0}to{opacity:1}}
@@ -492,3 +492,7 @@ html.vport .opts .fcard .fnm{left:7.5%!important;max-width:74%!important}
 /* ボスのフロアカード（Issue #2）：絵の枠の外が黒く塗られているので、枠の形に切り抜く */
 html:not(.vport) .opts .fcard>img.fcboss{position:absolute;inset:0;margin:auto;width:min(100cqw,66.667cqh);height:auto;aspect-ratio:2/3;clip-path:polygon(3.13% 1.37%,1.17% 2.87%,1.17% 97.59%,2.93% 98.37%,3.42% 98.83%,47.80% 98.83%,49.07% 99.74%,49.07% 100.00%,50.73% 100.00%,50.93% 99.54%,52.10% 98.83%,96.48% 98.83%,98.83% 97.39%,98.73% 2.80%,96.58% 1.30%,54.35% 1.30%,53.67% 0.72%,52.59% 0.26%,52.59% 0.00%,47.31% 0.00%,47.31% 0.26%,45.45% 1.30%)}
 html.vport .opts .fcard>img.fcboss{clip-path:polygon(4.69% 10.95%,4.82% 11.74%,4.30% 13.93%,4.23% 85.29%,4.76% 88.58%,4.69% 89.36%,5.21% 89.20%,6.12% 90.14%,46.71% 90.14%,47.36% 90.45%,47.88% 89.83%,48.01% 90.30%,49.32% 89.98%,49.38% 90.77%,48.93% 91.08%,48.93% 91.39%,49.45% 91.39%,49.97% 93.74%,50.23% 93.58%,50.36% 92.64%,50.81% 91.55%,51.14% 91.55%,51.47% 90.14%,51.99% 90.30%,52.25% 89.98%,52.77% 90.45%,54.20% 89.98%,94.07% 90.14%,95.05% 89.20%,95.44% 89.36%,95.44% 88.26%,95.83% 86.54%,95.83% 14.24%,95.37% 11.89%,95.44% 10.95%,95.05% 11.27%,94.27% 10.33%,93.62% 10.17%,54.20% 10.33%,53.09% 9.55%,52.51% 9.70%,52.05% 10.33%,51.92% 9.86%,51.53% 10.02%,51.14% 9.08%,51.07% 8.29%,50.75% 8.29%,50.10% 5.79%,49.32% 8.29%,48.93% 8.45%,48.93% 9.08%,48.60% 10.02%,48.14% 9.70%,48.08% 10.33%,47.82% 10.33%,47.49% 9.70%,46.78% 9.70%,46.32% 10.33%,7.04% 10.17%,5.86% 10.33%,5.02% 11.27%)}
+/* v1031：先に押したカード（動けるようになったら使う） */
+.arena .hand .card2.mfNext{outline:3px solid #ffd76a!important;outline-offset:1px;filter:brightness(1.12) drop-shadow(0 0 10px #ffcf6a)!important;translate:0 -6%}
+/* 入手カードを選んで描き直したときは、経験値バーなどの演出を流し直さない */
+#rw.rwre *,#rw.rwre *::before,#rw.rwre *::after{animation:none!important}

@@ -52,7 +52,14 @@ window.MFUI=(()=>{
   const opening=get('#openingPref')?.closest('.mfMenu')
   if(opening){screen.insertBefore(opening,screen.children[1]||null)}
   // Title and close share one row inside the centered column, so the close button never sits under a PC scrollbar
-  const top=document.createElement('div');top.className='stTop';top.append(title,close)
+  const top=document.createElement('div');top.className='stTop';top.append(title)
+  // 冒険中だけ、閉じるの左に「セーブしてタイトルへ」（ユーザーの指示）
+  if(G&&!G.sim&&!window.TUT&&!window.RPV&&!window.AI?.on&&hasRun()){
+   const save=document.createElement('button');save.className='stSave';save.textContent=pickText('💾 セーブしてタイトルへ','💾 Save & Title','💾 保存并返回标题','💾 저장하고 타이틀로')
+   save.onclick=()=>{try{persist()}catch{}find('#st')?.remove();find('#mn')?.remove();clearInterval(IV);showTitle()}
+   top.append(save)
+  }
+  top.append(close)
   o.replaceChildren(top,nav,...groups,end)
   AR_APPLY()
  }

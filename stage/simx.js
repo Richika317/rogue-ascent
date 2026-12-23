@@ -45,7 +45,7 @@ html body #app .sbR.on{border:2px solid #f0cf86!important;color:#fff4d6!importan
 .sbA img{max-width:112%;height:100%;object-fit:contain;filter:drop-shadow(0 12px 22px #000c);animation:sbIn .45s cubic-bezier(.2,.75,.25,1) both}
 .sbA.unk img{filter:brightness(0)}
 @keyframes sbIn{from{opacity:0;scale:.94;translate:26px 0}to{opacity:1;scale:1;translate:0 0}}
-@media(prefers-reduced-motion:reduce){.sbA img{animation:none}}
+@media(prefers-reduced-motion:reduce){html:not(.stageFX) .sbA img{animation:none}}
 .sbP{position:relative;z-index:2;grid-column:3;align-self:end;max-height:100%;display:flex;flex-direction:column;overflow:hidden;box-sizing:border-box;padding:14px 16px;border:1px solid #caa367;border-radius:12px;color:#f3ead6;
  background:radial-gradient(ellipse 80% 40% at 50% 0%,#caa36726,transparent 70%),linear-gradient(170deg,rgba(14,24,40,.9),rgba(7,11,20,.93));box-shadow:0 8px 28px #000b,inset 0 0 0 2px #10121cc9,inset 0 0 0 3px #cba66b55}
 .sbN{display:flex;align-items:baseline;gap:12px;border-bottom:1px solid #caa36788;padding-bottom:6px}.sbN small{color:#d9b676;font-size:15px}.sbN b{font-size:clamp(20px,calc(4.2*var(--vh)),30px);color:#ffe6a6;letter-spacing:.06em;white-space:nowrap;text-shadow:0 2px 6px #000}

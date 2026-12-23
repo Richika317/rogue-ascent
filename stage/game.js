@@ -4,8 +4,8 @@ window.Stage=(()=>{
  const save=(k,v)=>{try{localStorage.setItem('mf-'+k,v)}catch{}}
  const classic=location.search.includes('classic')||read('fx')==='off'
  const lite=location.search.includes('lite')||location.search.includes('effects')?true:read('lite')===null?matchMedia('(max-width: 900px), (pointer: coarse)').matches:read('lite')==='on'
- const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches
- const enabled=()=>!classic&&!window.__fsim&&!reduced()
+ // 端末の「アニメーションを減らす」（Windowsのアニメーション効果オフなど）では旧演出にしない。設定の「新演出」だけで決める
+ const enabled=()=>!classic&&!window.__fsim
  const root=document.documentElement
  root.classList.toggle('stageFX',!classic)
  root.classList.toggle('stageLite',lite&&!classic)

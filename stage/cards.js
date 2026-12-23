@@ -450,7 +450,7 @@ function movie(cv,id,p,reverse,audible,scene,chain,onContact){
   cv.style.width=Math.max(innerWidth,Math.min(innerHeight*1.5,innerWidth*2))+'px'
  }
  const incoming=scene?id.startsWith('bsp'):reverse
- const motion=!matchMedia('(prefers-reduced-motion: reduce)').matches
+ const motion=(window.Stage?.enabled()??true)
  const depth=motion&&!buffs[id]&&!['heal','drop','up'].includes(p.motif)
  const height=scene?.clientHeight||innerHeight
  const origin=cv.style.transform
@@ -502,7 +502,7 @@ function movie(cv,id,p,reverse,audible,scene,chain,onContact){
   }
   let cursor=0
   const target=scene?.querySelector('img')
-  if(target&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  if(target&&(window.Stage?.enabled()??true)){
    target.getAnimations().forEach(a=>a.cancel())
    target.animate([{filter:'brightness(1)'},{filter:'brightness(.36)',scale:1.05,offset:.16},{filter:'brightness(1.12)',scale:1.16,offset:.26},{filter:'brightness(.5)',scale:1.1,offset:.46},{filter:'brightness(1)',scale:1}],duration)
    if(!['heal','shield','wall','wing','tea','up','stage','morph','drop'].includes(p.motif)&&key!=='void')target.animate([{translate:'0'},{translate:'-8px 3px'},{translate:'6px -2px'},{translate:'0'}],{duration:95,delay:duration*impactAt,iterations:3})
@@ -675,7 +675,7 @@ function calamity(id,parent,T,audible,impact){
  layer.appendChild(cv)
  const banner=skillTitle(id,layer,battle?session.e:null)
  const c=cv.getContext('2d')
- const events=cues[id],motion=!matchMedia('(prefers-reduced-motion: reduce)').matches
+ const events=cues[id],motion=(window.Stage?.enabled()??true)
  let applied=false,finished=false
  function strike(){
   if(applied)return

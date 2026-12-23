@@ -5,10 +5,11 @@
 
  // ---- Stray taps -------------------------------------------------------
  // After a skip, ignore touches until the player stops hammering the screen.
- const QUIET=420,LIMIT=2200
+ const QUIET=170,LIMIT=800
  const taps=[]
  let until=0,limit=0
- function tapGuard(ms=550){
+ function tapGuard(ms=320){
+  ms=Math.min(ms,320)
   if(window.__fsim||window.AI?.on)return
   const t=now()
   if(t>=until)limit=t+LIMIT

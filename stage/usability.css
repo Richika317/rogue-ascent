@@ -65,3 +65,5 @@ html:not(.vport) #app>.shopwrap :is(.shupd,.shheal):has(.shortGold)>span:not(.sh
 html:not(.vport) #app>.shopwrap .shheal:has(.shortGold)>.pr{grid-column:1;line-height:1!important;margin:0!important;justify-self:center}
 html:not(.vport) #app>.shopwrap :is(.shupd,.shheal) .shortGold{grid-column:2;grid-row:1/3;font-size:6cqw}
 html:not(.vport) #app>.shopwrap :is(.shupd,.shheal):has(.shortGold) b{font-size:6cqw!important}
+html body #st .stTop>h2{white-space:nowrap}
+html.vport body #st .stTop>button{padding:6px 9px!important;font-size:12px!important;white-space:nowrap}

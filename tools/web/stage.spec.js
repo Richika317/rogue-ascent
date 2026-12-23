@@ -77,7 +77,7 @@ test('All composited film strips decode and the previous effect remains selectab
  await page.locator('dialog input').last().check()
  await expect(page.locator('.legacyFx')).toBeVisible()
 })
-test('Opening requires two rapid taps and reveals the title',async({page})=>{
+test('Opening skips with one tap and reveals the title',async({page})=>{
  await page.route('**/*',r=>r.request().url().startsWith('http://127.0.0.1:8077/')?r.continue():r.abort())
  // Stub the media clock so this test also works on builds without H.264.
  await page.addInitScript(()=>{HTMLMediaElement.prototype.play=()=>Promise.resolve()})
@@ -85,7 +85,7 @@ test('Opening requires two rapid taps and reveals the title',async({page})=>{
  await page.goto('http://127.0.0.1:8077/?opening&lite',{waitUntil:'domcontentloaded'})
  const overlay=page.locator('#mfFilm')
  await expect(overlay).toBeVisible()
- const state=await overlay.evaluate(e=>{e.click();const afterOne=e.isConnected;e.click();return [afterOne,e.isConnected]})
+ const state=await overlay.evaluate(e=>{const before=e.isConnected;e.click();return [before,e.isConnected]})
  expect(state).toEqual([true,false])
  await expect(page.locator('.ttl')).toBeVisible({timeout:30000})
  await expect(page.locator('.mfDust')).toHaveCount(1)

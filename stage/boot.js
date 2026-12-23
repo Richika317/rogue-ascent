@@ -9,7 +9,7 @@ window.playOpening=function(preview=false){
   panel.id='mfFilm';panel.classList.add('openingFit')
   const lang=document.documentElement.lang
   const tip=document.createElement('span')
-  tip.textContent=({ja:'2回タップでスキップ',zh:'连点2次跳过',ko:'두 번 탭하여 건너뛰기'})[lang]||'Tap twice to skip'
+  tip.textContent=({ja:'タップでスキップ',zh:'点击跳过',ko:'탭하여 건너뛰기'})[lang]||'Tap to skip'
   const speaker=document.createElement('button')
   speaker.setAttribute('aria-label','Sound')
   clip.playsInline=true;clip.preload='auto';clip.muted=!!mute;clip.defaultMuted=clip.muted/* v1020: 音は最初からオン（自動再生で音が拒否されたら無音で流し、最初のタップで音を出す） */
@@ -59,7 +59,6 @@ window.playOpening=function(preview=false){
   clip.addEventListener('timeupdate',()=>panel.classList.toggle('logoFrame',false))
   window.addEventListener('resize',orient)
   const teardown=()=>{window.removeEventListener('resize',orient);cancelAnimationFrame(frame)}
-  const taps=[]
   let ended=false
   const stop=()=>{
    if(ended)return
@@ -95,9 +94,7 @@ window.playOpening=function(preview=false){
   let userMuted=!!mute
   speaker.onclick=ev=>{ev.stopPropagation();clip.muted=!clip.muted;userMuted=clip.muted;icon();resumeVideo()}
   panel.onclick=()=>{
-   if(clip.muted&&!userMuted){clip.muted=false;icon();resumeVideo()}
-   const now=performance.now();taps.push(now)
-   if(taps.length>=2&&now-taps[taps.length-2]<=600){stop();window.tapGuard?.(700)}
+   stop();window.tapGuard?.() // 1回のタップで飛ばす（ユーザーの指示）。音は右上のボタンで出せる
   }
   resumeVideo()
  })
