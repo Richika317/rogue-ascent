@@ -489,10 +489,14 @@ html.vport .opts .fcard:has(>img.fcimg)::before{inset:5% 2.4%!important;border-r
 html.vport .opts .fcard:has(>img.fcimg):not(.ffull)::after{display:none!important}
 html.vport .opts .fcard.ffull:has(>img.fcimg)::after{border:0!important;box-shadow:none!important;border-radius:8px!important}
 html.vport .opts .fcard .fnm{left:7.5%!important;max-width:74%!important}
-/* ボスのフロアカード（Issue #2）：絵の枠の外が黒く塗られているので、枠の形に切り抜く */
+/* ボスのフロアカード（Issue #2）：横画面の絵は枠の外が黒く塗られているので、枠の形に切り抜く（縦画面の絵は透明） */
 html:not(.vport) .opts .fcard>img.fcboss{position:absolute;inset:0;margin:auto;width:min(100cqw,66.667cqh);height:auto;aspect-ratio:2/3;clip-path:polygon(3.13% 1.37%,1.17% 2.87%,1.17% 97.59%,2.93% 98.37%,3.42% 98.83%,47.80% 98.83%,49.07% 99.74%,49.07% 100.00%,50.73% 100.00%,50.93% 99.54%,52.10% 98.83%,96.48% 98.83%,98.83% 97.39%,98.73% 2.80%,96.58% 1.30%,54.35% 1.30%,53.67% 0.72%,52.59% 0.26%,52.59% 0.00%,47.31% 0.00%,47.31% 0.26%,45.45% 1.30%)}
-html.vport .opts .fcard>img.fcboss{clip-path:polygon(4.69% 10.95%,4.82% 11.74%,4.30% 13.93%,4.23% 85.29%,4.76% 88.58%,4.69% 89.36%,5.21% 89.20%,6.12% 90.14%,46.71% 90.14%,47.36% 90.45%,47.88% 89.83%,48.01% 90.30%,49.32% 89.98%,49.38% 90.77%,48.93% 91.08%,48.93% 91.39%,49.45% 91.39%,49.97% 93.74%,50.23% 93.58%,50.36% 92.64%,50.81% 91.55%,51.14% 91.55%,51.47% 90.14%,51.99% 90.30%,52.25% 89.98%,52.77% 90.45%,54.20% 89.98%,94.07% 90.14%,95.05% 89.20%,95.44% 89.36%,95.44% 88.26%,95.83% 86.54%,95.83% 14.24%,95.37% 11.89%,95.44% 10.95%,95.05% 11.27%,94.27% 10.33%,93.62% 10.17%,54.20% 10.33%,53.09% 9.55%,52.51% 9.70%,52.05% 10.33%,51.92% 9.86%,51.53% 10.02%,51.14% 9.08%,51.07% 8.29%,50.75% 8.29%,50.10% 5.79%,49.32% 8.29%,48.93% 8.45%,48.93% 9.08%,48.60% 10.02%,48.14% 9.70%,48.08% 10.33%,47.82% 10.33%,47.49% 9.70%,46.78% 9.70%,46.32% 10.33%,7.04% 10.17%,5.86% 10.33%,5.02% 11.27%)}
 /* v1031：先に押したカード（動けるようになったら使う） */
 .arena .hand .card2.mfNext{outline:3px solid #ffd76a!important;outline-offset:1px;filter:brightness(1.12) drop-shadow(0 0 10px #ffcf6a)!important;translate:0 -6%}
 /* 入手カードを選んで描き直したときは、経験値バーなどの演出を流し直さない */
 #rw.rwre *,#rw.rwre *::before,#rw.rwre *::after{animation:none!important}
+/* 縦画面のフロアの裏面（横長の札）：名前を顔の上に重ねず、左に寄せて縦の真ん中に */
+html.vport .handFlight .portraitBack.wide img{object-position:50% 22%;height:86%;top:7%}
+html.vport .handFlight .portraitBack.wide span{left:8%;right:auto;bottom:auto;top:50%;translate:0 -50%;font-size:7cqw}
+html.vport .handFlight .portraitBack.wide span::before{font-size:4cqw}
+html.vport .mfLibrary>:first-child>.sbtn:last-child{margin-left:auto}

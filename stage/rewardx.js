@@ -134,9 +134,14 @@ function wrapPray(){
   return r};
  f.__mf=1;window.prayResult=f;try{prayResult=f}catch(e){}
 }
+/* 長いアクセサリー名が札からはみ出さないように、入りきるまで字を小さくする（ボス撃破・宝箱・祈り） */
+const fitNames=()=>{const go=()=>document.querySelectorAll('#rw .panel .panel>b').forEach(b=>{const w=b.parentElement.clientWidth,cs=getComputedStyle(b.parentElement),max=w-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
+ b.style.setProperty('max-width','none');b.style.setProperty('width','max-content');b.style.setProperty('text-align','center');b.style.wordBreak='keep-all';if(!b.children.length&&!b.dataset.w){b.dataset.w=1;b.innerHTML=b.innerHTML.replace('の','の<wbr>')}b.style.removeProperty('font-size');if(b.dataset.fs)b.style.fontSize=b.dataset.fs;else b.dataset.fs=b.style.fontSize||getComputedStyle(b).fontSize;
+ b.style.maxWidth=max+'px';let f=parseFloat(getComputedStyle(b).fontSize),n=0;while(max>20&&b.scrollWidth>max+.5&&f>9&&n++<20){f*=.95;b.style.setProperty('font-size',f+'px','important')}});go();document.fonts&&document.fonts.ready.then(go)};
+function wrapAcc(){const o0=window.accDrop;if(typeof o0!=='function'||o0.__mf)return;const f=function(){const r=o0.apply(this,arguments);try{fitNames()}catch(e){}return r};f.__mf=1;window.accDrop=f;try{accDrop=f}catch(e){}}
 function wrapChest(){
  const o0=window.chWin;if(typeof o0!=='function'||o0.__mf)return;
- const f=function(ids,ttl){const r=o0.apply(this,arguments);
+ const f=function(ids,ttl){const r=o0.apply(this,arguments);try{fitNames()}catch(e){}
   try{if(ttl&&/祈り|🙏/.test(ttl)){const ov=document.getElementById('rw');if(ov&&!ov.querySelector('.pryOrb')){ov.classList.add('pryAcc');
    const b=document.createElement('div');b.className='pryBeam';const orb=document.createElement('div');orb.className='pryOrb';ov.prepend(b,orb);motes(ov,22,['#fff1a8','#bfe0ff']);
    try{SE.heal&&SE.heal()}catch(e){}}}}catch(e){}
@@ -145,6 +150,6 @@ function wrapChest(){
 }
 /* 「次へ」ボタン（祈り・宿・カード入手のあと）を金の枠のボタンに（ユーザーの指示） */
 const nextBtn=()=>{document.querySelectorAll('#pryb:not(.sbtn),#innb:not(.sbtn),button[onclick="rwFin()"]:not(.sbtn)').forEach(b=>{try{window.mfDress&&mfDress(b,'go','➤');b.classList.add('mfNext')}catch(e){}})};
-const ready=()=>{wrapPray();wrapChest();nextBtn();new MutationObserver(nextBtn).observe(document.body,{childList:true,subtree:true})};
+const ready=()=>{wrapPray();wrapChest();wrapAcc();nextBtn();new MutationObserver(nextBtn).observe(document.body,{childList:true,subtree:true})};
 document.readyState==='loading'?document.addEventListener('DOMContentLoaded',ready):ready();
 })();

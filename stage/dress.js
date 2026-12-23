@@ -72,7 +72,7 @@ ready(()=>{
   if(CHS.includes(ch)){document.body.dataset.bg='mfres';document.body.style.setProperty('--mfresbg',`url(images/bg/${w?'res':'sel'}_${ch}.jpg?v=${w&&ch==='gra'?1022:1021})`);try{AR_BG()}catch(e){}}});
  /* 長い名前は切らずに、枠に入る大きさまで縮める */
  const fit=q=>{const go=()=>document.querySelectorAll(q).forEach(e=>{e.style.removeProperty('font-size');let f=parseFloat(getComputedStyle(e).fontSize),n=0;while(e.clientWidth&&e.scrollWidth>e.clientWidth+.5&&f>7&&n++<24){f*=.95;e.style.setProperty('font-size',f+'px','important')}});go();document.fonts&&document.fonts.ready.then(go);setTimeout(go,300)};
- wrap('selR',()=>fit('.cols.csel .chbtn .chn b'));wrap('lib',()=>fit('.mfLibrary .chbtn .chn b'));wrap('menu',()=>fit('#mn .mni .mi1>.k:first-child>b'));
+ wrap('selR',()=>fit('.cols.csel .chbtn .chn b,.cols.csel .chbtn .chn small'));wrap('lib',()=>fit('.mfLibrary .chbtn .chn b,.mfLibrary .chbtn .chn small'));wrap('menu',()=>fit('#mn .mni .mi1>.k:first-child>b'));
  /* 石ショップ：買う・切り替えるたびに画面を作り直さず、変わった札だけ入れ替える（上に戻る動きとブレをなくす。ユーザーの指示） */
  if(typeof stoneShop==='function'){const f=window.stoneShop;const g=function(){const cur=document.getElementById('ssc'),u=ui;let html=null;
    try{window.__ssUI=h=>{html=h};f.apply(this,arguments)}finally{window.__ssUI=null}

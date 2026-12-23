@@ -4,6 +4,10 @@ window.playOpening=function(preview=false){
  // Normal launches play by default. Only the dedicated preference or explicit debug/skip flags bypass it;
  // manually requested previews remain available even when startup playback is off.
  if(!preview&&(window.Stage?.openingEnabled?.()===false||args.has('classic')||args.has('effects')||args.has('nointro')||window.__fsim))return Promise.resolve()
+ // ほかの端末のセーブを読み込んだとき・更新したとき・端末がページを読み直したときは、タイトルのあとに
+ // もう一度読み込みが入る。同じ起動の中（30分以内）ならムービーは繰り返さない
+ const SEEN='mf-opening-seen'
+ if(!preview&&!args.has('opening'))try{if(Date.now()-(+sessionStorage.getItem(SEEN)||0)<18e5)return Promise.resolve()}catch{}
  return new Promise(resolve=>{
   const panel=document.createElement('div'),clip=document.createElement('video')
   panel.id='mfFilm';panel.classList.add('openingFit')
@@ -60,8 +64,10 @@ window.playOpening=function(preview=false){
   window.addEventListener('resize',orient)
   const teardown=()=>{window.removeEventListener('resize',orient);cancelAnimationFrame(frame)}
   let ended=false
+  const seen=()=>{if(!preview)try{sessionStorage.setItem(SEEN,Date.now())}catch{}}
   const stop=()=>{
    if(ended)return
+   seen()
    ended=true;teardown();clearTimeout(deadline);clip.pause();clip.removeAttribute('src');clip.load()
    panel.remove();resolve()
   }
@@ -76,6 +82,7 @@ window.playOpening=function(preview=false){
  clip.onended=()=>{
   if(preview)return stop()
   if(ended)return
+  seen()
   ended=true
   teardown();clearTimeout(deadline)
   speaker.remove();tip.remove();retry.remove()

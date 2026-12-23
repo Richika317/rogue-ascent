@@ -40,7 +40,7 @@ function flip(){
    const r=card.getBoundingClientRect();if(!r.width)return;
    const turn=lead+i*stagger;
    card.animate([{transform:`perspective(900px) ${ax}(-90deg)`,opacity:0},{opacity:1,offset:.08},{transform:`perspective(900px) ${ax}(0deg)`,opacity:1}],{delay:turn+half,duration:half,easing:'ease-out',fill:'backwards'});
-   const back=document.createElement('div');back.className='portraitBack';
+   const back=document.createElement('div');back.className='portraitBack'+(r.width>r.height*1.4?' wide':'');
    back.style.cssText='left:'+r.left+'px;top:'+r.top+'px;width:'+r.width+'px;height:'+r.height+'px';
    const pic=new Image();pic.src=src;pic.alt='';const nm=document.createElement('span');nm.textContent=Stage.t(hero.n);
    back.append(pic,nm);layer.append(back);
