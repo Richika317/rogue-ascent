@@ -2,7 +2,7 @@
    選ぶだけでは画面を作り直さず、中身だけ入れ替える（一覧の位置が動かない）。戦い方・記録は変えない（simGo のまま）。 */
 (()=>{
 const T=()=>({en:{t:'Choose a boss',f:'F',tr:'Trait',c:'Cards',go:'Fight this boss',un:'Not met yet'},zh:{t:'选择首领',f:'层',tr:'特性',c:'使用的卡牌',go:'挑战这个首领',un:'尚未遇到'},ko:{t:'보스 선택',f:'층',tr:'특징',c:'사용하는 카드',go:'이 보스와 싸우기',un:'아직 만나지 않음'}})[document.documentElement.lang]||{t:'戦うボスを選ぶ',f:'階',tr:'特徴',c:'使うカード',go:'このボスと戦う',un:'まだ会っていない相手'};
-const BG=['golem','orc','boss_dragon','boss_skel','boss_dk','boss_ice','boss_thunder','boss_fallen','boss_shadow','boss_lord'];
+const BG=['golem','orc','boss_dragon','boss_skel2','boss_dk2','boss_ice2','boss_thunder2','boss_fallen2','boss_shadow2','boss_lord2'];
 /* 一覧の丸い顔：絵の中の顔の位置（横%・縦%・拡大） */
 const FC=[[46,26,250],[62,24,280],[50,26,330],[50,16,330],[50,14,360],[50,15,360],[50,34,290],[50,17,400],[50,16,330],[50,15,420]];
 const src=b=>`images/enemies/${b[1].slice(4)}${b[1].includes('.')?'':'.png'}`;
