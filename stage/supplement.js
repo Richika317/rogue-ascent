@@ -429,6 +429,10 @@ Googleでログイン済み|Signed in with Google|已使用Google登录|Google�
 `.trim().split('\n').map(l=>{const[k,...v]=l.split('|');return[k,v]})));
 // 数字や名前が入る文の訳。$1 などは、もう一度訳してから入れる（game.js の dynamicLabel）
 window.mfPatterns=[
+[/^([①②③])に装備$/,["Equip in $1","装备到$1","$1에 장착"]],
+[/^経験値を獲得した！$/,["You gained EXP!","获得了经验值！","경험치를 획득했다!"]],
+[/^物理攻撃時(\d+)[%％]で追撃$/,["Physical attacks have a $1% chance to strike again","物理攻击时有$1%概率追击","물리 공격 시 $1% 확률로 추격"]],
+[/^魔法攻撃時(\d+)[%％]で追撃$/,["Magic attacks have a $1% chance to cast again","魔法攻击时有$1%概率追击","마법 공격 시 $1% 확률로 추격"]],
 [/^手札を選べる時間停止が(\d+)秒(?:になる)?$/,["Time stops for $1s while choosing cards","选择手牌时停止$1秒","손패를 고르는 동안 $1초 정지"]],
 [/^物理攻撃時、追加で(\d+)ダメージ$/,["Physical attacks deal $1 extra damage","物理攻击时追加$1伤害","물리 공격 시 추가로 $1 피해"]],
 [/^（防御無視）$/,["(ignores Guard)","（无视格挡）","(방어 무시)"]],
