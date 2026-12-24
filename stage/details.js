@@ -84,7 +84,7 @@ window.MFDetails=(()=>{
     break
    case 'wall':case 'def':
     add(!enemy&&G?.ch==='val'?'盾を@0に置換|Set shield to @0|护盾重置为@0|보호막을 @0로 교체':guard,v)
-    if(type==='wall')add('防御アップ −4（3回）。強い効果は残る|Block 4 more for 3 attacks. Keeps a stronger buff.|3次受击减伤4。保留更强的效果|3회 피해 −4. 더 강한 효과는 유지')
+    if(type==='wall')add('防御アップ −@0（3回）。強い効果は残る|Block @0 more for 3 attacks. Keeps a stronger buff.|3次受击减伤@0。保留更强的效果|3회 피해 −@0. 더 강한 효과는 유지',wallUp(c,!enemy))
     break
    case 'heal':
     if(id==='h5')add('HP全回復（超過回復中は上限まで）|Full heal, including active overheal|回满HP，溢出治疗时回至上限|HP 완전 회복, 초과 회복 중에는 상한까지')
