@@ -3,7 +3,12 @@
 (()=>{
  window.MF_DEV=false
  const url=new URL(location.href)
- if(url.searchParams.get('dev')!=='1'||window.EDITION==='trial'||(window.PLATFORM&&window.PLATFORM!=='web'))return
+ if(window.EDITION==='trial'||(window.PLATFORM&&window.PLATFORM!=='web'))return
+ if(url.searchParams.get('dev')!=='1'){
+  // 通常版のタイトルにもデバッグの入口を出す（開発モードを開くだけ。セーブは別）。配布するときは config.js の DEBUG_BUTTON を false に
+  if(window.DEBUG_BUTTON)window.MFEnterDev=()=>{url.searchParams.set('dev','1');location.assign(url.href)}
+  return
+ }
  try{
   const real=window.localStorage,prefix='mf-dev:'
   const keys=()=>Array.from({length:real.length},(_,i)=>real.key(i)).filter(k=>k&&k.startsWith(prefix))

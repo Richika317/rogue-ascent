@@ -10,9 +10,9 @@ async function boot(page,dev=false){
  await page.goto(root+'?lite&nointro'+(dev?'&dev=1':''),{waitUntil:'domcontentloaded'})
  await page.waitForSelector('.ttl .tlogo');await page.waitForSelector('#boot',{state:'hidden'});await page.waitForTimeout(500)
 }
-test('normal Web has no debug entrance or debug mutation',async({page})=>{
+test('normal Web only links to the developer profile and allows no debug mutation',async({page})=>{
  const e=await prep(page);await boot(page)
- expect(await page.locator('.dbgv').count()).toBe(0)
+ await expect(page.locator('.dbgv')).toBeVisible();expect(await page.locator('.dbgX').count()).toBe(0)
  const r=await page.evaluate(()=>{const s=SV.stones,c=SV.ch.length;dbgDo('st');dbgDo('all');dbg('sm');dsmSet('hp',0,-1);simSetup();return {dev:!!MF_DEV,unchanged:SV.stones===s&&SV.ch.length===c,modal:!!document.querySelector('#simset'),title:!!document.querySelector('.ttl')}})
  console.log('NORMAL '+JSON.stringify(r));expect(r).toEqual({dev:false,unchanged:true,modal:false,title:true});expect(e).toEqual([])
 })
@@ -25,7 +25,7 @@ test('developer grants and adventure are isolated, persisted, and offline',async
  expect(d.dev).toBe(true);expect(d.stones-d.before).toBe(1000);expect(d.count).toBe(d.chars);expect(d.normalSV).toBe(normal.sv);expect(d.normalRun).toBe(normal.run);expect(d.raw).toBe(true);expect(d.ext).toBe('');expect(d.gcid).toBe('');expect(d.db).toBe(null)
  console.log('DEVELOPER '+JSON.stringify({stones:d.stones,count:d.count,isolated:true,offline:true}))
  await boot(page,true);expect(await page.evaluate(()=>SV.stones)).toBe(d.stones)
- await boot(page);expect(await page.evaluate(()=>SV.stones)).toBe(normal.stones);expect(await page.locator('.dbgv').count()).toBe(0);expect(e).toEqual([])
+ await boot(page);expect(await page.evaluate(()=>SV.stones)).toBe(normal.stones);await page.waitForTimeout(600);await page.click('.dbgv');await page.waitForURL(/dev=1/);await expect(page.locator('.dbgX')).toBeVisible();expect(e).toEqual([])
 })
 for(const [platform,edition] of [['steam',''],['android',''],['ios',''],['web','trial']]){
  test('developer mode unavailable on '+platform+' '+edition,async({page})=>{

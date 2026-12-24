@@ -426,6 +426,15 @@ Googleでログイン済み|Signed in with Google|已使用Google登录|Google�
 受け付けません|.|点击|받지 않습니다
 （タイトル画面では|(On the title screen|（在标题画面|(타이틀 화면에서는
 いつも有効）|it's always on)|始终有效）|항상 켜짐)
+なまえ|Name|名字|이름
+コードを貼り付け|Paste the code|粘贴代码|코드 붙여넣기
+コピーしたセーブを、ここに貼り付けてもOK|You can also paste a copied save here|也可以将复制的存档粘贴到这里|복사한 세이브를 여기에 붙여 넣어도 됩니다
+🔍 名前で検索|🔍 Search by name|🔍 按名字搜索|🔍 이름으로 검색
+上限|Max|上限|최대
+下限|Min|下限|최소
+開発モードを開く（セーブは別）|Open developer mode (separate save)|打开开发模式（存档独立）|개발 모드 열기 (세이브 별도)
+開発モード（セーブは別）|Developer mode (separate save)|开发模式（存档独立）|개발 모드 (세이브 별도)
+通常プレイに戻る|Back to normal play|返回正常游戏|일반 플레이로 돌아가기
 `.trim().split('\n').map(l=>{const[k,...v]=l.split('|');return[k,v]})));
 // 数字や名前が入る文の訳。$1 などは、もう一度訳してから入れる（game.js の dynamicLabel）
 window.mfPatterns=[
