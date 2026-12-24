@@ -64,6 +64,7 @@ window.Stage=(()=>{
  const jp=/[ぁ-ヿ一-龯]/
  const alt=s=>s.split('|')[lang-1]
  const seen=new WeakMap()
+ const made=new Set() // 訳した結果。描き直しで同じ字が新しく入ったとき、もう一度訳さない（中国語の「1次」が「1下次」になっていた）
  let ready=false,parts
  function guide(html){
   if(!lang)return html
@@ -129,7 +130,7 @@ window.Stage=(()=>{
  }
  function node(n){
   const el=n.parentElement
-  if(!el||!jp.test(n.data)||seen.get(n)===n.data||el.closest('script,style,textarea,input,[contenteditable],.rcml,.rcmv,#nmv,#dtx,[aria-label="Language"],[translate="no"],.alog,#logvb'))return
+  if(!el||!jp.test(n.data)||seen.get(n)===n.data||made.has(n.data)||el.closest('script,style,textarea,input,[contenteditable],.rcml,.rcmv,#nmv,#dtx,[aria-label="Language"],[translate="no"],.alog,#logvb'))return
   const value=label(n.data)
   if(value!==n.data)n.data=value
   seen.set(n,value)
@@ -188,9 +189,16 @@ window.Stage=(()=>{
   if(s.includes('キャッシュ:'))return s.replace('キャッシュ',alt('Cache|缓存|캐시'))
   if((m=s.match(/^(\d+)種 \/ 敵(\d+)種$/)))return m[1]+' / '+m[2]+' '+t('敵')
   if(s.match(/\(\d+文字\)$/))return s.replace('文字',alt(' chars|字|자'))
+  for(const [re,out] of window.mfPatterns||[])if((m=re.exec(s)))return out[lang-1].replace(/\$(\d)/g,(_,i)=>jp.test(m[i]||'')?composite(m[i]):m[i]??'')
   if(/^\d+(\.\d+)?:9（/.test(s))return s.replaceAll('（',' (').replaceAll('）',')').replaceAll('・',', ')
  }
  function label(text){
+  if(!lang||made.has(text))return text
+  const value=label0(text)
+  if(value!==text&&jp.test(value)){if(made.size>4000)made.clear();made.add(value).add(value.trim())}
+  return value
+ }
+ function label0(text){
   if(!lang)return text
   const dynamic=dynamicLabel(text.trim())
   if(dynamic)return text.replace(text.trim(),()=>dynamic)

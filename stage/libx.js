@@ -68,8 +68,8 @@ function hook(){const f=window.lib;if(typeof f!=='function'||f.__mfg)return;
 }
 function markBig(){const cols=document.querySelector('#app .cols');if(!cols)return;cols.classList.add('mfEnemyList');
  cols.querySelectorAll(':scope>.panel').forEach(p=>p.classList.add('mfPanel'));
- const tabs=document.querySelector('#app>div:nth-child(2)');tabs&&tabs.classList.add('mfTabs');
- const hd=document.querySelector('#app>div:first-child');if(hd){hd.classList.add('mfLibHead');const b=[...hd.querySelectorAll('button')].pop();b&&window.mfDress&&mfDress(b,'back')}
+ const scr=cols.parentElement;const tabs=scr.querySelector('.elTabs');tabs&&tabs.classList.add('mfTabs');
+ const hd=scr.firstElementChild;if(scr.classList.contains('mfLibrary'))decorate();else if(hd){hd.classList.add('mfLibHead');const b=[...hd.querySelectorAll('button')].pop();b&&window.mfDress&&mfDress(b,'back')}
  const pan=cols.querySelectorAll(':scope>.panel')[1];if(!pan||pan.querySelector('.elFig'))return;
  const sel=[...cols.querySelectorAll('.elr')].find(r=>/22324b/.test(r.getAttribute('style')||''))||cols.querySelector('.elr');
  const im=sel&&sel.querySelector('img.eli');if(!im)return;
@@ -90,6 +90,7 @@ function decorate(){const app=document.querySelector('.mfLibrary');if(!app)retur
 document.readyState==='complete'?hook():document.addEventListener('DOMContentLoaded',hook);
 
 const css=document.createElement('style');css.textContent=`
+.mfEnemyScr{display:flex;flex-direction:column;height:100%;gap:8px;min-height:0}.mfEnemyScr>.cols{flex:1;min-height:0}.mfEnemyScr .elFl{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;margin-left:8px}
 #mfView{position:fixed;inset:0;z-index:9000;background:rgba(4,6,12,.92);display:flex;align-items:center;justify-content:center;padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom));box-sizing:border-box;cursor:zoom-out;animation:mfvIn .18s ease}
 @keyframes mfvIn{from{opacity:0}to{opacity:1}}
 #mfView .mfvBox{width:100%;height:100%;display:flex;align-items:center;justify-content:center}

@@ -326,9 +326,12 @@ window.MULTI={BAL,_t:{act,step,floorS,newRoom,mkP,allReady,get S(){return S},FL}
  nextF(){if(!host||S.phase!='clear'||!allReady(S))return;floorS(S,S.floor+1);se('appear');push()},
  back(){if(!host)return;S.phase='lobby';S.ps=S.ps.filter(p=>!p.off);S.ps.forEach(p=>{p.ready=!!p.bot;p.dead=false});push()},
  play(i,hs){se('pick');tell({k:'play',i,hs})},shuf(hs){se('shuf');tell({k:'shuf',hs})}}
-/* 押したあと動かしていないのに、同じ場所に出た次のカードの説明が開いて敵や仲間のHPに重なるのを防ぐ（マウスを動かす・長押しでは今までどおり開く） */
-let still=null;addEventListener('pointerdown',e=>{still=[e.clientX,e.clientY,e.pointerType!='mouse']},true);const far=e=>!still||!still[2]&&Math.hypot(e.clientX-still[0],e.clientY-still[1])>6
-addEventListener('pointermove',e=>{if(still&&e.pointerType=='mouse'&&(still[2]||far(e)))still=null},true)
-addEventListener('pointerover',e=>{if(e.pointerType=='mouse'&&!far(e)&&e.target.closest&&e.target.closest('#mlt'))e.stopPropagation()},true)
+/* カードの説明は、マウスを自分で動かして乗せたときだけ開く。押したら閉じる。
+   still＝押した場所か、止まっているマウスの下に新しいカードが出た場所。ここから6pxより動くまで開かない（指で押したあとは、本物のマウスが動くまで） */
+let still=null,last=[-1,-1];const inM=e=>e.target.closest&&e.target.closest('#mlt'),far=e=>!still||!still[2]&&Math.hypot(e.clientX-still[0],e.clientY-still[1])>6
+addEventListener('pointerdown',e=>{still=[e.clientX,e.clientY,e.pointerType!='mouse'];if(!still[2]&&inM(e)&&e.target.closest('.mcards'))hideCP()},true)
+addEventListener('pointermove',e=>{if(e.pointerType!='mouse')return;last=[e.clientX,e.clientY];if(!still||!still[2]&&!far(e))return;still=null
+ if(inM(e)&&!window.CPSRC)e.target.dispatchEvent(new PointerEvent('pointerover',{bubbles:true,pointerType:'mouse',clientX:e.clientX,clientY:e.clientY,detail:1}))},true)
+addEventListener('pointerover',e=>{if(e.pointerType!='mouse'||!e.isTrusted||!inM(e))return;if(!still&&e.clientX==last[0]&&e.clientY==last[1])still=[...last,false];if(!far(e))e.stopPropagation()},true)
 addEventListener('pagehide',()=>{if(!S)return;if(host)bus.send({k:'end',code:S.code});else bus.send({k:'leave',id:ME.id,code:S.code})})
 })()

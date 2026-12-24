@@ -647,6 +647,8 @@ HPが満タンの状態から、敵のクリティカル1発で倒れる|Fall to
 ローグアセント|Rogue Ascent|Rogue Ascent|로그 어센트
 30分以内に踏破する|Clear within 30 minutes|30分钟内通关|30분 이내에 클리어
 45分以内に踏破する|Clear within 45 minutes|45分钟内通关|45분 이내에 클리어
+55分以内に踏破する|Clear within 55 minutes|55分钟内通关|55분 이내에 클리어
+1時間5分以内に踏破する|Clear within 1 hour 5 minutes|1小时5分钟内通关|1시간 5분 이내에 클리어
 50分以内に踏破する|Clear within 50 minutes|50分钟内通关|50분 이내에 클리어
 100階を100回踏破する|Clear floor 100 a hundred times|通关100层100次|100층을 100회 클리어
 100階を1回踏破する|Clear floor 100 once|通关100层1次|100층을 1회 클리어
