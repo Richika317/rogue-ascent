@@ -3,7 +3,7 @@ const b=await chromium.launch({args:['--no-proxy-server','--host-resolver-rules=
 const U='http://127.0.0.1:8078/?lite&nointro&dev=1',mkp=async()=>{const p=await c.newPage();p.on('pageerror',e=>console.log('ERR',e.message));await p.goto(U);await p.waitForTimeout(2500);await p.evaluate(()=>document.getElementById('nmd')?.remove());return p};
 const D=OUT+'mu_',sh=(p,n)=>p.screenshot({path:D+n+'.jpg',type:'jpeg'});
 const h=await mkp(),g=await mkp();await g.setViewportSize({width:720,height:1280});
-await h.evaluate(()=>dbg('mu'));await h.waitForTimeout(500);await sh(h,'dbg');await h.click('text=マルチダンジョンを開く');await g.evaluate(()=>MULTI.open());
+await h.evaluate(()=>{MULTI.BAL.pre=0;dbg('mu')});await h.waitForTimeout(500);await sh(h,'dbg');await h.click('text=マルチダンジョンを開く');await g.evaluate(()=>MULTI.open());
 await h.fill('#mltN','ホスト');await h.click('.mcolr .go');await g.waitForTimeout(1500);await g.click('.mch >> nth=1');await g.fill('#mltN','ゲスト');await sh(g,'top');await g.click('.mroom');await g.waitForTimeout(500);
 await h.click('button:has-text("練習用の仲間")');await h.waitForTimeout(400);await sh(h,'lobby');await sh(g,'lobbyg');console.log('go visible before ready',await h.locator('text=出発する').count());await g.click('button.sbtn.go');await h.waitForTimeout(500);await h.click('button:has-text("出発する")');
 const pl=async(p,ms)=>{const e=Date.now()+ms;while(Date.now()<e){const q=await p.$('.mc:not(.off) .card2');if(q)await q.click({timeout:500}).catch(()=>{});await p.waitForTimeout(150)}};

@@ -2,7 +2,7 @@
 const pw=await import(process.env.PW||'playwright').then(m=>m.default||m);const OUT=process.env.OUT||'/tmp/mf-qa/';(await import('node:fs')).mkdirSync(OUT,{recursive:true});
 const b=await pw.chromium.launch({args:['--no-proxy-server','--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1']});
 for(const [w,h] of [[1280,720],[667,375],[1024,768],[375,667],[360,800]]){const c=await b.newContext({viewport:{width:w,height:h},deviceScaleFactor:w<700?2:1,serviceWorkers:'block',locale:'ja'});await c.route('**/*',r=>r.request().url().startsWith('http://127.0.0.1')?r.continue():r.abort());const p=await c.newPage();p.on('pageerror',e=>console.log('ERR',e.message));await p.goto('http://127.0.0.1:8078/?lite&nointro&dev=1');await p.waitForTimeout(2500);
- await p.evaluate(()=>{document.getElementById('nmd')?.remove();MULTI.open();MULTI.make();MULTI.bot();MULTI.bot();MULTI.bot();MULTI.from(9);MULTI.go()});await p.waitForTimeout(5200);
+ await p.evaluate(()=>{document.getElementById('nmd')?.remove();MULTI.BAL.pre=0;MULTI.open();MULTI.make();MULTI.bot();MULTI.bot();MULTI.bot();MULTI.from(9);MULTI.go()});await p.waitForTimeout(5200);
  const o=[];
  // 状態異常：4人とも別の状態。敵の行動は止めておく
  await p.evaluate(()=>{const s=MULTI._t.S;s.e.ed=1e9;s.ps.forEach((q,i)=>{q.hp=q.mx;q.bot=false;q.b=0;q.st=[{frz:{t:2.4}},{par:{t:2.4}},{slp:{t:2.4}},{psn:{t:9,n:9,v:1,by:''},up:{n:3},def:{t:9,v:2}}][i]});s.e.st={par:{t:2.4}}});await p.waitForTimeout(400);await p.screenshot({path:`${OUT}ms_${w}_a.jpg`,type:'jpeg'});

@@ -2,7 +2,7 @@
 const pw=await import(process.env.PW||'playwright').then(m=>m.default||m);const {chromium}=pw;
 const b=await chromium.launch({args:['--no-proxy-server','--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1']});let ng=0;
 for(const [w,h] of [[1280,720],[720,1280]]){const c=await b.newContext({viewport:{width:w,height:h},serviceWorkers:'block',locale:'ja'});await c.route('**/*',r=>r.request().url().startsWith('http://127.0.0.1')?r.continue():r.abort());
-const p=await c.newPage();p.on('pageerror',e=>{ng++;console.log('ERR',e.message)});await p.goto('http://127.0.0.1:8078/?lite&nointro&dev=1');await p.waitForTimeout(2500);await p.evaluate(()=>{document.getElementById('nmd')?.remove();MULTI.open()});
+const p=await c.newPage();p.on('pageerror',e=>{ng++;console.log('ERR',e.message)});await p.goto('http://127.0.0.1:8078/?lite&nointro&dev=1');await p.waitForTimeout(2500);await p.evaluate(()=>{document.getElementById('nmd')?.remove();MULTI.BAL.pre=0;MULTI.open()});
 await p.click('.mcolr .go');await p.click('button:has-text("出発する")');await p.waitForSelector('.mc .card2',{timeout:20000});await p.waitForTimeout(4500);await p.evaluate(()=>{const S=MULTI._t.S;S.e.deck.forEach(c=>c.loss=0);S.e.q.forEach(x=>x.c.loss=0);S.ps.forEach(p=>p.loss=0)});
 const full=()=>p.evaluate(()=>{const S=MULTI._t.S;S.ps.forEach(p=>{p.hp=p.mx;p.mp=p.mm;p.loss=0;for(const k of ['frz','par','slp'])delete p.st[k]});S.e.hp=S.e.mx});
 const ready=async()=>{await full();await p.waitForSelector('.mhand.rdy .mc:not(.off) .card2',{timeout:20000});await p.waitForTimeout(500)};
