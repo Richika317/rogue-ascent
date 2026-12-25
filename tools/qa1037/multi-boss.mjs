@@ -1,0 +1,31 @@
+// マルチ：グラビティ・形態変化・ボスの特性・クリティカルの数字と画面、報酬がその人の開放状況・オンオフどおりか
+const pw=await import(process.env.PW||'playwright').then(m=>m.default||m);const OUT=process.env.OUT||'/tmp/mf-qa/';(await import('node:fs')).mkdirSync(OUT,{recursive:true});
+const b=await pw.chromium.launch({args:['--no-proxy-server','--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1']});
+const open=async(w,h,save)=>{const c=await b.newContext({viewport:{width:w,height:h},deviceScaleFactor:w<700?2:1,serviceWorkers:'block',locale:'ja'});await c.route('**/*',r=>r.request().url().startsWith('http://127.0.0.1')?r.continue():r.abort());if(save)await c.addInitScript(s=>{localStorage.setItem('hyakusou',s)},JSON.stringify(save));const p=await c.newPage();p.on('pageerror',e=>console.log('ERR',e.message));p.on('response',r=>r.status()==404&&console.log('404',r.url()));await p.goto('http://127.0.0.1:8078/?lite&nointro&dev=1');await p.waitForTimeout(2500);await p.evaluate(()=>{document.getElementById('nmd')?.remove();MULTI.open()});return p};
+const p=await open(1280,720);
+console.log(await p.evaluate(()=>{const T=MULTI._t,out=[],mk1=(f,n=1)=>{const s=T.newRoom();for(let i=0;i<n;i++)s.ps.push(T.mkP({id:'p'+i,n:'p'+i,ch:'mage'},!i));T.floorS(s,f);s.e.w=0;s.ps.forEach(q=>q.hp=q.mx=1e6);return s},
+ A=c=>({id:'a10',n:'x',t:'atk',v:100,ct:1,mp:0,hits:1,...c}),act=(s,c)=>{const e=s.e;e.st.frz=e.st.par=e.st.slp=null;e.q[0]={k:1,c,all:1};e.et=e.ed;T.step(s,.0001)},N=6000;
+ // グラビティ
+ {const s=mk1(5),q=s.ps[0];q.mx=q.hp=1001;q.b=100;q.st.def={n:3,v:500};const c=s.e.deck.find(c=>c.t=='grv');act(s,c);out.push(`グラビティ${c.v}% 最大HP1001 盾100 → HP-${1001-q.hp}（${Math.ceil(1001*c.v/100)}）盾${q.b}（${Math.floor(100*(1-c.v/100))}）次の待ち${s.e.ed.toFixed(2)}＝(${s.e.q[0].c.ct}+${c.pct})×1.5`)}
+ {const g=[];for(let f=0;f<10;f++)g.push(mk1(f).e.deck.filter(c=>c.t=='grv').map(c=>c.v).join('/'));out.push('2枚の割合 '+g.join(' '))}
+ {const s=mk1(9),at=[];let n=0;for(let i=0;i<3000;i++){n++;const c=T.pickE(s);if(c.we){at.push(n);n=0}}out.push(`ワールドエンドの間隔 ${Math.min(...at)}〜${Math.max(...at)}枚（20〜25）`)}
+ // 形態変化
+ for(let f=0;f<10;f++){const s=mk1(f,2),e=s.e,L=[e.mx];let g=0;while(s.phase=='battle'&&g++<9999){if(!(e.w>0)){e.st.psn={t:9,n:9,v:9,by:''};e.st.up={n:2,m:1.5};e.b=7;e.hp=0;T.step(s,.05);if(s.phase!='battle')break;let t=0;while(e.w>0){T.step(s,.05);t+=.05}L.push(e.mx+(e.st.up?' バフが残った':'')+' 毒'+(e.st.psn?.v||0)+' 盾'+e.b+' '+t.toFixed(1)+'秒')}}out.push(`${e.n} 2人 ${L.join(' → ')} ${s.phase}`)}
+ // クリティカルと特性
+ const rate=(f,c,fn,pre)=>{const s=mk1(f);let k=0;for(let i=0;i<N;i++){s.ps[0].hp=1e6;s.ps[0].st={};s.ps[0].b=0;s.e.hp=s.e.mx;pre&&pre(s);const v=s.evn;act(s,A(c));if(fn(s,v))k++;s.ps[0].dead=false}return(k/N*100).toFixed(1)+'%'},cr=(s,v)=>s.ev.some(x=>x.i>v&&x.t=='CRITICAL!');
+ out.push('クリティカル 炎竜'+rate(2,{},cr)+'（10） オーク激昂'+rate(1,{},cr,s=>{s.e.enr=1})+'（20） 大地崩壊'+rate(9,{n:'大地崩壊',bsp:true},cr)+'（0）');
+ out.push('氷の女王 氷結'+rate(5,{},s=>s.ps[0].st.frz)+'（5） 雷獣 麻痺'+rate(6,{},s=>s.ps[0].st.par)+'（2） 堕天使長 睡眠'+rate(7,{},s=>s.ps[0].st.slp)+'（2） 雷獣CT0 '+rate(6,{},s=>s.e.ed==0)+'（5弱）');
+ const avg=(f,c,pre,get)=>{const s=mk1(f);let k=0,n=0;for(let i=0;i<N;i++){s.ps[0].hp=1e6;s.ps[0].st={};s.ps[0].b=0;s.e.b=0;pre&&pre(s);const v=s.evn;act(s,A(c));if(cr(s,v))continue;n++;k+=get(s)}return(k/n).toFixed(1)},hp=s=>1e6-s.ps[0].hp;
+ out.push('闇の騎士 物理100を盾1000で '+avg(4,{},s=>s.ps[0].b=1000,hp)+'（25） 炎竜 物理'+avg(2,{},s=>s.ps[0].b=1000,hp)+'（0） 魔法'+avg(2,{mg:true},s=>s.ps[0].b=1000,hp)+'（50） 眠り'+avg(2,{},s=>s.ps[0].st.slp={t:4},hp)+'（200） 魔王の影の魔法'+avg(8,{mg:true},0,hp)+'（150）');
+ out.push('迷宮の主 100与えて盾'+avg(9,{},0,s=>s.e.b)+'（20） 盾10のカード'+avg(9,{t:'def',v:10},0,s=>s.e.b)+'（30） ゴーレム 1回で盾'+avg(0,{},0,s=>s.e.b)+'（1）');
+ {const s=mk1(3),e=s.e;e.hp=Math.ceil(e.mx/2);const q=s.ps[0];q.hand=['a1'];q.cd=0;q.hs=5;const h0=e.hp;T.useCard(s,q,[e],A({v:3}),1,false);const h1=e.hp;e.hp=Math.floor(e.mx*.3);T.useCard(s,q,[e],A({v:3}),1,false);out.push(`骸骨王 最大${e.mx}：${h0}→${h1}（+25%）もう一度は ${Math.floor(e.mx*.3)}→${e.hp}（回復なし）`)}
+ {const s=mk1(2),e=s.e,L=[];e.hp=Math.floor(e.mx*.2);for(let i=0;i<7;i++){const a=e.hp;act(s,A());L.push(e.hp-a)}out.push(`炎竜 最大${e.mx} HP2割から7回 ${L.join(' ')}（5回だけ${Math.round(e.mx*.05)}）`)}
+ return out.join('\n')}));
+// 報酬：その人の開放状況とオン・オフ
+{const base={cd:['a9','a24'],off:['cd:a24','cd:a9'],offu:{mage:1},offc:{mage:['cd:a24']}};const q=await open(1280,720,base);console.log(await q.evaluate(()=>{const T=MULTI._t,w=T.myPool('war'),m=T.myPool('mage'),g=T.myPool('gori');const s=T.newRoom();s.ps=[T.mkP({id:'a',n:'a',ch:'mage',pl:m},true),T.mkP({id:'b',n:'b',ch:'war',pl:['a1','a2','a3']})];let bad=0,n={};for(let i=0;i<500;i++){T.giveRw(s);s.ps.forEach(p=>{if(p.rw.length!=10)bad++;p.rw.forEach(k=>{if(!p.pl.includes(k))bad++;if(p.id=='a')n[k]=1})})}
+ return `全員の設定(剣士) 竜巻${w.includes('a9')} 轟断${w.includes('a24')}（false false）／魔法使いの設定 竜巻${m.includes('a9')} 轟断${m.includes('a24')}（true false）／天地両断は未開放${m.includes('a25')}（false）／${w.length}種・ゴライナウォ ${g.join()}／500回の報酬 自分の一覧にないカード${bad} 出た種類${Object.keys(n).length}/${m.length}`}))}
+// 画面：重力・形態変化
+for(const [w,h] of [[1280,720],[375,667]]){const q=await open(w,h);await q.evaluate(()=>{MULTI.make();MULTI.bot();MULTI.bot();MULTI.bot();MULTI.from(9);MULTI.go()});await q.waitForTimeout(5000);const S=n=>q.screenshot({path:`${OUT}bs_${w}_${n}.jpg`,type:'jpeg'});
+ await q.evaluate(()=>{const s=MULTI._t.S,e=s.e;s.ps.forEach(p=>{p.bot=false;p.mx=p.hp=500});const g=e.deck.find(c=>c.t=='grv');e.q=[{k:901,c:g,all:true},{k:902,c:{...g,id:'wend',n:'ワールドエンド',v:99,we:1,r:WEND()},all:true}];e.et=0;e.ed=1.2});await q.waitForTimeout(500);await S('g0');await q.waitForTimeout(1100);await S('g1');
+ await q.evaluate(()=>{const e=MULTI._t.S.e;e.ed=1e9;e.hp=0});await q.waitForTimeout(900);await S('f0');await q.waitForTimeout(700);await S('f1');await q.waitForTimeout(1500);await S('f2');await q.evaluate(()=>{MULTI._t.S.e.hp=0;MULTI._t.S.e.ed=1e9});await q.waitForTimeout(3200);await S('f3');console.log(w+'x'+h,await q.evaluate(()=>[document.querySelector('.mbn b').innerText.replace(/\s+/g,' '),document.querySelector('.mboss>img').getAttribute('src'),document.querySelector('.mte img').getAttribute('src'),(()=>{const r=document.querySelector('.mbn').getBoundingClientRect();return r.left<0||r.right>innerWidth?'はみ出し':'ok'})()].join(' ')))}
+await b.close()

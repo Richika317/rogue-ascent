@@ -27,6 +27,7 @@
   window.MF_EXT=window.EXT_URL   // マルチの部屋さがしだけが使う（セーブや履歴は送らない）
   window.EXT_URL=''
   window.MF_DEV=true
+  window.MFMainSave=()=>real.getItem('hyakusou')   // マルチの報酬：いつものセーブの開放状況とオン・オフを読むだけ（書かない）
   window.MFExitDev=()=>{const u=new URL(location.href);u.searchParams.delete('dev');location.assign(u.href)}
  }catch(e){
   // No debug actions are offered when isolated storage cannot be installed.

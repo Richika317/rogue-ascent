@@ -3,8 +3,8 @@ const pw=await import(process.env.PW||'playwright').then(m=>m.default||m),N=+pro
 const b=await pw.chromium.launch({args:['--no-proxy-server','--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1']});const c=await b.newContext({serviceWorkers:'block',locale:'ja'});await c.route('**/*',r=>r.request().url().startsWith('http://127.0.0.1')?r.continue():r.abort());const p=await c.newPage();p.on('pageerror',e=>console.log('ERR',e.message));await p.goto('http://127.0.0.1:8078/?lite&nointro&dev=1');await p.waitForTimeout(2500);
 console.log(await p.evaluate(N=>{const T=MULTI._t,out=[],mk1=f=>{const s=T.newRoom();for(let i=0;i<2;i++)s.ps.push(T.mkP({id:'p'+i,n:'p'+i,ch:'war'},!i));T.floorS(s,f);s.e.w=0;s.ps.forEach(q=>{q.hp=q.mx=1e7});return s};
  for(let f=0;f<10;f++){const s=mk1(f),e=s.e;
-  // 本編の抽選に、同じデッキを渡す（グラビティとワールドエンドはマルチにないので、名前から外して止める）
-  const E={deck:e.deck.map(c=>({...c})),boss:1,n:'x',bn:'x',mp:1e9,hp:1,max:1,spn:0},M={},A={};B=null;for(let i=0;i<N;i++){const q=enemyDraw(E);M[q.id]=(M[q.id]||0)+1}
+  // 本編の抽選に、同じデッキ・同じ名前・同じ形態を渡す
+  const F=(BF[e.n]||[]).length>1?BF[e.n]:null,E={deck:e.deck.map(c=>({...c})),boss:1,n:e.n,bn:e.n,forms:F,fi:0,mp:1e9,hp:1,max:1,spn:0},M={},A={};B=null;for(let i=0;i<N;i++){const q=enemyDraw(E);M[q.id]=(M[q.id]||0)+1}
   e.mp=1e9;let pv={},rep=0,run=0;for(let i=0;i<N;i++){const q=T.pickE(s);A[q.id]=(A[q.id]||0)+1;const k={wall:'defup'}[q.t]||q.t;if(['atkup','mgup','defup','ctr'].includes(k)){if(pv[k]!=null&&i-pv[k]<=4)rep++;pv[k]=i}}
   let mx=0;for(const k of new Set([...Object.keys(M),...Object.keys(A)]))mx=Math.max(mx,Math.abs((M[k]||0)-(A[k]||0))/N);out.push(`${e.n} ${e.deck.length}枚 本編との出方の差 最大${(mx*100).toFixed(2)}% 4回以内に同じバフ${rep}`)}
  // 実際の戦闘の流れ：バフが効いているあいだに同じバフを使った回数、続けて使った回数
