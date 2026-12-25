@@ -10,7 +10,7 @@ const pl=async(p,ms)=>{const e=Date.now()+ms;while(Date.now()<e){const q=await p
 await Promise.all([pl(h,6000),pl(g,6000)]);await sh(h,'bat');await sh(g,'batg');
 console.log(await h.evaluate(()=>JSON.stringify(MULTI._t.S.ps.map(p=>[p.n,p.hp,p.mx,p.dmg]))),'e',await h.evaluate(()=>MULTI._t.S.e.hp),await g.evaluate(()=>MULTI._t.S.e.hp));
 await h.evaluate(()=>{MULTI._t.S.ps[1].hp=1;MULTI._t.S.ps[1].st.psn={t:9,n:.1,v:5}});await h.waitForTimeout(700);await sh(h,'ko');await sh(g,'kog');
-await h.evaluate(()=>{MULTI._t.S.e.hp=0});await h.waitForTimeout(500);await sh(g,'clearg');await g.click('button.sbtn.go');await h.waitForTimeout(400);await sh(h,'clear');await h.click('button:has-text("次の階へ")');await h.waitForTimeout(2500);console.log('floor',await g.evaluate(()=>MULTI._t.S.floor+' '+MULTI._t.S.ps[1].dead+' '+MULTI._t.S.ps[1].hp+'/'+MULTI._t.S.ps[1].mx));
+await h.evaluate(()=>{MULTI._t.S.e.hp=0});await h.waitForTimeout(500);await sh(g,'clearg');for(const p of [h,g]){await p.click('button:has-text("強化へ進む")');for(let i=0;i<10;i++){await p.locator('.mrg .card2').nth(i).click();await p.waitForTimeout(60)}await sh(p,p==h?'clear':'clearg2');await p.click('.mrw button:has-text("準備完了")')}await h.waitForTimeout(8000);console.log('floor',await g.evaluate(()=>MULTI._t.S.floor+' '+MULTI._t.S.ps[1].dead+' '+MULTI._t.S.ps[1].hp+'/'+MULTI._t.S.ps[1].mx));
 await h.evaluate(()=>{MULTI._t.S.ps.forEach(p=>{p.hp=1;p.st.psn={t:9,n:.1,v:5}})});await h.waitForTimeout(700);await sh(h,'over');await h.click('button:has-text("部屋に戻る")');await g.waitForTimeout(500);console.log('back',await g.evaluate(()=>MULTI._t.S.phase));
 await h.click('button:has-text("部屋を出る")');await g.waitForTimeout(500);console.log('guest:',await g.locator('.merr').innerText());
 // 自動の仲間だけで各階
