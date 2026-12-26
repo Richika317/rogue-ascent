@@ -9,7 +9,11 @@ if(!window.MF_DEV)return
 const BAL={
  max:4,            // 部屋の人数
  bossCT:1.5,       // 敵のCTの倍率（いつもの1.5倍遅い）
- bossHP:n=>n,      // 敵のHPの倍率（n＝人数）
+ // 階ごとの敵のHPと攻撃の威力の倍率。1階から順に [1人,2人,3人,4人]。tools/qa1037/multi-tune.mjs で、自動の仲間の勝率80→30%・勝つまで60→180秒に合わせた
+ hpk:[[1.81,1.78,1.67,1.67],[2.89,2.38,2.25,2.13],[1.46,1.09,0.987,0.926],[0.976,0.797,0.715,0.663],[0.864,0.644,0.548,0.512],[0.621,0.511,0.464,0.435],[0.547,0.418,0.351,0.332],[0.527,0.327,0.239,0.208],[0.382,0.233,0.168,0.156],[0.202,0.149,0.105,0.11]],
+ atk:[[2.65,3.23,3.63,3.85],[1.96,2.18,2.29,2.39],[2.04,2.52,2.73,2.84],[3.57,4.05,4.29,4.54],[2.74,3.35,3.69,3.86],[5.14,6.02,6.13,6.33],[4.27,5.2,5.65,5.63],[4.73,6.76,6.57,7.23],[6.38,6.96,6.59,6.73],[10.55,9.77,9.25,9.03]],
+ bossHP(n,i){return n*this.hpk[i][cl(n,1,4)-1]},   // 敵のHPの倍率（n＝人数、i＝階の番号）
+ bossAT(n,i,c){return this.bossATK*(isAtk(c)?this.atk[i][cl(n,1,4)-1]:1)},   // 敵のカードの威力の倍率（階ごとの倍率は攻撃だけ。盾・回復は bossATK のまま）
  bossATK:.5,       // 敵の威力の倍率（攻撃・盾・回復のカードの数字。割合のグラビティは変わらない）
  enrAt:120,        // この秒数たたかうと激昂（本編は60秒）
  enrUp:500,        // 激昂してからの秒数÷これ だけ攻撃力が上がる（本編と同じ、10秒で2%）
@@ -223,8 +227,8 @@ function deckE(i,x){const n=BOSS[i][0],L=firstBossDecks[n].split(' '),U=[...new 
 /* ボスは必ずグラビティを2枚持つ（迷宮の主は1枚がⅤ） */
 function grv2(i){const el=[8,25,45,65,85].map((x,k)=>FL[i]>=x?k+1:0).filter(Boolean),L=el.length?el:[1],g=[0,1].map(()=>gcard(Math.random()<.5?L[L.length-1]:pickR(L)));if(i==9)g[0]=gcard(5);return g.map(grvE)}
 function floorS(s,i){s.floor=i;s.phase='battle';s.pre=0;const F=FL[i],b=BOSS[i],n=s.ps.filter(p=>!p.off).length,x=eSt(0,F,0,true,b[0])
- const k=x.cards.find(c=>c.fm>0)?.fm||1,deck=[...deckE(i,x),...[i,...(royalIDs[b[0]]||[])].map(q=>bspCard(q,k))].map(c=>({id:c.id,n:c.n,t:c.t,v:Math.round((c.v||0)*BAL.bossATK),ct:c.ct,mp:c.mp||0,mg:!!c.mg,p:c.p||0,pw:c.pw||0,st:c.st||'',hits:c.hits||(c.t=='multi'?mhN(c):1),pierce:!!c.pierce||c.t=='pierce',drain:!!c.drain||c.t=='drain',acc:c.acc||0,bsp:!!c.bsp,m:c.m||0,loss:c.handLoss||0,blk:c.blk||0,r:c})).concat(grv2(i))
- const hp=Math.max(1,Math.round(x.hp*BAL.bossHP(n)));s.e={i,n:b[0],hp,mx:hp,mp:x.mp,mm:x.mp,b:0,st:{},deck,q:[],qn:0,et:0,ed:1,bt:0,enr:0,lock:{},spn:0,ds:0,ld:0,sl:0,gcd:0,pct:0,fi:0,hp0:hp,mp0:x.mp,k:0,dl:0}
+ const k=x.cards.find(c=>c.fm>0)?.fm||1,deck=[...deckE(i,x),...[i,...(royalIDs[b[0]]||[])].map(q=>bspCard(q,k))].map(c=>({id:c.id,n:c.n,t:c.t,v:Math.round((c.v||0)*BAL.bossAT(n,i,c)),ct:c.ct,mp:c.mp||0,mg:!!c.mg,p:c.p||0,pw:c.pw||0,st:c.st||'',hits:c.hits||(c.t=='multi'?mhN(c):1),pierce:!!c.pierce||c.t=='pierce',drain:!!c.drain||c.t=='drain',acc:c.acc||0,bsp:!!c.bsp,m:c.m||0,loss:c.handLoss||0,blk:c.blk||0,r:c})).concat(grv2(i))
+ const hp=Math.max(1,Math.round(x.hp*BAL.bossHP(n,i)));s.e={i,n:b[0],hp,mx:hp,mp:x.mp,mm:x.mp,b:0,st:{},deck,q:[],qn:0,et:0,ed:1,bt:0,enr:0,lock:{},spn:0,ds:0,ld:0,sl:0,gcd:0,pct:0,fi:0,hp0:hp,mp0:x.mp,k:0,dl:0}
  s.ps.forEach(p=>{const r=p.mx>1&&i?p.hp/p.mx:1,was=p.dead;statP(p,F);p.hp=i==0||r==null?p.mx:was?Math.max(1,Math.round(p.mx*BAL.revive)):Math.min(p.mx,Math.round(p.mx*(r+BAL.heal)));p.mp=p.mm;p.b=(has(p,'guard')?8:0)+(p.ch=='gra'?Math.floor(p.hp*GRA_OPEN):0);p.st={};Object.assign(p,{fa:0,ns:0,mq:0,ovq:0,ova:0,dgq:0,gtn:0,vsv:0,grg:0,wf:0,wc:0,fen:0,tf:0,tfl:0,sf1:0});p.loss=0;p.dead=!!p.gone;p.cd=1;p.cdm=1;p.hand=[]})
  next(s);s.e.ed+=1.5;s.e.w=BAL.intro;logS(s,`${i+1}階　${b[0]}が現れた！`)}
 /* o＝受ける側、by＝攻撃した側。盾→HPの順に減らす */
@@ -323,7 +327,7 @@ function bot(s,p,dt){if(p.cd>0||p.dead||!p.hand.length||held(p))return;p.th=(p.t
  const Q=s.e.q[0].c,sc=c=>c.t=='sptf'?999:c.id=='a17'&&p.ch=='ast'?(acV(p,c,1)>=s.e.hp?99:-2):c.t=='heal'?(p.ch=='ast'?-1:p.hp<p.mx*(Q.t=='grv'?Math.min(1,Q.v/100+.2):.5)?99:-1):c.t=='def'||c.t=='wall'?(Q.t!='grv'&&s.e.q[0].all&&p.b<10?50:1):CCK[c.t]?(held(s.e)?0:8):c.v*c.hits/c.ct;L.sort((a,b)=>sc(b[0])-sc(a[0]));act(s,p,L[0][1],p.hs)}
 function decay(s,o,dt,isE){for(const k in o.st){const x=o.st[k];if(!x)continue;if(k=='psn'){x.n-=dt;if(x.n<=0){x.n+=3;const w=isE&&s.ps.find(p=>p.id==x.by),v=isE?x.v*(w&&w.ch=='rogue'&&held(o)?2:1):mpTake(s,o,x.v);if(w)w.dmg+=Math.min(o.hp,v);if(v>0)dmgRaw(s,o,v,isE,x.by,'毒 ');if(!o.st.psn)continue}}if(x.t!=null&&(x.t-=dt)<=0)o.st[k]=null}}
 /* 形態変化：HPは本編のその形態の分×人数。状態・バフは消え、毒は半分だけ残る。盾は残る */
-function formE(s){const e=s.e,F=FR(e.n),p=e.st.psn;e.chg=0;e.fi++;e.mx=Math.max(1,Math.round((BFX[e.n]?BFX[e.n][e.fi]:Math.round(bossTotHP(FL[e.i],0,1)*FHM(e.n,e.fi,F.length)))*BAL.bossHP(s.ps.filter(p=>!p.off).length)));e.hp=e.mx;e.mm=e.mp=Math.round(e.mp0*(1+.3*e.fi));e.st={};if(p&&Math.floor(p.v/2)>0)e.st.psn={...p,v:Math.floor(p.v/2)}
+function formE(s){const e=s.e,F=FR(e.n),p=e.st.psn;e.chg=0;e.fi++;e.mx=Math.max(1,Math.round((BFX[e.n]?BFX[e.n][e.fi]:Math.round(bossTotHP(FL[e.i],0,1)*FHM(e.n,e.fi,F.length)))*BAL.bossHP(s.ps.filter(p=>!p.off).length,e.i)));e.hp=e.mx;e.mm=e.mp=Math.round(e.mp0*(1+.3*e.fi));e.st={};if(p&&Math.floor(p.v/2)>0)e.st.psn={...p,v:Math.floor(p.v/2)}
  e.sl=e.ls||0;e.pct=0;e.q=[];next(s);e.ed+=1.5;logS(s,`${e.n}は${FN[e.fi]}へ変貌した！`)}
 /* 敵の番のはじめ：ゴーレムは盾+1、炎竜はHP半分未満で一度だけ5回、最大HPの5%を回復 */
 function turnE(s){const e=s.e;e.k++;if(e.n=='ゴーレム')e.b++;if(e.n=='炎竜'){if(!e.rg&&e.hp<e.mx/2){e.rg=1;e.rgn=5}if(e.rgn>0){e.rgn--;healE(s,e.mx*.05,'再生 ')}}}
