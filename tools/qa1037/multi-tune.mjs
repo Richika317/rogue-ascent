@@ -2,6 +2,7 @@
 // 引数＝人数、M=組の数、TUNE=1 で目標（TW 勝率・TT 秒）に合う HP と威力の倍率を階ごとに探す
 const pw=await import(process.env.PW).then(m=>m.default||m);const n=+process.argv[2],M=+process.env.M||100;const b=await pw.chromium.launch({args:['--no-proxy-server','--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1']}),c=await b.newContext({serviceWorkers:'block'});await c.route('**/*',r=>r.request().url().startsWith('http://127.0.0.1')?r.continue():r.abort());
 const p=await c.newPage();p.on('pageerror',e=>console.log('ERR',e.message));await p.goto('http://127.0.0.1:8078/?lite&nointro&dev=1');await p.waitForTimeout(2500);
+if(process.env.AI0)await p.evaluate(()=>{MULTI.BAL.ai=0});if(process.env.SET)await p.evaluate(x=>eval(x),process.env.SET);
 await p.evaluate(([n,M])=>{const T=MULTI._t,B=MULTI.BAL,K=Object.keys(CH).filter(k=>CH[k].fc);window.P=[];const N1=n-1;
  for(let g=0;g<M;g++){const s=T.newRoom();for(let i=0;i<n;i++){const L=K.filter(k=>!s.ps.some(q=>q.ch==k)),q=T.mkP({id:'b'+i,n:'b'+i,ch:L[Math.floor(Math.random()*L.length)],bot:1,al:T.myAcc('gra')},i==0);q.bot=true;s.ps.push(q)}T.preS(s,0);s.ps.forEach(q=>q.hp=q.mx);s.ps.forEach(q=>T.botRw(s,q));P.push(JSON.stringify(s))}
  window.fight=(i,h,a,from,to,keep)=>{if(h)B.hpk[i][N1]=h;if(a)B.atk[i][N1]=a;const o=[];for(let g=from;g<to;g++){const s=JSON.parse(P[g%P.length]);T.floorS(s,i);let m=0;while(m<2400&&s.phase=='battle'){T.step(s,.05);m+=.05}const w=s.phase=='clear'||s.phase=='win';o.push([w?1:0,s.e.bt]);if(w&&keep){if(s.phase=='clear')s.ps.forEach(q=>T.botRw(s,q));keep.push(JSON.stringify(s))}}return o};

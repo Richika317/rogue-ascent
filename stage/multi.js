@@ -14,6 +14,7 @@ const BAL={
  atk:[[2.65,3.23,3.63,3.85],[1.96,2.18,2.29,2.39],[2.04,2.52,2.73,2.84],[3.57,4.05,4.29,4.54],[2.74,3.35,3.69,3.86],[5.14,6.02,6.13,6.33],[4.27,5.2,5.65,5.63],[4.73,6.76,6.57,7.23],[6.38,6.96,6.59,6.73],[10.55,9.77,9.25,9.03]],
  bossHP(n,i){return n*this.hpk[i][cl(n,1,4)-1]},   // 敵のHPの倍率（n＝人数、i＝階の番号）
  bossAT(n,i,c){return this.bossATK*(isAtk(c)?this.atk[i][cl(n,1,4)-1]:1)},   // 敵のカードの威力の倍率（階ごとの倍率は攻撃だけ。盾・回復は bossATK のまま）
+ ai:1,             // 自動の仲間の戦い方（1＝本編の自動プレイが学んだもの、0＝前の簡単なもの。比べる検査用）
  bossATK:.5,       // 敵の威力の倍率（攻撃・盾・回復のカードの数字。割合のグラビティは変わらない）
  enrAt:120,        // この秒数たたかうと激昂（本編は60秒）
  enrUp:500,        // 激昂してからの秒数÷これ だけ攻撃力が上がる（本編と同じ、10秒で2%）
@@ -174,7 +175,7 @@ function mkDeck(p,take,drop,enh){const ok=(L,n)=>Array.isArray(L)&&new Set(L).si
  const D=D0.filter((_,i)=>!drop.includes(i)).concat(take.map(i=>p.rw[i]));for(const i of enh){if(!D[i]||!canE(D[i]))return null;D[i]=up1(D[i])}return D}
 function doneRw(s,p,m){if(s.phase!='clear'||p.ready||!p.rw||m.f!==s.floor)return;const D=mkDeck(p,m.take,m.drop,m.enh),A=mkAc(s,p,m.acc||[],m.at);if(!D||!A)return;p.deck=D;p.ac=A;p.ax=null;p.rw=null;p.ready=true;logS(s,`${p.n} 準備完了`)}
 /* 自動の仲間：同じ役割のもっと強いカードに替えて、攻撃2・防御1の割合で強化する */
-function botRw(s,p){const D=deckOf(p),g=id=>{const c=cardP(id);return SELF.includes(c.t)?c.t=='heal'?'h':c.t=='def'||c.t=='wall'?'d':'':CCK[c.t]||['poison','atkdown','sbk'].includes(c.t)?'':'a'},v=id=>{const c=cardP(id);return c.v*c.hits/c.ct},take=[],drop=[],enh=[]
+function botRw(s,p){if(BAL.ai&&window.AI&&AI.P)return botRwAI(s,p);const D=deckOf(p),g=id=>{const c=cardP(id);return SELF.includes(c.t)?c.t=='heal'?'h':c.t=='def'||c.t=='wall'?'d':'':CCK[c.t]||['poison','atkdown','sbk'].includes(c.t)?'':'a'},v=id=>{const c=cardP(id);return c.v*c.hits/c.ct},take=[],drop=[],enh=[]
  p.rw.map((id,i)=>[id,i]).filter(x=>g(x[0])).sort((a,b)=>v(b[0])-v(a[0])).forEach(([id,i])=>{const w=D.map((d,k)=>[d,k]).filter(([d,k])=>g(d)==g(id)&&!drop.includes(k)).sort((a,b)=>v(a[0])-v(b[0]))[0];if(w&&v(w[0])<v(id)){take.push(i);drop.push(w[1])}})
  for(let n=0;n<BAL.enh;n++){const N=mkDeck(p,take,drop,enh),pk=t=>N.map((d,k)=>[d,k]).filter(([d])=>canE(d)&&(!t||g(d)==t)).sort((a,b)=>v(b[0])-v(a[0]))[0],w=pk(n%3==2?'d':'a')||pk();if(!w)break;enh.push(w[1])}
  doneRw(s,p,{f:s.floor,take,drop,enh,...botA(s,p,D.map(g=>cardP(g)))})}
@@ -323,8 +324,96 @@ function act(s,p,i,hs){if(s.phase!='battle'||s.e.w>0||p.dead||p.cd>0||hs!==p.hs|
 /* アステラはMPの戻りが2倍（CT2秒以上の物理攻撃なら3倍） */
 function after(p,ct,c){const x=p.ch=='ast';p.mp=Math.min(p.mm,p.mp+Math.max(1,Math.round(p.mm*(BAL.mpBack*(x?2:1)+(has(p,'aster')?.05:0))*mpX(p)*(x&&c&&!c.mg&&isAtk(c)&&c.c0>=2?1.5:1))));p.hand=[];p.cd=p.cdm=Math.max(.3,ct)}
 function shuffle(s,p,hs){if(s.phase!='battle'||s.e.w>0||p.dead||p.cd>0||hs!==p.hs||held(p))return;after(p,1);p.ns=1}
-function bot(s,p,dt){if(p.cd>0||p.dead||!p.hand.length||held(p))return;p.th=(p.th==null?.5+Math.random():p.th)-dt;if(p.th>0)return;p.th=null;const L=p.hand.map((id,i)=>[cardP(id,p),i]).filter(([c])=>c.mp<=p.mp);if(!L.length)return shuffle(s,p,p.hs)
+function bot(s,p,dt){if(p.cd>0||p.dead||!p.hand.length||held(p))return;p.th=(p.th==null?.5+Math.random():p.th)-dt;if(p.th>0)return;p.th=null;if(BAL.ai&&window.AI&&AI.P)return botAI(s,p);const L=p.hand.map((id,i)=>[cardP(id,p),i]).filter(([c])=>c.mp<=p.mp);if(!L.length)return shuffle(s,p,p.hs)
  const Q=s.e.q[0].c,sc=c=>c.t=='sptf'?999:c.id=='a17'&&p.ch=='ast'?(acV(p,c,1)>=s.e.hp?99:-2):c.t=='heal'?(p.ch=='ast'?-1:p.hp<p.mx*(Q.t=='grv'?Math.min(1,Q.v/100+.2):.5)?99:-1):c.t=='def'||c.t=='wall'?(Q.t!='grv'&&s.e.q[0].all&&p.b<10?50:1):CCK[c.t]?(held(s.e)?0:8):c.v*c.hits/c.ct;L.sort((a,b)=>sc(b[0])-sc(a[0]));act(s,p,L[0][1],p.hs)}
+/* ---- 自動の仲間の戦い方 ---- 本編の自動プレイ（index.html の scoreCard・battleCtx・redrawScore・quota）が学んだ考え方を、マルチの計算（acV・atkV・dmgTo）で使う。
+   重みは本編と同じ AI.P と、41階からのキャラごとの AI.hero。本編とちがう所：敵のHPは全員で削る、足止め・攻撃ダウンは全員の得、カードを選ぶ時間（BTH）も時間に数える、スペシャルなし */
+const BTH=1
+const bP=(ch,f)=>({...AI.P,...(f>40&&AI.hero&&AI.hero[ch]||{})})
+const hitX=(p,c)=>{let n=0;if(c.t=='multi'){for(let i=0;i<(c.hits||1);i++)n+=p&&has(p,'valr')?1:MH[c.id]?.[i]??.8;return n}return(c.hits||1)*(c.acc||100)/100}
+const regB=p=>Math.max(1,p.mm*((BAL.mpBack*(p.ch=='ast'?2:1)+(has(p,'aster')?.05:0))+(has(p,'mr2')?.1:has(p,'mr1')?.05:0))*mpX(p))
+const absB=(p,c,d,eat)=>{const nc=p.ch=='noct',R=has(p,'nocr')?nc?3:2:1;if(c.drain)return nc?(d+eat)*R:d/4*R;return nc&&!c.mg?d/4*R:0}
+/* 敵のカード1枚で自分が受けるダメージの見積もり（full＝最悪の場合） */
+function foeB(s,p,c,full,dr){const e=s.e;if(c.t=='grv'){const M=p.ch=='ast'?p.mm:p.ch=='priest'?Math.max(p.mx,p.hp):p.mx;return M*c.v/100}
+ if(!isAtk(c))return 0;let v=(c.t=='sbk'?e.b:atkV(e,c,c.v||5))*enr(e),n=full?c.hits||1:hitX(null,c);if(p.ch=='val'&&c.mg)v*=.9;if(p.ch=='war'&&p.hp<=p.mx*.25)v*=.7;if(p.ch=='gori')v-=5;if(p.ch=='gra'&&c.pierce)v*=.7
+ v=Math.max(0,v*(full?1.1:1)-(dr&&p.st.def?p.st.def.v:0));return v*n*(p.st.slp?2:1)*(full?1:(p.ch=='rogue'?.7:p.ch=='far'?1:.95)*1.08)}
+/* デッキの強さ（1秒あたり）。cardRate と同じ見方で、CT に選ぶ時間を足す */
+function rateB(p,id,f,P){const c=cardP(id,p),pw=pwI(id,Math.round(f/10)-1),ct=Math.max(.6,c.ct)+BTH,ch=p.ch,t=c.t,k=String(id).split('+')[0],foe=8+.75*f;let v
+ if(isAtk(c)&&t!='sptf'){const st0=p.st;p.st={};const d=acV(p,t=='sbk'?{...c,sh:p.mx*.2}:c,pw)*hitX(p,c)*(ch=='val'&&!c.mg?1.33:1);p.st=st0;v=(d+absB(p,c,d,0)*P.heal+(ch=='war'&&!c.mg?d*.2:0))/ct;if(ch=='ast'&&!c.mg&&c.c0>=2)v+=1.5;if(t=='multi'&&c.ct>=5)v*=P.slow}
+ else if(t=='heal'){v=acV(p,c,pw)*P.heal/ct;if(ch=='gra')v*=.5;if(ch=='ast')v=.3;if(ch=='priest')v*=1.3}
+ else if(t=='def'||t=='wall'){v=(acV(p,c,pw)*P.def+(t=='wall'?c.v*pw*.4*3*.55:0))/ct;if(ch=='gra')v*=1.8;if(ch=='val')v*=.4}
+ else if(t=='defup')v=c.v*pw*3*.55/ct;else if(t=='ctr')v=3.2*(c.m||1);else if(t=='atkup'||t=='mgup')v=((c.m||1.5)-1)*2*topB(p,f,P)[t=='mgup'?'mg':'ph']*.75/ct
+ else if(t=='atkdown')v=(1-(c.m||.6))*2*foe*.56/ct;else if(t=='sleep')v=.5;else if(CCK[t])v=Math.min(1,pCC(c,t,1)*.7/100)*2*foe*.5/ct;else if(t=='poison')v=(c.pw||2)*pw*4*(ch=='rogue'?2:.6)/ct;else v=2.5
+ if(c.mp&&id!='a17'){const need=c.mp/regB(p);v*=ct/(ct+Math.max(0,need-1)*.5)}
+ if(P.tune&&(k=='h2'||k=='h3')&&!['mage','priest'].includes(ch))v*=.6;else if(P.tune&&!(ch=='gra'&&t=='def'))v*=AI.tune&&AI.tune[k]||1
+ return v}
+/* デッキの攻撃のうち、強いほう半分の1枚あたりのダメージ */
+let topM={k:''}
+function topB(p,f){const D=p.tf?p.tf.d:deckOf(p),k=p.ch+f+p.ac+D+(p.tf?1:0);if(topM.k===k)return topM;const L={mg:[],ph:[]},st0=p.st,b0=p.b;p.st={};p.b=0;for(const id of D){const c=cardP(id,p);if(isAtk(c)&&c.t!='sptf'&&c.t!='sbk')L[c.mg?'mg':'ph'].push(acV(p,c,pwI(id,Math.round(f/10)-1))*hitX(p,c))}p.st=st0;p.b=b0
+ const g=a=>{a.sort((x,y)=>y-x);const n=Math.ceil(a.length/2);return n?a.slice(0,n).reduce((x,y)=>x+y,0)/n*Math.min(1,a.length/4):0};return topM={k,mg:g(L.mg),ph:g(L.ph)}}
+let decM={k:''}
+function ctxB(s,p){const e=s.e,f=FL[s.floor],P=bP(p.ch,f),D=p.tf?p.tf.d:deckOf(p),k=p.ch+f+p.ac+D+p.mx,nL=Math.max(1,live(s).length)
+ if(decM.k!==k){const C=D.map(id=>cardP(id,p));decM={k,rate:D.reduce((a,id)=>a+rateB(p,id,f,P),0)/D.length,turn:C.reduce((a,c)=>a+Math.max(.3,c.ct)+BTH,0)/C.length,mp:C.reduce((a,c)=>a+c.mp,0)/C.length,per:(L=>L.length?L.reduce((a,x)=>a+x,0)/L.length:0)(D.map((id,i)=>C[i].mp>0&&isAtk(C[i])&&C[i].id!='a17'?acV(p,C[i],pwI(id,s.floor))*hitX(p,C[i])/C[i].mp:0).filter(x=>x>0))}}
+ let dm=0,ct=0,an=0,bl=0;for(const c of e.deck){const v=foeB(s,p,c);dm+=v;ct+=Math.max(.5,c.ct||1)*BAL.bossCT;if(isAtk(c)||c.t=='grv'){an++;bl+=c.pierce||c.t=='grv'?0:c.mg?.5:1}}
+ const n=e.deck.length,av={act:dm/n,dps:dm/ct,hit:dm/Math.max(1,an),ct:ct/n},my=Math.max(.5,decM.rate),left=e.hp+e.b,ttk=left/(my*nL),hr=p.ch=='ast'?(p.hp+p.mp)/(p.mx+p.mm):p.ch=='war'?Math.min(1,p.hp/p.mx+.15):Math.min(1,p.hp/p.mx),cz=f>P.czf?(AI.ctn?AI.ctn(e.n):0)*P.cz:0
+ const wD=cl(av.dps/my*1.2+.3,.4,3),wH=(1+2.2*(1-hr)**2+(p.hp/Math.max(.5,av.dps)<ttk?.6:0))*(1+cz*.35)
+ let mpw=(p.ch=='ast'?wH*.9:(p.ch=='mage'||p.ch=='priest'?.12:p.mp<p.mm*.3?.8:.25)*Math.max(.1,1.2-p.mp/Math.max(1,p.mm)))
+ if(P.mpv&&p.ch!='ast'){const T=ttk/decM.turn,sup=p.mp+T*regB(p)*.7,dem=T*decM.mp*1.5;if(dem>sup)mpw=Math.max(mpw,(1-sup/dem)*decM.per*wD*P.mpv)}
+ return{P,av,my,ttk,nL,wD:wD*P.kD,wH:wH*P.kH,rate:my*wD*P.kD*P.rate,mpw,block:an?bl/an:1,fut:av.dps*ttk*.8,long:ttk>4||e.fi<(FR(e.n)||[]).length-1||cz>.5,f}}
+/* 次に自分が動けるまで（T秒）に受けるダメージ */
+function incB(s,p,X,T,sh,full){const e=s.e,h0=held(e);let t=Math.max(0,e.ed-e.et)+(h0?e.st[h0].t*(h0=='slp'?.4:1):0),d=0,i=0
+ while(t<=T+1e-6&&i<8){const c=i<2?e.q[i]&&e.q[i].c:null,h=c?foeB(s,p,c,full,1):X.av.hit*(full?1.2:.85);let a=0;if(c){if(!c.pierce&&c.t!='grv')a=Math.min(sh,c.mg?h/2:h)}else a=Math.min(sh,h)*X.block;sh-=a;d+=h-a;t+=Math.max(.6,(i==0&&e.q[1]?e.q[1].c.ct||0:X.av.ct/BAL.bossCT)*BAL.bossCT);i++}
+ if(p.st.psn)d+=p.st.psn.v*Math.ceil(T/3);return d}
+function scB(s,p,c,pw,X){const e=s.e,P=X.P,ch=p.ch,t=c.t,hp=p.hp,mx=p.mx,eh=e.hp,T=ch=='rogue'&&c.ct<=.9?c.ct*.8:c.ct,TT=T+BTH;let dealt=0,heal=0,sh=0,x=0
+ if(t=='sptf')return 99999
+ if(isAtk(c)){let per=atkV(p,c,acV(p,c,pw));if(e.st.slp)per*=2;const g=e.st.def&&!has(p,'ign')?e.st.def.v*(has(p,'hlf')?c.mg?0:.5:1):0;per=Math.max(0,per-g);const n=hitX(p,c),all=per*n,cap=c.pierce||has(p,'ign')?0:c.mg&&ch!='val'?all/2:all,eat=Math.min(e.b,cap)
+  let th=(all-eat)*(1+critP(s,p,c)/100+(has(p,'crt')?.1:0));if(ch=='val'&&!c.mg)th*=1.33;if(!c.mg)th+=lvA(p,'pu',[2,3,5,9,17])*n;const q=c.mg?has(p,'mc2')?.5:has(p,'mc1')?.3:0:has(p,'ch2')?.3:has(p,'ch1')?.15:0;if(q)th*=1/(1-q)
+  dealt=Math.min(th,eh);x+=eat*X.wD*.8;if(g>0&&dealt<eh)x+=Math.min(g,topB(p,X.f).ph)*X.wD*.5
+  const ab=absB(p,c,dealt,eat);if(ch=='noct'){const full=Math.max(0,mx-hp),room=Math.max(0,mx*2-hp);heal=Math.min(ab,full)+Math.max(0,Math.min(ab,room)-full)*.6;x+=Math.min(ab/4,p.mm-p.mp)*X.mpw}else heal=Math.min(ab,Math.max(0,mx-hp))
+  if(ch=='war'&&!c.mg&&t!='sbk')sh+=per*.4;if(ch=='mage'&&c.mg){sh+=dealt/5;x+=.3*X.av.ct*X.rate*.5}if(t=='sbk')sh-=p.b*(1-SBK[Math.min(c.enh||0,3)])
+  const h2=SPH[c.id];if(h2&&CCK[h2[0]]&&!held(e))x+=h2[1]/100*.7*X.av.dps*BAL.ctl*X.wH*X.nL
+  const up=p.st[c.mg?'mg':'up'];if(P.buf&&up&&up.m>1&&dealt<eh)x-=(up.m-1)*topB(p,X.f)[c.mg?'mg':'ph']*.5*X.wD}
+ else if(t=='heal'){const v=acV(p,c,pw)*(ch=='gra'?.5:1)+(ch=='gard'?mx*.12:0),full=Math.max(0,mx-hp);heal=Math.min(v,full)+(v>full?(ch=='priest'?Math.min((v-full)/2,mx*2-Math.max(hp,mx)):(v-full)*0)*P.ovh:0);if(ch=='ast')heal=Math.min(heal,1);if(ch=='priest'&&v>full+1&&p.hand.some(id=>{const k=cardP(id,p);return k.mg&&isAtk(k)}))x+=X.my*1.5*X.wD;if(p.st.psn)x+=p.st.psn.v*2*.3*X.wH}
+ else if(t=='def'||t=='wall'){sh=acV(p,c,pw);if(ch=='val')sh=Math.max(0,sh-p.b);if(t=='wall'&&!p.st.def)x+=Math.min(c.v*pw*.4,Math.max(1,X.av.hit))*3*X.wH;if(ch=='gra')x+=sh/GRA_EDGE*Math.min(12,Math.max(1,X.ttk/TT*.6))*X.wD+mx*.04*X.wH}
+ else if(CCK[t]){if(!held(e))x=Math.min(1,(pCC(c,t,1)+(ch=='mage'?5:0))*.7/100)*X.av.dps*BAL.ctl*(t=='sleep'?.4:1)*X.wH*X.nL}
+ else if(t=='poison'){if(!e.st.psn)x=(ch=='rogue'?1:(c.p||60)/100)*Math.max(1,(c.pw||2)*pw)*(ch=='rogue'?2:1)*Math.min(4,X.ttk/3)*X.wD}
+ else if(t=='atkdown'){if(!e.st.dn)x=(1-(c.m||.6))*X.av.act*2*.9*X.wH*X.nL}
+ else if(t=='defup'){if(!p.st.def)x=Math.min(c.v*pw,Math.max(1,X.av.hit))*3*X.wH}
+ else if(t=='atkup'||t=='mgup'){if(!p.st[t=='mgup'?'mg':'up'])x=Math.min(((c.m||1.5)-1)*2*topB(p,X.f)[t=='mgup'?'mg':'ph']*.85,eh*.5)*X.wD}
+ else if(t=='ctr'){if(!p.st.ctr)x=X.av.dps*3*3*.7*(c.m||1)*X.wD*(X.long?1:.2)}
+ const cur=ch=='val'?0:p.b,val=ch=='val',s0=val?0:Math.max(0,cur+sh);let i0=incB(s,p,X,TT,val?sh+p.b:s0),iM=incB(s,p,X,TT,val?sh+p.b:s0,1)
+ if(ch=='ast'){const m=p.mp-c.mp,q=has(p,'aster')?1:.9,F=y=>y*(1-q)+Math.max(0,y*q-m);i0=F(i0);iM=F(iM)}
+ const kill=dealt>=eh,af=hp+heal-i0,aM=hp+heal-iM,eff=sh>0?Math.max(0,incB(s,p,X,TT,val?p.b:cur)-incB(s,p,X,TT,val?p.b+sh:cur+sh)):sh,lat=sh>0&&!val?Math.max(0,Math.min(sh-eff,X.fut-cur-eff))*X.block:0
+ let v=dealt*X.wD+heal*X.wH+eff*X.wH+lat*X.wH*P.sh+x-c.mp*X.mpw-i0*X.wH*P.inc-T*X.rate
+ if(ch=='ast'&&c.mp>0&&!kill){const rs=Math.min(p.mm*.45,Math.max(p.mm*.2,foeB(s,p,e.q[0].c)*.9));v-=Math.max(0,Math.min(c.mp,rs-p.mp+c.mp))*X.wH*2}
+ const sv=val&&p.vsv<3||has(p,'soul')||p.tf
+ if(kill)v+=1000-T*5;else if(af<=0)v-=sv?1200:5000;else if(aM<=0)v-=3000*(sv?.4:1);else if(af<mx*(ch=='war'?.12:.2))v-=(mx*(ch=='war'?.12:.2)-af)*X.wH*2
+ if(val&&(t=='def'||t=='wall')){const q=e.q[0].c;if(!(isAtk(q)&&!q.pierce&&e.ed-e.et<=TT&&!held(e)))v-=300}
+ if(c.id=='a17'&&ch=='ast'&&!kill)v=Math.min(v,-320)
+ if(kill)return v
+ /* グラビティ：盾で防げないので、耐えられるHPまで先に回復する。ワールドエンドの前はMPを残す */
+ if(ch!='ast'){const G2=[e.q[0],e.q[1]].map(q=>q&&q.c).filter(q=>q&&q.t=='grv'),g=G2.length?Math.ceil(mx*Math.max(...G2.map(q=>q.v))/100):0,safe=Math.min(mx,g+mx*.2)
+  if(g&&hp<safe&&t=='heal'&&heal>0)v+=P.ggv+Math.min(heal,safe-hp)*X.wH
+  if(!g&&e.weC>=14&&c.mp>0&&hp>mx*.5&&p.mp-c.mp<p.mm*.4)v-=X.rate*2}
+ if(ch=='gra'&&t=='heal'&&hp<mx*.6&&p.mp>p.mm*.6)v+=P.hlr
+ return v}
+function botAI(s,p){const X=ctxB(s,p);let b=-1,bs=-1e9;p.hand.forEach((id,i)=>{const c=cardP(id,p);if(c.mp>p.mp)return;const v=scB(s,p,c,pwI(id,s.floor),X);if(v>bs){bs=v;b=i}})
+ /* 引き直し：デッキの全カードを今の場面で採点して、5枚引いたときの一番よい点の見込みと比べる */
+ let rd=-1e9;if(incB(s,p,X,1+BTH,p.ch=='val'?0:p.b,1)<p.hp||b<0){const e=s.e,et=e.et,mp=p.mp,m=new Map(),cap=Math.max(0,bs)+X.rate*3;try{e.et=Math.min(e.ed,et+1+BTH);p.mp=Math.min(p.mm,mp+regB(p));const L=deckOf(p.tf?{deck:p.tf.d}:p).map(id=>{if(!m.has(id)){const c=cardP(id,p);m.set(id,c.mp>p.mp?-3*X.rate:Math.min(cap,scB(s,p,c,pwI(id,s.floor),X)))}return m.get(id)}).sort((x,y)=>y-x),n=L.length,k=Math.min(5,n);let l=1;rd=0;for(let i=0;i<n&&l>1e-6;i++){const q=l*Math.min(1,k/(n-i));rd+=q*L[i];l-=q}}finally{e.et=et;p.mp=mp}
+  rd-=X.rate*(1+BTH)+incB(s,p,X,1+BTH,p.ch=='val'?0:p.b)*X.wH*X.P.inc}
+ if(b<0||rd>bs+X.rate*.15)return shuffle(s,p,p.hs);act(s,p,b,p.hs)}
+/* 倒したあと：役割ごとの目標枚数（quota）に近づくように入れ替え、伸びが大きく手放しにくいカードから強化する */
+function quoB(p,f,P){const ch=p.ch,q={heal:P.qh,atkdown:P.qdn,buff:P.qb,def:P.qd};if(ch=='gori')return{def:8};if(ch=='ast'){q.heal=0;q.def=4}if(ch=='noct')q.heal=P.nch;if(ch=='gra')q.def=7
+ if(f>30){if(ch=='ast'){q.def=10;q.buff=2;q.atkdown=2}if(ch=='gra'){q.atkdown=1;q.heal=5}if(ch=='val'){q.heal=4;q.buff=2}if(ch=='slime'){q.heal=8;q.atkdown=4;q.buff=0}}return q}
+const maxE=id=>{let k=id;while(canE(k))k=up1(k);return k}
+function botRwAI(s,p){const f=FL[nextF(s)]||100,P=bP(p.ch,f),q=quoB(p,f,P),D0=deckOf(p),K=new Map(),info=id=>{if(!K.has(id)){const c=cardP(id,p);K.set(id,{c,r:rateB(p,maxE(id),f,P)})}return K.get(id)}
+ let ph=0,mg=0;D0.forEach(id=>{const c=info(id).c;if(isAtk(c))c.mg?mg++:ph++});const bt=mg>ph?'mgup':'atkup',role=c=>c.t=='heal'||c.t=='atkdown'?c.t:c.t=='def'||c.t=='wall'?'def':c.t==bt?'buff':''
+ const worth=(id,D)=>{const{c,r}=info(id),g=role(c),I=D.map(info),avg=I.reduce((a,x)=>a+x.r,0)/I.length;if(g&&q[g]!=null){const S=I.filter(x=>role(x.c)==g),u=S.length?S.reduce((a,x)=>a+x.r,0)/S.length:r,bt2=S.length>=q[g]&&q[g]>0&&r>Math.min(...S.map(x=>x.r))*P.rep;return avg*(S.length<q[g]||bt2?P.qw:P.qu)*cl(r/Math.max(.01,u),.5,2)}
+  return isAtk(c)?r*(I.filter(x=>isAtk(x.c)).length<5?1.3:1):r*(I.filter(x=>x.c.t==c.t).length>=2?.4:1)}
+ const cur=D0.map((id,i)=>({id,i})),rw=p.rw.map((id,i)=>({id,i})),take=[],drop=[]
+ for(let n=0;n<10&&rw.length;n++){const ids=cur.map(x=>x.id);let w=null,wv=1e9;cur.forEach((x,j)=>{if(x.nw)return;const v=worth(x.id,ids.filter((_,k)=>k!=j));if(v<wv){wv=v;w=j}});if(w==null)break;const rest=ids.filter((_,k)=>k!=w);let b=null,bv=-1;rw.forEach((x,j)=>{const v=worth(x.id,rest);if(v>bv){bv=v;b=j}});if(!(bv>wv*1.08))break;drop.push(cur[w].i);take.push(rw[b].i);cur.splice(w,1);cur.push({...rw.splice(b,1)[0],nw:1})}
+ const enh=[];for(let n=0;n<BAL.enh;n++){const N=mkDeck(p,take,drop,enh);if(!N)break;const W=N.map((id,i)=>worth(id,N.filter((_,j)=>j!=i))),so=[...W].sort((a,b)=>a-b);let b=-1,bv=-1;N.forEach((id,i)=>{if(!canE(id))return;const c=info(id).c,pc=so.indexOf(W[i])/(N.length-1);let k=.35+pc*.9;if(['def','wall','heal'].includes(c.t)||CCK[c.t])k+=.25;if(c.t==bt)k=(k+.6)*1.8;const v=Math.max(.05,rateB(p,up1(id),f,P)-rateB(p,id,f,P))*k;if(v>bv){bv=v;b=i}});if(b<0)break;enh.push(b)}
+ doneRw(s,p,{f:s.floor,take,drop,enh,...botA(s,p,D0.map(g=>cardP(g)))})}
 function decay(s,o,dt,isE){for(const k in o.st){const x=o.st[k];if(!x)continue;if(k=='psn'){x.n-=dt;if(x.n<=0){x.n+=3;const w=isE&&s.ps.find(p=>p.id==x.by),v=isE?x.v*(w&&w.ch=='rogue'&&held(o)?2:1):mpTake(s,o,x.v);if(w)w.dmg+=Math.min(o.hp,v);if(v>0)dmgRaw(s,o,v,isE,x.by,'毒 ');if(!o.st.psn)continue}}if(x.t!=null&&(x.t-=dt)<=0)o.st[k]=null}}
 /* 形態変化：HPは本編のその形態の分×人数。状態・バフは消え、毒は半分だけ残る。盾は残る */
 function formE(s){const e=s.e,F=FR(e.n),p=e.st.psn;e.chg=0;e.fi++;e.mx=Math.max(1,Math.round((BFX[e.n]?BFX[e.n][e.fi]:Math.round(bossTotHP(FL[e.i],0,1)*FHM(e.n,e.fi,F.length)))*BAL.bossHP(s.ps.filter(p=>!p.off).length,e.i)));e.hp=e.mx;e.mm=e.mp=Math.round(e.mp0*(1+.3*e.fi));e.st={};if(p&&Math.floor(p.v/2)>0)e.st.psn={...p,v:Math.floor(p.v/2)}
@@ -557,7 +646,7 @@ const CSS=`#mlt{position:fixed;inset:0;z-index:60;container-type:size;background
 #mlt .mbt{grid-template:auto minmax(0,1fr) auto auto auto/minmax(0,1fr);grid-template-areas:"h" "b" "l" "t" "c"}#mlt :is(.mleft,.mright){display:contents}#mlt .atg{grid-area:b;justify-self:end;align-self:end;width:27cqw!important;height:calc(100% - min(37cqw,24cqh))!important;--df:clamp(20px,3.6cqh,34px)}#mlt .atg .tm{--ih:4.9cqw;left:auto!important;right:calc(50% + var(--ih)*.4 + 2.6cqw)!important}#mlt .atg .tm.e{left:calc(50% + var(--ih)*.4 + 2.6cqw)!important;right:auto!important}#mlt .mlog{grid-area:l}#mlt .mteam{grid-area:t;margin:0}#mlt .mq{grid-area:b;align-self:start;z-index:2;pointer-events:none;justify-content:space-between;align-items:flex-start;gap:0}#mlt .mqc{pointer-events:auto}#mlt .mq{display:grid;grid-template-columns:auto 1fr auto;column-gap:1.5cqw}#mlt .mqc.q0{grid-column:1;width:min(19cqw,12.5cqh)}#mlt .mqc.q1{grid-column:3;width:min(14cqw,9cqh)}#mlt .mbn b{font-size:1.4em}#mlt .mteam{display:grid;grid-template-columns:1fr 1fr}#mlt .muse{left:auto;right:.5em;top:.25em;transform:none;gap:.3em}#mlt .muc{display:none}#mlt .muse p{flex-direction:row;gap:.5em;padding:.05em .5em;font-size:.75em;border-left-width:1px}#mlt .muse b{max-width:6em;overflow:hidden;text-overflow:ellipsis}#mlt .mlog{align-self:auto;font-size:.8em}#mlt .mf{width:3.3em;height:3.3em}#mlt .mcards{height:auto;min-height:min(29.6cqw,20cqh);gap:1.2cqw}#mlt .mc{height:auto;width:min(16.5cqw,11.1cqh);flex:none}#mlt .mshuf{width:9.5cqw;height:9.5cqw}#mlt .mshuf span{font-size:1.2em}#mlt .mshuf small{font-size:8px}#mlt .mres{padding:1.2em 1em}#mlt .mres td{padding:.35em .4em}#mlt .mdown{padding:.8em 3em}}
 @container (max-aspect-ratio:1/1) and (min-aspect-ratio:2/3){#mlt .mqc.q0{width:9.5cqh}#mlt .mqc.q1{width:6.6cqh}#mlt .atg{height:calc(100% - 16cqh)!important}#mlt .mc{width:9.2cqh}#mlt .mcards{min-height:16.5cqh}#mlt .mlog div:not(:last-child){display:none}}`
 const BN=['ミント','ソラ','ハル','リン','コト']
-window.MULTI={BAL,_t:{pub,hostMsg,doneRw,shuffle,status,act,step,useCard,critP,pickE,clr,giveRw,botRw,pool,myPool,myAcc,giveAc,mkAc,canA,acV,acT,cardP,turnP,deal,statP,dmgTo,pwr,mkDeck,floorS,preS,newRoom,mkP,allReady,get S(){return S},FL},
+window.MULTI={BAL,_t:{pub,hostMsg,doneRw,shuffle,status,act,step,useCard,scB,ctxB,botAI,critP,pickE,clr,giveRw,botRw,pool,myPool,myAcc,giveAc,mkAc,canA,acV,acT,cardP,turnP,deal,statP,dmgTo,pwr,mkDeck,floorS,preS,newRoom,mkP,allReady,get S(){return S},FL},
  menu:()=>`<h3 class=k style="margin:4px 0">マルチダンジョン（試作）</h3><p>10階すべてボスの協力ダンジョンです。まだ遊ぶ人には出ません。部屋を立てた人が部屋番号を教えると、別のスマホやPCから入れます。</p><div class=dbgb><button onclick="MULTI.open()">⚔ マルチダンジョンを開く</button></div>`,
  open(){if(!document.getElementById('mltS')){const s=document.createElement('style');s.id='mltS';s.textContent=CSS;document.head.appendChild(s)}if(!('BroadcastChannel'in window))return toast('このブラウザでは使えません');bus.open(onMsg);clearInterval(IVL);lastTick=Date.now();IVL=setInterval(loop,50);top()},
  close(){top();clearInterval(IVL);bus.close();V='';document.getElementById('mlt')?.remove()},
