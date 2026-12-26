@@ -13,7 +13,7 @@ const T0=Date.now();let g0=0,tot={};while(g0<N){const r=await p.evaluate(([g0,n]
    if(s.phase=='win'||s.phase=='over'){if(s.phase=='win'&&!s.ps.some(q=>!q.dead&&!q.off))NG('全員倒れて踏破','');if(s.phase=='over'&&s.ps.some(q=>!q.dead&&!q.off))NG('生きているのに全滅','');cnt[s.phase]=(cnt[s.phase]||0)+1;break}
    T.step(s,.05);ms+=.05;chk(s,s.e,'敵');s.ps.forEach(q=>{chk(s,q,'味方');if(q.dead&&q.hp>0&&!q.gone)NG('倒れているのにHPあり',q.hp);if(!q.dead&&!q.off&&q.hp<=0)NG('HP0で動く','');max.dmg=Math.max(max.dmg,q.dmg);
     if(!q.bot&&!q.dead&&!q.off&&q.hand.length&&!q.cd&&Math.random()<.08){const L=q.hand.map((id,i)=>i).filter(i=>T.cardP(q.hand[i],q).mp<=q.mp);if(L.length)T.act(s,q,pick(L),q.hs);else T.shuffle(s,q,q.hs)}});
-   if(Math.random()<.0004){const q=pick(s.ps);if(q.off&&!q.gone)q.off=false;else if(!q.off&&s.ps.filter(x=>!x.off).length>1)q.off=true}
+   /* 戦闘が終わったのと同じ瞬間の復帰は、まちがって「生きているのに全滅」と数えるので、戦闘中だけ */if(s.phase=='battle'&&Math.random()<.0004){const q=pick(s.ps);if(q.off&&!q.gone)q.off=false;else if(!q.off&&s.ps.filter(x=>!x.off).length>1)q.off=true}
    if(Math.random()<.01){const j=JSON.stringify({...s,e:{...s.e,deck:0},ps:s.ps.map(q=>({...q,pl:0,al:0}))});max.bytes=Math.max(max.bytes,j.length);if(/:null[,}]/.test(j.replace(/"(rw|ax|al|frz|par|slp|psn|up|mg|def|dn|ctr|use|deck|th|e)":null/g,'"$1":0')))NG('送るデータに空の値',(j.match(/"\w+":null/g)||[]).filter(x=>!/"(rw|ax|al|frz|par|slp|psn|up|mg|def|dn|ctr|use|deck|th|e)"/.test(x))[0])}
    const k=s.e.qn+':'+s.e.hp;if(k==last){still+=.05;if(still>120){NG('2分だれも進まない',JSON.stringify({q:s.e.q[0]?.c.n,ed:s.e.ed,st:s.e.st}));break}}else{still=0;last=k}}
   if(ms>=20000)NG('終わらない',s.floor)}
