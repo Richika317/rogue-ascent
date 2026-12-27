@@ -7,7 +7,7 @@ const r=await p.evaluate(()=>{const s=MULTI._t.S,T=MULTI._t,R=Math.random,out=[]
  const at=(o,c,rnd)=>{o.hp=5;o.mp=0;Math.random=rnd||(()=>.6);T.useCard(s,e,[o],c,1,true);Math.random=R;out.push([o.dead,o.kl])};
  const g=e.deck.find(x=>x.t=='grv')||T.pickE(s),n=e.deck.find(x=>x.t=='atk'&&x.v)||e.deck.find(x=>x.v&&!x.bsp);
  at(s.ps[0],n);at(s.ps[1],n,()=>.06);
- const v=s.ps[2];v.hp=3;v.mp=0;v.st.psn={n:.01,v:9,by:''};e.et=-99;e.ed=999;T.step(s,.05);out.push([v.dead,v.kl]);
+ const v=s.ps[2];v.hp=3;v.mp=0;v.st.psn={v:9,by:{e:9}};T.poisonT(s,v);out.push([v.dead,v.kl]);
  const k=s.ps[3];k.hp=4;k.b=0;e.st.ctr={n:1,m:1,by:{[k.id]:50}};e.q[0].c={...n,n:'盾',t:'def',v:1};e.et=999;e.ed=1;T.step(s,.05);out.push([k.dead,k.kl]);T.step(s,.05);return{out,ph:s.phase}});
 ok('4人とも理由が残る',r.out.every(x=>x[0]&&x[1]),r);ok('クリティカル',r.out[1][1]?.cr===1,r.out[1]);ok('毒',r.out[2][1]?.c=='毒',r.out[2]);ok('カウンター',r.out[3][1]?.c=='カウンター',r.out[3]);ok('全滅',r.ph=='over',r.ph);
 /* いちばん長い技の名前でも入るか */

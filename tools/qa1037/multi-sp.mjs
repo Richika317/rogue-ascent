@@ -35,8 +35,8 @@ const out=await p.evaluate(()=>{const T=MULTI._t,o=[],ok=(n,v,x)=>o.push((v?'ok 
  {let[s,a]=mk1('noct','sp_y2');use(s,a,'sp_y2');ok('スカーレット・スパイラル 半分消費',a.hp==500&&s.e.hp<1e6-1000,[a.hp,s.e.hp])}
  {let[s,a]=mk1('noct','sp_y3');use(s,a,'sp_y3');a.hp=500;const h=s.e.hp;hitE(s,a,100);ok('ブラッド・グレイル 不発・奪う',a.hp>500&&s.e.hp<h&&!a.grail,[a.hp,h-s.e.hp])}
  {let[s,a]=mk1('slime',null,0);a.sf1=0;T.deal(a,s);ok('スライム 1階からゴーレムに変身',a.hand.includes('tf0'),a.hand)}
- {let[s,a]=mk1('mage','sp_m3');use(s,a,'sp_m3');run(s,5.1);const t=s.e.st.frz&&s.e.st.frz.t;ok('フロストバインド 6.5秒',t>6,t);s.e.st={};use(s,a,'sp_m3');run(s,5.1);ok('続けては凍らない',!s.e.st.frz,s.e.st)}
+ {let[s,a]=mk1('mage','sp_m3');use(s,a,'sp_m3');run(s,5.1);const t=s.e.st.frz&&s.e.st.frz.t;ok('フロストバインド 6.5秒',t>6,t);s.e.st={};s.e.gr={frz:1};use(s,a,'sp_m3');run(s,5.1);ok('解けた直後は凍らない',!s.e.st.frz,s.e.st)}
  // MP：回復や魔法の番は戻らない
- for(const [ch,id,q] of [['war','h1',0],['war','a11',0],['war','a1',1],['priest','h1',.5],['mage','a11',.5]]){let[s,a]=mk1(ch,null);a.mp=200;const c=T.cardP(id,a);use(s,a,id);ok(`${ch} ${id} MP ${200-c.mp}＋戻り${Math.round(500*.08*q)}`,a.mp==200-c.mp+Math.round(500*.08*q),[a.mp,c.mp])}
+ for(const [ch,id,q] of [['war','h1',0],['war','a11',0],['war','a1',1],['priest','h1',.5],['mage','a11',.5]]){let[s,a]=mk1(ch,null);a.mp=200;const c=T.cardP(id,a);use(s,a,id);ok(`${ch} ${id} MP ${200-c.mp}＋戻り${Math.round(500*.07*q)}`,a.mp==200-c.mp+Math.round(500*.07*q),[a.mp,c.mp])}
  Math.random=R;return o});
 console.log(out.filter(x=>x.startsWith('NG')).join('\n')||'NGなし',out.length+'項目');await b.close();
