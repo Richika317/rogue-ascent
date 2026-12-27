@@ -555,6 +555,7 @@ const buffs={
  sp_p1:['regen','#73ffbc','毎秒 HP 回復','HP per second','每秒恢复 HP','매초 HP 회복'],
  sp_p2:['regen','#ffc279','戦闘不能時に復活','Revive on KO','倒下时复活','쓰러지면 부활'],
  sp_p3:['regen','#ffe9a5','HP 回復','Restore HP','恢复 HP','HP 회복'],
+ sp_r3:['evade','#ff5a78','反撃の構え ＋ 回避 50%','Counter stance + 50% dodge','反击架势 + 闪避50%','반격 자세 + 회피 50%'],
  sp_g1:['shield regen','#ffc787','反撃 ＋ 被弾時回復','Counter + heal on hit','反击 + 受击回血','반격 + 피격 시 회복'],
  sp_g2:['atkup','#ff90cb','物理 ×5・物理CT ↓','ATK ×5 · Physical CT ↓','物攻 ×5 · 物理CT ↓','물리 ×5 · 물리 CT ↓'],
  sp_v1:['atkup','#ff90ba','次の物理に追撃チャンス','Next ATK can repeat','下次物攻可追击','다음 물리 연타 확률'],

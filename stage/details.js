@@ -124,7 +124,16 @@ window.MFDetails=(()=>{
    case 'spgr':add('最大HPの@0%回復|Restore @0% of max HP|恢复最大HP的@0%|최대 HP의 @0% 회복',45+9*level);break
    case 'spfa':hit();break
    case 'spvn':hit();lines.push(tr(names.poison)+' +'+(c.pw||2));break
-   case 'spas':hit();add('必ずクリティカル（×2、盾無視）|Guaranteed crit (×2, ignores shields)|必定暴击（×2，无视护盾）|확정 치명타 (×2, 보호막 무시)');add('2ターン、回避50%|50% dodge for 2 turns|2回合内闪避50%|2턴간 회피 50%');break
+   case 'spas':{
+    const n=x=>+(x*(1+.2*Math.min(5,level))).toFixed(1)
+    add('5秒間カウンター状態。その間は回避50%|Counter stance for 5s with 50% dodge|5秒内进入反击状态，闪避50%|5초간 반격 상태, 회피 50%')
+    add('回避したら、その攻撃の@0倍で反撃|Dodge: strike back for ×@0 of the attack|闪避时，以该攻击的@0倍反击|회피하면 그 공격의 @0배로 반격',n(2))
+    add('受けたら、その攻撃の@0倍で反撃|Get hit: strike back for ×@0 of the attack|被击中时，以该攻击的@0倍反击|맞으면 그 공격의 @0배로 반격',n(1))
+    add('反撃は必ずクリティカル（×2、盾無視）|Counters always crit (×2, ignores shields)|反击必定暴击（×2，无视护盾）|반격은 확정 치명타 (×2, 보호막 무시)')
+    add('物理も魔法も返す。盾や防御アップで防いでも返す|Works on physical and magic, even if your shield or defense boost blocks it|物理、魔法均可反击，被护盾或防御提升挡下也会反击|물리와 마법 모두 반격. 보호막이나 방어 상승으로 막아도 반격')
+    add('グラビティ系は返せない|Does not work on Gravity attacks|无法反击重力系攻击|그래비티 계열은 반격 불가')
+    break
+   }
    case 'spdop':add('5ターン、物理攻撃×5|Physical attacks ×5 for 5 turns|5回合内物理攻击×5|5턴간 물리 공격 ×5');break
    case 'spgmb':
     add('所持金10%で抽選（最低1G）|Bet 10% of gold (min 1G)|消耗10%金币（至少1G）|소지금 10% 사용 (최소 1G)')

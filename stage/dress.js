@@ -299,6 +299,12 @@ html body .stvX .mfPanel:not(.win):not(.mfz1):not(.mfz2):not(.mfz3):not(.mfz4){b
 .stvX .stvRow:first-of-type{border-top:0!important}
 .stvX .stvRow>b{font-family:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;color:#ffe2a5;white-space:nowrap}
 .stvX .stvRow>span{color:#e9dcc0}
+html body #stv.stv .stvGrid>.panel,html body #stv .stvGrid>.panel{margin:0 0 10px!important}
+:lang(ja) :is(#stv .stvGrid>.panel>small,#nmd small){word-break:keep-all;overflow-wrap:anywhere}
+.stvX .stvRow>b small{font-size:11px;letter-spacing:-.02em}
+.stvX .stvRow{flex-wrap:wrap;gap:0 3px!important}
+.stvX .stvRow>span,.stvX .stvRow>b{white-space:nowrap}
+.stvX .stvRow>b{margin-left:auto}
 .stvX .ttlNow{display:flex;flex-direction:column;align-items:center;gap:2px;margin:4px auto 10px!important;padding:10px 16px;max-width:520px;text-align:center;border:1px solid #caa367;border-radius:10px;
  background:radial-gradient(ellipse 80% 70% at 50% 0%,#caa36730,transparent 70%),linear-gradient(170deg,rgba(26,30,44,.95),rgba(10,14,24,.95));box-shadow:inset 0 0 0 2px #10121cc9,inset 0 0 0 3px #cba66b44,0 3px 10px #0009}
 .stvX .ttlNow>b{font-family:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;font-size:20px;letter-spacing:.1em;color:#ffe2a5;text-shadow:0 0 10px #e9bf7566}

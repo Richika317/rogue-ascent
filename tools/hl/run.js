@@ -170,7 +170,7 @@ function batch(htmlFile, chars, n, seed, out, args) {
     for (let i=0; i<chars.length*n; i+=3) {
       const group = Array.from({length:Math.min(3,chars.length*n-i)}, (_,j)=>chars[(i+j)%chars.length]);
       const command = [__filename,htmlFile,'--chars',group.join(','),'--n','1','--out',file,
-        ...args.filter(x=>x==='--all-cards'||x==='--norp')];
+        ...args.filter(x=>x==='--all-cards'||x==='--all-acc'||x==='--norp')];
       if (seed!=null) command.push('--seed',String(seed));
       if (i) command.push('--carry',file);
       const child=spawnSync(process.execPath,command,{stdio:'inherit',timeout:600000});
@@ -211,10 +211,13 @@ async function main() {
       return !c.nr&&!SPC[k]&&!c.sp&&!c.bsp&&c.t!=='evade'&&(c.tier||1)<99;
     })`);
   }
+  if (a.includes('--all-acc')) run(`SV.ac=Object.keys(ACC)`);
+  // 自動プレイの重みを変えて比べる：HLAI='{"zv":"f"}' node run.js ...
+  if (process.env.HLAI) run(`Object.assign(AI.P,${process.env.HLAI})`);
   run(`document.querySelectorAll('#nmd').forEach(x=>x.remove());SV.ch=Object.keys(CH);` + (seed != null ? `Math.random=(()=>{let s=${+seed};window.__simSeed=()=>s;return()=>{s=(Math.imul(s,1664525)+1013904223)>>>0;return s/4294967296}})();` : '') + `simStart(${JSON.stringify(chars)},${n})`);
   await new Promise(res => { const t = setInterval(() => { if (!run('FSIM.on')) { clearInterval(t); res(); } }, 50); });
   const tEnd = perf.now();
-  const r = run("JSON.stringify({vt:FSIM.vt,ms:FSIM.doneAt-FSIM.t0,errs:FSIM.errs,res:FSIM.res.map(x=>({ch:x.ch,f:x.f,win:x.win,vsec:x.vsec,lv:x.h&&x.h.lv,gold:x.h&&x.h.gold,hp:x.h&&x.h.hp,deck:x.h&&x.h.deck&&x.h.deck.join(','),sp:x.sp,plan:x.plan,kn:x.h&&x.h.kn,stuck:x.stuck,fsp:x.fsp,h:x.h&&{win:x.h.win,kn:x.h.kn,hf:x.h.f,spl:x.h.spl}}))})");
+  const r = run("JSON.stringify({vt:FSIM.vt,ms:FSIM.doneAt-FSIM.t0,errs:FSIM.errs,res:FSIM.res.map(x=>({ch:x.ch,f:x.f,win:x.win,vsec:x.vsec,lv:x.h&&x.h.lv,gold:x.h&&x.h.gold,hp:x.h&&x.h.hp,deck:x.h&&x.h.deck&&x.h.deck.join(','),acc:x.h&&x.h.acc,sp:x.sp,plan:x.plan,kn:x.h&&x.h.kn,stuck:x.stuck,fsp:x.fsp,h:x.h&&{win:x.h.win,kn:x.h.kn,hf:x.h.f,spl:x.h.spl}}))})");
   const R = JSON.parse(r);
   R.bootMs = tReady - t0; R.simMs = tEnd - tReady; R.hlErrs = B.errs.slice(0, 20); R.mem = W.localStorage.getItem('hs_ai');
   if (carry || chars.length===3) R.nextSeed=run("window.__simSeed?.()");

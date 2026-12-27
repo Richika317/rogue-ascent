@@ -306,7 +306,6 @@ window.Stage=(()=>{
   const id=CardFX.resolve(c)
   if(!CardFX.show(id,T,true,document.body,!p,p?B.chain:0))return false
   if(id==='bsp0'&&!p&&B.hitT)popN('p',''+B.hitT,'#ff6540',B.hitT)
-  if(c.t==='spas')popN('e','CRITICAL!','#ff4a4a',0,1)
   if(id==='sp_w1'||id==='a25'||id==='bsp9'){
    scrShake(9,330)
    if(SV.shk!==0)document.querySelector(p?'.aenemy':'.achar')?.animate([{translate:'0'},{translate:'-7px'},{translate:'5px'},{translate:'0'}],{duration:125,iterations:2})

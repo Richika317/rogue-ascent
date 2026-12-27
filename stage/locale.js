@@ -98,6 +98,12 @@ window.stageText=`入手できるカードはありません|No eligible cards t
 ファストアタック|First Strike|先发攻击|선제공격
 ベノムスラッシュ|Venom Slash|剧毒斩|맹독 베기
 暗殺|Assassinate|暗杀|암살
+暗殺の構え|Assassinate stance|暗杀架势|암살 자세
+5秒間反撃する|Counters for 5s|反击5秒|5초간 반격
+攻撃を回避した|Dodged the attack|闪避了攻击|공격을 회피했다
+回避50％|50% dodge|闪避50%|회피 50%
+攻撃を受けるとその場で|When attacked, strike back|受到攻击时立即|공격받으면 즉시
+クリティカルで返す|at once with a critical hit|以暴击反击|치명타로 반격
 マウント|Mount|压制|제압
 ドーパミン|Dopamine|多巴胺|도파민
 大博打|High Stakes|豪赌|승부수
