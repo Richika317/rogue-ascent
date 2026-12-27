@@ -4,12 +4,12 @@
 (function(){
 const CHS=['war','mage','priest','rogue','val','gra','ast','gard','wulf','slime','gori','far','noct'];
 const L=()=>{const l=document.documentElement.lang;return({
- ja:{gal:'🖼 ギャラリー',st:'立ち絵',sel:'キャラ選択の絵',pv:'紹介ムービー',res:'踏破の絵',lock:'このキャラで迷宮を踏破すると見られます',close:'✕ 閉じる',tap:'画像を押すと大きく表示',locked:'まだ仲間になっていません',form:'変身後'},
- en:{gal:'🖼 Gallery',st:'Portraits',sel:'Select art',pv:'Intro movie',res:'Clear art',lock:'Clear the labyrinth with this character to unlock',close:'✕ Close',tap:'Tap an image to enlarge',locked:'Not unlocked yet',form:'Transformed'},
- zh:{gal:'🖼 画廊',st:'立绘',sel:'角色选择图',pv:'介绍影片',res:'通关图',lock:'用此角色通关迷宫后解锁',close:'✕ 关闭',tap:'点击图片放大',locked:'尚未解锁',form:'变身后'},
- ko:{gal:'🖼 갤러리',st:'일러스트',sel:'캐릭터 선택 그림',pv:'소개 영상',res:'클리어 그림',lock:'이 캐릭터로 미궁을 답파하면 열립니다',close:'✕ 닫기',tap:'그림을 누르면 크게 보기',locked:'아직 동료가 아닙니다',form:'변신 후'}
+ ja:{gal:'🖼 ギャラリー',st:'立ち絵',sel:'キャラ選択の絵',pv:'紹介ムービー',res:'踏破の絵',lock:'このキャラで迷宮を踏破すると見られます',close:'✕ 閉じる',tap:'画像を押すと大きく表示',locked:'まだ仲間になっていません',form:'変身後',f1:'第一形態',f2:'第二形態',f3:'最終形態',fnote:'HPを0にすると次の形態に変わる'},
+ en:{gal:'🖼 Gallery',st:'Portraits',sel:'Select art',pv:'Intro movie',res:'Clear art',lock:'Clear the labyrinth with this character to unlock',close:'✕ Close',tap:'Tap an image to enlarge',locked:'Not unlocked yet',form:'Transformed',f1:'First form',f2:'Second form',f3:'Final form',fnote:'Changes to the next form at 0 HP'},
+ zh:{gal:'🖼 画廊',st:'立绘',sel:'角色选择图',pv:'介绍影片',res:'通关图',lock:'用此角色通关迷宫后解锁',close:'✕ 关闭',tap:'点击图片放大',locked:'尚未解锁',form:'变身后',f1:'第一形态',f2:'第二形态',f3:'最终形态',fnote:'HP降为0后变为下一形态'},
+ ko:{gal:'🖼 갤러리',st:'일러스트',sel:'캐릭터 선택 그림',pv:'소개 영상',res:'클리어 그림',lock:'이 캐릭터로 미궁을 답파하면 열립니다',close:'✕ 닫기',tap:'그림을 누르면 크게 보기',locked:'아직 동료가 아닙니다',form:'변신 후',f1:'제1형태',f2:'제2형태',f3:'최종 형태',fnote:'HP가 0이 되면 다음 형태로 변합니다'}
 })[l]||null};
-const T=()=>L()||{gal:'🖼 Gallery',st:'Portraits',sel:'Select art',pv:'Intro movie',res:'Clear art',lock:'Clear the labyrinth with this character to unlock',close:'✕ Close',tap:'Tap an image to enlarge',locked:'Not unlocked yet',form:'Transformed'};
+const T=()=>L()||{gal:'🖼 Gallery',st:'Portraits',sel:'Select art',pv:'Intro movie',res:'Clear art',lock:'Clear the labyrinth with this character to unlock',close:'✕ Close',tap:'Tap an image to enlarge',locked:'Not unlocked yet',form:'Transformed',f1:'First form',f2:'Second form',f3:'Final form',fnote:'Changes to the next form at 0 HP'};
 
 /* ===== 大きく見る ===== */
 let prevMode=null;
@@ -78,7 +78,19 @@ function markBig(){const cols=document.querySelector('#app .cols');if(!cols)retu
  pan.classList.toggle('elHide',!seen);if(!seen)pan.querySelectorAll('.card2').forEach(c=>{c.removeAttribute('onclick');c.removeAttribute('tabindex');c.removeAttribute('data-z');c.removeAttribute('title');c.setAttribute('aria-hidden','true');c.replaceChildren()});
  const f=document.createElement('div');f.className='elFig'+(seen?'':' unseen');
  f.innerHTML=`<button type=button ${seen?`data-view="${im.getAttribute('src')}"`:'disabled'} class=elFigB><img src="${im.getAttribute('src')}" alt="" draggable=false></button><span class=elFigN>${seen?nm:'？？？'}</span>`;
- pan.prepend(f)}
+ pan.prepend(f);if(seen)forms(f,sel)}
+/* v1044：ボスの形態変化。形態のボタンを押すと、光って絵が入れ替わり、その形態のHPとMPが出る。まだ見ていない形態は黒い影（倒したことがあるボスは全部見られる） */
+let FMS={n:'',k:0};
+function forms(f,sel){if(typeof EL==='undefined'||EL.t!==7)return;const i=Math.round(EL.f/10)-1,n=BOSS[i]&&BOSS[i][0],F=BF[n];if(!F||F.length<2)return;
+ const t=T(),mx=(ST().bk||{})[n]>0||SV.clr>0||(SV.hist||[]).some(x=>historyFloor(x)>(i+1)*10)?9:(SV.formS||{})[n]||0,s0=eSt(0,(i+1)*10,0,1,n),
+  hp=k=>k?BFX[n]?BFX[n][k]:Math.round(bossTotHP((i+1)*10,0,1)*FHM(n,k,F.length)):bossTotHP((i+1)*10,0,1),src=k=>'images/enemies/'+F[k][0],nm=[t.f1,t.f2,t.f3];
+ if(FMS.n!==n)FMS={n,k:0};if(FMS.k>mx)FMS.k=0;
+ const d=document.createElement('div');d.className='elForms';d.innerHTML=`<p class=elFst></p><div class=elFb>${F.map((x,k)=>`<button type=button data-k="${k}" ${k<=mx?'':'disabled'}><span><img src="${src(k)}" alt="" draggable=false></span><b>${k<=mx?nm[k]:'？？？'}</b></button>`).join('<i>▶</i>')}</div><small>${t.fnote}</small>`;f.append(d);
+ const im=f.querySelector('.elFigB img'),bt=f.querySelector('.elFigB');
+ const set=k=>{FMS.k=k;im.src=src(k);bt.dataset.view=src(k);d.querySelector('.elFst').innerHTML=`<b>${nm[k]}</b><span>HP ${hp(k)}</span><span>MP ${Math.round(s0.mp*(1+.3*k))}</span>`;d.querySelectorAll('button').forEach(b=>{const o=+b.dataset.k===k;b.classList.toggle('on',o);b.setAttribute('aria-pressed',String(o))})};
+ set(FMS.k);
+ d.onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const k=+b.dataset.k;if(k===FMS.k)return;const up=k>FMS.k,pre=new Image();pre.src=src(k);FMS.k=k;try{up?SE.appear():SE.click()}catch(x){}
+  bt.classList.remove('elGo');void bt.offsetWidth;bt.classList.add('elGo');const go=()=>{if(FMS.k===k&&FMS.n===n&&im.isConnected)set(k)};setTimeout(()=>{(pre.decode?pre.decode():Promise.resolve()).then(go,go)},260);setTimeout(()=>bt.classList.remove('elGo'),800)}}
 function decorate(){const app=document.querySelector('.mfLibrary');if(!app)return;const hd=app.firstElementChild;if(!hd)return;
  if(!hd.querySelector('.mfGalTab')){const btns=[...hd.querySelectorAll('button')];const en=btns.find(b=>/lib\('en'\)/.test(b.getAttribute('onclick')||''));
   const b=document.createElement('button');b.className='mfGalTab'+(LB.tab==='gal'?' on pri':'');b.style.cssText='padding:4px 10px;min-height:32px';b.innerHTML=T().gal;b.onclick=()=>lib('gal');
@@ -135,6 +147,12 @@ html.vport .mfgSt{grid-template-columns:repeat(auto-fill,minmax(80px,1fr))}
 .mfEnemyList .elHide .card2{background:#000!important;border:1px solid #2a2419!important;border-radius:6px;box-shadow:none!important;filter:none!important;pointer-events:none}
 .mfEnemyList .elFigN{margin-top:4px;font-family:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;color:#ffe2a5;font-weight:700;letter-spacing:.06em}
 .mfEnemyList .elFig:not(.unseen)::after{content:"🔍";position:absolute;right:8px;top:6px;font-size:14px;opacity:.75;pointer-events:none}
+.mfEnemyList .elForms{width:100%;display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:4px}.mfEnemyList .elForms small{color:#cdbf9c;word-break:auto-phrase;text-align:center}
+.mfEnemyList .elFst{margin:0;display:flex;flex-wrap:wrap;justify-content:center;gap:2px 14px;white-space:nowrap}.mfEnemyList .elFst b{color:#ffe2a5}
+.mfEnemyList .elFb{display:flex;align-items:center;justify-content:center;gap:6px;width:100%}.mfEnemyList .elFb>i{font-style:normal;color:#caa367;flex:none}
+.mfEnemyList .elFb button{flex:0 1 110px;min-width:0;margin:0!important;padding:4px!important;min-height:0!important;display:flex;flex-direction:column;align-items:center;gap:2px;border:1px solid #6f5a3a!important;border-radius:8px;background:#0a1220!important;color:#e9dcc0;box-shadow:none}.mfEnemyList .elFb button b{font-size:12px;white-space:nowrap}
+.mfEnemyList .elFb button span{display:block;width:100%;height:44px}.mfEnemyList .elFb button img{width:100%;height:100%;object-fit:contain}.mfEnemyList .elFb button.on{border-color:#ffd970!important;box-shadow:0 0 0 1px #ffd970,0 0 10px #ffc24a77;color:#ffe2a5}.mfEnemyList .elFb button:disabled{opacity:1;background:#000!important}.mfEnemyList .elFb button:disabled img{filter:brightness(0)}
+.mfEnemyList .elGo img{animation:elGo .8s ease-in-out}@keyframes elGo{0%{scale:1}35%{filter:brightness(8) drop-shadow(0 0 24px #ffb14a);scale:1.12}55%{filter:brightness(5) drop-shadow(0 0 30px #ffb14a);scale:1.08}100%{scale:1}}
 html.vport .mfEnemyList .elFigB img{height:clamp(80px,calc(16*var(--vh)),160px)}
 `;document.head.append(css);
 })();

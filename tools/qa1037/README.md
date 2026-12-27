@@ -44,3 +44,4 @@ node tools/qa1037/multi-sizes.mjs
 - `multi-sp.mjs`：マルチのスペシャル36枚と変身の効果、MPの減り方
 - `multi-back.mjs`：参加者・部屋主が落ちたあとの復帰（別々のブラウザ、サーバーはまね）
 - `multi-spcmp.mjs`：スペシャルごとの強さを自動の仲間で比べる（N、FROM、TO）
+- `boss-forms.mjs`：資料のボスの形態（絵・HP・MP・黒い影・英中韓）

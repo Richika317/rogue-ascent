@@ -7,7 +7,7 @@ const val=id=>(document.getElementById(id)||{}).value||''
 const say=t=>{try{toast(t)}catch(e){}}
 const opt=(L,f)=>L.map(x=>{const[v,n]=f(x);return `<option value="${v}">${n}</option>`}).join('')
 const foes=()=>{const L=[];LOCS.forEach((l,i)=>l.en.forEach((e,j)=>L.push([`n:${i}:${j}`,`${l.n}　${e[0]}`])));MINI.forEach((m,i)=>L.push([`u:${i}`,`ユニーク　${m[0]}`]));BOSS.forEach((b,i)=>L.push([`b:${i}`,`${(i+1)*10}階ボス　${b[0]}`]));return L}
-const allSeen=()=>{SV.seen=SV.seen||[];const add=n=>{n=String(n).replace(/【(ユニーク|中ボス|ボス)】/,'');if(!SV.seen.includes(n))SV.seen.push(n)};LOCS.forEach(l=>l.en.forEach(e=>add(e[0])));MINI.forEach(m=>add(m[0]));BOSS.forEach(b=>add(b[0]))}
+const allSeen=()=>{SV.seen=SV.seen||[];const add=n=>{n=String(n).replace(/【(ユニーク|中ボス|ボス)】/,'');if(!SV.seen.includes(n))SV.seen.push(n)};LOCS.forEach(l=>l.en.forEach(e=>add(e[0])));MINI.forEach(m=>add(m[0]));BOSS.forEach(b=>add(b[0]));SV.formS=Object.fromEntries(Object.entries(BF).map(([n,F])=>[n,F.length-1]))}
 /* 称号：SV.dbgTtl の間はすべて開放済みとして扱う */
 addEventListener('DOMContentLoaded',()=>{try{TTL.list().forEach(x=>{const o=x.ok;x.ok=t=>SV.dbgTtl?true:o(t)})}catch(e){}})
 const T={
