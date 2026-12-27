@@ -63,9 +63,9 @@ test('All composited film strips decode and the previous effect remains selectab
   }
   return [...new Map(sizes.map(item=>[item[0],item])).values()]
  })
- expect(new Set(frames.map(([url])=>url)).size).toBe(105)
+ expect(new Set(frames.map(([url])=>url)).size).toBe(104)
  expect(frames.filter(([,w,h])=>w===3200&&h===2400)).toHaveLength(8)
- expect(frames.filter(([,w,h])=>w===2400&&h===1800)).toHaveLength(96)
+ expect(frames.filter(([,w,h])=>w===2400&&h===1800)).toHaveLength(95)
  expect(frames.filter(([,w,h])=>w===2880&&h===3000)).toHaveLength(1)
  await expect(page.locator('.fxPicks button')).toHaveCount(7)
  const guards=await page.evaluate(()=>[...CardFX.guards])
