@@ -1,7 +1,7 @@
 // The guard strip shares the HP track and fills from the left.
 window.GaugeFX=(()=>{
  const snapshots=new WeakMap()
- function scatter(track,side,kind,start,end){
+ function scatter(track,side,kind,start,end,host=document.body){
   const r=track.getBoundingClientRect()
   if(!r.width||!r.height)return
   const guard=kind==='guard',height=r.height*(guard?.42:1)
@@ -25,7 +25,7 @@ window.GaugeFX=(()=>{
     {transform:'translate('+dx*1.6+'px,'+(down?dy*2:62-dy)+'px) rotate('+spin*2+'deg) scale(.12)',opacity:0}
    ],{duration:Stage.span(360+Math.random()*165,260+Math.random()*100),delay:Math.random()*42,fill:'both'})
   }
-  document.body.append(layer)
+  host.append(layer)
   layer.animate([{opacity:1},{opacity:1,offset:.7},{opacity:0}],Stage.span(570,400)).onfinish=()=>layer.remove()
  }
  // Keep the original clock across arena rebuilds, even during the slide.
@@ -158,5 +158,45 @@ window.GaugeFX=(()=>{
    }
   }
  }
- return {update,record,pending:side=>!!snapshots.get(B)?.queues[side]}
+ /* マルチ用：1本のゲージを、当たった順（steps＝[{loss,at}]、at は Stage.now の時刻）に減らす。砕ける破片と白い残りは本編と同じ */
+ const bars=new WeakMap()
+ function drive(track,{hp,max,guard=0},{side='p',kind='hp',steps=[],host,paint}){
+  let s=bars.get(track)
+  const now=Stage.now(),set=(v,g)=>{s.v=v;s.g=g;paint(v,g)}
+  if(!s||s.max!==max||!Stage.enabled()||document.hidden){
+   if(s){clearTimeout(s.timer);track.querySelector('.hpTrail')?.remove()}
+   bars.set(track,s={max,v:hp,g:guard,to:hp,tg:guard,q:[],old:null,timer:0});paint(hp,guard);return
+  }
+  if(hp===s.to&&guard===s.tg)return
+  const lost=s.to-hp,gl=s.tg-guard
+  s.to=hp;s.tg=guard
+  if(lost<0){s.q=[];s.old=null;track.querySelector('.hpTrail')?.remove()}
+  else if(lost>0){
+   const sum=steps.reduce((n,x)=>n+x.loss,0)
+   s.q.push(...(steps.length&&sum>=lost?steps:[{loss:lost,at:steps[0]?.at??now}]))
+  }
+  if(gl>0&&!s.q.length)s.q.push({loss:0,at:steps[0]?.at??now})
+  function run(){
+   clearTimeout(s.timer)
+   if(!track.isConnected||bars.get(track)!==s)return
+   const t=Stage.now()
+   if(s.q.length&&s.q[0].at<=t){
+    const {loss}=s.q.shift(),from=s.v,to=s.q.length?Math.max(s.to,from-loss):s.to,g=s.g
+    if(s.q.length)s.q[0].at=Math.max(s.q[0].at,t+Stage.span(70,48))
+    set(to,s.tg)
+    const a=Math.max(0,Math.min(1,from/max)),b=Math.max(0,Math.min(1,to/max))
+    if(a>b){
+     scatter(track,side,kind,b,a,host)
+     hold=Stage.span(1000,480);slide=Stage.span(450,260)
+     track.querySelector('.hpTrail')?.remove()
+     s.old=trail(track,s.old,a,b,t)
+    }
+    if(g>s.g)scatter(track,side,'guard',Math.min(1,s.g/max),Math.min(1,g/max),host)
+   }
+   if(s.q.length)s.timer=setTimeout(run,Math.max(1,s.q[0].at-Stage.now()))
+   else set(s.to,s.tg)
+  }
+  run()
+ }
+ return {update,record,drive,pending:side=>!!snapshots.get(B)?.queues[side]}
 })()

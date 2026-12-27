@@ -412,12 +412,28 @@ function hitSound(name,count){
 }
 
 const sheets=new Map()
+// マルチは4人分の演出が重なる。1枚の絵は開くと最大約35MBなので、同時に開く数を決め、使い終わったものはすぐ手放す
+const using=new Map(),multi=()=>!!document.getElementById('mlt'),room=()=>Stage.lite?2:4
+const hold=key=>using.set(key,(using.get(key)||0)+1)
+function release(key){
+ const n=(using.get(key)||1)-1
+ if(n>0)using.set(key,n);else using.delete(key)
+ if(multi())trim()
+}
+function trim(){
+ for(const [key,p] of [...sheets]){
+  if(sheets.size<=room())return
+  if(using.has(key))continue
+  sheets.delete(key);p.then(img=>{if(img)img.src='data:,'})
+ }
+}
 function fetchFilm(key){
  if(!sheets.has(key)){
   const img=new Image()
   img.src='stage/vfx/'+key+'.webp?v=935'
   sheets.set(key,img.decode().then(()=>img).catch(()=>{sheets.delete(key);return null}))
-  if(sheets.size>(Stage.lite?1:document.getElementById('mlt')?5:2))sheets.delete(sheets.keys().next().value)
+  if(multi())trim()
+  else if(sheets.size>(Stage.lite?1:2))sheets.delete(sheets.keys().next().value)
  }
  return sheets.get(key)
 }
@@ -440,6 +456,8 @@ function skillTitle(id,host,enemy){
 }
 function movie(cv,id,p,reverse,audible,scene,chain,onContact){
  const key=films[id],w=640,h=400
+ hold(key)
+ let held=true
  cv.width=w;cv.height=h
  cv.style.mixBlendMode='screen'
  cv.style.aspectRatio='8/5'
@@ -472,7 +490,7 @@ function movie(cv,id,p,reverse,audible,scene,chain,onContact){
   onContact=null
   return apply?.()
  }
- const done=()=>{shadow?.remove();banner?.remove();cv.remove();live.delete(cv);strike()}
+ const done=()=>{if(held){held=false;release(key)}shadow?.remove();banner?.remove();cv.remove();live.delete(cv);strike()}
  const timer=(window.__RST||setTimeout)(done,4500)
  const ready=audible?preloadSound(id):null
  Promise.all([fetchFilm(key),Promise.race([ready,new Promise(resolve=>setTimeout(resolve,450))])]).then(([img])=>{
@@ -678,12 +696,14 @@ function calamity(id,parent,T,audible,impact){
  const c=cv.getContext('2d')
  const events=cues[id],motion=(window.Stage?.enabled()??true)
  let applied=false,finished=false
+ hold(films[id])
  function strike(){
   if(applied)return
   applied=true
   if(battle&&B===session&&!B.abort)impact()
  }
  function done(){
+  if(!finished)release(films[id])
   finished=true
   clearTimeout(timer)
   layer.remove()
@@ -834,7 +854,9 @@ function show(id,T,audible=true,parent=document.body,reverse=false,chain=0,onCon
    scene.appendChild(cv)
  }else parent.appendChild(cv)
  live.add(cv)
- if(films[id]&&!parent.classList.contains('legacyFx')&&!location.search.includes('oldfx')){
+ // 混んでいるときの仲間の演出は、絵を開かずにその場で描く光にする（自分と敵の演出はいつもどおり）
+ const crowded=!audible&&multi()&&!using.has(films[id])&&using.size>=room()
+ if(films[id]&&!crowded&&!parent.classList.contains('legacyFx')&&!location.search.includes('oldfx')){
   movie(cv,id,p,reverse,audible,parent.classList.contains('gallery')?parent.querySelector('.gScene'):null,chain,onContact);return true
  }
  c.translate(cv.width/2,cv.height/2);c.scale((reverse?-1:1)*cv.width/360,cv.height/360)
@@ -913,7 +935,7 @@ function handles(card){
  const id=resolve(card)
  return !location.search.includes('oldfx')&&!!(films[id]||guards.has(id)||buffs[id]||morph(id))
 }
-return {skillTitle,profiles,changes,calamity,calamities,buffs,morph,transform,frame,show,resolve,gallery,films,guards,cues,handles,prepare(id){
+return {skillTitle,profiles,changes,calamity,calamities,buffs,morph,transform,frame,show,resolve,gallery,films,guards,cues,handles,open:()=>sheets.size,prepare(id){
  if(location.search.includes('oldfx'))return
  if(morph(id)){const img=new Image();img.src=formSrc(id);return img.decode().then(()=>img).catch(()=>null)}
  if(buffs[id]&&id!=='sp_p1'){if(!mute)smp(guards.has(id)?'def2':'bup');return}

@@ -45,3 +45,4 @@ node tools/qa1037/multi-sizes.mjs
 - `multi-back.mjs`：参加者・部屋主が落ちたあとの復帰（別々のブラウザ、サーバーはまね）
 - `multi-spcmp.mjs`：スペシャルごとの強さを自動の仲間で比べる（N、FROM、TO）
 - `boss-forms.mjs`：資料のボスの形態（絵・HP・MP・黒い影・英中韓）
+- `multi-mem.mjs`：戦闘中に演出の絵が同時に何枚・何MB開くか（`LITE=0` でPC）。`multi-gauge.mjs`：HP・MPゲージの減り方と、落ちたときの記録。`multi-kill.mjs`：全滅の画面の倒れた理由。
