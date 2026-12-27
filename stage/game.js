@@ -224,6 +224,7 @@ window.Stage=(()=>{
   if(key==='⚠時間が動き出した！'||key==='時間が動き出した！')return ['','⚠ Time resumed','⚠ 时间恢复','⚠ 시간 재개'][lang]
   if(key==='凍っている…（あと')return ['','❄ Frozen ','❄ 冻结 ','❄ 빙결 '][lang]
   if(window.mfSupplement?.[key])return text.replace(key,()=>t(key))
+  if(/\S\s*\n\s*\S/.test(text))return text.split('\n').map(x=>jp.test(x)?label0(x):x).join('\n')
   return text.replace(text.trim(),()=>composite(text.trim()))
  }
  function translate(a){

@@ -27,7 +27,7 @@ const BAL={
  pre:1,            // 出発したら、戦う前に強化から始める（0で、すぐ戦闘）
  mpBack:.07,       // カードを使うたびに戻るMP（最大MPの割合。本編と同じ）
  frz:5,            // 氷結の秒数（ユーザーの指定。本編は10秒）
- par:2,            // 麻痺：この枚数のカードが不発になると解ける（ユーザーの指定。本編は3枚）
+ par:2,            // 麻痺：この枚数のカードが不発になると解ける（ユーザーの指定。本編はカードの麻痺が2枚、攻撃に付く麻痺が3枚）
  ctl:4,            // 睡眠の秒数
  revive:.5,        // 次の階に進んだとき、戦闘不能の人が戻るHP
  heal:.3,          // 次の階に進んだとき、生きている人が回復するHP
@@ -532,7 +532,7 @@ function botRwAI(s,p){const f=FL[nextF(s)]||100,P=bP(p.ch,f),q=quoB(p,f,P),D0=de
  doneRw(s,p,{f:s.floor,sp:BSP[p.ch]||(SPOOL[p.ch]||[])[0],take,drop,enh,...botA(s,p,D0.map(g=>cardP(g)))})}
 function decay(s,o,dt){for(const k in o.st){const x=o.st[k];if(x&&x.t!=null&&(x.t-=dt)<=0){o.st[k]=null;if(k in CCN)graceS(s,o,k)}}}
 /* 形態変化：HPは本編のその形態の分×人数。状態・バフは消え、毒は半分だけ残る。盾は残る */
-function formE(s){const e=s.e,F=FR(e.n),p=e.st.psn;e.chg=0;e.fi++;e.mx=Math.max(1,Math.round((BFX[e.n]?BFX[e.n][e.fi]:Math.round(bossTotHP(FL[e.i],0,1)*FHM(e.n,e.fi,F.length)))*BAL.bossHP(s.ps.filter(p=>!p.off).length,e.i)));e.hp=e.mx;e.mm=e.mp=Math.round(e.mp0*(1+.3*e.fi));e.st={};if(p&&Math.floor(p.v/2)>0){const v=Math.floor(p.v/2),by={};for(const k in p.by)by[k]=p.by[k]*v/p.v;e.st.psn={v,by}}
+function formE(s){const e=s.e,F=FR(e.n),p=e.st.psn;e.chg=0;e.fi++;e.mx=Math.max(1,Math.round((BFX[e.n]?BFX[e.n][e.fi]:Math.round(bossTotHP(FL[e.i],0,1)*FHM(e.n,e.fi,F.length)))*BAL.bossHP(s.ps.filter(p=>!p.off).length,e.i)));e.hp=e.mx;e.mm=e.mp=Math.round(e.mp0*(1+.3*e.fi));e.st={};if(p&&Math.floor(p.v/2)>0){const v=Math.floor(p.v/2),by={};let l=v,w=p.v;for(const k in p.by){/* 持ち分は整数で分け、合計は v のまま */const x=w>0?Math.round(p.by[k]*l/w):0;w-=p.by[k];l-=x;if(x>0)by[k]=x}e.st.psn={v,by}}
  e.sl=e.ls||0;e.pct=0;e.q=[];next(s);e.ed+=1.5;logS(s,`${e.n}は${FN[e.fi]}へ変貌した！`)}
 /* 敵の番のはじめ：ゴーレムは盾+1、炎竜はHP半分未満で一度だけ5回、最大HPの5%を回復 */
 function turnE(s){const e=s.e;e.k++;if(e.n=='ゴーレム')e.b++;if(e.n=='炎竜'){if(!e.rg&&e.hp<e.mx/2){e.rg=1;e.rgn=5}if(e.rgn>0){e.rgn--;healE(s,e.mx*.05,'再生 ')}}}
@@ -845,7 +845,7 @@ html.vport #mlt .mbt.v2 .mboss>img{width:150cqw;height:auto;max-width:none;top:a
 @container (max-aspect-ratio:1/1) and (min-aspect-ratio:2/3){#mlt .v2 .mq{flex-direction:row!important;align-items:flex-end!important;gap:.5em!important}#mlt .v2 .atg{height:calc(100% - 16.5cqh - 3em)!important}#mlt .v2 .mboss{padding-right:20cqw!important}}
 `
 /* マルチだけ効果がちがうカードの説明（回復・攻撃ダウン） */
-if(typeof cdesc=='function'){const f=cdesc;cdesc=function(c,v){const L=f.apply(this,arguments);if(!document.getElementById('mlt')||!Array.isArray(L)||!c||c.eC||c.bsp||c.bn)return L;if(c.t=='heal')return[...L,`仲間も このカードの${Math.round(BAL.share*100)}%回復する`];if(c.t=='sleep')return[...L.filter(x=>!/HP|行動|ダメージで|起き|目を覚|actions|wake/i.test(x)),`眠るのは${BAL.ctl}秒。攻撃を受けると起きる　受けるダメージ×2`];L.forEach((x,i)=>{if(c.t=='spice')L[i]=x.replace(/\d+(\.\d+)?(?=\s*(秒|s\b|초))/,n=>/CT/.test(x)?n:(c.fz||10)>=10?(c.fz||10)/2:c.fz);else if(c.t=='freeze')L[i]=/CT/.test(x)?x:x.replace(/\d+(?=\s*(秒|s\b|초))/,BAL.frz);else if(c.t=='para')L[i]=/CT/.test(x)?x:x.replace(/3(?=\s*(回|枚|plays|次|번|회))/,BAL.par)});if(c.t=='atkdown')return L.map(x=>/行動|actions|回合|次|회/.test(x)&&/[×\-−]/.test(x)?`敵がいま出している1枚目のカードだけ、攻撃 ×${c.m}`:x);return L}}
+if(typeof cdesc=='function'){const f=cdesc;cdesc=function(c,v){const L=f.apply(this,arguments);if(!document.getElementById('mlt')||!Array.isArray(L)||!c||c.eC||c.bsp||c.bn)return L;if(c.t=='heal')return[...L,`仲間も このカードの${Math.round(BAL.share*100)}%回復する`];if(c.t=='sleep')return[...L.filter(x=>!/HP|行動|ダメージで|起き|目を覚|actions|wake/i.test(x)),`眠るのは${BAL.ctl}秒。攻撃を受けると起きる　受けるダメージ×2`];L.forEach((x,i)=>{if(c.t=='spice')L[i]=x.replace(/\d+(\.\d+)?(?=\s*(秒|s\b|초))/,n=>/CT/.test(x)?n:(c.fz||10)>=10?(c.fz||10)/2:c.fz);else if(c.t=='freeze')L[i]=/CT/.test(x)?x:x.replace(/\d+(?=\s*(秒|s\b|초))/,BAL.frz);else if(c.t=='para')L[i]=/CT/.test(x)?x:x.replace(/[23](?=\s*(回|枚|plays|次|번|회))/,BAL.par)});if(c.t=='atkdown')return L.map(x=>/行動|actions|回合|次|회/.test(x)&&/[×\-−]/.test(x)?`敵がいま出している1枚目のカードだけ、攻撃 ×${c.m}`:x);return L}}
 const BN=['ミント','ソラ','ハル','リン','コト']
 window.MULTI={BAL,_t:{poisonT,mkS,useCard,spL,spOf,lockS,wolf,BSP,after,pub,hostMsg,doneRw,shuffle,status,act,step,useCard,scB,ctxB,botAI,critP,pickE,clr,giveRw,botRw,pool,myPool,myAcc,giveAc,mkAc,canA,acV,acT,cardP,turnP,deal,statP,dmgTo,pwr,mkDeck,floorS,preS,newRoom,mkP,allReady,get S(){return S},FL},
  menu:()=>`<h3 class=k style="margin:4px 0">マルチダンジョン（試作）</h3><p>10階すべてボスの協力ダンジョンです。まだ遊ぶ人には出ません。部屋を立てた人が部屋番号を教えると、別のスマホやPCから入れます。</p><div class=dbgb><button onclick="MULTI.open()">⚔ マルチダンジョンを開く</button></div>`,

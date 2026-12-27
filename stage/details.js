@@ -95,7 +95,7 @@ window.MFDetails=(()=>{
     add('行動後、毒の合計分のダメージ|After acting, take damage equal to poison stacks|行动后受到等于毒层数的伤害|행동 후 독 중첩만큼 피해');break
    case 'sleep':case 'para':case 'freeze':
     lines.push(tr(names[type])+' · '+chance(type,c.p))
-    if(type==='para')add('次の3回はカード不発・シャッフル不可|Next 3 plays fail. No shuffle.|接下来3次出牌无效，无法洗牌|카드 3회 무효, 셔플 불가')
+    if(type==='para')add('次の2回はカード不発・シャッフル不可|Next 2 plays fail. No shuffle.|接下来2次出牌无效，无法洗牌|카드 2회 무효, 셔플 불가')
     if(type==='freeze')add('10秒間行動不能|Cannot act for 10s|10秒内无法行动|10초 행동 불가')
     if(type==='sleep'){
      add('毎ターンHP 1%回復。被ダメージ×2|Heal 1% HP each turn. Take ×2 damage|每回合回复1%生命，受伤×2|매 턴 HP 1% 회복. 피격 시 피해 ×2')

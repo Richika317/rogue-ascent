@@ -110,7 +110,8 @@ HPとMPが全回復したよ！|HP and MP fully restored!|HP和MP已全部恢复
 眠っていて行動できない|Asleep and unable to act|睡着了，无法行动|잠들어 행동할 수 없음
 ターン開始時30％で起きる|30% chance to wake at turn start|回合开始时有30%几率醒来|턴 시작 시 30% 확률로 깨어남
 30％で起きる|30% to wake|30%醒来|30%로 깨어남
-カードを3回使うと治る|Cured after using 3 cards|使用3次卡牌后治愈|카드를 3번 쓰면 회복
+カードを使うたびに1減り、|Drops by 1 per card used,|每使用1张卡牌减1，|카드를 쓸 때마다 1 줄고,
+0になると治る|cured at 0|降到0时解除|0이 되면 회복
 回復魔法で治ることがある|Healing magic may cure it|回复魔法有时可以治愈|회복 마법으로 나을 수 있음
 数字分、ターン終了時に|At turn end, by the number shown,|回合结束时按数字|턴 종료 시 숫자만큼
 ダメージを受ける|take damage|受到伤害|피해를 받는다
@@ -280,7 +281,6 @@ HPが自動で回復する|HP recovers automatically|HP自动恢复|HP가 자동
 受けるダメージは2倍|Takes double damage|受到的伤害变为2倍|받는 피해 2배
 物理・魔法の被弾か|Wakes when hit, or with a|被物理、魔法击中，或|물리·마법에 맞거나
 ターン開始時30％で起きる|30% chance at turn start|回合开始时30%概率醒来|턴 시작 시 30% 확률로 깨어남
-カードを3回使うと治る|Cured after using 3 cards|使用3次卡牌后解除|카드를 3번 쓰면 회복
 麻痺で行動できない|Paralyzed and unable to act|因麻痹无法行动|마비되어 행동 불가
 麻痺（残り行動回数）|Paralysis (actions left)|麻痹（剩余行动次数）|마비 (남은 행동 횟수)
 回復魔法で治ることがある|Healing magic may cure it|恢复魔法可能解除|회복 마법으로 나을 수 있음
