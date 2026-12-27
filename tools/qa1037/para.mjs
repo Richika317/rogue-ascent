@@ -1,4 +1,4 @@
-// 麻痺カード（v1045：50%・2回不発、敵も同じ）の検査：PW=<playwright> node tools/qa1037/para.mjs （server.py を先に動かす）
+// 麻痺カード（v1045：50%・2回不発、敵も攻撃に付く麻痺も同じ）の検査：PW=<playwright> node tools/qa1037/para.mjs （server.py を先に動かす）
 import {createRequire} from 'module'
 const {chromium}=createRequire(import.meta.url)(process.env.PW||'playwright')
 const OUT=process.env.OUT||'/tmp/mf-qa/';(await import('fs')).mkdirSync(OUT,{recursive:true})
@@ -23,7 +23,8 @@ const R=await p.evaluate(()=>{clearInterval(IV);const out=[],ok=(n,g,w)=>out.pus
  for(const P of [1,0]){reset();const t=B.S[P?'e':'p'],nm=P?'敵':'自分';Math.random=()=>.3;act(P?mk('pa1'):en('pa1'),P);ok(nm+'が麻痺：残り',t.para,2)
   let n=0;while(t.para>0&&n<9){const h=[G.hp,B.e.hp];act(P?en('a1'):mk('a1'),1-P);n++;if(h[0]!==G.hp||h[1]!==B.e.hp)ok(nm+' 不発のはずが当たった',1,0)}ok(nm+'の不発の回数',n,2)
   const x=[G.hp,B.e.hp];Math.random=()=>.5;act(P?en('a1'):mk('a1'),1-P);ok(nm+' 3枚目は当たる',x[P?0:1]>[G.hp,B.e.hp][P?0:1],true)
-  Math.random=rnd;let q=0;for(let i=0;i<900&&!q;i++){reset();act(P?mk('a5'):en('a5'),P);q=t0(P).para}ok(nm+'が雷撃で麻痺：残り',q,3);G.ch='war'}
+  Math.random=rnd;let q=0;for(let i=0;i<900&&!q;i++){reset();act(P?mk('a5'):en('a5'),P);q=t0(P).para}ok(nm+'が雷撃で麻痺：残り',q,2);G.ch='war'}
+ for(const P of [1,0]){const i=BSPC.findIndex(b=>b.st=='para'),c=bspCard(i,1);let q=0;for(let n=0;n<900&&!q;n++){reset();act(P?{...c}:{...c,en:1,eC:1},P);q=t0(P).para}ok((P?'敵':'自分')+'がボスの必殺「'+c.n+'」で麻痺：残り',q,2)}
  reset();G.ch='war';let k=0;Math.random=rnd;for(let i=0;i<4000;i++){B.S.e=nS();B._cc=null;B._ccI=null;act(mk('pa1'),1);if(B.S.e.para>0)k++}out.push(['4000回の割合',(k/40).toFixed(1),'50±3',Math.abs(k/40-50)<3])
  return out})
 for(const [n,g,w,o] of R){if(!o)bad++;console.log(o?'ok':'NG',n,g,'/',w)}
