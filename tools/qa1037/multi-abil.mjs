@@ -53,7 +53,7 @@ console.log(await p.evaluate(()=>{const T=MULTI._t,out=[],ok=(n,a,b,e=0)=>out.pu
  /* スライム */for(let f=1;f<10;f++){const[s,q]=mk1('slime',f);T.deal(q,s);const i=q.hand.indexOf('tf'+(f-1));if(i<0){ok(f+1+'階 最初の手札に変身',0,1);continue}q.cd=0;q.hp=3;const mx=q.mx;T.act(s,q,i,q.hs);if(!q.tf||q.hp!=TFH[f-1]||q.mx!=TFH[f-1]||q.mp!=TFM[f-1]||q.tf.d.length!=20||q.cd>.1){ok(f+1+'階 変身',0,1);continue}
   let bad=0;for(const id of q.tf.d){const c=C(id,q);if(!(c.ct>=0)||!Number.isFinite(T.acV(q,c,1))||!Number.isFinite(c.mp))bad++;big(s);q.mp=1e4;q.hp=q.mx;T.useCard(s,q,[s.e],c,1,false);if(!Number.isFinite(q.hp)||!Number.isFinite(s.e.hp))bad++}ok(f+1+'階 変身のデッキ',bad,0);
   for(let k=0;k<20;k++){T.deal(q,s);if(q.hand.some(x=>/^tf\d/.test(x)))bad++}ok('　変身中は変身カードなし',bad,0);q.b=0;q.st={};T.dmgTo(s,q,s.e,1e6,{t:'atk',mg:false},false,0,false);ok('　倒れるとスライムに戻って全回復',+(q.hp==mx&&q.mp==q.mm&&!q.tf&&!q.dead),1);bad=0;for(let k=0;k<20;k++){T.deal(q,s);if(q.hand.some(x=>/^tf\d/.test(x)))bad++}ok('　3回行動するまで変身なし',bad,0)}
- {const[s,q]=mk1('slime');T.deal(q,s);ok('1階は変身なし',+q.hand.some(x=>/^tf\d/.test(x)),0);q.hp=1;q.pl=[];s.e.hp=0;T.step(s,.05);ok('スライム 勝つと50%回復',q.hp-1,Math.ceil(q.mx*.5))}
+ {const[s,q]=mk1('slime');T.deal(q,s);ok('1階はゴーレムに変身できる',+q.hand.some(x=>/^tf\d/.test(x)),1);q.hp=1;q.pl=[];s.e.hp=0;T.step(s,.05);ok('スライム 勝つと50%回復',q.hp-1,Math.ceil(q.mx*.5))}
  {const[s,q]=mk1('wulf');q.cd=0;T.deal(q,s);const w=q.wc;T.shuffle(s,q,q.hs);for(let i=0;i<40&&q.cd>0;i++)T.step(s,.05);ok('シャッフルは番に数えない',q.wc,w)}
  return out.filter(x=>x.startsWith('NG')).join('\n')+`\n合格 ${out.filter(x=>x.startsWith('ok')).length} / ${out.length}`}));
 /* 画面：能力の様子の表示と、狼・変身の顔 */

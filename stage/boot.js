@@ -1,4 +1,9 @@
 // Start in parallel with asset loading. The title waits for the movie or a skip.
+// 遊んでいる間は「見た」の時刻を新しくし続ける。長く遊んだあとに読み直しが入っても、途中でムービーを流さない
+const OPENING_SEEN='mf-opening-seen'
+{const keep=()=>{try{if(sessionStorage.getItem(OPENING_SEEN))sessionStorage.setItem(OPENING_SEEN,Date.now())}catch{}}
+ setInterval(()=>{if(!document.hidden)keep()},60000)
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)keep()})}
 window.playOpening=function(preview=false){
  const args=new URLSearchParams(location.search)
  // Normal launches play by default. Only the dedicated preference or explicit debug/skip flags bypass it;
@@ -6,7 +11,7 @@ window.playOpening=function(preview=false){
  if(!preview&&(window.Stage?.openingEnabled?.()===false||args.has('classic')||args.has('effects')||args.has('nointro')||window.__fsim))return Promise.resolve()
  // ほかの端末のセーブを読み込んだとき・更新したとき・端末がページを読み直したときは、タイトルのあとに
  // もう一度読み込みが入る。同じ起動の中（30分以内）ならムービーは繰り返さない
- const SEEN='mf-opening-seen'
+ const SEEN=OPENING_SEEN
  if(!preview&&!args.has('opening'))try{if(Date.now()-(+sessionStorage.getItem(SEEN)||0)<18e5)return Promise.resolve()}catch{}
  return new Promise(resolve=>{
   const panel=document.createElement('div'),clip=document.createElement('video')
