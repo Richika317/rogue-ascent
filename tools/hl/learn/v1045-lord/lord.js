@@ -5,6 +5,8 @@ const path=require('path'),fs=require('fs'),R=path.join(__dirname,'../../../..')
 const {boot}=require(path.join(R,'tools/hl/run.js'));
 // HTML=写し で別の index.html を使える。敵のカウンターを見て殴るのを控える写し：scoreCard を scoreCard0 に改名し、次を足す
 // function scoreCard(c,ctx){let s=scoreCard0(c,ctx);try{const rv=B.S.e.rv;if(rv&&ISATK(c)){const raw=Math.max(0,dmgOf(c,1)),eh=B.e.hp+(B.eB||0),add=Math.min(raw,eh)*(c.mg?.5:1);if(raw<eh){window.__ca=(window.__ca||0)+1;s-=add*rv.m*ctx.wH;if((rv.d+add)*rv.m>=(G.hp+(B.pB||0))*.8)s-=1e6}}}catch(e){window.__cerr=String(e)}return s}
+// 毒のときは回復も優先する写し：上のラッパーの return s の前に
+//   const q=B.S.p.poison;if(c.t==='heal'&&q>0)s+=.3*q*(ctx.long?10:3)*ctx.wH;
 const [,,cmd,...a]=process.argv,html=process.env.HTML||path.join(R,'index.html');
 const RND=s=>`Math.random=(()=>{let s=${s};return()=>{s=(Math.imul(s,1664525)+1013904223)>>>0;return s/4294967296}})();`;
 const wait=(f,ms)=>new Promise(r=>{const t=setInterval(()=>{try{if(f()){clearInterval(t);r()}}catch(e){}},ms)});
