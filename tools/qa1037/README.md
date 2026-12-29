@@ -53,4 +53,4 @@ node tools/qa1037/multi-sizes.mjs
 - `unique-bgm.mjs`：ユニーク戦・90階などで流れる曲、「続きから」、勝ったあとの曲、パッチノート4言語。最後が `all ok`
 - `lord-bgm.mjs`：迷宮の主の曲が形態で切り替わるか、「続きから」、勝ったあと、90階に影響しないか。最後が `all ok`
 - `lord-form.mjs`：最終形態への変身の時刻・残り・文字が出ないこと。`/tmp/mf-qa/lf-*.jpg` に画面を残す
-- `world-end.mjs`：ワールドエンドの演出。BGMが止まって戻る、ダメージ、途中でやめたとき、マルチ。`/tmp/mf-qa/we-*.jpg` に画面を残す（`ONLY=1` 本編だけ、`ONLY=2` マルチだけ）
+- `world-end.mjs`：ワールドエンドの演出。BGMが止まって戻る、ダメージ、途中でやめたとき、マルチ。`/tmp/mf-qa/we-*.jpg` に画面を残す（`ONLY=1` 本編だけ、`ONLY=2` マルチだけ、`ONLY=3` 戦闘スピード1・2・4・8だけ）

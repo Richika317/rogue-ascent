@@ -24,6 +24,14 @@ if(!process.env.ONLY||process.env.ONLY=='1')for(const [w,h,l] of [[1280,720,'ja'
  if(w==1280||w==375){const d=await go(5);ok(N+'HPが足りないと倒れる',d.over,true);ok(N+'エラー',errs.join('|'),'')
   await p.evaluate(()=>{document.getElementById('dfo')?.remove();clearInterval(IV);G.hp=maxHP();fight(1)});await p.waitForTimeout(3500);await p.evaluate(()=>{clearInterval(IV);B.intent=WEND();bt();enemyAct()});await p.waitForTimeout(2500);await p.evaluate(()=>showTitle());await p.waitForTimeout(1500);ok(N+'途中でタイトルへ',await p.evaluate(()=>document.querySelectorAll('.wendfx,.catastrophe').length+':'+mode),'0:title')}
  ok(N+'エラー',errs.join('|'),'');await c.close()}
+// 戦闘スピード（ONLY=3）：速くするほど短くなる。ダメージと戻る音は同じ
+if(!process.env.ONLY||process.env.ONLY=='3'){let was=1e9;for(const v of [1,2,4,8]){
+ const {c,p,errs}=await open(v%4?1280:375,v%4?720:667,'ja'),N='×'+v+' '
+ await p.evaluate(v=>{document.querySelectorAll('#nmd').forEach(x=>x.remove());SV.ch=Object.keys(CH);SV.spd=v;S.ch='war';start()},v);await p.waitForTimeout(700)
+ await p.evaluate(()=>{G.floor=100;G.lv=40;G.hp=maxHP();fight(1)});await p.waitForFunction(()=>FK=='boss10'&&FS,null,{timeout:15000});await p.waitForTimeout(2500)
+ const o=await p.evaluate(()=>new Promise(r=>{clearInterval(IV);G.hp=maxHP();B.anim=0;B.intent=WEND();bt();clearInterval(IV);const h0=G.hp,g0=FGN.gain.value,t=performance.now(),o={low:9};enemyAct()
+  const k=setInterval(()=>{const n=performance.now()-t,on=document.querySelector('.wendfx,.catastrophe');if(on)o.start??=n;o.low=Math.min(o.low,FGN.gain.value);if(G.hp<h0&&!o.hit){o.hit=n-o.start;o.ok=h0-G.hp===Math.floor(maxHP()*.99)}if(o.hit&&!on&&!o.end)o.end=n-o.start;if(o.end&&n>o.end+4500||n>20000){clearInterval(k);clearInterval(IV);o.back=Math.abs(FGN.gain.value-g0)<.01;r(o)}},20)}))
+ console.log(N,'ダメージまで',Math.round(o.hit),'終わりまで',Math.round(o.end));ok(N+'前の速さより長くない',o.end<was+150,true);was=o.end;ok(N+'99%・BGMが止まって戻る',o.ok&&o.back&&o.low<.03,true);ok(N+'エラー',errs.join('|'),'');await c.close()}}
 if(!process.env.ONLY||process.env.ONLY=='2')for(const [w,h] of [[1280,720],[375,667]]){
  const {c,p,errs}=await open(w,h,'ja','&dev=1'),N='マルチ'+w+' '
  await p.evaluate(()=>{MULTI.BAL.pre=0;MULTI.open();MULTI.make();MULTI.bot();MULTI.from(9);MULTI.go()});await p.waitForFunction(()=>FK=='boss10'&&FS,null,{timeout:15000});await p.waitForTimeout(5500)

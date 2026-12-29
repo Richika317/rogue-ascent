@@ -21,7 +21,8 @@ window.WorldEnd=(()=>{
   const h={hit(){if(hit)return;hit=1;stop?.();stop=null;w.remove();if(!o.alive||o.alive())play('wbom',1)},end(){if(end)return;end=1;stop?.();stop=null;w.remove();back()}}
   const lead=window.Stage?.span&&!o.real?Stage.span(LEAD,600):LEAD
   w.animate([{opacity:0},{opacity:1}],{duration:lead*.85,fill:'both',easing:'ease-in'})
-  const t0=performance.now(),k=setInterval(()=>{if(o.alive&&!o.alive()){clearInterval(k);return h.end()}if(performance.now()-t0<lead)return;clearInterval(k);try{o.go(h)}catch(e){console.error('worldend',e);h.hit();h.end()}},30)
+  /* 戦闘の倍速に合わせた時計で待つ（マルチは等倍）。ふつうの時計だと、span で伸びた分だけ倍速ほど長くなる */
+  const clock=()=>window.Stage?.now&&!o.real?Stage.now():performance.now(),t0=clock(),k=setInterval(()=>{if(o.alive&&!o.alive()){clearInterval(k);return h.end()}if(clock()-t0<lead)return;clearInterval(k);try{o.go(h)}catch(e){console.error('worldend',e);h.hit();h.end()}},30)
   return w}
  const css=document.createElement('style');css.textContent='.wendfx{position:fixed;inset:0;background:radial-gradient(circle,#0a0318,#020006 70%);pointer-events:auto;touch-action:none}';document.head.appendChild(css)
  return{LEAD,on,pre,run,bus,duck}
