@@ -5,7 +5,7 @@ window.WorldEnd=(()=>{
  const on=()=>{try{return !window.__fsim&&!document.hidden&&!!window.Stage?.enabled()&&!location.search.includes('oldfx')}catch(e){return false}}
  /* 効果音の共通の通り道（seBus）は大きい音を強く押さえるので、ここだけ別の通り道にして爆発を一番大きくする */
  const bus=a=>{if(a._we)return a._we;const l=a.createDynamicsCompressor();l.threshold.value=-5;l.knee.value=4;l.ratio.value=12;l.attack.value=.003;l.release.value=.18;const m=a.createGain();m.gain.value=1.6;l.connect(m);m.connect(a.destination);return a._we=l}
- /* 音は tools/vfx/wend_sound.py で作ったもの。wrum＝地鳴り（3.6秒かけて大きくなる）、wbom＝星が砕ける爆発 */
+ /* 音は、ユーザーが選んだ爆発の録音3つを tools/vfx/wend_mix.py で重ねたもの。wrum＝地鳴り（3.6秒かけて大きくなる）、wbom＝星が砕ける爆発 */
  const pre=()=>{try{if(!mute){smp('wrum');smp('wbom')}}catch(e){}}
  const play=(k,v)=>{let s=null,g=null,off=0,a=null;const go=()=>{try{if(off||mute||VOL.se<=0||!SMP[k])return;a=ac();s=a.createBufferSource();g=a.createGain();s.buffer=SMP[k];g.gain.value=VOL.se*v;s.connect(g);g.connect(bus(a));s.start()}catch(e){}}
   try{if(SMP[k])go();else if(!mute)Promise.resolve(smp(k)).then(go)}catch(e){}
@@ -17,8 +17,8 @@ window.WorldEnd=(()=>{
  function run(o){
   document.querySelectorAll('.wendfx').forEach(e=>e.remove())
   const w=document.createElement('div'),back=duck();w.className='wendfx';w.style.zIndex=o.z||899;(o.parent||document.body).appendChild(w)
-  let stop=play('wrum',.8),hit=0,end=0
-  const h={hit(){if(hit)return;hit=1;stop?.();stop=null;w.remove();if(!o.alive||o.alive())play('wbom',1.15)},end(){if(end)return;end=1;stop?.();stop=null;w.remove();back()}}
+  let stop=play('wrum',.72),hit=0,end=0
+  const h={hit(){if(hit)return;hit=1;stop?.();stop=null;w.remove();if(!o.alive||o.alive())play('wbom',1)},end(){if(end)return;end=1;stop?.();stop=null;w.remove();back()}}
   const lead=window.Stage?.span&&!o.real?Stage.span(LEAD,600):LEAD
   w.animate([{opacity:0},{opacity:1}],{duration:lead*.85,fill:'both',easing:'ease-in'})
   const t0=performance.now(),k=setInterval(()=>{if(o.alive&&!o.alive()){clearInterval(k);return h.end()}if(performance.now()-t0<lead)return;clearInterval(k);try{o.go(h)}catch(e){console.error('worldend',e);h.hit();h.end()}},30)
