@@ -683,6 +683,7 @@ const specials={wend:"world_end",bsp9:"rupture"}
 const films=Object.fromEntries(Object.keys(profiles).filter(id=>cues[id]?.length&&!guards.has(id)&&!morph(id)&&(!buffs[id]||id==='sp_p1')).map(id=>[id,specials[id]||featured[id]||id]))
 const calamities={grv:[30,5,15,1650],bsp9:[30,5,13,1950],wend:[60,6,34,3550]}
 function calamity(id,parent,T,audible,impact){
+ if(id==='wend'&&impact&&window.WorldEnd?.on()){const ss=B;return WorldEnd.run({img:ss.e?.e?.startsWith('img:')?'images/enemies/'+ss.e.e.slice(4):null,alive:()=>!!G&&B===ss&&!ss.abort,impact:()=>{if(B===ss&&!ss.abort)impact()}})}
  const scene=parent.querySelector('.gScene'),host=scene||parent
  const battle=!!impact,session=battle?B:null
  const [frames,cols,hit,ms]=calamities[id],world=id==='wend'
@@ -936,6 +937,8 @@ function handles(card){
  return !location.search.includes('oldfx')&&!!(films[id]||guards.has(id)||buffs[id]||morph(id))
 }
 return {skillTitle,profiles,changes,calamity,calamities,buffs,morph,transform,frame,show,resolve,gallery,films,guards,cues,handles,open:()=>sheets.size,prepare(id){
+ if(id==='wend'&&window.WorldEnd?.on())return WorldEnd.pre()
+
  if(location.search.includes('oldfx'))return
  if(morph(id)){const img=new Image();img.src=formSrc(id);return img.decode().then(()=>img).catch(()=>null)}
  if(buffs[id]&&id!=='sp_p1'){if(!mute)smp(guards.has(id)?'def2':'bup');return}
