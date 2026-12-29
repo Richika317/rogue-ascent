@@ -47,3 +47,7 @@ node tools/qa1037/multi-sizes.mjs
 - `boss-forms.mjs`：資料のボスの形態（絵・HP・MP・黒い影・英中韓）
 - `multi-mem.mjs`：戦闘中に演出の絵が同時に何枚・何MB開くか（`LITE=0` でPC）。`multi-gauge.mjs`：HP・MPゲージの減り方と、落ちたときの記録。`multi-kill.mjs`：全滅の画面の倒れた理由。
 - `multi-void.mjs`：不発の表示が全員に出るか。`multi-bosspos.mjs`：ボスの絵の位置が本編と同じか・顔が隠れないか（`SHOT=1` で画像）。`multi-share.mjs`：回復の20%・攻撃ダウン1枚目だけ・激昂の帯。`multi-battle.mjs` は `SET="MULTI.BAL…"` で数字を仮に変えられる。
+
+## v1046 で足した検査
+
+- `unique-bgm.mjs`：ユニーク戦・90階などで流れる曲、「続きから」、勝ったあとの曲、パッチノート4言語。最後が `all ok`
