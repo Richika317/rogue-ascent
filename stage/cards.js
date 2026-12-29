@@ -695,7 +695,7 @@ function calamity(id,parent,T,audible,impact,hooks){
  layer.appendChild(cv)
  const banner=skillTitle(id,layer,battle?session.e:null)
  const c=cv.getContext('2d')
- const events=cues[id],motion=(window.Stage?.enabled()??true)
+ const events=hooks?[]:cues[id],motion=(window.Stage?.enabled()??true)
  let applied=false,finished=false
  hold(films[id])
  function strike(){
@@ -713,7 +713,7 @@ function calamity(id,parent,T,audible,impact,hooks){
   hooks?.end()
  }
  const timer=(window.__RST||setTimeout)(done,2400)
- const audio=audible?preloadSound(id):null
+ const audio=audible&&!hooks?preloadSound(id):null
  Promise.all([fetchFilm(films[id]),Promise.race([audio,new Promise(r=>setTimeout(r,450))])]).then(([img])=>{
   if(finished)return
   clearTimeout(timer)
@@ -939,6 +939,7 @@ function handles(card){
  return !location.search.includes('oldfx')&&!!(films[id]||guards.has(id)||buffs[id]||morph(id))
 }
 return {skillTitle,profiles,changes,calamity,calamities,buffs,morph,transform,frame,show,resolve,gallery,films,guards,cues,handles,open:()=>sheets.size,prepare(id){
+ if(id==='wend'&&window.WorldEnd?.on())WorldEnd.pre()
 
  if(location.search.includes('oldfx'))return
  if(morph(id)){const img=new Image();img.src=formSrc(id);return img.decode().then(()=>img).catch(()=>null)}

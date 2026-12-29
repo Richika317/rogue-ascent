@@ -240,7 +240,7 @@ const FR=n=>(BF[n]||[]).length>1?BF[n]:null
 const grvE=c=>({id:c.id,n:c.n,t:'grv',v:c.v,ct:c.ct,mp:c.mp||0,mg:false,hits:1,m:0,p:0,pct:c.pct||0,we:c.we?1:0,r:c})
 function pickE(s){const e=s.e;if(e.gcd>0)e.gcd--
  /* 迷宮の主：20〜25枚ごとに必ずワールドエンド */
- if(e.n=='迷宮の主'){const N=()=>20+rnd(6);if(!e.weN){e.weC=0;e.weN=N()}if(++e.weC>=e.weN){e.weC=0;e.weN=N();return lockE(e,grvE(WEND()))}}
+ if(e.n=='迷宮の主'){const N=()=>20+rnd(6);if(!e.weN){e.weC=0;e.weN=N()}if(++e.weC>=e.weN){e.weC=0;e.weN=N();try{window.WorldEnd?.on()&&WorldEnd.pre()}catch(x){}return lockE(e,grvE(WEND()))}}
  const sp=e.deck.filter(c=>c.bsp&&!(e.sl&&c.n=='影縫い')&&c.mp<=e.mp);let c=null
  if(sp.length){const h=e.hp/e.mx,m=h<=.2?1.5:h<.5?1.3:1;if(e.spn>=7||Math.random()<(FR(e.n)?(FR(e.n).length>2?[.08,.12,.18]:[.10,.14])[e.fi]:.12)*m){e.spn=e.ds=e.ld=0;c=pickR(sp)}else e.spn++}
  if(!c){let L=e.deck.filter(c=>!c.bsp&&!e.lock[lockK(c.t)]&&!(c.t=='grv'&&e.gcd>0));const cut=f=>{const a=L.filter(f);if(a.length)L=a}
