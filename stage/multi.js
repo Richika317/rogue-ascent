@@ -543,7 +543,7 @@ function step(s,dt){if(s.phase!='battle')return;S0=s;const e=s.e;if(e.w>0){e.w=M
  e.bt+=dt;if(!e.enr&&e.hp>0&&e.bt>=BAL.enrAt){e.enr=1;logS(s,`${e.n}は激昂した！`);ev(s,{to:'e',t:'激昂！ 攻撃が増していく',c:'en',en:1})}
  decay(s,e,dt)
  if(e.hp>0&&!stop(e)){
-  e.et+=dt;if(e.et>=e.ed){const a=e.q[0],c=a.c;const par=e.st.par,WE=c.we&&!par&&!live(s).some(p=>p.grail);/* ワールドエンド：先に演出（7.1秒、みんな止まる）、そのあと効果 */if(WE&&!e.wq){e.wq=1;e.w=7.1;ev(s,{fx:c.id,by:'e',to:live(s).map(o=>o.id),all:1});return}e.wq=0;if(!par)ctrTurn(s,e,true);if(e.hp>0&&live(s).length){turnE(s);e.ls=c.n=='影縫い'?1:0;e.mp=Math.max(0,e.mp-(c.mp||0));{const g=live(s).find(p=>p.grail);if(par)misfire(s,e,c);else{if(g)eatG(s,g,c);else useCard(s,e,live(s),c,1,true,WE);graceT(e)}poisonT(s,e)}}for(const p of s.ps)if(p.tfl>0)p.tfl--;if(e.hp>0)next(s)}}
+  e.et+=dt;if(e.et>=e.ed){const a=e.q[0],c=a.c;const par=e.st.par,WE=c.we&&!par&&!live(s).some(p=>p.grail);/* ワールドエンド：先に演出（星が砕けるまで3.6秒、みんな止まる）、そのあと効果 */if(WE&&!e.wq){e.wq=1;e.w=3.6;ev(s,{fx:c.id,by:'e',to:live(s).map(o=>o.id),all:1});return}e.wq=0;if(!par)ctrTurn(s,e,true);if(e.hp>0&&live(s).length){turnE(s);e.ls=c.n=='影縫い'?1:0;e.mp=Math.max(0,e.mp-(c.mp||0));{const g=live(s).find(p=>p.grail);if(par)misfire(s,e,c);else{if(g)eatG(s,g,c);else useCard(s,e,live(s),c,1,true,WE);graceT(e)}poisonT(s,e)}}for(const p of s.ps)if(p.tfl>0)p.tfl--;if(e.hp>0)next(s)}}
  if(e.hp<=0&&live(s).length&&FR(e.n)&&e.fi<FR(e.n).length-1){e.chg=1;e.w=LF0(e)?5.8:2.3;for(const k of ['frz','par'])if(e.st[k])graceS(s,e,k);e.st.frz=e.st.par=e.st.slp=null;ev(s,{to:'e',fm:1});return}
  if(e.hp<=0&&live(s).length){s.phase=s.floor>=FL.length-1?'win':'clear';s.ps.forEach(p=>{p.hand=[];p.ready=!!p.bot;winP(s,p)});logS(s,`${e.n}を倒した！`);if(s.phase=='clear')giveRw(s)}
  else if(!live(s).length){s.phase='over';s.ps.forEach(p=>{p.ready=!!p.bot});logS(s,'全滅した……')}}
@@ -725,7 +725,7 @@ function formFx(){const R=rectOf('e');if(!R||document.hidden)return;if(S&&LF0(S.
 function fxPlay(x){sv.note(SPC[String(x.fx).split('+')[0]]?.n||CARDS[String(x.fx).split('+')[0]]?.n||x.fx);const C=window.CardFX,id=String(x.fx).split('+')[0].replace(/^grv\d$/,'grv'),E=x.by=='e',l=fxL(),mv=root().querySelector('.mboss>img'),W=innerWidth,H=innerHeight
  if(E&&mv&&!x.to.includes('e'))mv.animate([{translate:'0 0',scale:1},{translate:'0 -3%',scale:1.03,offset:.3},{translate:'0 7%',scale:x.all?1.2:1.12,offset:.5},{translate:'0 0',scale:1}],{duration:x.all?900:560,easing:'ease-in-out'})
  const a=E?null:root().querySelector(`.mpl[data-p="${x.by}"]`);if(a)a.animate([{boxShadow:'0 0 0 2px #ffe2a5,0 0 22px #ffc65a',filter:'brightness(1.5)'},{boxShadow:'0 0 0 0 #0000',filter:'none'}],{duration:600})
- if(id=='wend'&&window.WorldEnd&&WorldEnd.on()){const co=S.code+S.floor;return void WorldEnd.run({parent:root().querySelector('.mbt'),z:935,real:1,img:mv&&mv.src,alive:()=>S&&V=='room'&&S.phase!='lobby'&&co==S.code+S.floor})}
+ if(id=='wend'&&window.WorldEnd&&WorldEnd.on()){const co=S.code+S.floor;return void WorldEnd.run({parent:root().querySelector('.mbt'),z:899,real:1,alive:()=>S&&V=='room'&&S.phase!='lobby'&&co==S.code+S.floor,go:h=>C.calamity('wend',l,{left:0,top:0,width:W,height:H},true,null,h)})}
  if(!C||!C.profiles[id]||document.hidden||window.Stage&&!Stage.enabled())return
  const own=E||x.by==ME.id,go=(T,w)=>{const n=l.childElementCount;if(!C.show(id,T,own,l,E))return;const cv=[...l.children].slice(n).find(c=>c.tagName=='CANVAS');if(cv&&w){const q=cv.height/cv.width,W=q==1?w*.8:w;cv.style.width=W+'px';cv.style.height=W*q+'px'}}
  try{if(x.all)return go({left:0,top:0,width:W,height:H})

@@ -682,8 +682,8 @@ function transform(id,parent,T,audible,commit,automatic=false){
 const specials={wend:"world_end",bsp9:"rupture"}
 const films=Object.fromEntries(Object.keys(profiles).filter(id=>cues[id]?.length&&!guards.has(id)&&!morph(id)&&(!buffs[id]||id==='sp_p1')).map(id=>[id,specials[id]||featured[id]||id]))
 const calamities={grv:[30,5,15,1650],bsp9:[30,5,13,1950],wend:[60,6,34,3550]}
-function calamity(id,parent,T,audible,impact){
- if(id==='wend'&&impact&&window.WorldEnd?.on()){const ss=B;return WorldEnd.run({img:ss.e?.e?.startsWith('img:')?'images/enemies/'+ss.e.e.slice(4):null,alive:()=>!!G&&B===ss&&!ss.abort,impact:()=>{if(B===ss&&!ss.abort)impact()}})}
+function calamity(id,parent,T,audible,impact,hooks){
+ if(id==='wend'&&impact&&!hooks&&window.WorldEnd?.on()){const ss=B;return WorldEnd.run({alive:()=>!!G&&B===ss&&!ss.abort,go:h=>calamity(id,parent,T,audible,impact,h)})}
  const scene=parent.querySelector('.gScene'),host=scene||parent
  const battle=!!impact,session=battle?B:null
  const [frames,cols,hit,ms]=calamities[id],world=id==='wend'
@@ -701,6 +701,7 @@ function calamity(id,parent,T,audible,impact){
  function strike(){
   if(applied)return
   applied=true
+  hooks?.hit()
   if(battle&&B===session&&!B.abort)impact()
  }
  function done(){
@@ -709,6 +710,7 @@ function calamity(id,parent,T,audible,impact){
   clearTimeout(timer)
   layer.remove()
   strike()
+  hooks?.end()
  }
  const timer=(window.__RST||setTimeout)(done,2400)
  const audio=audible?preloadSound(id):null
@@ -720,7 +722,7 @@ function calamity(id,parent,T,audible,impact){
   cv.width=sw;cv.height=sh
   let start,last=-1,cursor=0
   function draw(now){
-   if(!layer.isConnected||(battle&&B!==session))return done()
+   if(!layer.isConnected||(battle&&(B!==session||!G)))return done()
    now=Stage.now(now);start??=now
    let j=Math.max(last,Math.floor((now-start)*frames/duration))
    const next=events[cursor]?.[0]
@@ -937,7 +939,6 @@ function handles(card){
  return !location.search.includes('oldfx')&&!!(films[id]||guards.has(id)||buffs[id]||morph(id))
 }
 return {skillTitle,profiles,changes,calamity,calamities,buffs,morph,transform,frame,show,resolve,gallery,films,guards,cues,handles,open:()=>sheets.size,prepare(id){
- if(id==='wend'&&window.WorldEnd?.on())return WorldEnd.pre()
 
  if(location.search.includes('oldfx'))return
  if(morph(id)){const img=new Image();img.src=formSrc(id);return img.decode().then(()=>img).catch(()=>null)}
