@@ -12,7 +12,7 @@ window.MFProfile=(()=>{
  ['Spell chains','连续施法','연속 시전'],
  ['Gentle and dreamy, but never afraid to say no.','温柔又爱幻想，但该拒绝时绝不含糊。','상냥하고 엉뚱하지만 필요할 때는 단호하다.'],
  ['Cast a spell to reduce the next spell’s CT to 70%. Normal spell power ×1.6. Status chance +5 points.','施法后下张魔法卡CT×0.7。普通魔法威力×1.6，异常命中率+5个百分点。','마법 사용 후 다음 마법 CT ×0.7. 일반 마법 위력 ×1.6, 상태 이상 확률 +5%p.'],
- ['Spells restore half the usual MP and grant a shield for 20% of damage dealt. Each boss defeated grants +10 max MP for the run.','施法回合仍恢复通常一半的MP，并获得魔法伤害20%的护盾。每击败一个首领，本次冒险最大MP+10。','마법을 써도 평소의 절반만큼 MP 회복. 마법 피해의 20%만큼 보호막 획득. 보스 처치 시 이번 모험 최대 MP +10.']
+ ['Spells restore half the usual MP. Each boss defeated grants +10 max MP for the run.','施法回合仍恢复通常一半的MP。每击败一个首领，本次冒险最大MP+10。','마법을 써도 평소의 절반만큼 MP 회복. 보스 처치 시 이번 모험 최대 MP +10.']
  ],
  priest:[
  ['Overhealing','溢出治疗','초과 회복'],
@@ -88,5 +88,5 @@ window.MFProfile=(()=>{
  ['10% chance to play a random card each turn. Gear costs double. 20% chance to pay twice at shops.','每回合有10%概率擅自打出一张手牌。装备价格翻倍，购物时20%概率重复付款。','턴마다 10% 확률로 손패를 무작위 사용. 장비 가격 2배. 상점 결제 시 20% 확률로 한 번 더 지불.']
  ]
  }
- return key=>index<0||!data[key]?null:data[key].map(line=>line[index])
+ return key=>index<0||!data[key]?null:data[key].map(line=>`<span translate="no">${line[index]}</span>`) // もう訳してある文。画面の自動の訳がもう一度さわると、中国語の「回合」が「次合」などに化ける
 })()

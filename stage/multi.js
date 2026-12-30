@@ -286,7 +286,6 @@ function dmgTo(s,o,by,v,c,isE,dr,cr){v=Math.max(0,Math.round(cr?v*2:v)-(dr||0));
  if(cr)ev(s,{to:isE?'e':o.id,t:'CRITICAL!',c:'cr',by:by.id||''})
  /* アステラは9割、アステラリングは1割（アステラが付けると全部）をMPで受ける */
  const hv=v;if(ch&&v>0&&!c.grv)v=mpTake(s,o,v)
- if(isE&&c.mg&&by.ch=='mage')by.b+=Math.floor(v/5)
  /* ヴァルキュリア：HPが0になる攻撃を、1戦闘で3回まで耐えてHP50%に */
  if(ch=='val'&&o.vsv<3&&v>0&&o.hp-v<=0){o.vsv++;if(!isE)s.e.dl-=v-Math.max(0,o.hp-1);dmgRaw(s,o,Math.max(0,o.hp-1),false,'');o.hp=Math.max(o.hp,Math.round(o.mx*.5));ev(s,{to:o.id,t:`🛡 耐えた！（残り${3-o.vsv}回）`,c:'h'});logS(s,`${o.n}は耐えた！`)}
  else if(v>0){s.scr=cr?1:0;dmgRaw(s,o,v,isE,by.id||'');s.scr=0;if(isE&&by.vhl&&by.ch=='val')healP(s,by,Math.min(by.mx-by.hp,Math.max(1,Math.round(by.mx*by.vhl.v/100))))}if(o.st.slp)o.st.slp=null;return hv}
@@ -486,7 +485,7 @@ function scB(s,p,c,pw,X){const e=s.e,P=X.P,ch=p.ch,t=c.t,hp=p.hp,mx=p.mx,eh=e.hp
   dealt=Math.min(th,eh);x+=eat*X.wD*.8;if(g>0&&dealt<eh)x+=Math.min(g,topB(p,X.f).ph)*X.wD*.5
   const ab=absB(p,c,dealt,eat);if(ch=='noct'){const full=Math.max(0,mx-hp),room=Math.max(0,mx*2-hp);heal=Math.min(ab,full)+Math.max(0,Math.min(ab,room)-full)*.6;x+=Math.min(ab/4,p.mm-p.mp)*X.mpw}else heal=Math.min(ab,Math.max(0,mx-hp))
   if(t=='spnd')heal=Math.min(dealt,Math.max(0,mx*2-hp))*.8;if(t=='spss')heal-=Math.floor(hp/2);if(c.blk)sh+=c.blk
-  if(ch=='war'&&!c.mg&&t!='sbk')sh+=per*.4;if(ch=='mage'&&c.mg){sh+=dealt/5;x+=.3*X.av.ct*X.rate*.5}if(t=='sbk')sh-=p.b*(1-SBK[Math.min(c.enh||0,3)])
+  if(ch=='war'&&!c.mg&&t!='sbk')sh+=per*.4;if(ch=='mage'&&c.mg){x+=.3*X.av.ct*X.rate*.5}if(t=='sbk')sh-=p.b*(1-SBK[Math.min(c.enh||0,3)])
   const h2=SPH[c.id];if(h2&&CCK[h2[0]]&&!held(e))x+=h2[1]/100*X.av.dps*ctlB(e,CCK[h2[0]],X)*X.wH*X.nL
   const up=p.st[c.mg?'mg':'up'];if(P.buf&&up&&up.m>1&&dealt<eh)x-=(up.m-1)*topB(p,X.f)[c.mg?'mg':'ph']*.5*X.wD}
  else if(t=='heal'){const v=acV(p,c,pw)*(ch=='gra'?.5:1)+(ch=='gard'?mx*.12:0),full=Math.max(0,mx-hp);heal=Math.min(v,full)+(v>full?(ch=='priest'?Math.min((v-full)/2,mx*2-Math.max(hp,mx)):(v-full)*0)*P.ovh:0);if(ch=='ast')heal=Math.min(heal,1);{const v=acV(p,c,pw)*BAL.share;for(const o of live(s))if(o!==p)x+=Math.min(v*(o.ch=='gra'?.5:1),Math.max(0,o.mx-o.hp))*X.wH}if(ch=='priest'&&v>full+1&&p.hand.some(id=>{const k=cardP(id,p);return k.mg&&isAtk(k)}))x+=X.my*1.5*X.wD;if(p.st.psn)x+=p.st.psn.v*2*.3*X.wH}

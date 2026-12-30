@@ -32,7 +32,7 @@ console.log(await p.evaluate(()=>{const T=MULTI._t,out=[],ok=(n,a,b,e=0)=>out.pu
  ok('ゼヴ ヒールMP0',mp('rogue','h2'),0);ok('グラジエル MP1.2',mp('gra','h2'),Math.ceil(Math.ceil(Math.ceil(MPC.h2*1.2)*1.5)*1.1));ok('ヴァルキュリア MP0.8',mp('val','a4'),Math.ceil(Math.ceil(Math.floor(MPC.a4*.8)*1.5)*1.1));ok('ウォール',mp('war','w1'),50);ok('ウォール・グラジエル',mp('gra','w1'),60);ok('ウォール・ヴァルキュリア',mp('val','w1'),40);
  /* カードを使ったあと */const use=(ch,id,set,f=0)=>{const[s,q]=mk1(ch,f);big(s);if(set)set(q,s);T.useCard(s,q,[s.e],C(id,q),10,false);return[s,q]};
  {const[s,q]=use('war','a1',q=>{q.b=0}),v=T.acV(q,C('a1',q),10);ok('アストラル 攻撃力の40%の盾',q.b,Math.round(v*.4),1)}
- {let[s,q]=use('mage','a4',q=>{q.b=0});ok('エルフィン 魔法の1/5の盾',q.b,(1e8-s.e.hp)/5,1)}
+ {let[s,q]=use('mage','a4',q=>{q.b=0});ok('エルフィン 魔法で盾は付かない（v1048でなくした）',q.b,0,0)}
  {const[s,q]=use('priest','h3',q=>{q.hp=q.mx-10}),n=T.acV(q,C('h3',q),10);ok('イーヤ 超えた分は半分・上限2倍',q.hp,Math.min(q.mx*2,q.mx+Math.floor((n-10)/2)));ok('　次の番は魔法×2',q.ovq,1);T.turnP(s,q);ok('　その番',q.ova,1);T.turnP(s,q);ok('　次は消える',q.ova,0)}
  {const[s,q]=use('gra','h2',q=>{q.b=0;q.hp=1}),n=T.acV(q,C('h2',q),10);ok('グラジエル 回復は半分',q.hp-1,Math.min(q.mx-1,Math.ceil(n/2)))}
  {const[s,q]=use('gra','ap1',q=>{q.b=50;q.hp=1});ok('グラジエル 盾で2%回復',q.hp-1,Math.round(q.mx*.02))}{const[s,q]=mk1('gra');ok('グラジエル 開始時の盾',q.b,Math.floor(q.hp*.3))}
