@@ -1,0 +1,17 @@
+// 画面が変わるたびに曲が正しく替わり、2曲が重なって鳴らないか（すばやく行き来しても）。 node bgm-walk.mjs
+const {chromium}=await import(process.env.PW||'playwright').then(m=>m.default||m);const base=process.env.BASE||'http://127.0.0.1:8078/';let ng=0;const ok=(n,v,x)=>{if(!v)ng++;console.log(v?'ok':'NG',n,JSON.stringify(x))};
+const b=await chromium.launch({args:['--no-proxy-server','--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1','--mute-audio','--autoplay-policy=no-user-gesture-required']});const c=await b.newContext({viewport:{width:1280,height:720},serviceWorkers:'block',locale:'ja-JP'});await c.route('**/*',r=>r.request().url().startsWith('http://127.0.0.1')?r.continue():r.abort());
+await c.addInitScript(()=>{const P=AudioBufferSourceNode.prototype,s=P.start,e=P.stop;window.__play=new Set();P.start=function(...a){if(this.buffer&&this.buffer.duration>5){__play.add(this);this.addEventListener('ended',()=>__play.delete(this))}return s.apply(this,a)}});
+const p=await c.newPage();p.on('pageerror',e=>ok('エラー '+e.message,0));p.on('dialog',d=>d.accept());await p.goto(base+'?nointro&dev=1');await p.waitForFunction(()=>typeof showTitle=='function'&&document.querySelector('.ttl'),null,{timeout:60000});await p.mouse.click(5,300);await p.waitForTimeout(2500);
+const st=()=>p.evaluate(()=>({FK,n:[...__play].filter(x=>x!==FS&&x.loop&&Math.round(x.buffer.duration)!=38||x===FS).length,len:[...__play].map(x=>Math.round(x.buffer.duration)+(x.loop?'L':'')+(x===FS?'*':'')),mode,bk:bk()}));const chk=async(n,key,ms=3500)=>{await p.waitForTimeout(ms);const r=await st();ok(n,(!key||[].concat(key).some(k=>k instanceof RegExp?k.test(r.FK):r.FK===k))&&r.n===1&&r.FK===r.bk,r)};
+await chk('タイトル',null);const go=(f,o)=>p.evaluate(([f,o])=>{document.querySelectorAll('#nmd,#rw,#sw,dialog').forEach(x=>x.remove());SV.tutDone=1;SV.name='A';G=null;S.ch='war';start();G.floor=f;G.lv=30;G.hp=9999;G.opts=null;G.keep=0;floor();if(o)choose(G.opts.findIndex(x=>x.k==o))},[f,o]);
+await go(3);await chk('道',null);await go(3,'x');await chk('ふつうの戦闘',null);
+for(let f=10;f<=100;f+=10){await go(f,'b');await p.waitForTimeout(1500);for(let i=0;i<9;i++){await p.evaluate(()=>{if(mode!='boss')document.querySelector('.dlg,.dlgA')?.click()});await p.waitForTimeout(700)}await chk(f+'階のボス',/^boss/,5000)}
+await go(10,'s');await chk('店',null);
+for(const[k,n]of[['i','宿'],['p','祈り'],['c','宝箱']]){await p.evaluate(k=>{SV.tutDone=1;G=null;S.ch='war';start();G.floor=7;G.hp=5;G.mp=1;G.opts=[{k,loc:LOCS[0]},{k:'x',loc:LOCS[0]},{k:'x',loc:LOCS[1]}];G.keep=1;floor();choose(0)},k);await p.waitForTimeout(4500);const r=await st();ok(n,r.n<=1&&(r.n==1||!r.FK),r)}
+/* 負け・勝ち */await go(10,'b');await p.waitForTimeout(3000);await p.evaluate(()=>{document.querySelector('.dlg,.dlgA')?.click()});await p.waitForTimeout(3000);await p.evaluate(()=>{B.e.fi=9;B.e.hp=0;win()});await p.waitForTimeout(4000);{const r=await st();ok('ボスに勝った',r.n==1,r)}
+await p.evaluate(()=>showTitle());await chk('勝利の直後にタイトル',null);
+/* すばやく行き来 */for(let i=0;i<14;i++){await p.evaluate(i=>{if(i%2)showTitle();else{G=null;S.ch='war';start();G.floor=10*(1+i/2|0);G.hp=99;G.opts=null;G.keep=0;floor();choose(1)}},i);await p.waitForTimeout(60+i*70)}
+await chk('すばやく行き来したあと',null,4000);
+/* 音量・消音 */await p.evaluate(()=>{mute=1;syncBGM()});await p.waitForTimeout(1500);ok('消音で止まる',(await st()).n===0,await st());await p.evaluate(()=>{mute=0;syncBGM()});await chk('消音をやめると鳴る',null,1500);
+console.log(ng?'NG '+ng:'all ok');await b.close();
