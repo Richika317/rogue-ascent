@@ -44,7 +44,7 @@ window.MFDetails=(()=>{
    if(b.pierce)add(pierce)
    if(b.handLoss&&!/^tfb/.test(id))add('次の手札 −@0（1ターン）|Next hand −@0 for one turn|下回合手牌 −@0|다음 턴 손패 −@0',b.handLoss)
    if(b.blk)add(guard,b.blk*(b.bn==='迷宮の主'?3:1))
-   if(b.st==='atkdown')add('相手の攻撃 −@0（3行動）|Target attack −@0 for 3 actions|对方攻击 −@0，持续3次行动|상대 공격 −@0, 3회 행동',Math.max(3,Math.round(c.v*.4)))
+   if(b.st==='atkdown')add('相手の攻撃 −@0（2行動）|Target attack −@0 for 2 actions|对方攻击 −@0，持续2次行动|상대 공격 −@0, 2회 행동',Math.max(3,Math.round(c.v*.4)))
    else if(names[b.st])lines.push(tr(names[b.st])+(b.st==='poison'?' +'+(c.pw||b.pw):'')+' · '+chance(b.st,b.p,!!c.bsp&&!/^tfb/.test(id)))
    if(/^tfb/.test(id))add(wolf)
   }else switch(type){
@@ -105,7 +105,7 @@ window.MFDetails=(()=>{
    case 'evade':add('攻撃を2回無効化|Negate 2 attacks|抵挡2次攻击|공격 2회 무효');break
    case 'atkup':case 'mgup':
     add('次の@0攻撃2回 ×@1|Next 2 @0 attacks ×@1|下2次@0攻击 ×@1|다음 @0 공격 2회 ×@1',t(type==='atkup'?'物理':'魔法'),c.m);break
-   case 'atkdown':add('敵の攻撃 ×@0（3行動。防御・回復も数える）|Attack ×@0 for 3 actions, including guard and heal|敌方攻击 ×@0，持续3次行动，含防御和回复|적 공격 ×@0, 방어와 회복 포함 3회 행동',c.m);break
+   case 'atkdown':add('敵の攻撃 ×@0（2行動。防御・回復も数える）|Attack ×@0 for 2 actions, including guard and heal|敌方攻击 ×@0，持续2次行动，含防御和回复|적 공격 ×@0, 방어와 회복 포함 2회 행동',c.m);break
    case 'defup':add('被ダメージ −@0（3回）。重ならない|Take @0 less for 3 attacks. Does not stack.|3次受击减伤@0。不可叠加|3회 피해 −@0. 중첩 불가',v);break
    case 'mbar':add('@0ターン、魔法ダメージの1/3を盾に変換|Gain ⅓ of magic damage as shield for @0 turns|@0回合内，魔法伤害的1/3转为护盾|@0턴 동안 마법 피해의 1/3을 보호막으로 획득',3);add('強化ごとに消費MP−15|MP cost −15 per upgrade|每次强化消耗MP−15|강화마다 MP 소모 −15');break
    case 'spimp':hit();add('HP 25%以下で威力×2|×2 at ≤25% HP|HP≤25%时×2|HP 25% 이하 ×2');break
