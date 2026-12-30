@@ -7,6 +7,10 @@ const { makeDOM } = require('./dom.js');
 const { parseSheet, mediaMatches, normMedia } = require('./css.js');
 const REF = JSON.parse(fs.readFileSync(path.join(__dirname, 'chrome_ref.json'), 'utf8'));
 
+/* ファリシオ・ファリシオリングの「うっかり」は手札が出て0.45秒後に起きる。自動プレイはそれより早く押すことがあり、約2割が起きずに消えていた。
+   人は0.45秒では押さないので、テストでは起きる時間まで待ってから押す（ゲームは変えない） */
+const HUMAN = `{const o=turnStart;turnStart=function(){const r=o.apply(this,arguments);try{if(window.AI&&AI.on&&B&&B.hand&&!B.over&&(G.ch=='far'||A('fari')))AI.nextAt=Math.max(AI.nextAt||0,Date.now()+500)}catch(e){}return r}}`;
+
 function noopProxy() { const f = function () { return P; }; const P = new Proxy(f, { get(t, k) { if (k === Symbol.toPrimitive) return () => 0; if (k === 'then') return undefined; if (k === 'currentTime' || k === 'value' || k === 'length' || k === 'sampleRate') return 0; if (k === 'state') return 'running'; return P; }, set() { return true; }, apply() { return P; }, construct() { return P; } }); return P; }
 
 function boot(htmlFile, opt) {
@@ -213,6 +217,7 @@ async function main() {
   }
   if (a.includes('--all-acc')) run(`SV.ac=Object.keys(ACC)`);
   // 自動プレイの重みを変えて比べる：HLAI='{"zv":"f"}' node run.js ...
+  run(HUMAN);
   if (process.env.HLAI) run(`Object.assign(AI.P,${process.env.HLAI})`);
   run(`document.querySelectorAll('#nmd').forEach(x=>x.remove());SV.ch=Object.keys(CH);` + (seed != null ? `Math.random=(()=>{let s=${+seed};window.__simSeed=()=>s;return()=>{s=(Math.imul(s,1664525)+1013904223)>>>0;return s/4294967296}})();` : '') + `simStart(${JSON.stringify(chars)},${n})`);
   await new Promise(res => { const t = setInterval(() => { if (!run('FSIM.on')) { clearInterval(t); res(); } }, 50); });
@@ -230,4 +235,4 @@ async function main() {
   process.exit(0);
 }
 if (require.main === module) main().catch(e => { console.error(e); process.exit(1); });
-module.exports = { boot };
+module.exports = { boot, HUMAN };

@@ -1,0 +1,34 @@
+// 高速テストが、ふつうのプレイ（ブラウザ・等速・演出あり）と同じ計算かを比べる。
+//  node parity.mjs full キャラ,… 種 [all]          … 冒険まるごと：ブラウザなし と 本物のブラウザの高速シミュレーション
+//  node parity.mjs real 番号,… 秒 [幅x高さ] [速さ]  … 1手ずつ：等速・演出ありの画面 と 高速シミュレーション（状態は SNAP=json の res から）
+// 演出も乱数を使うので、real では乱数を「呼んだ場所ごと」に分けて、演出の分がゲームの乱数をずらさないようにする。
+// 先に tools/qa1037/server.py を立てる。127.0.0.1 以外へは通信しない。
+import {createRequire} from 'node:module';import fs from 'node:fs';import {execFileSync} from 'node:child_process';import path from 'node:path';
+const {HUMAN}=createRequire(import.meta.url)('./run.js');fs.mkdirSync('/tmp/cmp',{recursive:true});const pw=(await import(process.env.PW||'playwright')).default,R=path.resolve(import.meta.dirname,'../..'),[,,cmd,who,num,x1,x2]=process.argv;
+const b=await pw.chromium.launch({args:['--no-proxy-server','--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1','--mute-audio']});
+const open=async(w,h)=>{const c=await b.newContext({viewport:{width:w,height:h},serviceWorkers:'block'});await c.route('**/*',r=>r.request().url().startsWith('http://127.0.0.1')?r.continue():r.abort());const p=await c.newPage();p.er=[];p.on('pageerror',e=>p.er.push(e.message));
+ await p.goto('http://127.0.0.1:8078/?nointro');await p.waitForFunction(()=>typeof simStart=='function'&&document.querySelector('.ttl'),null,{timeout:60000});await p.waitForTimeout(1500);await p.evaluate(()=>{document.querySelectorAll('#nmd').forEach(x=>x.remove());SV.ch=Object.keys(CH)});await p.addScriptTag({content:HUMAN});return p};
+const KEY=`FSIM.res.map(x=>({ch:x.ch,f:x.f,win:x.h&&x.h.win,vsec:x.vsec,lv:x.h&&x.h.lv,gold:x.h&&x.h.gold,hp:x.h&&x.h.hp,deck:x.h&&x.h.deck&&x.h.deck.join(','),acc:JSON.stringify(x.h&&x.h.acc),sp:x.sp,plan:x.plan,kn:x.h&&x.h.kn}))`;
+if(cmd=='full'){const chars=who.split(','),seed=+num,out='/tmp/parity.json';
+ execFileSync(process.execPath,[R+'/tools/hl/run.js',R+'/index.html','--chars',who,'--n','1','--seed',String(seed),'--norp',...(x1=='all'?['--all-cards']:[]),'--out',out],{stdio:'ignore'});
+ const H=JSON.parse(fs.readFileSync(out)).res;const p=await open(1280,720);
+ await p.evaluate(([chars,seed,all])=>{window.__norp=1;if(all)SV.cd=Object.keys(CARDS).filter(k=>{const c=CARDS[k];return !c.nr&&!SPC[k]&&!c.sp&&!c.bsp&&c.t!=='evade'&&(c.tier||1)<99});let s=seed;Math.random=()=>{s=(Math.imul(s,1664525)+1013904223)>>>0;return s/4294967296};simStart(chars,1)},[chars,seed,x1=='all']);
+ await p.waitForFunction(()=>!FSIM.on,null,{timeout:560000,polling:500});const C=await p.evaluate(KEY);let ng=0;
+ C.forEach((c,i)=>{const h={...H[i],win:H[i].h&&H[i].h.win,acc:JSON.stringify(H[i].acc)},d=Object.keys(c).filter(k=>String(c[k])!==String(h[k]));if(d.length)ng++;console.log(c.ch,'ブラウザ',c.f+'階',c.vsec+'秒','高速テスト',h.f+'階',h.vsec+'秒',d.length?'ちがい '+d.map(k=>k+':'+String(c[k]).slice(0,60)+'|'+String(h[k]).slice(0,60)).join(' / '):'完全に同じ')});console.log(ng?'NG '+ng:'全部同じ','エラー',p.er.length)}
+else{const S=JSON.parse(fs.readFileSync(process.env.SNAP)).res,sec=+num,[w,h]=(x1||'1280x720').split('x').map(Number),spd=+(x2||1);
+ const H0=fs.readFileSync(R+'/index.html','utf8').split('\n'),SL=[H0.findIndex(l=>l.startsWith('const SIM=window.FSIM='))-2,H0.findIndex(l=>l.startsWith('window.simStop=function'))+1],HP=[H0.findIndex(l=>l.includes('pick=a=>a[R('))+1,H0.findIndex(l=>l.includes('shuf=a=>{'))+1];
+ const setup=([s,seed,spd])=>{ // 状態を入れて、1手ごとの記録を取る
+  const cnt=new Map(),SL=window.__SL,HP=new Set(window.__HP),/* R・pick・shuf は演出もゲームも使うので、その先の呼び出し元まで見る *//* 高速シミュレーションの時計の行は、呼んだ場所に数えない */ln=x=>{const m=[...x.matchAll(/([\w.-]*):(\d+):(\d+)\)?$/gm)].map(m=>[m[1].split('?')[0],+m[2],m[3]]).filter(m=>!(m[1]>=SL[0]&&m[1]<=SL[1]&&!/^\d+$/.test(m[0]))).map(m=>m.join(':'));return m};
+  const hash=(str,n)=>{let h=2166136261^seed;for(let i=0;i<str.length;i++)h=Math.imul(h^str.charCodeAt(i),16777619);h=Math.imul(h^n,2654435761);h^=h>>>15;h=Math.imul(h,2246822519);h^=h>>>13;h=Math.imul(h,3266489917);h^=h>>>16;return(h>>>0)/4294967296};
+  Error.stackTraceLimit=10;Math.random=()=>{const q=ln(new Error().stack).slice(1).filter(x=>!x.startsWith(':')&&!/^:?1:\d+$/.test(x));let z=0;while(z<q.length-1&&HP.has(+q[z].split(':').at(-2)))z++;const k=q.slice(0,z+2).join('<');const n=(cnt.get(k)||0)+1;cnt.set(k,n);return hash(k,n)};
+  window.LOG=[];window.CN=[];const T=()=>B?(+(B.bt||0)).toFixed(2):'-';const st=()=>G?[G.floor,G.hp,G.mp,B&&B.e?[B.pB|0,B.e.hp,B.eB|0,T()]:''].join():'';
+  const _p=play;play=function(c,P){const a=st(),r=_p.apply(this,arguments);CN.push(Object.fromEntries(cnt));LOG.push((P?'自':'敵')+' '+c.id+' '+a+' → '+st());return r};
+  const _w=win;win=function(){LOG.push('勝 '+st());return _w.apply(this,arguments)};
+  const _f=floor;let first=1;floor=function(){if(first&&G){first=0;const D=JSON.parse(JSON.stringify(s));Object.assign(G,{floor:D.floor,lv:D.lv,deck:D.deck.split(','),acc:D.acc,gold:3000});if(D.sp&&D.sp!='-'){G.spe=D.sp;G.spl={[D.sp]:3}}G.hp=maxHP();G.mp=maxMP()}const r=_f.apply(this,arguments);LOG.push('階 '+(G&&[G.floor,G.gold,G.lv,G.hp,G.mp,G.deck.join(' '),(G.opts||[]).map(o=>o.k).join('')].join('|')));return r};
+  SV.spd=spd;localStorage.setItem('hs_aispd',String(spd));try{localStorage.setItem('mf-fx','on')}catch(e){}};
+ for(const i of who.split(',').map(Number)){const s=S[i%S.length],F=[10,20,30,40,50,60,70,80,90,100][i%10],snap={floor:F,lv:Math.max(5,Math.min(s.lv,[8,14,19,24,28,31,34,37,40,43][i%10])),deck:s.deck.split(',').map(d=>{const q=d.split('+');if(q[2]!=null)q[2]=String(Math.round(q[2]*F/100*(+process.env.POW||.45)));return q.join('+')}).join(','),acc:s.acc,sp:s.sp};const seed=777+i;
+  const p=await open(w,h);await p.evaluate(x=>{[window.__SL,window.__HP]=x},[SL,HP]);await p.evaluate(setup,[snap,seed,spd]);await p.evaluate(ch=>aiStart(ch),s.ch);await p.waitForTimeout(sec*1000);const r=await p.evaluate(()=>({L:LOG,C:CN,fx:Stage.enabled(),fs:window.__fsim||0,m:mode}));if(process.env.SHOT)await p.screenshot({path:`/tmp/cmp/real_${i}.png`});const er=p.er;await p.context().close();
+  const q=await open(w,h);await q.evaluate(x=>{[window.__SL,window.__HP]=x},[SL,HP]);await q.evaluate(setup,[snap,seed,1]);const v=await q.evaluate(async([ch,n])=>{simStart([ch],1);for(let k=0;k<1200&&FSIM.on&&LOG.length<n;k++)await new Promise(r=>{const c=new MessageChannel();c.port1.onmessage=r;c.port2.postMessage(0)});window.__v=LOG.slice();return __v},[s.ch,r.L.length+2]);const vc=await q.evaluate(()=>CN);await q.context().close();
+  let k=0;while(k<r.L.length&&r.L[k]===v[k])k++;const same=k===r.L.length&&k>0;console.log(`#${i} ${s.ch} ${F}階から 等速の記録 ${r.L.length}件（手 ${r.L.filter(x=>/^[自敵]/.test(x)).length}・勝ち ${r.L.filter(x=>x[0]=='勝').length}）演出 ${r.fx} エラー ${er.length}`,same?'全部同じ':`${k}件目からちがう`);if(!same)for(let j=Math.max(0,k-2);j<k+3;j++)console.log('   等速',String(r.L[j]).slice(0,230),'\n   高速',String(v[j]).slice(0,230));
+  fs.writeFileSync(`/tmp/cmp/log_${i}.json`,JSON.stringify({r:r.L,v,rc:r.C,vc}))}}
+await b.close();
