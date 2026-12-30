@@ -174,7 +174,7 @@ function batch(htmlFile, chars, n, seed, out, args) {
     for (let i=0; i<chars.length*n; i+=3) {
       const group = Array.from({length:Math.min(3,chars.length*n-i)}, (_,j)=>chars[(i+j)%chars.length]);
       const command = [__filename,htmlFile,'--chars',group.join(','),'--n','1','--out',file,
-        ...args.filter(x=>x==='--all-cards'||x==='--all-acc'||x==='--norp')];
+        ...args.filter(x=>x==='--all-cards'||x==='--all-acc'||x==='--all-slots'||x==='--norp')];
       if (seed!=null) command.push('--seed',String(seed));
       if (i) command.push('--carry',file);
       const child=spawnSync(process.execPath,command,{stdio:'inherit',timeout:600000});
@@ -216,6 +216,7 @@ async function main() {
     })`);
   }
   if (a.includes('--all-acc')) run(`SV.ac=Object.keys(ACC)`);
+  if (a.includes('--all-slots')) run(`SV.slr=1;SV.sln=1`); // 指輪②・首飾り②の枠も解放
   // 自動プレイの重みを変えて比べる：HLAI='{"zv":"f"}' node run.js ...
   run(HUMAN);
   if (process.env.HLAI) run(`Object.assign(AI.P,${process.env.HLAI})`);
