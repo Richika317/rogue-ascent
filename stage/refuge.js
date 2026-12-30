@@ -191,7 +191,7 @@ window.Refuge=(()=>{
   const host=document.querySelector('.innFilm')
   function finish(canvas){
    if(INN!==session||G!==run||mode!=='inn'||session.st)return
-   G.hp=maxHP();G.mp=maxMP();persist();session.st=1
+   G.hp=maxHP();G.mp=maxMP();G.pn=null;persist();session.st=1
    ui(hud()+innBody(1))
    const result=document.querySelector('[data-inn]')
    result.classList.add('innDawn')
