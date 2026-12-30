@@ -3016,13 +3016,13 @@ function nextForm(){const E=B.e;B.over=1;B.lock=1;clearInterval(IV);const LF=E.b
  let w=document.createElement('div');w.className='formfx';
  if(LF){const im=el&&el.querySelector('img');w=LF.run((im||el||{getBoundingClientRect:()=>r}).getBoundingClientRect(),document.body,60,()=>B&&B.e===E&&!!G)}else w.innerHTML=`<div class=ffo style="left:${cx}px;top:${cy}px;width:${sz}px;height:${sz}px"></div><div class=fff></div><div class=ffr style="left:${cx}px;top:${cy}px;width:${sz*.5}px;height:${sz*.5}px"></div><div class=ffr style="left:${cx}px;top:${cy}px;width:${sz*.5}px;height:${sz*.5}px;animation-delay:1.3s"></div>`+Array.from({length:30},(_,i)=>{const a=i/30*Math.PI*2+Math.random()*.3,d=sz*(.6+Math.random()*.9);return`<span class=ffp style="left:${cx}px;top:${cy}px;--dx:${Math.cos(a)*d}px;--dy:${Math.sin(a)*d}px;animation-delay:${1.15+Math.random()*.15}s"></span>`}).join('');
  if(!LF){document.body.appendChild(w);if(el)el.classList.add('ffg');try{SE.heal()}catch(e){}}
- setTimeout(()=>{if(!B||B.e!==E)return;const fi=++E.fi,f=E.forms[fi];formSeen(E.bn,fi);E.e='img:'+f[0];E.sc=f[1];E.n=(E.tn||'【ボス】'+E.bn)+'（'+FN[fi]+'）';
+ setTimeout(()=>{if(!G||!B||B.e!==E)return;const fi=++E.fi,f=E.forms[fi];formSeen(E.bn,fi);E.e='img:'+f[0];E.sc=f[1];E.n=(E.tn||'【ボス】'+E.bn)+'（'+FN[fi]+'）';
   E.max=BFX[E.bn]&&BFX[E.bn][fi]?Math.round(formHP(E.bn)[fi]*(E.trh||1)):Math.round(E.hp0*FHM(E.bn,fi,E.forms.length));E.hp=E.max;E.mpm=Math.round(E.mp0*(1+.3*fi));E.mp=E.mpm;
   E.deck=E.deck0.map(c=>({...c}));{const pz=B.S.e.poison||0;B.S.e=nS();B.S.e.poison=Math.floor(pz/2)}B.dead=0;
   // 形態移行で予告が破棄されたら、実際の直前の行動を基準にする。
   if(E.bn==='魔王の影')E.shadowLock=!!E.lastShadow
   E.nq=null;B.intent=pickI(E);B.et=0;B.ed=B.intent.ct*EF()+1.5;B.log=`${E.bn}は${FN[fi]}へ変貌した！`;try{SE.appear()}catch(e){}bt();try{syncBGM()}catch(e){}setTimeout(bossPre,1500)},LF?LF.SWAP:1150);
- setTimeout(()=>{w.remove();if(!B||B.e!==E)return;B.over=0;B.lock=0;bt();clearInterval(IV);IV=setInterval(tick,50/spdC())},LF?LF.T:2300)}
+ setTimeout(()=>{w.remove();if(!G||!B||B.e!==E)return;B.over=0;B.lock=0;bt();clearInterval(IV);IV=setInterval(tick,50/spdC())},LF?LF.T:2300)}
 function defeatFx(){if(B.e.boss&&B.e.forms&&B.e.fi<B.e.forms.length-1)return nextForm();if((B.e.boss||window.Stage?.enabled())&&window.DefeatFX?.battle())return;B.over=1;B.dead=1;SE.defeat();vanishFx(rectOfEnemy(),0);clearInterval(IV);bt();return setTimeout(win,950)}
 function tap(i){if(B.over||!B.hand||B.lock)return;if(B.S.p.frz>0){toast('凍っている！',1);return}
  const c=mk(B.hand[i]);B.log2=B.log;B.n=(B.n||0)+1;B.log=act(c,1);B.noShuf=0;B.hand=null;B.pt=0;B.pd=(G.ch=='gori'&&B.dop&&B.dop.ph==1&&ATK.includes(c.t)&&!c.mg)?Math.max(.3,c.ct-.5):c.ct;
