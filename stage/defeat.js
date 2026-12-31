@@ -210,7 +210,7 @@ window.DefeatFX=(()=>{
   return true
  }
  function battle(){
-  const session=B,img=document.querySelector('.arena .aenemy img')
+  const session=B,run0=G,img=document.querySelector('.arena .aenemy img')
   if(finishing.has(session))return true
   if(!img?.naturalWidth)return false
   finishing.add(session)
@@ -222,7 +222,7 @@ window.DefeatFX=(()=>{
    if(!valid())return
    if(window.GaugeFX?.pending('e')&&Stage.now()-start<1400)return requestAnimationFrame(launch)
    const target=document.querySelector('.arena .aenemy img')
-   const finish=()=>{if(valid()){session.dead=2;win()}}
+   const finish=()=>{if(valid()){session.dead=2;winOnce(session,run0)}}
    try{
     if(run(target,level,finish,valid)){session.dead=2;return}
    }catch(err){console.warn(err)}
