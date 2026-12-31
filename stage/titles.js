@@ -103,7 +103,7 @@ const FIX=[
  let LC=null
  const list=()=>LC||(LC=FIX.map(([id,r,n,d,ok])=>({id,r,n,d,ok})).concat(gen()))
  // 新しく数える記録：戦闘の勝利数、勝ったときの激昂の倍率の最大、冒険を終えたときの所持金の最大
- try{const _w=win;win=function(){try{if(B&&B.e&&G&&!G.sim&&!window.TUT){const t=ST();t.kc=N(t.kc)+1;const m=typeof enrMul=='function'?enrMul():1;if(m>N(t.enx))t.enx=+m.toFixed(2)}}catch(e){}const r=_w.apply(this,arguments);try{if(G&&!G.sim&&!window.TUT){const t=ST();if(N(G.lv)>N(t.mlv))t.mlv=N(G.lv)}}catch(e){}return r}}catch(e){}
+ try{const _w=win;win=function(){try{if(B&&B.e&&!B.wcnt&&G&&!G.sim&&!window.TUT){const t=ST();t.kc=N(t.kc)+1;const m=typeof enrMul=='function'?enrMul():1;if(m>N(t.enx))t.enx=+m.toFixed(2)}}catch(e){}const r=_w.apply(this,arguments);try{if(G&&!G.sim&&!window.TUT){const t=ST();if(N(G.lv)>N(t.mlv))t.mlv=N(G.lv)}}catch(e){}return r}}catch(e){}
  // 1回の行動ごとの記録：連続回避・1戦闘の状態異常の回数・大凶（v982 から数える）
  try{const _a=act;act=function(c,P){
   let pre=null;try{if(B&&B.S&&G&&!G.sim&&!window.TUT&&!P){const p=B.S.p||{};pre={hp:G.hp,full:G.hp>=maxHP(),pa:p.para>0,fz:p.frz>0,sl:!!p.slp};B.ecr=0}}catch(e){}
