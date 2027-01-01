@@ -332,7 +332,7 @@ HPが自動で回復する|HP recovers automatically|HP自动恢复|HP가 자동
 敵より先に動ける|You act before the enemy|可先于敌人行动|적보다 먼저 행동
 敵が先に動く|The enemy acts first|敌人先行动|적이 먼저 행동
 HPとMPが全回復したよ！|HP and MP fully restored!|HP和MP已全部恢复！|HP와 MP가 모두 회복됐어!
-全回復／経験値（必要経験値の50%）／お金のどれか|Full recovery, EXP (50% of the amount needed) or gold|全恢复／经验值（所需经验值的50%）／金币之一|완전 회복 / 경험치(필요 경험치의 50%) / 골드 중 하나
+全回復／経験値（必要経験値の50%）／お金・品物のどれか|Full recovery, EXP (50% of the amount needed), gold or an item|全恢复／经验值（所需经验值的50%）／金币／物品之一|완전 회복 / 경험치(필요 경험치의 50%) / 골드 / 아이템 중 하나
 保存は10個までです　履歴画面で不要な保存を削除してください|You can save up to 10. Delete ones you don't need on the history screen|最多保存10个，请在历史画面删除不需要的保存|저장은 10개까지입니다. 기록 화면에서 필요 없는 저장을 지워 주세요
 保存しました（履歴画面から見られます）|Saved (view it on the history screen)|已保存（可在历史画面查看）|저장했습니다 (기록 화면에서 볼 수 있습니다)
 まだ履歴がありません　冒険が終わるとここに記録されます|No history yet. Finished adventures are recorded here|还没有历史记录，冒险结束后会记录在这里|아직 기록이 없습니다. 모험이 끝나면 여기에 기록됩니다

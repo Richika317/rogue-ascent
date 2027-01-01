@@ -340,7 +340,7 @@ html:not(:lang(ja)) .sbub,html:not(:lang(ja)) .pbub,html:not(:lang(ja)) .dtext{o
 #enh .engr.dim .enc.sel .enw::after{opacity:0}
 #enh .engr.dim .enc.sel .card2{outline:4px solid #ffdc73;box-shadow:0 0 14px #ffd45c}
 #enh .enhp>div:first-child{height:clamp(46px,8vh,84px)}
-#enh .enhp h2+small{font-size:clamp(13px,2.45vh,22px)!important;color:#ffe8a3;font-weight:bold;line-height:1.18;overflow-wrap:anywhere}
+#enh .enhp h2+small{font-size:clamp(13px,2.45vh,22px)!important;color:#ffe8a3;font-weight:bold;line-height:1.18;word-break:auto-phrase;overflow-wrap:break-word;text-wrap:balance}
 html.vport #enh .enhp h2+small{font-size:clamp(15px,2.35vh,22px)!important}
 .gaugeBreak.mp{color:#4adfff}
 .gaugeBreak.hp i{box-shadow:0 0 7px #ff3a2d,0 0 12px #ff9c31}
