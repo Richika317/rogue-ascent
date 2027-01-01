@@ -554,3 +554,6 @@ html body .shopwrap .opt:has(.salet):is(:hover,:active){z-index:98}
 @container stage (max-aspect-ratio:3/2){#mn.mnp .mnst[src*="/slime_"]{scale:.5;translate:-25% -42%}}
 html.vport #mn.mnp .mnst[src*="/slime_"]{scale:.45;translate:-27.5% -32%}
 html.vport.vwide #mn.mnp .mnst[src*="/slime_"]{scale:.5;translate:-25% -42%}
+/* 盾を無視する技の印 */
+.card2 .cns{position:absolute;left:50%;top:18.5%;transform:translateX(-50%);z-index:3;display:flex;align-items:center;gap:.2em;padding:.14em .5em .16em .32em;border-radius:99px;background:linear-gradient(#d3200c,#8a0f02);border:1px solid #ffd27a;color:#fff;font-size:max(10.5cqw,8px);font-weight:900;line-height:1.1;white-space:nowrap;box-shadow:0 1px 4px #000a;pointer-events:none}
+.card2 .cns svg{width:1.15em;height:1.15em;flex:none;display:block}
